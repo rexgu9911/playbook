@@ -4,10 +4,10 @@
   const PZ = window.PB_ZH || {}, ZH0 = !!window.PB_I18N?.zh;
   const zGame = (g, k) => (ZH0 && (k === 'style' ? PZ.styles?.[g.title] : PZ.games?.[g.parent || g.id]?.[k])) || g[k];
   const zMech = m => ZH0 && PZ.mechanics?.[m.slug] || {};
-  // Launch: show no invented numbers or personas. In-house games and mechanics are made by Playbook.
-  creators.Playbook = { name: 'Playbook', bio: 'Open recipes for web games, made in-house.', hue: 18 };
-  games.forEach(g => { g.by = 'Playbook'; g.plays = 0; g.remixes = 0; });
-  mechanics.forEach(m => { m.by = 'Playbook'; m.installs = 0; });
+  // Launch: show no invented numbers or personas. In-house games and mechanics are made by Gamie.
+  creators.Gamie = { name: 'Gamie', bio: 'Open recipes for web games, made in-house.', hue: 18 };
+  games.forEach(g => { g.by = 'Gamie'; g.plays = 0; g.remixes = 0; });
+  mechanics.forEach(m => { m.by = 'Gamie'; m.installs = 0; });
   const REPO = 'https://github.com/rexgu9911/playbook';
   const CONTACT_EMAIL = '';   // set a public address to add an email option next to GitHub Issues
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -169,7 +169,7 @@
         <span class="playbtn" aria-hidden="true">${playIco}</span>`)}
       <div class="cmeta">
         <h3>${o.verb ? (g.parent ? 'Remix: ' : 'Remake ') : ''}${esc(g.title)}</h3>
-        <div class="row"><span class="who">${ava(g.by)}Playbook ${g.parent ? 'remix' : 'original'} · ${esc(g.genres[0])}</span></div>
+        <div class="row"><span class="who">${ava(g.by)}Gamie ${g.parent ? 'remix' : 'original'} · ${esc(g.genres[0])}</span></div>
       </div>
     </a>`;
 
@@ -240,99 +240,123 @@
   // hand-picked lists live in curation.js (shared with tools/build_guides.py)
   const BEST = window.PB_CURATION?.best || [];
   const SHOWCASE = window.PB_CURATION?.showcase || [];
+  // Games first (like the big game platforms): a slim "describe a game" bar, then the hero, then the rails.
+  // Hero = a big stage that cycles through this week's picks + an "up next" list of the others. Title and credits sit
+  // under the picture, never on it (covers often carry their own title). A card grows into the stage,
+  // and the stage grows into the game page (View Transitions where the browser has them; a plain swap elsewhere).
+  const HERO_SKIP = new Set(window.PB_CURATION?.heroSkip || []);
+  const vt = fn => (document.startViewTransition && !CALM ? document.startViewTransition(fn) : (fn(), null));
+  function bindHero3(list, picks, whyOf) {
+    const stage = $('#hxStage'), hand = $('#hxHand'); if (!stage || !hand) return;
+    let c = 0;
+    const kick = d => picks.includes(d) ? 'This week’s pick' : 'All-time best';
+    const drawStage = () => {
+      const d = list[c], pi = picks.indexOf(d);
+      stage.href = gLink(d); stage.setAttribute('aria-label', d.title); stage.style.cssText = calm(d);
+      stage.innerHTML = `<span class="hx3-media"><img class="hx3-art" src="${esc(d.cover)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+          <span class="hx3-play" aria-hidden="true">${playIco}</span>
+          <i class="hx3-bar" aria-hidden="true"><i></i></i></span>
+        <span class="hx3-meta">
+          <span class="hx3-line"><b data-noi18n>${esc(d.title)}</b><span class="chip ${pi > -1 ? 'hot' : ''}">${kick(d)}</span></span>
+          <span class="ft-by">${d.creator ? crAva(d.creator) : ''}<span data-noi18n>${esc(d.creator || host(d.url))}</span>${d.genre ? `<span class="dim">${esc(d.genre)}</span>` : ''}</span>
+          <span class="hx3-why" data-noi18n>${esc((pi > -1 && whyOf(d)) || d.note || '')}</span>
+        </span>`;
+      if (I18N) I18N.apply(stage);
+      $('.hx3-bar i', stage).addEventListener('animationend', () => { if (stage.isConnected) go(c + 1); });
+    };
+    const drawHand = () => {
+      const rest = list.map((d, i) => ({ d, i })).filter(x => x.i !== c);
+      const order = [...rest.filter(x => x.i > c), ...rest.filter(x => x.i < c)].slice(0, 4);
+      hand.innerHTML = `<span class="hx3-next">Up next</span>` + order.map(({ d, i }, k) => `<button class="hx3-card" data-i="${i}" style="--k:${k};${calm(d)}" aria-label="${esc(d.title)}"><span class="hx3-thumb"><img src="${esc(d.cover)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="hx3-card-t"><b data-noi18n>${esc(d.title)}</b><span class="hx3-card-by" data-noi18n>${esc(d.creator || host(d.url))}</span><span class="hx3-card-k">${kick(d)}</span></span></button>`).join('');
+      if (I18N) I18N.apply(hand);
+    };
+    // a card flies into the stage: the card's picture and the new stage picture share one view-transition name
+    const go = (i, fromCard) => {
+      i = (i + list.length) % list.length; if (i === c) return;
+      const card = fromCard || $(`.hx3-card[data-i="${i}"]`, hand), img = card && $('img', card);
+      if (img) img.style.viewTransitionName = 'hx-art';
+      const t = vt(() => { c = i; drawStage(); drawHand(); const a = $('.hx3-art', stage); if (a && img) a.style.viewTransitionName = 'hx-art'; });
+      const clear = () => { const a = $('.hx3-art', stage); if (a) a.style.viewTransitionName = ''; };
+      if (t) t.finished.then(clear, clear); else clear();
+    };
+    hand.addEventListener('click', e => { const b = e.target.closest('.hx3-card'); if (b) go(+b.dataset.i, b); });
+    // the stage grows into the game page
+    stage.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !document.startViewTransition || CALM) return;
+      e.preventDefault();
+      const a = $('.hx3-art', stage), href = stage.getAttribute('href');
+      if (a) a.style.viewTransitionName = 'game-art';
+      window.__vtArt = true;
+      vt(() => new Promise(res => { addEventListener('hashchange', () => setTimeout(res, 20), { once: true }); location.hash = href; setTimeout(res, 800); }));
+    });
+    drawStage(); drawHand();
+  }
   function home() {
     const issue = WEEKS[0];
     const picks = issue ? issue.games.map(p => p.d) : [];
     const whyOf = d => issue?.games.find(p => p.d === d)?.why;
-    const heroGames = [...picks.filter(d => d.cover), ...BEST.map(t => DISC.find(d => d.title === t)).filter(d => d && d.cover && !picks.includes(d))].slice(0, 9);
-    const best = BEST.map(t => DISC.find(d => d.title === t)).filter(d => d && !picks.includes(d) && !heroGames.includes(d));
+    const strong = d => d && d.cover && !HERO_SKIP.has(d.title);
+    const feat = [...picks.filter(strong), ...BEST.map(t => DISC.find(d => d.title === t)).filter(d => strong(d) && !picks.includes(d))].slice(0, 6);
+    const best = BEST.map(t => DISC.find(d => d.title === t)).filter(d => d && !feat.includes(d));
     const rec = recentGames().slice(0, 12);
-    const newest = [...DISC].sort(byNew).filter(d => !picks.includes(d) && !best.includes(d)).slice(0, 18);
+    const morePicks = picks.filter(d => !feat.includes(d));
+    const newest = [...DISC].sort(byNew).filter(d => !picks.includes(d) && !best.includes(d) && !feat.includes(d)).slice(0, 18);
     const fresh = [...newest.filter(d => d.cover), ...newest.filter(d => !d.cover)].slice(0, 12);
-    const seen = new Set([...picks, ...heroGames, ...best, ...fresh].map(d => d.url));
+    const seen = new Set([...picks, ...feat, ...best, ...fresh].map(d => d.url));
     const newCover = c => c.games.some(g => !seen.has(g.url) && g.cover) ? 1 : 0;
     const follow = CREATORS.filter(c => c.games.some(g => !seen.has(g.url) && (g.cover || g.embeddable)))
       .sort((x, y) => newCover(y) - newCover(x) || y.games.length - x.games.length).slice(0, 10);
     const followCards = follow.map((c, i) => crcard(c, i, seen)).join('');
-    const avoid0 = new Set(seen); follow.forEach(c => seen.add(crTop(c, avoid0).url));
     const wk = issue ? weekName(issue.id).replace(/, \d{4}$/, '') : '';
+    const spark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>';
     app.innerHTML = `
-      <section class="hx2">
-        <div class="wrap hx2-head">
-          <span class="tag"><span class="dot"></span>The home of vibe gaming</span>
-          <h1 class="hx2-h" data-noi18n aria-label="${ZH ? '玩最好的 AI 网页游戏' : 'Play the best AI-made web games'}">${ZH ? `玩最好的<span class="hx2-rot">${['vibe', 'AI 做的', '一句话做出的', '一个周末做完的'].map((w, i) => `<b class="${i ? '' : 'on'}">${w}</b>`).join('')}</span>网页游戏`
-            : `Play the best <span class="hx2-rot">${['vibe-coded', 'AI-made', 'one-prompt', 'weekend-built'].map((w, i) => `<b class="${i ? '' : 'on'}">${w}</b>`).join('')}</span> games`}</h1>
-          <p>Hand-picked web games made with AI. Free, no download, and every one credited to the person who made it.</p>
-          <div class="hx2-acts"><a class="btn btn-accent" href="#/play">Play now</a><a class="btn" href="#/create">Make one</a></div>
+      <section class="wrap hm">
+        <div class="hm-top">
+          <div class="hm-title">
+            <h1>AI games worth playing this week</h1>
+            <p>New picks every Monday. All free, open and play.</p>
+          </div>
+          <form class="hbar" id="hbar" role="search" aria-label="Make a game">
+            <span class="hbar-ic">${spark}</span>
+            <input id="hbarIdea" maxlength="4000" autocomplete="off" placeholder="Describe a game you want to play…" aria-label="Describe a game you want to play">
+            <button class="btn btn-accent" type="submit">Make it</button>
+          </form>
         </div>
-        ${heroGames.length > 2 ? `<div class="cf" id="cf" tabindex="0" aria-roledescription="carousel" aria-label="Featured games">
-          ${heroGames.map((d, i) => { const pi = picks.indexOf(d); return `<a class="cf-card" href="${gLink(d)}" data-i="${i}" aria-label="${esc(d.title)}"><img src="${esc(d.cover)}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cf-shade"></span><span class="cf-meta"><span class="chip ${pi > -1 ? 'hot' : ''}">${pi > -1 ? `Pick #${pi + 1}` : 'All-time best'}</span><b>${esc(d.title)}</b><span>${esc(d.creator || host(d.url))}</span></span></a>`; }).join('')}
-          <button class="cf-btn l" data-cf="-1" aria-label="Previous">${chev('l')}</button><button class="cf-btn r" data-cf="1" aria-label="Next">${chev('r')}</button>
-        </div>
-        <div class="wrap cf-cap" id="cfCap" aria-live="polite"></div>` : ''}
-        <div class="wrap wk-head">
-          <span class="tag"><span class="dot"></span>This week in vibe gaming</span>
-          <span class="wk-date">${issue ? `Issue #${issue.no} · ` : ''}${wk ? `Week of ${esc(wk)} · ` : ''}picked by hand from ${DISC.length} games</span>
+        ${feat.length >= 3 ? `<div class="hx3"><a class="hx3-stage" id="hxStage" href="#"></a><div class="hx3-hand" id="hxHand" aria-label="Up next"></div></div>` : ''}
+        <div class="wk-head">
+          <span class="wk-date">${issue ? `Issue #${issue.no}` : ''}${issue && wk ? ' · ' : ''}${wk ? `Week of ${esc(wk)}` : ''}</span>
           ${issue ? `<a class="link" href="#/week/${issue.id}">Read the issue</a><a class="link wk-past" href="#/weeks">Past issues</a>` : `<a class="link" href="#/play">Play all ${DISC.length}</a>`}
         </div>
       </section>
-      ${rec.length ? `<div class="wrap">${rail({ title: 'Continue playing', sub: 'Games you opened recently, kept in this browser.', href: '#/library', more: 'Your library', items: rec.map(gcard).join('') })}</div>` : ''}
 
       <div class="wrap idx">
-        ${best.length ? rail({ title: 'All-time best', sub: 'The vibe-coded games people keep coming back to: jam winners and the ones that went viral.', href: '#/play', more: `All ${DISC.length}`, items: best.map(gcard).join('') }) : ''}
-        ${rail({ title: 'New this week', sub: 'Fresh from X, game jams and itch. Every card opens the creator’s own page.', href: '#/play', more: `All ${DISC.length}`, items: fresh.map(gcard).join('') })}
-        ${rail({ title: 'Creators to follow', sub: 'The people behind the best vibe games right now.', href: '#/creators', more: `All ${CREATORS.length}`, cls: 'cr', items: followCards })}
+        ${rec.length ? rail({ title: 'Continue playing', href: '#/library', more: 'Your library', items: rec.map(gcard).join('') }) : ''}
+        ${morePicks.length ? rail({ title: 'This week’s picks', href: issue ? `#/week/${issue.id}` : '#/weeks', more: 'Read the issue', items: morePicks.map(gcard).join('') }) : ''}
+        ${CREATE_API ? '<section class="section tight" id="madeRail" hidden></section>' : ''}
+        ${best.length ? rail({ title: 'All-time best', href: '#/play', more: `All ${DISC.length}`, items: best.map(gcard).join('') }) : ''}
+        ${rail({ title: 'New this week', href: '#/play', more: `All ${DISC.length}`, items: fresh.map(gcard).join('') })}
+        ${rail({ title: 'Creators to follow', href: '#/creators', more: `All ${CREATORS.length}`, cls: 'cr', items: followCards })}
 
         <section class="section">
-          <div class="sec-head"><div><h2>Browse by genre</h2><p>${DISC.length} vibe-coded games, sorted the way you like to play.</p></div><a class="link" href="#/play">All ${DISC.length} games</a></div>
+          <div class="sec-head"><div><h2>Browse by genre</h2></div><a class="link" href="#/play">All ${DISC.length} games</a></div>
           <div class="gtiles">${genreTiles(8)}</div>
         </section>
 
         ${CREATE_API
-          ? `<a class="hub-cta rv" href="#/create"><div><span class="tag"><span class="dot"></span>Playbook Create</span><h2>Describe a game. Play it right away.</h2><p>The AI plans it with you, writes it and tests it. Keep changing it by chatting, then publish it here.</p></div><span class="btn btn-accent">Start creating</span></a>`
+          ? `<a class="hub-cta rv" href="#/create"><div><span class="tag"><span class="dot"></span>Gamie Create</span><h2>Describe a game. Play it right away.</h2><p>The AI plans it with you, writes it and tests it. Keep changing it by chatting, then publish it here.</p></div><span class="btn btn-accent">Start creating</span></a>`
           : `<a class="hub-cta rv" href="#/create"><div><span class="tag"><span class="dot"></span>Create</span><h2>Make your own game</h2><p>Free sound effects, pixel sprites and music loops, open templates and game feel, all in one place.</p></div><span class="btn btn-accent">Start creating</span></a>`}
       </div>`;
     bindRails(app);
-    bindHero(heroGames, picks, whyOf);
-  }
-
-  // ---- hero: a coverflow of portrait game cards (this week's picks first) and a rotating headline word ----
-  let cfTimer = null, rotTimer = null;
-  function bindHero(list, picks, whyOf) {
-    clearInterval(cfTimer); clearInterval(rotTimer);
-    const rot = $$('.hx2-rot b');
-    const fit = b => { const box = b.parentElement; if (box) box.style.width = b.offsetWidth + 'px'; };
-    if (rot.length) requestAnimationFrame(() => fit(rot[0]));
-    if (rot.length && !CALM) { let r = 0; rotTimer = setInterval(() => { if (!rot[0].isConnected) return clearInterval(rotTimer); rot[r].classList.remove('on'); r = (r + 1) % rot.length; const nx = rot[r]; fit(nx); setTimeout(() => nx.classList.add('on'), 260); }, 2400); }
-    const cf = $('#cf'); if (!cf) return;
-    const cards = $$('.cf-card', cf), n = cards.length, cap = $('#cfCap');
-    let c = 0, hover = false;
-    const show = k => {
-      c = (k + n) % n;
-      cards.forEach((el, i) => {
-        let o = i - c; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
-        const a = Math.abs(o);
-        el.style.setProperty('--o', o); el.style.setProperty('--a', Math.min(a, 3));
-        el.classList.toggle('on', o === 0); el.classList.toggle('far', a > 2);
-        el.tabIndex = o === 0 ? 0 : -1;
-      });
-      const d = list[c], pi = picks.indexOf(d);
-      cap.innerHTML = `<span class="cf-k">${pi > -1 ? `This week in vibe gaming · Pick #${pi + 1}` : 'All-time best'}</span>
-        <h2>${esc(d.title)}</h2>${d.creator ? `<a class="pick-by" href="${crLink(d.creator)}">${crAva(d.creator)}<span>${esc(d.creator)}</span></a>` : ''}
-        <p data-noi18n>${esc((pi > -1 && whyOf(d)) || d.note || '')}</p>
-        <div class="cf-acts"><a class="btn btn-accent" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Play on ${esc(host(d.url))} ↗</a><a class="btn" href="${gLink(d)}">Details</a>${favBtn(d)}</div>`;
-      if (I18N) I18N.apply(cap);
-    };
-    cards.forEach((el, i) => el.addEventListener('click', e => { if (i !== c) { e.preventDefault(); show(i); } }));
-    $$('[data-cf]', cf).forEach(b => b.addEventListener('click', () => show(c + +b.dataset.cf)));
-    cf.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(c + (e.key === 'ArrowRight' ? 1 : -1)); } });
-    let x0 = null;
-    cf.addEventListener('pointerdown', e => { x0 = e.clientX; }, { passive: true });
-    cf.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { cf.dataset.swiped = '1'; setTimeout(() => delete cf.dataset.swiped, 50); show(c + (dx < 0 ? 1 : -1)); } });
-    cf.addEventListener('click', e => { if (cf.dataset.swiped) { e.preventDefault(); e.stopPropagation(); } }, true);
-    cf.addEventListener('mouseenter', () => { hover = true; }); cf.addEventListener('mouseleave', () => { hover = false; });
-    show(0); requestAnimationFrame(() => requestAnimationFrame(() => cf.classList.add('ready')));
-    if (!CALM) cfTimer = setInterval(() => { if (!cf.isConnected) return clearInterval(cfTimer); if (!hover && !document.hidden && cf.getBoundingClientRect().bottom > 0) show(c + 1); }, 5000);
+    if (feat.length >= 3) bindHero3(feat, picks, whyOf);
+    // the bar hands the idea to the studio the same way the Create page does; without the studio it opens Create
+    $('#hbar').addEventListener('submit', e => {
+      e.preventDefault();
+      const idea = $('#hbarIdea').value.trim(); if (!idea) { $('#hbarIdea').focus(); return; }
+      if (!CREATE_API) { location.hash = '#/create'; return; }
+      try { sessionStorage.setItem('pb-create-seed', JSON.stringify({ platform: 'both', orientation: 'portrait', mode: 'arcade', idea })); } catch {}
+      track('create/home-start', 'both', true);
+      location.hash = '#/create/studio';
+    });
   }
 
   // ---------- create: one hub for making games (AI studio, asset makers, templates, game feel, MCP) ----------
@@ -343,6 +367,14 @@
     orientation: [['portrait', 'Portrait'], ['landscape', 'Landscape']],
     mode: [['arcade', 'Arcade'], ['levels', 'Levels']],
   };
+  // a slanted wall of Gamie recipe covers behind the Create hero (our own games, nothing third-party)
+  const coverWall = () => {
+    const cv = games.filter(g => !g.parent && g.cover).map(g => g.cover);
+    if (cv.length < 4) return '';
+    const row = k => { const r = [...cv.slice(k % cv.length), ...cv.slice(0, k % cv.length)]; return `<div class="ch-wall-row">${[...r, ...r].map(c => `<img src="${esc(c)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`; };
+    return `<div class="ch-wall" aria-hidden="true">${row(0)}${row(3)}${row(6)}</div>`;
+  };
+  const originalsCover = i => { const g = games.filter(x => !x.parent && x.cover)[i]; return g ? `<img src="${esc(g.cover)}" alt="" loading="lazy" decoding="async">` : ''; };
   function createHub() {
     const originals = games.filter(g => !g.parent);
     const show = SHOWCASE.map(s => mechBySlug[s]).filter(Boolean).slice(0, 4);
@@ -354,23 +386,30 @@
     const seed = { platform: 'both', orientation: 'portrait', mode: 'arcade' };
     const seg = k => `<div class="seg ch-seg" role="group" aria-label="${{ platform: 'Platform', orientation: 'Orientation', mode: 'Mode' }[k]}" data-seg="${k}">${SEG[k].map(([v, t]) => `<button type="button" data-v="${v}" class="${seed[k] === v ? 'on' : ''}" aria-pressed="${seed[k] === v}">${t}</button>`).join('')}</div>`;
     const hero = CREATE_API ? `
-      <section class="ch-hero"><div class="wrap">
-        <span class="tag"><span class="dot"></span>Playbook Create</span>
-        <h1>Make a game <em>by describing it</em></h1>
-        <p>The AI plans it with you, writes it, tests it, and keeps changing it as you chat. When it is ready, publish it to Playbook.</p>
+      <section class="ch-hero">${coverWall()}<div class="wrap">
+        <span class="tag"><span class="dot"></span>Gamie Create</span>
+        <h1>Say it. <em>Play it.</em></h1>
+        <p>The AI asks you three questions, then builds a first version you can play. Keep changing it by chatting.</p>
         <form class="ch-prompt" id="chPrompt">
           <textarea id="chIdea" rows="3" maxlength="4000" placeholder="Describe your game: what you do, how you win, how it looks…" aria-label="Your game idea"></textarea>
           <div class="ch-row">
             <div class="ch-segs">${seg('platform')}${seg('orientation')}${seg('mode')}</div>
-            <button class="btn btn-accent ch-go" type="submit">Start planning<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="ch-acts"><button class="btn ch-surprise" type="button" data-surprise><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Surprise me</button><button class="btn btn-accent ch-go" type="submit">Start planning<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
           </div>
         </form>
         <div class="ch-ideas"><span>Try</span>${IDEAS.map(x => `<button class="chip" type="button" data-idea="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-      </div></section>` : `
+        <p class="ch-expect">You see the price before anything is charged.</p>
+      </div></section>
+      <section class="wrap ch-how" aria-label="How it works">
+        <div class="ch-step"><div class="ch-viz v1"><span class="ch-fake-in" data-noi18n>${esc(ZH ? '跟着节拍跳的单键跑酷' : 'A one-button runner where you jump to the beat')}</span><span class="ch-fake-go"></span></div><b><i>1</i>Describe it</b><p>One sentence is enough. Add a sketch or a screenshot if you have one.</p></div>
+        <div class="ch-step"><div class="ch-viz v2"><span class="ch-q">How does the beat change your jump?</span><span class="ch-opt on">Jump lands on the beat <em>Recommended</em></span><span class="ch-opt">Hold to jump higher</span></div><b><i>2</i>Plan it together</b><p>Answer three quick questions and pick a look. No code is written yet.</p></div>
+        <div class="ch-step"><div class="ch-viz v3">${originalsCover(0)}<span class="ch-v">v2</span><span class="ch-bubble">make it harder</span></div><b><i>3</i>Play and change it</b><p>Every version is playable right away. Ask for changes in the chat.</p></div>
+        <div class="ch-step"><div class="ch-viz v4">${originalsCover(1)}<span class="ch-pub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Published</span></div><b><i>4</i>Publish it</b><p>Your game gets its own page and link, and shows up in Play.</p></div>
+      </section>` : `
       <section class="page-head dots"><div class="wrap">
         <span class="tag"><span class="dot"></span>Create</span>
         <h1>Make a <em>game</em></h1>
-        <p>Everything for making web games in one place. The asset makers are free and run in your browser, and every finished game can be submitted to Playbook.</p>
+        <p>Everything for making web games in one place. The asset makers are free and run in your browser, and every finished game can be submitted to Gamie.</p>
       </div></section>`;
     app.innerHTML = hero + `
       <div class="wrap">
@@ -388,7 +427,7 @@
           <div class="mgrid" id="hubMech">${show.map(mcard).join('')}</div>
         </section>
         <section class="section tight"><div class="hub-dev rv">
-          <div><span class="tag"><span class="dot"></span>For coding agents</span><h2>Use Playbook in your own agent</h2><p>Templates, game feel and search inside Claude Code, Cursor or Codex. Free and open source.</p></div>
+          <div><span class="tag"><span class="dot"></span>For coding agents</span><h2>Use Gamie in your own agent</h2><p>Templates, game feel and search inside Claude Code, Cursor or Codex. Free and open source.</p></div>
           <div class="cmd"><code><b>$</b> ${esc(MCP_CMD)}</code><button class="copy" data-copy="${esc(MCP_CMD)}">Copy</button></div>
           <a class="link" href="#/mcp">Other clients</a>
         </div></section>
@@ -402,6 +441,7 @@
       $$('button', b.parentElement).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
       sync();
     });
+    $('[data-surprise]', form).addEventListener('click', () => { const c = $$('.ch-ideas [data-idea]'); const t = $('#chIdea'); let pick; do { pick = c[Math.floor(Math.random() * c.length)].textContent.trim(); } while (c.length > 1 && pick === t.value); t.value = pick; t.focus(); });
     $('.ch-ideas').addEventListener('click', e => { const c = e.target.closest('[data-idea]'); if (!c) return; const t = $("#chIdea"); t.value = c.textContent.trim(); t.focus(); });
     $('#chIdea').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); form.requestSubmit(); } });
     form.addEventListener('submit', e => {
@@ -439,7 +479,7 @@
     app.innerHTML = `
       <div class="subbar" id="clients">${Object.keys(CLIENTS).map(k => `<button class="${k === state.client ? 'on' : ''}" data-client="${k}"><i></i>${k}</button>`).join('')}</div>
       <section class="page-head dots" style="padding:96px 0 72px"><div class="wrap">
-        <h1>Remake <em>web games</em><br>in ${esc(state.client)} with Playbook</h1>
+        <h1>Remake <em>web games</em><br>in ${esc(state.client)} with Gamie</h1>
         <p>${esc(c.how)}</p>
         <div class="mcp-code"><pre>${esc(c.cmd)}</pre><button class="copy" data-copy="${esc(c.cmd)}">Copy</button></div>
         <div class="acts"><a class="btn btn-lg" href="${MCP_REPO}" target="_blank" rel="noopener">Source on GitHub</a><a class="btn btn-lg" href="#/mechanics">Browse mechanics</a></div>
@@ -472,7 +512,7 @@
             <div class="core"><div class="screen"><iframe id="game" src="${g.src}" title="${esc(g.title)}" allow="fullscreen; autoplay" allowfullscreen></iframe></div></div>
             <div class="pbar">
               <div><h1>${esc(g.title)}</h1>
-                <div class="by">${ava(g.by)}<a href="#/games">Playbook ${g.parent ? 'remix' : 'original'}</a>${g.parent ? `<span>· remix of <a href="#/game/${root.id}" style="color:var(--ink)">${esc(root.title)}</a></span>` : ''}</div></div>
+                <div class="by">${ava(g.by)}<a href="#/games">Gamie ${g.parent ? 'remix' : 'original'}</a>${g.parent ? `<span>· remix of <a href="#/game/${root.id}" style="color:var(--ink)">${esc(root.title)}</a></span>` : ''}</div></div>
               <div class="pact">
                 <button class="icon-btn" id="redo" aria-label="Restart">${icon.redo}</button>
                 <button class="icon-btn" data-copy="${LIVE}#/game/${g.id}" aria-label="Copy link">${icon.link}</button>
@@ -535,7 +575,7 @@
         <div class="ggrid">
           <div class="player bezel rv">
             <div class="core"><div class="screen"><iframe src="mechanics/${m.slug}.html" title="${esc(m.name)} demo"></iframe></div></div>
-            <div class="pbar"><div><h1>${esc(m.name)}</h1><div class="by">${ava(m.by)}<span>Playbook · ${esc(m.cat)}</span></div></div></div>
+            <div class="pbar"><div><h1>${esc(m.name)}</h1><div class="by">${ava(m.by)}<span>Gamie · ${esc(m.cat)}</span></div></div></div>
             <div class="hint">Live demo. Click, tap or use the keyboard inside the frame.</div>
           </div>
           <aside class="recipe bezel rv" style="--d:100ms"><div class="core">
@@ -610,6 +650,40 @@
   const DPAGE = NARROW ? 24 : 48;   // cards per "Show more" step on Play (full cards are tall on a phone)
   const dstate = { genre: 'All', platform: 'All', d3: false, touch: false, sort: 'new', n: DPAGE };
   const hashHue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+  // ---------- generated cover art for games that publish no cover image ----------
+  // A small SVG drawn from the genre (shapes) and the title (hue and layout), so a card never looks like a placeholder.
+  // Nothing comes from the game itself: no screenshots, no copied art.
+  const gArt = d => {
+    let seed = 0; for (const c of String(d.title + d.url)) seed = (seed * 33 + c.charCodeAt(0)) >>> 0;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const h = hashHue(d.title + d.url), A = `hsl(${h} 85% 62%)`, B = `hsl(${(h + 45) % 360} 80% 58%)`, L = 'rgba(255,255,255,.14)', S = 'rgba(255,255,255,.07)';
+    const R = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+    const g = (d.genre || '').toLowerCase();
+    let s = '';
+    if (g === 'shooter') s = R(40, () => `<circle cx="${(rnd() * 160).toFixed(1)}" cy="${(rnd() * 100).toFixed(1)}" r="${(rnd() * .9 + .2).toFixed(2)}" fill="#fff" opacity="${(rnd() * .6 + .2).toFixed(2)}"/>`)
+      + `<path d="M108 66l10-22 10 22-10-5z" fill="${A}"/>` + R(4, i => `<rect x="${116 + (i % 2) * 4}" y="${34 - i * 8}" width="1.6" height="5" rx=".8" fill="${B}"/>`)
+      + R(3, () => { const x = 20 + rnd() * 70, y = 12 + rnd() * 30; return `<path d="M${x} ${y}l6 4-6 4-6-4z" fill="${B}" opacity=".8"/>`; });
+    else if (g === 'racing') s = `<path d="M0 100L70 42h20l70 58z" fill="${S}"/>` + R(6, i => `<rect x="${78.6 - i * .2}" y="${46 + i * 9 + i * i}" width="${2.8 + i * 1.4}" height="${3 + i * 1.6}" fill="#fff" opacity=".35" transform="translate(${-i * .7} 0)"/>`)
+      + `<path d="M0 100L70 42M160 100L90 42" stroke="${A}" stroke-width="1.6"/>` + `<circle cx="80" cy="34" r="12" fill="${B}" opacity=".55"/>`;
+    else if (g === 'puzzle') s = R(30, i => { const x = 18 + (i % 6) * 21, y = 10 + Math.floor(i / 6) * 17, on = rnd() < .28; return `<rect x="${x}" y="${y}" width="17" height="13" rx="3" fill="${on ? (rnd() < .5 ? A : B) : S}" ${on ? '' : `stroke="${L}" stroke-width=".6"`}/>`; });
+    else if (g === 'strategy') s = R(35, i => { const c = i % 7, r = Math.floor(i / 7), x = 12 + c * 22 + (r % 2) * 11, y = 12 + r * 19, on = rnd() < .2; return `<path d="M${x} ${y - 10}l9 5v10l-9 5-9-5v-10z" fill="${on ? A : 'none'}" stroke="${L}" stroke-width=".7" opacity="${on ? .85 : 1}"/>`; });
+    else if (g === 'sim') s = R(9, i => { const x = 18 + (i % 3) * 34 + (Math.floor(i / 3) % 2) * 17, y = 70 - Math.floor(i / 3) * 14, ht = 8 + rnd() * 26; return `<path d="M${x} ${y}l14-7 14 7v-${ht.toFixed(0)}l-14-7-14 7z" fill="${S}" stroke="${L}" stroke-width=".6"/><path d="M${x} ${y - ht}l14-7 14 7-14 7z" fill="${i % 4 ? B : A}" opacity=".75"/>`; });
+    else if (g === 'adventure' || g === 'flight') s = `<circle cx="${110 + rnd() * 30}" cy="26" r="13" fill="${B}" opacity=".7"/>`
+      + `<path d="M0 74L28 46l18 16 26-30 30 34 20-18 38 32v20H0z" fill="${S}"/><path d="M0 86l34-22 24 14 30-20 34 24 38-14v32H0z" fill="${A}" opacity=".35"/>`
+      + (g === 'flight' ? `<path d="M40 40l26-5-4 4 12 3-12 1 4 4z" fill="#fff" opacity=".8"/>` : '');
+    else if (g === 'platformer') s = R(5, i => `<rect x="${8 + i * 30 + rnd() * 6}" y="${80 - i * 12 - rnd() * 6}" width="${22 + rnd() * 8}" height="5" rx="2.5" fill="${i % 2 ? A : B}" opacity=".8"/>`) + R(6, i => `<circle cx="${20 + i * 24}" cy="${60 - i * 9}" r="2" fill="#fff" opacity=".6"/>`);
+    else if (g === 'arcade') s = R(18, i => { const x = 22 + (i % 6) * 20, y = 18 + Math.floor(i / 6) * 16; return `<path d="M${x} ${y}h10v2h2v4h-2v2h-2v-2h-6v2h-2v-2h-2v-4h2z" fill="${i % 3 ? L : A}"/>`; }) + `<rect x="74" y="80" width="12" height="5" fill="${B}"/>`;
+    else if (g === 'sports') s = `<rect x="14" y="12" width="132" height="76" rx="4" fill="none" stroke="${L}"/><path d="M80 12v76" stroke="${L}"/><circle cx="80" cy="50" r="14" fill="none" stroke="${L}"/><circle cx="${50 + rnd() * 60}" cy="${30 + rnd() * 40}" r="4" fill="${A}"/>`;
+    else if (g === 'rpg' || g === 'roguelike') s = R(24, i => { const x = 14 + (i % 6) * 22, y = 12 + Math.floor(i / 6) * 20, on = rnd() < .5; return on ? `<rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="${S}" stroke="${L}" stroke-width=".6"/>` : ''; })
+      + `<path d="M80 30l9 16-9 16-9-16z" fill="${A}" opacity=".85"/><path d="M80 30l9 16h-18z" fill="#fff" opacity=".25"/>`;
+    else if (g === 'action') { const cx = 100 + rnd() * 30, cy = 40 + rnd() * 20, pts = R(16, i => { const a = i * Math.PI / 8, r = i % 2 ? 9 : 24 + rnd() * 6; return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)} `; });
+      s = R(4, i => `<path d="M${-14 + i * 22} 100L${30 + i * 22} 0" stroke="${L}" stroke-width="1.2"/>`) + `<polygon points="${pts}" fill="${A}" opacity=".85"/><circle cx="${cx}" cy="${cy}" r="6" fill="#fff" opacity=".8"/>`
+        + R(10, () => `<circle cx="${(cx + (rnd() - .5) * 80).toFixed(1)}" cy="${(cy + (rnd() - .5) * 60).toFixed(1)}" r="${(rnd() * 1.6 + .6).toFixed(1)}" fill="${B}"/>`); }
+    else s = R(5, i => `<path d="M${-10 + i * 18} 100L${40 + i * 18} 0" stroke="${i % 2 ? A : L}" stroke-width="${i % 2 ? 3 : 1.2}" opacity="${i % 2 ? .55 : 1}"/>`)
+      + R(3, () => `<circle cx="${(90 + rnd() * 60).toFixed(0)}" cy="${(20 + rnd() * 60).toFixed(0)}" r="${(4 + rnd() * 9).toFixed(1)}" fill="${B}" opacity=".5"/>`);
+    return `<svg class="gart" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+  };
+  const posterOf = d => `<div class="poster">${d.cover ? '' : gArt(d)}<b class="ptitle">${esc(d.title)}</b></div>`;
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   const dDate = d => { if (!d) return ''; const [y, m] = d.split('-'); return m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1] + ' ' + y : y; };
   const dIc = {
@@ -639,6 +713,19 @@
       el.insertBefore(f, el.querySelector('.scan'));
     }, 380);
   };
+  // games made on Gamie: a short gameplay clip recorded at publish plays over the cover on hover
+  let clipEl = null;
+  const stopClip = () => { if (clipEl) { clipEl.remove(); clipEl = null; } };
+  if (canHover) {
+    document.addEventListener('pointerover', e => {
+      const p = e.target.closest?.('.made-poster[data-clip]'); if (!p || clipEl?.parentNode === p) return;
+      stopClip();
+      const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.className = 'made-clip'; v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+      v.src = p.dataset.clip; p.insertBefore(v, p.querySelector('.chip')); clipEl = v; v.play().catch(() => {});
+    });
+    document.addEventListener('pointerout', e => { const p = e.target.closest?.('.made-poster[data-clip]'); if (p && !p.contains(e.relatedTarget)) stopClip(); });
+  }
   if (canHover) {
     document.addEventListener('pointerover', e => { const m = e.target.closest?.('.media[data-ext]'); if (m) startPreview(m); });
     document.addEventListener('pointerout', e => { const m = e.target.closest?.('.media[data-ext]'); if (m && !m.contains(e.relatedTarget)) stopPreview(); });
@@ -655,9 +742,9 @@
     <article class="card dcard rv" style="--d:${Math.min(i, 8) * 30}ms">
       <a class="dlink" href="${gLink(d)}" aria-label="${esc(d.title)}: details and play">
         <div class="media ${d.cover ? 'has-cover' : ''}" ${auto ? `data-auto="${esc(d.url)}"` : ''} ${hover ? `data-ext="${esc(d.url)}"` : ''} style="${calm(d)}">
-          <div class="poster"><b class="ptitle">${esc(d.title)}</b></div>${coverImg(d)}<div class="scan"></div>
+          ${posterOf(d)}${coverImg(d)}<div class="scan"></div>
           <div class="top">
-            <span>${auto ? '<span class="chip"><i class="livedot"></i>Live</span>' : ''}</span>
+            <span>${auto ? '<span class="chip"><i class="livedot"></i>Playable</span>' : ''}</span>
             <span><span class="chip">${dIc.out}${esc(host(d.url))}</span></span>
           </div>
           <span class="playbtn" aria-hidden="true">${playIco}</span>
@@ -683,13 +770,13 @@
     <article class="card dcard gcard rv" style="--d:${Math.min(i, 8) * 30}ms">
       <a class="dlink" href="${gLink(d)}" aria-label="${esc(d.title)}: details and play">
         <div class="media ${d.cover ? 'has-cover' : ''}" ${auto ? `data-auto="${esc(d.url)}"` : ''} ${hover ? `data-ext="${esc(d.url)}"` : ''} style="${calm(d)}">
-          <div class="poster"><b class="ptitle">${esc(d.title)}</b></div>${coverImg(d)}<div class="scan"></div>
-          <div class="top"><span>${auto ? '<span class="chip"><i class="livedot"></i>Live</span>' : ''}</span><span><span class="chip host">${dIc.out}${esc(host(d.url))}</span></span></div>
+          ${posterOf(d)}${coverImg(d)}<div class="scan"></div>
+          <div class="top"><span>${auto ? '<span class="chip"><i class="livedot"></i>Playable</span>' : ''}</span><span><span class="chip host">${dIc.out}${esc(host(d.url))}</span></span></div>
           <span class="playbtn" aria-hidden="true">${playIco}</span>
         </div>
       </a>
       ${favBtn(d, 'card-fav')}
-      <div class="gmeta">${d.creator ? `<a class="stk-c" href="${crLink(d.creator)}">${esc(d.creator)}</a>` : ''}<h3>${esc(d.title)}</h3><p>${[d.genre, d.model].filter(Boolean).map(esc).join(' · ') || 'Web game'}</p></div>
+      <div class="gmeta"><h3>${esc(d.title)}</h3><div class="gby">${d.creator ? `<a class="who" href="${crLink(d.creator)}">${crAva(d.creator)}<span data-noi18n>${esc(d.creator)}</span></a>` : ''}<span class="gsub">${[d.genre, d.model].filter(Boolean).map(esc).join(' · ') || 'Web game'}</span></div></div>
     </article>`;
   };
   const byNew = (a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title);
@@ -723,7 +810,7 @@
     const top = crTop(c, avoid);
     return `
     <a class="card crcard rv" href="${crLink(c.handle)}" style="--d:${Math.min(i, 8) * 30}ms">
-      <div class="media ${top.cover ? 'has-cover' : ''}" ${!top.cover && top.embeddable && AUTO_OK ? `data-auto="${esc(top.url)}"` : ''} style="${calm(top)}"><div class="poster"><b class="ptitle">${esc(top.title)}</b></div>${coverImg(top)}<div class="scan"></div></div>
+      <div class="media ${top.cover ? 'has-cover' : ''}" ${!top.cover && top.embeddable && AUTO_OK ? `data-auto="${esc(top.url)}"` : ''} style="${calm(top)}">${posterOf(top)}${coverImg(top)}<div class="scan"></div></div>
       <div class="crmeta">${crAva(c.handle)}<div><b>${esc(c.handle)}</b><span>${c.games.length} game${c.games.length > 1 ? 's' : ''} · ${esc(top.title)}</span></div></div>
     </a>`;
   };
@@ -761,7 +848,7 @@
         <div class="crumbs"><a href="#/creators">Creators</a><span>/</span><span>${esc(c.handle)}</span></div>
         <div class="chead2 rv">${crAva(c.handle, 'lg')}<div>
           <h1>${esc(c.handle)}</h1>
-          <p>${c.games.length} game${c.games.length > 1 ? 's' : ''} on Playbook · found on ${esc(plats.join(', '))}${engines.length ? ` · made with ${esc(engines.slice(0, 3).join(', '))}` : ''}</p>
+          <p>${c.games.length} game${c.games.length > 1 ? 's' : ''} on Gamie · found on ${esc(plats.join(', '))}${engines.length ? ` · made with ${esc(engines.slice(0, 3).join(', '))}` : ''}</p>
         </div></div>
         <div class="acts">${prof ? `<a class="btn" href="${prof.url}" target="_blank" rel="noopener noreferrer">${prof.name} profile ↗</a>` : ''}<button class="btn btn-accent" data-claim-creator="${esc(c.slug)}">Is this you? Claim this profile</button></div>
       </div></section>
@@ -845,10 +932,10 @@
         <div class="gd-grid">
           <div class="gd-stage">
             <div class="media gd-media ${d.cover ? 'has-cover' : ''}" id="gdStage" style="${calm(d)}">
-              <div class="poster"><b class="ptitle">${esc(d.title)}</b></div>${coverImg(d)}
+              ${posterOf(d)}${coverImg(d)}
               <div class="gd-over">${d.embeddable ? `<button class="btn btn-accent btn-lg" id="gdPlay">${playIco}Play here</button>` : ''}<a class="btn btn-lg ${d.embeddable ? '' : 'btn-accent'}" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Play on ${esc(h)} ↗</a></div>
             </div>
-            <p class="gd-hint">${d.embeddable ? 'Play here runs the creator’s own page in a sandboxed frame. ' : ''}Playbook links to the creator’s site and credits them; nothing is copied or hosted here.</p>
+            <p class="gd-hint">${d.embeddable ? 'Play here runs the creator’s own page in a sandboxed frame. ' : ''}Gamie links to the creator’s site and credits them; nothing is copied or hosted here.</p>
           </div>
           <aside class="gd-info">
             <h1>${esc(d.title)}</h1>
@@ -873,24 +960,26 @@
         ${(() => {
           const share = `${LIVE}s/g/${d.slug}/`, picked = pickOf(d)?.w;
           const kinds = [['featured-dark', 'Dark'], ['featured-light', 'Light'], ...(picked ? [['pick-orange', 'Weekly pick'], ['pick-dark', 'Weekly pick, dark']] : [])];
-          const post = picked ? `My game ${d.title} was picked in This week in vibe gaming #${picked.no} on Playbook 🎮 ${share}`
-            : `My game ${d.title} is featured on Playbook, the home of vibe gaming 🎮 ${share}`;
-          return `<section class="section tight kit"><div class="sec-head"><div><h2>Share kit</h2><p>Made this game? Show it's on Playbook. Badges link back here.</p></div><a class="link" href="#/standards">Our standards</a></div>
+          const post = picked ? `My game ${d.title} was picked in This week in vibe gaming #${picked.no} on Gamie 🎮 ${share}`
+            : `My game ${d.title} is featured on Gamie, the home of vibe gaming 🎮 ${share}`;
+          return `<section class="section tight kit"><div class="sec-head"><div><h2>Share kit</h2><p>Made this game? Show it's on Gamie. Badges link back here.</p></div><a class="link" href="#/standards">Our standards</a></div>
           <div class="kit-grid">${kinds.map(([b, lab]) => {
-            const alt = b.startsWith('pick') ? 'Weekly pick on Playbook' : 'Featured on Playbook', img = `${LIVE}badge/${b}.svg`;
+            const alt = b.startsWith('pick') ? 'Weekly pick on Gamie' : 'Featured on Gamie', img = `${LIVE}badge/${b}.svg`;
             const html = `<a href="${share}" target="_blank" rel="noopener"><img src="${img}" alt="${alt}" width="236" height="54"></a>`, md = `[![${alt}](${img})](${share})`;
             return `<div class="kit-card"><div class="kit-prev ${b.includes('light') ? 'light' : ''}"><img src="badge/${b}.svg" alt="${alt}" width="236" height="54"></div><div class="kit-meta"><span>${lab}</span><span class="kit-btns"><button class="btn btn-sm" data-copy="${esc(html)}">HTML</button><button class="btn btn-sm" data-copy="${esc(md)}">Markdown</button></span></div></div>`;
           }).join('')}<div class="kit-card post"><p data-noi18n>${esc(post)}</p><button class="btn btn-sm" data-copy="${esc(post)}">Copy post</button></div></div></section>`;
         })()}
-        ${own.length ? `<section class="section tight"><div class="sec-head"><div><h2>More from ${esc(d.creator)}</h2></div><a class="link" href="${crLink(d.creator)}">Profile</a></div><div class="wall">${own.slice(0, 8).map(gcard).join('')}</div></section>` : ''}
-        ${like.length ? `<section class="section tight"><div class="sec-head"><div><h2>More ${esc(d.genre.toLowerCase())} games</h2></div><a class="link" href="#/play/${encodeURIComponent(d.genre)}">All ${esc(d.genre.toLowerCase())}</a></div><div class="wall">${like.map(gcard).join('')}</div></section>` : ''}
+        ${own.length ? rail({ title: `More from ${esc(d.creator)}`, href: crLink(d.creator), more: 'Profile', items: own.slice(0, 12).map(gcard).join('') }) : ''}
+        ${like.length ? rail({ title: `More ${esc(d.genre.toLowerCase())} games`, href: `#/play/${encodeURIComponent(d.genre)}`, more: `All ${esc(d.genre.toLowerCase())}`, items: like.map(gcard).join('') }) : ''}
       </section>`;
+    if (window.__vtArt) { window.__vtArt = false; const gs = $('#gdStage'); if (gs) { gs.style.viewTransitionName = 'game-art'; setTimeout(() => { gs.style.viewTransitionName = ''; }, 900); } }
     $('#gdPlay')?.addEventListener('click', () => {
       played(d.url);
       const st = $('#gdStage');
       st.classList.add('playing');
       st.innerHTML = `<iframe src="${esc(d.url)}" title="${esc(d.title)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms" allow="fullscreen; autoplay; gamepad" referrerpolicy="no-referrer"></iframe>`;
     });
+    bindRails(app);
   }
 
   function weekPage(id) {
@@ -909,7 +998,7 @@
         <ol class="wkp-list">${w.games.map((p, i) => { const d = p.d; return `
           <li class="wkp-item rv">
             <a class="wkp-media" href="${gLink(d)}" aria-label="${esc(d.title)}: details and play">
-              <div class="media ${d.cover ? 'has-cover' : ''}" ${d.cover && d.embeddable && canHover ? `data-ext="${esc(d.url)}"` : ''} style="${calm(d)}"><div class="poster"><b class="ptitle">${esc(d.title)}</b></div>${coverImg(d)}<div class="scan"></div></div>
+              <div class="media ${d.cover ? 'has-cover' : ''}" ${d.cover && d.embeddable && canHover ? `data-ext="${esc(d.url)}"` : ''} style="${calm(d)}">${posterOf(d)}${coverImg(d)}<div class="scan"></div></div>
             </a>
             <div class="wkp-text">
               <span class="wkp-n">${String(i + 1).padStart(2, '0')}${i === 0 ? ' · Pick of the week' : ''}</span>
@@ -948,7 +1037,7 @@
       <section class="page-head dots"><div class="wrap">
         <span class="tag"><span class="dot"></span>Quality standards</span>
         <h1>What makes the cut</h1>
-        <p>Playbook is picky on purpose. Every game here passes the same bar, and every weekly pick is chosen by a person.</p>
+        <p>Gamie is picky on purpose. Every game here passes the same bar, and every weekly pick is chosen by a person.</p>
       </div></section>
       <div class="wrap">
         <ol class="std">${STANDARDS.map(([t, p], i) => `<li class="std-item rv"><span class="wkp-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
@@ -957,7 +1046,7 @@
       </div>`;
   }
 
-  // ---------- open source: what Playbook is built on, with licenses (studio entries only where the studio exists) ----------
+  // ---------- open source: what Gamie is built on, with licenses (studio entries only where the studio exists) ----------
   const OSS = [
     ['nexu-io/opengame', 'https://github.com/nexu-io/opengame', 'Apache-2.0', 'Game-making handbooks (genres, controls, game feel, audio, quality checks). Condensed and rewritten as the knowledge the AI studio uses when it writes a game.', 'studio'],
     ['higgsfield-ai/skills', 'https://github.com/higgsfield-ai/skills', 'MIT', 'Part of those handbooks was ported from here by OpenGame. Its license and copyright travel with them.', 'studio'],
@@ -973,22 +1062,22 @@
       <section class="page-head dots"><div class="wrap">
         <span class="tag"><span class="dot"></span>Open source</span>
         <h1>Built on <em>open source</em></h1>
-        <p>The projects Playbook uses, what each one does here, and its license. Thank you to everyone who made them.</p>
+        <p>The projects Gamie uses, what each one does here, and its license. Thank you to everyone who made them.</p>
       </div></section>
       <div class="wrap">
         <ul class="oss">${rows.map(([n, u, l, w]) => `<li class="oss-item rv"><div class="oss-h"><a href="${u}" target="_blank" rel="noopener" data-noi18n>${esc(n)} ↗</a><span class="chip" data-noi18n>${esc(l)}</span></div><p>${esc(w)}</p></li>`).join('')}</ul>
-        <p class="muted small oss-note">Each license is kept with the code or text that uses it. Playbook's own site, templates and MCP are open source on <a class="link" href="https://github.com/rexgu9911/playbook" target="_blank" rel="noopener">GitHub</a>.</p>
+        <p class="muted small oss-note">Each license is kept with the code or text that uses it. Gamie's own site, templates and MCP are open source on <a class="link" href="https://github.com/rexgu9911/playbook" target="_blank" rel="noopener">GitHub</a>.</p>
       </div>`;
   }
 
-  // ---------- create: the AI game studio (create.js + cloud.js, loaded on demand; backend is the Playbook Create Worker) ----------
+  // ---------- create: the AI game studio (create.js + cloud.js, loaded on demand; backend is the Gamie Create Worker) ----------
   // Locally: `npm run dev` in worker/. Live: PROD_CREATE_API, the deployed Worker's URL, set at launch (docs/LAUNCH.md).
   // Before launch, the owner can try a deployed Worker on the live site from their own browser only:
   //   localStorage.setItem('pb-create-api', 'https://playbook-create.<account>.workers.dev')
   const PROD_CREATE_API = '';
   const previewApi = () => { try { const v = localStorage.getItem('pb-create-api') || ''; return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? 'http://127.0.0.1:8787' : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 10, CLOUD_V = 2;
+  const CREATE_V = 23, CLOUD_V = 4;
   const libs = {};
   const loadLib = (file, v, name) => libs[file] || (libs[file] = new Promise(res => {
     const sc = document.createElement('script'); sc.src = `${file}?v=${v}`;
@@ -1002,13 +1091,24 @@
       const box = $('#crRoot'); if (!box?.isConnected) return;
       if (!lib) { box.innerHTML = '<div class="empty"><b>Could not load the studio</b>Check your connection and reload the page.</div>'; I18N?.apply(box); return; }
       lib.mount(box, { api: CREATE_API, cloud, open: open || null, esc, toast, track, copy: txt => copy(txt), apply: I18N ? r => I18N.apply(r) : null, tr: t => (I18N ? I18N.tr(t) : t), zh: ZH,
-        recipes: games.filter(g => !g.parent).map(g => ({ id: g.id, title: g.title, src: g.src })) });
+        recipes: games.filter(g => !g.parent).map(g => ({ id: g.id, title: g.title, src: g.src, cover: g.cover || '', genre: g.genres?.[0] || '' })) });
     });
   }
 
-  // ---------- made on Playbook: games people published from the studio (served sandboxed by the Worker) ----------
+  // ---------- moderation (#/create/admin): the report queue, for moderators only (admin.js, loaded on demand) ----------
+  const ADMIN_V = 3;
+  function adminPage() {
+    app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty"><b>Loading…</b></div></div></section>`;
+    Promise.all([loadLib('admin.js', ADMIN_V, 'PB_ADMIN'), loadCloud()]).then(([lib, cloud]) => {
+      if (!app.isConnected) return;
+      if (!lib || !cloud) { app.innerHTML = '<section class="wrap"><div class="empty"><b>Could not load this page</b>Check your connection and reload the page.</div></section>'; I18N?.apply(app); return; }
+      lib.mount(app, { cloud, esc, toast, zh: ZH, apply: I18N ? r => I18N.apply(r) : null });
+    });
+  }
+
+  // ---------- made on Gamie: games people published from the studio (served sandboxed by the Worker) ----------
   const hueOf = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
-  const madeCard = g => `<a class="made-card rv" href="#/m/${esc(g.id)}" style="--h:${hueOf(g.id)}"><div class="made-poster ${g.coverUrl ? 'has-cover' : ''}">${g.coverUrl ? `<img src="${esc(g.coverUrl)}" alt="" loading="lazy">` : `<b data-noi18n>${esc(g.title)}</b>`}<span class="chip">Made on Playbook</span></div><div class="made-meta"><h3 data-noi18n>${esc(g.title)}</h3><span><span data-noi18n>${esc(g.author || '')}</span> · ${g.plays} plays · ♥ ${g.likes}</span></div></a>`;
+  const madeCard = g => `<a class="made-card rv" href="#/m/${esc(g.id)}" style="--h:${hueOf(g.id)}"><div class="made-poster ${g.coverUrl ? 'has-cover' : ''}"${g.clipUrl && canHover ? ` data-clip="${esc(g.clipUrl)}"` : ''}>${g.coverUrl ? `<img src="${esc(g.coverUrl)}" alt="" loading="lazy">` : `<b data-noi18n>${esc(g.title)}</b>`}<span class="chip">Made on Gamie</span><span class="made-plays">${playIco}${g.plays}</span><span class="playbtn" aria-hidden="true">${playIco}</span></div><div class="made-meta"><h3 data-noi18n>${esc(g.title)}</h3><span class="gby">${g.author ? `${crAva(g.author)}<span data-noi18n>${esc(g.author)}</span>` : ''}<span class="gsub">♥ ${g.likes}</span></span></div></a>`;
   async function fillMade(el, path, title, sub, empty) {
     if (!el || !CREATE_API) return;
     try {
@@ -1017,7 +1117,7 @@
       const list = (await cloud.getJSON(path)).games || [];
       if (!el.isConnected || (!list.length && !empty)) return;
       el.hidden = false;
-      el.innerHTML = `<div class="sec-head"><div><h2>${title}</h2><p>${sub}</p></div><a class="link" href="#/create/studio">Make one</a></div>${list.length ? `<div class="made-wall">${list.map(madeCard).join('')}</div>` : `<div class="empty"><b>Nothing published yet</b>Publish a game from the studio and it shows up here.</div>`}`;
+      el.innerHTML = `<div class="sec-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><a class="link" href="#/create/studio">Make one</a></div>${list.length ? `<div class="made-wall">${list.map(madeCard).join('')}</div>` : `<div class="empty"><b>Nothing published yet</b>Publish a game from the studio and it shows up here.</div>`}`;
       hydrate(el);
     } catch {}
   }
@@ -1026,34 +1126,51 @@
     const cloud = await loadCloud();
     let g;
     try { g = (await cloud.getJSON(`/api/games/${encodeURIComponent(gid)}`)).game; } catch { if (app.isConnected) notFound(); return; }
-    document.title = `${g.title} — Playbook`;
+    document.title = `${g.title} — Gamie`;
+    // big game on the left, everything about it on the right (like the big game platforms); the game never reloads on Like
+    const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
     const draw = () => {
       app.innerHTML = `
         <section class="made-page"><div class="wrap">
-          <div class="crumbs"><a href="#/play">Play</a><span>/</span><span>Made on Playbook</span></div>
-          <div class="made-head">
-            <div><span class="tag"><span class="dot"></span>Made on Playbook</span><h1 data-noi18n>${esc(g.title)}</h1>
-              <p class="made-by">by <b data-noi18n>${esc(g.author)}</b>${g.remixOfGame ? ` · remix of <a href="#/m/${esc(g.remixOfGame.id)}" data-noi18n>${esc(g.remixOfGame.title)}</a>` : ''}</p>
-              ${g.description ? `<p class="made-desc" data-noi18n>${esc(g.description)}</p>` : ''}</div>
-            <div class="made-stats"><span><b>${g.plays}</b> plays</span><span><b id="mdLikes">${g.likes}</b> likes</span><span><b>${g.remixes}</b> remixes</span></div>
+          <div class="crumbs"><a href="#/play">Play</a><span>/</span><span>Made on Gamie</span></div>
+          <div class="mp-grid">
+            <div class="mp-stage">
+              <div class="made-frame"><iframe src="${esc(g.playUrl)}" title="${esc(g.title)}" sandbox="allow-scripts allow-pointer-lock" allow="autoplay; gamepad; fullscreen; accelerometer" loading="eager"></iframe></div>
+            </div>
+            <aside class="mp-side">
+              <span class="tag"><span class="dot"></span>Made on Gamie</span>
+              <h1 data-noi18n>${esc(g.title)}</h1>
+              <div class="mp-by">${g.author ? crAva(g.author) : ''}<span data-noi18n>${esc(g.author || '')}</span></div>
+              ${g.remixOfGame ? `<p class="mp-remixof">Remix of <a href="#/m/${esc(g.remixOfGame.id)}" data-noi18n>${esc(g.remixOfGame.title)}</a></p>` : ''}
+              ${g.description ? `<p class="made-desc" data-noi18n>${esc(g.description)}</p>` : ''}
+              <div class="mp-stats"><div><b>${g.plays}</b><span>plays</span></div><div><b id="mdLikes">${g.likes}</b><span>likes</span></div><div><b>${g.remixes}</b><span>remixes</span></div></div>
+              <div class="mp-main">
+                ${g.mine ? `<a class="btn btn-accent" href="#/create/studio">Edit in the studio</a>` : `<button class="btn btn-accent" id="mdRemix">Remix in the studio</button>`}
+                <button class="btn mp-like ${g.liked ? 'on' : ''}" id="mdLike" aria-pressed="${g.liked}">${heart}<span>${g.liked ? 'Liked' : 'Like'}</span></button>
+              </div>
+              <div class="mp-acts">
+                <button class="btn btn-sm" id="mdShare">Copy link</button>
+                <a class="btn btn-sm" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Full screen ↗</a>
+                ${g.mine ? '' : `<button class="link" id="mdReport">Report</button>`}
+              </div>
+              <section class="made-board" id="mdBoard" hidden></section>
+              <a class="mp-cta" href="#/create"><b>Make your own game</b><span>Describe it in a sentence. The AI plans it with you and builds it.</span></a>
+              <p class="made-fine">Made with Gamie Create and published by its creator. Games run in a locked-down sandbox and can't see your account.</p>
+            </aside>
           </div>
-          <div class="made-frame"><iframe src="${esc(g.playUrl)}" title="${esc(g.title)}" sandbox="allow-scripts allow-pointer-lock" allow="autoplay; gamepad; fullscreen; accelerometer" loading="eager"></iframe></div>
-          <div class="made-bar">
-            <button class="btn ${g.liked ? 'btn-accent' : ''}" id="mdLike" aria-pressed="${g.liked}">♥ ${g.liked ? 'Liked' : 'Like'}</button>
-            <button class="btn" id="mdRemix">Remix in the studio</button>
-            <button class="btn" id="mdShare">Copy link</button>
-            <a class="btn" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Full screen ↗</a>
-            ${g.mine ? `<a class="btn" href="#/create/studio">Edit in the studio</a>` : `<button class="link" id="mdReport">Report</button>`}
-          </div>
-          <section class="made-board" id="mdBoard" hidden></section>
-          <p class="made-fine">Made with Playbook Create and published by its creator. Games run in a locked-down sandbox and can't see your account.</p>
+          <section class="section tight" id="madeRail" hidden></section>
         </div></section>`;
       I18N?.apply(app);
       $('#mdLike').addEventListener('click', async () => {
         if (!cloud.user && !(await cloud.signIn(ZH ? '登录后可以点赞。' : 'Sign in to like games.'))) return;
-        try { const j = await cloud.getJSON(`/api/games/${gid}/like`, { method: 'POST' }); g.liked = j.liked; g.likes = j.likes; draw(); } catch (e) { toast(e.message); }
+        try {
+          const j = await cloud.getJSON(`/api/games/${gid}/like`, { method: 'POST' }); g.liked = j.liked; g.likes = j.likes;
+          const b = $('#mdLike'); b.classList.toggle('on', g.liked); b.setAttribute('aria-pressed', g.liked);
+          $('span', b).textContent = I18N ? I18N.tr(g.liked ? 'Liked' : 'Like') : (g.liked ? 'Liked' : 'Like');
+          $('#mdLikes').textContent = g.likes;
+        } catch (e) { toast(e.message); }
       });
-      $('#mdRemix').addEventListener('click', async () => {
+      $('#mdRemix')?.addEventListener('click', async () => {
         if (!cloud.user && !(await cloud.signIn(ZH ? '登录后可以改编这款游戏，改编免费。' : 'Sign in to remix this game. Remixing is free.'))) return;
         try { const j = await cloud.getJSON(`/api/games/${gid}/remix`, { method: 'POST' }); location.hash = `#/create/studio/${j.projectId}`; } catch (e) { toast(e.message); }
       });
@@ -1061,6 +1178,7 @@
       $('#mdReport')?.addEventListener('click', () => cloud.dialog(`<h2>${ZH ? '举报这款游戏' : 'Report this game'}</h2><form class="pbd-form" id="pbdRep"><label class="pbd-l" for="pbdR">${ZH ? '哪里有问题？' : "What's wrong with it?"}</label><input id="pbdR" maxlength="500" required><button class="btn btn-accent" type="submit">${ZH ? '提交' : 'Send report'}</button></form><p class="pbd-err" id="pbdErr"></p>`, (box, close) => {
         box.querySelector('#pbdRep').addEventListener('submit', async e => { e.preventDefault(); try { await cloud.req(`/api/games/${gid}/report`, { method: 'POST', body: { reason: box.querySelector('#pbdR').value } }); toast(ZH ? '谢谢，我们会看一下。' : 'Thanks, we will take a look.'); close(true); } catch (x) { box.querySelector('#pbdErr').textContent = x.message; } });
       }));
+      fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'More made on Gamie', 'New games people made with the AI studio and published.');
     };
     draw();
     cloud.req(`/api/games/${gid}/play`, { method: 'POST' }).catch(() => {});
@@ -1121,7 +1239,7 @@
 
   // ---------- studio: free asset makers that run in the browser (studio.js, loaded on demand) ----------
   // AI generation (prepaid credits) comes later; these tools stay free and need no account or server.
-  const STUDIO_V = 4;
+  const STUDIO_V = 5;
   let studioLib = null;
   const loadStudio = () => studioLib || (studioLib = new Promise(res => {
     const sc = document.createElement('script'); sc.src = `studio.js?v=${STUDIO_V}`;
@@ -1143,7 +1261,7 @@
     ];
     app.innerHTML = `
       <section class="page-head dots st-head"><div class="wrap">
-        <span class="tag"><span class="dot"></span>Playbook Studio · free · runs in your browser</span>
+        <span class="tag"><span class="dot"></span>Gamie Studio · free · runs in your browser</span>
         <h1>Make <em>game-ready</em> assets</h1>
         <p>Sound effects, pixel sprites and music loops you can drop straight into your game. Everything is made on your device: no account, no upload, no cost, and what you make is yours to use however you like.</p>
         <div class="st-tabs" role="tablist" aria-label="Studio tools">${STUDIO_TOOLS.map(([k, n, d]) => `<a class="st-tab ${k === t[0] ? 'on' : ''}" href="#/studio/${k}" role="tab" aria-selected="${k === t[0]}"><b>${n}</b><span>${d}</span></a>`).join('')}</div>
@@ -1221,7 +1339,7 @@
         <ol class="wkp-list">${g.games.map((d, i) => `
           <li class="wkp-item rv">
             <a class="wkp-media" href="${gLink(d)}" aria-label="${esc(d.title)}: details and play">
-              <div class="media ${d.cover ? 'has-cover' : ''}" ${d.cover && d.embeddable && canHover ? `data-ext="${esc(d.url)}"` : ''} style="${calm(d)}"><div class="poster"><b class="ptitle">${esc(d.title)}</b></div>${coverImg(d)}<div class="scan"></div></div>
+              <div class="media ${d.cover ? 'has-cover' : ''}" ${d.cover && d.embeddable && canHover ? `data-ext="${esc(d.url)}"` : ''} style="${calm(d)}">${posterOf(d)}${coverImg(d)}<div class="scan"></div></div>
             </a>
             <div class="wkp-text">
               <span class="wkp-n">${String(i + 1).padStart(2, '0')}</span>
@@ -1301,7 +1419,7 @@
       <p class="note">This opens a pre-filled public issue on our GitHub repo (a free GitHub account is needed). We check every link by hand before listing it.</p>`);
     const sgBody = () => `Playable link: ${$('#sgUrl').value}\nCreator: ${$('#sgBy').value || '(unknown)'}\nShared at: ${$('#sgSrc').value || '(unknown)'}\n\nWhy it is worth listing:\n`;
     $('#sgForm').addEventListener('submit', e => { e.preventDefault(); window.open(issueUrl(`Submit: ${$('#sgUrl').value}`, sgBody(), 'submission'), '_blank', 'noopener'); closeModal(); toast('Opened GitHub in a new tab'); });
-    $('#sgMail')?.addEventListener('click', () => { if (!$('#sgForm').reportValidity()) return; location.href = mailUrl('Playbook: game submission', sgBody()); closeModal(); });
+    $('#sgMail')?.addEventListener('click', () => { if (!$('#sgForm').reportValidity()) return; location.href = mailUrl('Gamie: game submission', sgBody()); closeModal(); });
   }
   function claimModal(i) {
     const d = DISC[i]; if (!d) return;
@@ -1319,7 +1437,7 @@
       <p class="note">No GitHub account? If we told you about this listing, just reply to that message and we'll take care of it.</p>`);
     const clBody = () => `Listing: ${d.title}\nURL: ${d.url}\nRequest: ${$('#clWhat').value}\nProof it is mine: ${$('#clProof').value}\n\nDetails:\n`;
     $('#clForm').addEventListener('submit', e => { e.preventDefault(); const w = $('#clWhat').value; window.open(issueUrl(`${w.split(' ')[0]}: ${d.title}`, clBody(), /Remove/.test(w) ? 'removal' : 'claim'), '_blank', 'noopener'); closeModal(); toast('Opened GitHub in a new tab'); });
-    $('#clMail')?.addEventListener('click', () => { if (!$('#clForm').reportValidity()) return; location.href = mailUrl(`Playbook: ${$('#clWhat').value} — ${d.title}`, clBody()); closeModal(); });
+    $('#clMail')?.addEventListener('click', () => { if (!$('#clForm').reportValidity()) return; location.href = mailUrl(`Gamie: ${$('#clWhat').value} — ${d.title}`, clBody()); closeModal(); });
   }
 
 
@@ -1505,7 +1623,7 @@
     const draw = () => {
       const th = $('#rTheme').value.trim() || g.style, he = $('#rHero').value.trim() || 'the same hero', d = $('#rDiff').value;
       const out = tab === 'prompt'
-        ? `Use the playbook MCP: get_recipe "${g.id}" with include_source.\nRemake it as a single HTML file with this theme: ${th}.\nThe player is ${he}. Difficulty: ${d.toLowerCase()}.\nKeep these mechanics and their timings: ${g.mechanics.join(', ')}.\nCredit it as a remix of ${g.title} from Playbook.`
+        ? `Use the playbook MCP: get_recipe "${g.id}" with include_source.\nRemake it as a single HTML file with this theme: ${th}.\nThe player is ${he}. Difficulty: ${d.toLowerCase()}.\nKeep these mechanics and their timings: ${g.mechanics.join(', ')}.\nCredit it as a remix of ${g.title} from Gamie.`
         : `${g.prompt}\n\nTheme: ${th}. The player is ${he}. Difficulty: ${d.toLowerCase()}.\nInclude: ${g.mechanics.map(s => mechBySlug[s]?.name || s).join(', ')}.\nSound: ${g.audio}`;
       $('#rOut').textContent = out; $('#rCopy').dataset.copy = out;
     };
@@ -1523,7 +1641,7 @@
     const words = lc(q).trim().split(/\s+/).filter(Boolean), any = words.length > 0;
     const hit = hay => words.every(w => hay.includes(w));
     const G = games.filter(g => any ? hit(lc([g.title, g.by, g.genres.join(' '), g.is3d ? '3d three.js' : '2d canvas', g.style, g.parent ? 'remix' : 'original'].join(' '))) : !g.parent)
-      .slice(0, any ? 6 : 3).map(g => ({ group: 'Playbook recipes', title: g.title, sub: `${g.by} · ${g.genres.join(' · ')}`, href: `#/game/${g.id}`, c1: g.colors[0], c2: g.colors[1], go: 'Play' }));
+      .slice(0, any ? 6 : 3).map(g => ({ group: 'Gamie recipes', title: g.title, sub: `${g.by} · ${g.genres.join(' · ')}`, href: `#/game/${g.id}`, c1: g.colors[0], c2: g.colors[1], go: 'Play' }));
     const D = (any ? DISC.filter(d => hit(lc([d.title, d.creator, d.genre, d.engine, d.model, PLATFORMS[d.platform], d.is3d ? '3d' : '', host(d.url), d.note, d.note_en].join(' ')))) : [...DISC].sort(byNew))
       .slice(0, any ? 8 : 6).map(d => { const h = hashHue(d.title + d.url); return { group: any ? 'From the web' : 'Fresh from the web', title: d.title, sub: [d.creator || host(d.url), d.genre, d.model].filter(Boolean).join(' · '), href: gLink(d), c1: `hsl(${h} 78% 54%)`, c2: `hsl(${(h + 80) % 360} 72% 40%)`, go: 'Open' }; });
     const M = any ? mechanics.filter(m => hit(lc([m.name, m.cat, m.desc].join(' ')))).slice(0, 4).map(m => ({ group: 'Mechanics', title: m.name, sub: m.cat, href: `#/mechanic/${m.slug}`, c1: '#4a4337', c2: '#17150f', go: 'Open' })) : [];
@@ -1638,28 +1756,28 @@
     unhydrate(app);
     stopPreview(); closeSearch();
     closeModal();
-    const nav = { '': 'home', play: 'play', discover: 'play', g: 'play', week: 'play', weeks: 'play', guides: 'play', guide: 'play', standards: 'play', creators: 'play', c: 'play', review: 'play', m: 'play',
+    const nav = { '': 'home', play: 'play', discover: 'play', g: 'play', week: 'weeks', weeks: 'weeks', guides: 'play', guide: 'play', standards: 'play', creators: 'creators', c: 'creators', review: 'play', m: 'play',
       create: 'create', studio: 'create', game: 'create', games: 'create', mechanics: 'create', mechanic: 'create', mcp: 'create', library: 'library', saved: 'library' }[page];
     $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
-    const tab = { home: 'home', play: 'play', create: 'create', library: 'library' }[nav];
+    const tab = { home: 'home', play: 'play', weeks: 'play', creators: 'play', create: 'create', library: 'library' }[nav];
     $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
     const a = decodeURIComponent(arg);
-    ({ '': home, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), studio: () => studioPage(a), library: savedPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, 'open-source': openSourcePage, game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
+    ({ '': home, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), studio: () => studioPage(a), library: savedPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, 'open-source': openSourcePage, game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
     hydrate();
-    fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'Made on Playbook', 'New games people made with the AI studio and published.');
+    fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'Made on Gamie', '');
     fillMade($('#myGames'), '/api/me/games', 'Your published games', 'Games you made in the studio and published.', true);
     window.scrollTo(0, back || 0);
     if (sub === 'kit') requestAnimationFrame(() => $('.kit')?.scrollIntoView({ block: 'start' }));
     if (sub === 'claim') { if (page === 'g' && G_BY[a]) claimModal(G_BY[a]._i); if (page === 'c' && crBySlug[a]) claimCreatorModal(a); }
     const ttl = page === 'game' && byId[a] ? byId[a].title : page === 'mechanic' && mechBySlug[a] ? mechBySlug[a].name : page === 'c' && crBySlug[a] ? crBySlug[a].handle : page === 'g' && G_BY[a] ? G_BY[a].title : page === 'week' && WEEKS.find(w => w.id === a) ? `Week of ${weekName(a)}` : page === 'guide' && GUIDES.find(x => x.slug === a) ? GUIDES.find(x => x.slug === a).title
-      : { m: CREATE_API ? 'Made on Playbook' : '', create: a === 'studio' ? (CREATE_API ? 'AI game studio' : '') : 'Create', studio: 'Studio', library: 'Library', standards: 'Quality standards', saved: 'Library', guides: 'Guides', weeks: 'Weekly picks', play: 'Play', discover: 'Play', creators: 'Creators', mechanics: 'Game feel', games: 'Templates', mcp: 'Connect MCP', 'open-source': 'Open source' }[page];
-    document.title = ttl ? `${ttl} — Playbook` : 'Playbook — the home of vibe gaming';
+      : { m: CREATE_API ? 'Made on Gamie' : '', create: a === 'studio' ? (CREATE_API ? 'AI game studio' : '') : a === 'admin' ? (CREATE_API ? 'Moderation' : '') : 'Create', studio: 'Studio', library: 'Library', standards: 'Quality standards', saved: 'Library', guides: 'Guides', weeks: 'Weekly picks', play: 'Play', discover: 'Play', creators: 'Creators', mechanics: 'Game feel', games: 'Templates', mcp: 'Connect MCP', 'open-source': 'Open source' }[page];
+    document.title = ttl ? `${ttl} — Gamie` : 'Gamie — the home of vibe gaming';
     track('/' + path.replace(/^\//, ''), document.title);
     if (I18N) document.title = I18N.tr(document.title);
   }
   window.addEventListener('hashchange', route);
   I18N?.apply(document.body);
-  $$('[data-lang]').forEach(b => { b.textContent = ZH ? 'EN' : '中文'; b.setAttribute('aria-label', ZH ? 'Switch to English' : '切换到中文'); });
+  $$('[data-lang]').forEach(b => { const t = $('.lang-t', b) || b; t.textContent = ZH ? 'EN' : '中文'; b.setAttribute('aria-label', ZH ? 'Switch to English' : '切换到中文'); });
   rollify(document.querySelector('#nav')); rollify(document.querySelector('.footer'));
   route();
 })();

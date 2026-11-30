@@ -1,0 +1,7738 @@
+{
+ "about": "Gamie kit: free (CC0) 3D models, characters, skies and textures that generated games may load by URL. Sources and licenses in kit/README.md.",
+ "base": "https://rexgu9911.github.io/playbook/",
+ "units": "size_m is in metres after applying 'scale' (object.scale.setScalar(scale)).",
+ "packs": {
+  "kaykit-city": {
+   "title": "KayKit City Builder Bits: buildings with their own base tile, roads, small cars, street props",
+   "scale": 4.8,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-proto": {
+   "title": "KayKit Prototype Bits: walls, floors, stairs, boxes, barrels, targets, coins (good for arenas and levels)",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-heroes": {
+   "title": "KayKit Adventurers: 5 rigged chibi characters, 76 animations each, props built in",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-gear": {
+   "title": "KayKit Adventurers gear: swords, axes, crossbows, shields, staffs, books",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kenney-cars": {
+   "title": "Kenney Car Kit: 28 vehicles (taxi, police, ambulance, firetruck, sports cars, SUVs, trucks, vans, karts, race cars) plus cones and a box",
+   "scale": 1.75,
+   "source": "Kenney"
+  },
+  "kenney-commercial": {
+   "title": "Kenney City Kit Commercial: shops, offices and skyscrapers (low-detail-* versions for the far background)",
+   "scale": 8,
+   "source": "Kenney"
+  },
+  "kenney-roads": {
+   "title": "Kenney City Kit Roads: road tiles (straight, bends, crossroads, roundabout, bridge), street lights, signs, construction props",
+   "scale": 8,
+   "source": "Kenney"
+  },
+  "kenney-suburban": {
+   "title": "Kenney City Kit Suburban: houses, fences, driveways, paths, trees",
+   "scale": 8,
+   "source": "Kenney"
+  },
+  "kenney-racing": {
+   "title": "Kenney Racing Kit: race track pieces, ramps, pit lane, grandstands, barriers, banners, 4 race cars (keep these cars on these roads)",
+   "scale": 4,
+   "source": "Kenney"
+  },
+  "kenney-blasters": {
+   "title": "Kenney Blaster Kit: 18 sci-fi blasters, scopes, silencers, clips, grenades, crates, targets",
+   "scale": 1,
+   "source": "Kenney"
+  },
+  "kenney-people": {
+   "title": "Kenney Animated Characters: 4 realistic-proportion people (no texture until you apply a skin), animations in separate files",
+   "scale": 1.55,
+   "source": "Kenney"
+  }
+ },
+ "count": 511,
+ "items": [
+  {
+   "id": "kaykit-city/base",
+   "url": "kit/kaykit-city/base.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    0.48,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/bench",
+   "url": "kit/kaykit-city/bench.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.92,
+    0.48,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-city/box_A",
+   "url": "kit/kaykit-city/box_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.96,
+    0.84,
+    0.97
+   ]
+  },
+  {
+   "id": "kaykit-city/box_B",
+   "url": "kit/kaykit-city/box_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.73,
+    0.82,
+    0.74
+   ]
+  },
+  {
+   "id": "kaykit-city/building_A",
+   "url": "kit/kaykit-city/building_A.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    7.92,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/building_A_withoutBase",
+   "url": "kit/kaykit-city/building_A_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.79,
+    7.44,
+    6.96
+   ]
+  },
+  {
+   "id": "kaykit-city/building_B",
+   "url": "kit/kaykit-city/building_B.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    7.92,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/building_B_withoutBase",
+   "url": "kit/kaykit-city/building_B_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.71,
+    7.44,
+    6.24
+   ]
+  },
+  {
+   "id": "kaykit-city/building_C",
+   "url": "kit/kaykit-city/building_C.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    14.29,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/building_C_withoutBase",
+   "url": "kit/kaykit-city/building_C_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.79,
+    10.8,
+    6.24
+   ]
+  },
+  {
+   "id": "kaykit-city/building_D",
+   "url": "kit/kaykit-city/building_D.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    14.26,
+    9.7
+   ]
+  },
+  {
+   "id": "kaykit-city/building_D_withoutBase",
+   "url": "kit/kaykit-city/building_D_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.71,
+    10.8,
+    6.24
+   ]
+  },
+  {
+   "id": "kaykit-city/building_E",
+   "url": "kit/kaykit-city/building_E.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    11.28,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/building_E_withoutBase",
+   "url": "kit/kaykit-city/building_E_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    10.8,
+    6.96
+   ]
+  },
+  {
+   "id": "kaykit-city/building_F",
+   "url": "kit/kaykit-city/building_F.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    11.28,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/building_F_withoutBase",
+   "url": "kit/kaykit-city/building_F_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    10.8,
+    6.24
+   ]
+  },
+  {
+   "id": "kaykit-city/building_G",
+   "url": "kit/kaykit-city/building_G.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    14.28,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/building_G_withoutBase",
+   "url": "kit/kaykit-city/building_G_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    10.8,
+    6.96
+   ]
+  },
+  {
+   "id": "kaykit-city/building_H",
+   "url": "kit/kaykit-city/building_H.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    14.64,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/building_H_withoutBase",
+   "url": "kit/kaykit-city/building_H_withoutBase.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.63,
+    14.16,
+    6.24
+   ]
+  },
+  {
+   "id": "kaykit-city/bush",
+   "url": "kit/kaykit-city/bush.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.91,
+    1.83,
+    0.96
+   ]
+  },
+  {
+   "id": "kaykit-city/car_hatchback",
+   "url": "kit/kaykit-city/car_hatchback.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.01,
+    1.77,
+    3.87
+   ]
+  },
+  {
+   "id": "kaykit-city/car_police",
+   "url": "kit/kaykit-city/car_police.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.01,
+    1.98,
+    4.5
+   ]
+  },
+  {
+   "id": "kaykit-city/car_sedan",
+   "url": "kit/kaykit-city/car_sedan.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.01,
+    1.77,
+    4.5
+   ]
+  },
+  {
+   "id": "kaykit-city/car_stationwagon",
+   "url": "kit/kaykit-city/car_stationwagon.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.01,
+    1.77,
+    4.5
+   ]
+  },
+  {
+   "id": "kaykit-city/car_taxi",
+   "url": "kit/kaykit-city/car_taxi.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.01,
+    2.08,
+    4.5
+   ]
+  },
+  {
+   "id": "kaykit-city/dumpster",
+   "url": "kit/kaykit-city/dumpster.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.72,
+    1.52,
+    1.69
+   ]
+  },
+  {
+   "id": "kaykit-city/firehydrant",
+   "url": "kit/kaykit-city/firehydrant.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.65,
+    1.08,
+    0.63
+   ]
+  },
+  {
+   "id": "kaykit-city/road_corner",
+   "url": "kit/kaykit-city/road_corner.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    0.48,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/road_corner_curved",
+   "url": "kit/kaykit-city/road_corner_curved.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    0.48,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/road_junction",
+   "url": "kit/kaykit-city/road_junction.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    0.48,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/road_straight",
+   "url": "kit/kaykit-city/road_straight.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    0.48,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/road_straight_crossing",
+   "url": "kit/kaykit-city/road_straight_crossing.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    0.48,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/road_tsplit",
+   "url": "kit/kaykit-city/road_tsplit.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    0.48,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-city/streetlight",
+   "url": "kit/kaykit-city/streetlight.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.29,
+    4.61,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-city/trafficlight_A",
+   "url": "kit/kaykit-city/trafficlight_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.84,
+    3.5,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-city/trafficlight_B",
+   "url": "kit/kaykit-city/trafficlight_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.34,
+    4.61,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-city/trafficlight_C",
+   "url": "kit/kaykit-city/trafficlight_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.83,
+    4.65,
+    1.31
+   ]
+  },
+  {
+   "id": "kaykit-city/trash_A",
+   "url": "kit/kaykit-city/trash_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.61,
+    0.25,
+    0.64
+   ]
+  },
+  {
+   "id": "kaykit-city/trash_B",
+   "url": "kit/kaykit-city/trash_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.33,
+    0.19,
+    0.34
+   ]
+  },
+  {
+   "id": "kaykit-city/watertower",
+   "url": "kit/kaykit-city/watertower.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.4,
+    3.22,
+    2.4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Barrel_A",
+   "url": "kit/kaykit-proto/Barrel_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Barrel_B",
+   "url": "kit/kaykit-proto/Barrel_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Barrel_C",
+   "url": "kit/kaykit-proto/Barrel_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Box_A",
+   "url": "kit/kaykit-proto/Box_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.46,
+    0.51,
+    0.46
+   ]
+  },
+  {
+   "id": "kaykit-proto/Box_B",
+   "url": "kit/kaykit-proto/Box_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    0.4,
+    0.41
+   ]
+  },
+  {
+   "id": "kaykit-proto/Box_C",
+   "url": "kit/kaykit-proto/Box_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.8,
+    0.4,
+    0.61
+   ]
+  },
+  {
+   "id": "kaykit-proto/Can_A",
+   "url": "kit/kaykit-proto/Can_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.48,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-proto/Can_B",
+   "url": "kit/kaykit-proto/Can_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.48,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-proto/Coin_A",
+   "url": "kit/kaykit-proto/Coin_A.gltf",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    0.35
+   ]
+  },
+  {
+   "id": "kaykit-proto/Coin_B",
+   "url": "kit/kaykit-proto/Coin_B.gltf",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    0.35
+   ]
+  },
+  {
+   "id": "kaykit-proto/Coin_C",
+   "url": "kit/kaykit-proto/Coin_C.gltf",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    0.35
+   ]
+  },
+  {
+   "id": "kaykit-proto/Cube_Prototype_Large_A",
+   "url": "kit/kaykit-proto/Cube_Prototype_Large_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Cube_Prototype_Large_B",
+   "url": "kit/kaykit-proto/Cube_Prototype_Large_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Cube_Prototype_Small",
+   "url": "kit/kaykit-proto/Cube_Prototype_Small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-proto/Door_A",
+   "url": "kit/kaykit-proto/Door_A.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    2.8,
+    0.55
+   ]
+  },
+  {
+   "id": "kaykit-proto/Door_A_Decorated",
+   "url": "kit/kaykit-proto/Door_A_Decorated.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    2.8,
+    0.63
+   ]
+  },
+  {
+   "id": "kaykit-proto/Door_B",
+   "url": "kit/kaykit-proto/Door_B.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    2.8,
+    0.54
+   ]
+  },
+  {
+   "id": "kaykit-proto/Dummy_Base",
+   "url": "kit/kaykit-proto/Dummy_Base.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.94,
+    2.2,
+    0.99
+   ]
+  },
+  {
+   "id": "kaykit-proto/Floor",
+   "url": "kit/kaykit-proto/Floor.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.5,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Floor_Dirt",
+   "url": "kit/kaykit-proto/Floor_Dirt.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.53,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Floor_Prototype",
+   "url": "kit/kaykit-proto/Floor_Prototype.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.5,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Pallet_Large",
+   "url": "kit/kaykit-proto/Pallet_Large.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.5,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Pallet_Small",
+   "url": "kit/kaykit-proto/Pallet_Small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.5,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-proto/Pallet_Small_Decorated_A",
+   "url": "kit/kaykit-proto/Pallet_Small_Decorated_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.5,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-proto/Pallet_Small_Decorated_B",
+   "url": "kit/kaykit-proto/Pallet_Small_Decorated_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-proto/Pillar_A",
+   "url": "kit/kaykit-proto/Pillar_A.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    4.1,
+    0.6
+   ]
+  },
+  {
+   "id": "kaykit-proto/Pillar_B",
+   "url": "kit/kaykit-proto/Pillar_B.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    4.1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Beam",
+   "url": "kit/kaykit-proto/Primitive_Beam.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Cube",
+   "url": "kit/kaykit-proto/Primitive_Cube.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Cube_Small",
+   "url": "kit/kaykit-proto/Primitive_Cube_Small.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Doorway",
+   "url": "kit/kaykit-proto/Primitive_Doorway.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Floor",
+   "url": "kit/kaykit-proto/Primitive_Floor.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Floor_Hole",
+   "url": "kit/kaykit-proto/Primitive_Floor_Hole.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Pillar",
+   "url": "kit/kaykit-proto/Primitive_Pillar.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Slope",
+   "url": "kit/kaykit-proto/Primitive_Slope.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Slope_Half",
+   "url": "kit/kaykit-proto/Primitive_Slope_Half.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Slope_Half_InnerCorner",
+   "url": "kit/kaykit-proto/Primitive_Slope_Half_InnerCorner.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Slope_Half_OuterCorner",
+   "url": "kit/kaykit-proto/Primitive_Slope_Half_OuterCorner.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Slope_InnerCorner",
+   "url": "kit/kaykit-proto/Primitive_Slope_InnerCorner.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Slope_OuterCorner",
+   "url": "kit/kaykit-proto/Primitive_Slope_OuterCorner.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Stairs",
+   "url": "kit/kaykit-proto/Primitive_Stairs.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Stairs_Half",
+   "url": "kit/kaykit-proto/Primitive_Stairs_Half.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Wall",
+   "url": "kit/kaykit-proto/Primitive_Wall.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Wall_Half",
+   "url": "kit/kaykit-proto/Primitive_Wall_Half.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Wall_OpenCorner",
+   "url": "kit/kaykit-proto/Primitive_Wall_OpenCorner.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Wall_Short",
+   "url": "kit/kaykit-proto/Primitive_Wall_Short.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Wall_Slope",
+   "url": "kit/kaykit-proto/Primitive_Wall_Slope.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Primitive_Window",
+   "url": "kit/kaykit-proto/Primitive_Window.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-proto/Wall",
+   "url": "kit/kaykit-proto/Wall.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.53
+   ]
+  },
+  {
+   "id": "kaykit-proto/Wall_Decorated",
+   "url": "kit/kaykit-proto/Wall_Decorated.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.91
+   ]
+  },
+  {
+   "id": "kaykit-proto/Wall_Doorway",
+   "url": "kit/kaykit-proto/Wall_Doorway.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.53
+   ]
+  },
+  {
+   "id": "kaykit-proto/Wall_Half",
+   "url": "kit/kaykit-proto/Wall_Half.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    4,
+    0.53
+   ]
+  },
+  {
+   "id": "kaykit-proto/Wall_Target",
+   "url": "kit/kaykit-proto/Wall_Target.gltf",
+   "type": "model",
+   "tags": [
+    "target",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.99
+   ]
+  },
+  {
+   "id": "kaykit-proto/Wall_Window_Closed",
+   "url": "kit/kaykit-proto/Wall_Window_Closed.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.53
+   ]
+  },
+  {
+   "id": "kaykit-proto/Wall_Window_Open",
+   "url": "kit/kaykit-proto/Wall_Window_Open.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.53
+   ]
+  },
+  {
+   "id": "kaykit-proto/table_medium",
+   "url": "kit/kaykit-proto/table_medium.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.8,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-proto/table_medium_Decorated",
+   "url": "kit/kaykit-proto/table_medium_Decorated.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.71,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-proto/table_medium_long",
+   "url": "kit/kaykit-proto/table_medium_long.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-proto/target",
+   "url": "kit/kaykit-proto/target.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_pieces_A",
+   "url": "kit/kaykit-proto/target_pieces_A.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.43,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_pieces_B",
+   "url": "kit/kaykit-proto/target_pieces_B.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.68,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_pieces_C",
+   "url": "kit/kaykit-proto/target_pieces_C.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.25,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_pieces_D",
+   "url": "kit/kaykit-proto/target_pieces_D.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.43,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_pieces_E",
+   "url": "kit/kaykit-proto/target_pieces_E.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.68,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_pieces_F",
+   "url": "kit/kaykit-proto/target_pieces_F.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.25,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_small",
+   "url": "kit/kaykit-proto/target_small.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    1.1,
+    0.15
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_stand_A",
+   "url": "kit/kaykit-proto/target_stand_A.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    2,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_stand_A_Decorated",
+   "url": "kit/kaykit-proto/target_stand_A_Decorated.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.94,
+    2.44,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_stand_B",
+   "url": "kit/kaykit-proto/target_stand_B.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    2,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_wall_large_A",
+   "url": "kit/kaykit-proto/target_wall_large_A.gltf",
+   "type": "model",
+   "tags": [
+    "target",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_wall_large_B",
+   "url": "kit/kaykit-proto/target_wall_large_B.gltf",
+   "type": "model",
+   "tags": [
+    "target",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-proto/target_wall_small",
+   "url": "kit/kaykit-proto/target_wall_small.gltf",
+   "type": "model",
+   "tags": [
+    "target",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.18,
+    1.14,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-heroes/Barbarian",
+   "url": "kit/kaykit-heroes/Barbarian.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.98,
+    2.56,
+    1.85
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcasting",
+    "T-Pose",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C"
+   ]
+  },
+  {
+   "id": "kaykit-heroes/Knight",
+   "url": "kit/kaykit-heroes/Knight.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.69,
+    2.63,
+    2.58
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcasting",
+    "T-Pose",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C"
+   ]
+  },
+  {
+   "id": "kaykit-heroes/Mage",
+   "url": "kit/kaykit-heroes/Mage.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.43,
+    3.18,
+    2.54
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcasting",
+    "T-Pose",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C"
+   ]
+  },
+  {
+   "id": "kaykit-heroes/Rogue",
+   "url": "kit/kaykit-heroes/Rogue.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.94,
+    1.79,
+    1.48
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcasting",
+    "T-Pose",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C"
+   ]
+  },
+  {
+   "id": "kaykit-heroes/Rogue_Hooded",
+   "url": "kit/kaykit-heroes/Rogue_Hooded.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.94,
+    1.79,
+    1.55
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcasting",
+    "T-Pose",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C"
+   ]
+  },
+  {
+   "id": "kaykit-gear/arrow",
+   "url": "kit/kaykit-gear/arrow.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.12,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "kaykit-gear/arrow_bundle",
+   "url": "kit/kaykit-gear/arrow_bundle.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.29,
+    0.73,
+    0.29
+   ]
+  },
+  {
+   "id": "kaykit-gear/axe_1handed",
+   "url": "kit/kaykit-gear/axe_1handed.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.71,
+    1.24,
+    0.18
+   ]
+  },
+  {
+   "id": "kaykit-gear/axe_2handed",
+   "url": "kit/kaykit-gear/axe_2handed.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.24,
+    1.73,
+    0.26
+   ]
+  },
+  {
+   "id": "kaykit-gear/crossbow_1handed",
+   "url": "kit/kaykit-gear/crossbow_1handed.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.91,
+    0.41,
+    1.22
+   ]
+  },
+  {
+   "id": "kaykit-gear/crossbow_2handed",
+   "url": "kit/kaykit-gear/crossbow_2handed.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.22,
+    0.48,
+    1.44
+   ]
+  },
+  {
+   "id": "kaykit-gear/dagger",
+   "url": "kit/kaykit-gear/dagger.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.26,
+    1.21,
+    0.15
+   ]
+  },
+  {
+   "id": "kaykit-gear/mug_empty",
+   "url": "kit/kaykit-gear/mug_empty.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.53,
+    0.49,
+    0.4
+   ]
+  },
+  {
+   "id": "kaykit-gear/mug_full",
+   "url": "kit/kaykit-gear/mug_full.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.53,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "kaykit-gear/quiver",
+   "url": "kit/kaykit-gear/quiver.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.93,
+    0.19
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_badge",
+   "url": "kit/kaykit-gear/shield_badge.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    1.02,
+    0.25
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_badge_color",
+   "url": "kit/kaykit-gear/shield_badge_color.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    1.02,
+    0.25
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_round",
+   "url": "kit/kaykit-gear/shield_round.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    0.88,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_round_barbarian",
+   "url": "kit/kaykit-gear/shield_round_barbarian.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    0.88,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_round_color",
+   "url": "kit/kaykit-gear/shield_round_color.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    0.88,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_spikes",
+   "url": "kit/kaykit-gear/shield_spikes.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.01,
+    1.04,
+    0.46
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_spikes_color",
+   "url": "kit/kaykit-gear/shield_spikes_color.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.01,
+    1.04,
+    0.46
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_square",
+   "url": "kit/kaykit-gear/shield_square.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    1.19,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-gear/shield_square_color",
+   "url": "kit/kaykit-gear/shield_square_color.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    1.19,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-gear/smokebomb",
+   "url": "kit/kaykit-gear/smokebomb.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.38,
+    0.42,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-gear/spellbook_closed",
+   "url": "kit/kaykit-gear/spellbook_closed.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.29,
+    0.57,
+    0.43
+   ]
+  },
+  {
+   "id": "kaykit-gear/spellbook_open",
+   "url": "kit/kaykit-gear/spellbook_open.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.83,
+    0.57,
+    0.22
+   ]
+  },
+  {
+   "id": "kaykit-gear/staff",
+   "url": "kit/kaykit-gear/staff.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.58,
+    2.15,
+    0.29
+   ]
+  },
+  {
+   "id": "kaykit-gear/sword_1handed",
+   "url": "kit/kaykit-gear/sword_1handed.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    1.77,
+    0.13
+   ]
+  },
+  {
+   "id": "kaykit-gear/sword_2handed",
+   "url": "kit/kaykit-gear/sword_2handed.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.84,
+    2.37,
+    0.25
+   ]
+  },
+  {
+   "id": "kaykit-gear/sword_2handed_color",
+   "url": "kit/kaykit-gear/sword_2handed_color.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.84,
+    2.37,
+    0.25
+   ]
+  },
+  {
+   "id": "kaykit-gear/wand",
+   "url": "kit/kaykit-gear/wand.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.16,
+    0.97,
+    0.16
+   ]
+  },
+  {
+   "id": "kenney-cars/ambulance",
+   "url": "kit/kenney-cars/ambulance.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    3.15,
+    5.69
+   ]
+  },
+  {
+   "id": "kenney-cars/box",
+   "url": "kit/kenney-cars/box.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    1.25,
+    1.25,
+    1.25
+   ]
+  },
+  {
+   "id": "kenney-cars/cone-flat",
+   "url": "kit/kenney-cars/cone-flat.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    0.83,
+    0.49,
+    0.83
+   ]
+  },
+  {
+   "id": "kenney-cars/cone",
+   "url": "kit/kenney-cars/cone.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    0.83,
+    1.04,
+    0.83
+   ]
+  },
+  {
+   "id": "kenney-cars/delivery-flat",
+   "url": "kit/kenney-cars/delivery-flat.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.36,
+    5.69
+   ]
+  },
+  {
+   "id": "kenney-cars/delivery",
+   "url": "kit/kenney-cars/delivery.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.89,
+    5.69
+   ]
+  },
+  {
+   "id": "kenney-cars/firetruck",
+   "url": "kit/kenney-cars/firetruck.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.98,
+    5.95
+   ]
+  },
+  {
+   "id": "kenney-cars/garbage-truck",
+   "url": "kit/kenney-cars/garbage-truck.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.8,
+    2.8,
+    6.04
+   ]
+  },
+  {
+   "id": "kenney-cars/hatchback-sports",
+   "url": "kit/kenney-cars/hatchback-sports.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.27,
+    1.93,
+    4.99
+   ]
+  },
+  {
+   "id": "kenney-cars/kart-oobi",
+   "url": "kit/kenney-cars/kart-oobi.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    1.7,
+    2.33,
+    2.5
+   ]
+  },
+  {
+   "id": "kenney-cars/kart-oodi",
+   "url": "kit/kenney-cars/kart-oodi.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    1.7,
+    2.33,
+    2.5
+   ]
+  },
+  {
+   "id": "kenney-cars/kart-ooli",
+   "url": "kit/kenney-cars/kart-ooli.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    1.7,
+    2.33,
+    2.5
+   ]
+  },
+  {
+   "id": "kenney-cars/kart-oopi",
+   "url": "kit/kenney-cars/kart-oopi.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    1.7,
+    2.33,
+    2.5
+   ]
+  },
+  {
+   "id": "kenney-cars/kart-oozi",
+   "url": "kit/kenney-cars/kart-oozi.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    1.7,
+    2.33,
+    2.5
+   ]
+  },
+  {
+   "id": "kenney-cars/police",
+   "url": "kit/kenney-cars/police.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.27,
+    5.42
+   ]
+  },
+  {
+   "id": "kenney-cars/race-future",
+   "url": "kit/kenney-cars/race-future.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.1,
+    1.46,
+    4.66
+   ]
+  },
+  {
+   "id": "kenney-cars/race",
+   "url": "kit/kenney-cars/race.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.27,
+    1.28,
+    4.48
+   ]
+  },
+  {
+   "id": "kenney-cars/sedan-sports",
+   "url": "kit/kenney-cars/sedan-sports.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.27,
+    1.93,
+    4.46
+   ]
+  },
+  {
+   "id": "kenney-cars/sedan",
+   "url": "kit/kenney-cars/sedan.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.27,
+    4.46
+   ]
+  },
+  {
+   "id": "kenney-cars/suv-luxury",
+   "url": "kit/kenney-cars/suv-luxury.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.27,
+    4.99
+   ]
+  },
+  {
+   "id": "kenney-cars/suv",
+   "url": "kit/kenney-cars/suv.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.27,
+    4.73
+   ]
+  },
+  {
+   "id": "kenney-cars/taxi",
+   "url": "kit/kenney-cars/taxi.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.62,
+    4.81
+   ]
+  },
+  {
+   "id": "kenney-cars/tractor-police",
+   "url": "kit/kenney-cars/tractor-police.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.35,
+    2.98,
+    4.03
+   ]
+  },
+  {
+   "id": "kenney-cars/tractor-shovel",
+   "url": "kit/kenney-cars/tractor-shovel.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.91,
+    2.65,
+    4.32
+   ]
+  },
+  {
+   "id": "kenney-cars/tractor",
+   "url": "kit/kenney-cars/tractor.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.35,
+    2.8,
+    3.85
+   ]
+  },
+  {
+   "id": "kenney-cars/truck-flat",
+   "url": "kit/kenney-cars/truck-flat.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.27,
+    4.8
+   ]
+  },
+  {
+   "id": "kenney-cars/truck",
+   "url": "kit/kenney-cars/truck.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.27,
+    5.16
+   ]
+  },
+  {
+   "id": "kenney-cars/van",
+   "url": "kit/kenney-cars/van.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 1.75,
+   "size_m": [
+    2.62,
+    2.36,
+    4.81
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-a",
+   "url": "kit/kenney-commercial/building-a.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.07,
+    10.34,
+    7.52
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-b",
+   "url": "kit/kenney-commercial/building-b.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.76,
+    10.34,
+    7.52
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-c",
+   "url": "kit/kenney-commercial/building-c.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.07,
+    7.14,
+    8.72
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-d",
+   "url": "kit/kenney-commercial/building-d.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    6.72,
+    10.34,
+    7.2
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-e",
+   "url": "kit/kenney-commercial/building-e.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    13.12,
+    7.14,
+    8.06
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-f",
+   "url": "kit/kenney-commercial/building-f.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    6.72,
+    13.54,
+    8.24
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-g",
+   "url": "kit/kenney-commercial/building-g.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.76,
+    13.54,
+    7.38
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-h",
+   "url": "kit/kenney-commercial/building-h.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.07,
+    10.34,
+    8.06
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-i",
+   "url": "kit/kenney-commercial/building-i.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    9.92,
+    13.44,
+    10.42
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-j",
+   "url": "kit/kenney-commercial/building-j.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    16.67,
+    13.54,
+    10.72
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-k",
+   "url": "kit/kenney-commercial/building-k.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    16.67,
+    11.76,
+    7.54
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-l",
+   "url": "kit/kenney-commercial/building-l.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.96,
+    18.16,
+    11.22
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-m",
+   "url": "kit/kenney-commercial/building-m.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    9.92,
+    25.2,
+    9.94
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-n",
+   "url": "kit/kenney-commercial/building-n.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    18.56,
+    19.84,
+    14.56
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-skyscraper-a",
+   "url": "kit/kenney-commercial/building-skyscraper-a.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.88,
+    23.04,
+    10.88
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-skyscraper-b",
+   "url": "kit/kenney-commercial/building-skyscraper-b.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.88,
+    35.84,
+    10.88
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-skyscraper-c",
+   "url": "kit/kenney-commercial/building-skyscraper-c.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.24,
+    32.64,
+    11.1
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-skyscraper-d",
+   "url": "kit/kenney-commercial/building-skyscraper-d.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.24,
+    43.76,
+    11.1
+   ]
+  },
+  {
+   "id": "kenney-commercial/building-skyscraper-e",
+   "url": "kit/kenney-commercial/building-skyscraper-e.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.36,
+    32.64,
+    9.94
+   ]
+  },
+  {
+   "id": "kenney-commercial/detail-awning-wide",
+   "url": "kit/kenney-commercial/detail-awning-wide.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    6.4,
+    3.2,
+    1.18
+   ]
+  },
+  {
+   "id": "kenney-commercial/detail-awning",
+   "url": "kit/kenney-commercial/detail-awning.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    3.2,
+    3.2,
+    1.18
+   ]
+  },
+  {
+   "id": "kenney-commercial/detail-overhang-wide",
+   "url": "kit/kenney-commercial/detail-overhang-wide.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    3.2,
+    1.6
+   ]
+  },
+  {
+   "id": "kenney-commercial/detail-overhang",
+   "url": "kit/kenney-commercial/detail-overhang.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    3.2,
+    1.6
+   ]
+  },
+  {
+   "id": "kenney-commercial/detail-parasol-a",
+   "url": "kit/kenney-commercial/detail-parasol-a.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    2.77,
+    3.6,
+    3.2
+   ]
+  },
+  {
+   "id": "kenney-commercial/detail-parasol-b",
+   "url": "kit/kenney-commercial/detail-parasol-b.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    2.77,
+    3.6,
+    3.2
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-a",
+   "url": "kit/kenney-commercial/low-detail-building-a.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    16,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-b",
+   "url": "kit/kenney-commercial/low-detail-building-b.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    17.8,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-c",
+   "url": "kit/kenney-commercial/low-detail-building-c.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    18.0,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-d",
+   "url": "kit/kenney-commercial/low-detail-building-d.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    14.0,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-e",
+   "url": "kit/kenney-commercial/low-detail-building-e.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    14.4,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-f",
+   "url": "kit/kenney-commercial/low-detail-building-f.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    16,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-g",
+   "url": "kit/kenney-commercial/low-detail-building-g.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    16,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-h",
+   "url": "kit/kenney-commercial/low-detail-building-h.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    16.8,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-i",
+   "url": "kit/kenney-commercial/low-detail-building-i.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    14.2,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-j",
+   "url": "kit/kenney-commercial/low-detail-building-j.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    14.0,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-k",
+   "url": "kit/kenney-commercial/low-detail-building-k.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    12.4,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-l",
+   "url": "kit/kenney-commercial/low-detail-building-l.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    14.8,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-m",
+   "url": "kit/kenney-commercial/low-detail-building-m.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    15.8,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-n",
+   "url": "kit/kenney-commercial/low-detail-building-n.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    5.6,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-wide-a",
+   "url": "kit/kenney-commercial/low-detail-building-wide-a.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    8.8,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-commercial/low-detail-building-wide-b",
+   "url": "kit/kenney-commercial/low-detail-building-wide-b.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    9.2,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-roads/bridge-pillar-wide",
+   "url": "kit/kenney-roads/bridge-pillar-wide.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.12,
+    4.0,
+    1.12
+   ]
+  },
+  {
+   "id": "kenney-roads/bridge-pillar",
+   "url": "kit/kenney-roads/bridge-pillar.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.8,
+    4.0,
+    0.8
+   ]
+  },
+  {
+   "id": "kenney-roads/construction-barrier",
+   "url": "kit/kenney-roads/construction-barrier.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.08,
+    1.04,
+    1.8
+   ]
+  },
+  {
+   "id": "kenney-roads/construction-cone",
+   "url": "kit/kenney-roads/construction-cone.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.6,
+    0.75,
+    0.6
+   ]
+  },
+  {
+   "id": "kenney-roads/construction-fence",
+   "url": "kit/kenney-roads/construction-fence.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.6,
+    1.43,
+    3.0
+   ]
+  },
+  {
+   "id": "kenney-roads/construction-light",
+   "url": "kit/kenney-roads/construction-light.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.6,
+    1.87,
+    0.6
+   ]
+  },
+  {
+   "id": "kenney-roads/dumpster",
+   "url": "kit/kenney-roads/dumpster.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    2.2,
+    1.67,
+    2.96
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-pole-single",
+   "url": "kit/kenney-roads/electricity-pole-single.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.63,
+    4.2,
+    1.71
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-pole-wide",
+   "url": "kit/kenney-roads/electricity-pole-wide.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8.63,
+    4.2,
+    1.71
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-pole",
+   "url": "kit/kenney-roads/electricity-pole.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.63,
+    4.2,
+    1.71
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-side-single",
+   "url": "kit/kenney-roads/electricity-side-single.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.5,
+    4.2,
+    3.45
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-side-wide",
+   "url": "kit/kenney-roads/electricity-side-wide.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8.5,
+    4.2,
+    3.45
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-side",
+   "url": "kit/kenney-roads/electricity-side.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.5,
+    4.2,
+    3.45
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-wires-wide",
+   "url": "kit/kenney-roads/electricity-wires-wide.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8.06,
+    0.83,
+    1.48
+   ]
+  },
+  {
+   "id": "kenney-roads/electricity-wires",
+   "url": "kit/kenney-roads/electricity-wires.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.05,
+    0.52,
+    1.48
+   ]
+  },
+  {
+   "id": "kenney-roads/light-curved-cross",
+   "url": "kit/kenney-roads/light-curved-cross.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    3.2,
+    5.4,
+    3.2
+   ]
+  },
+  {
+   "id": "kenney-roads/light-curved-double",
+   "url": "kit/kenney-roads/light-curved-double.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.4,
+    5.4,
+    3.2
+   ]
+  },
+  {
+   "id": "kenney-roads/light-curved",
+   "url": "kit/kenney-roads/light-curved.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.4,
+    5.4,
+    1.8
+   ]
+  },
+  {
+   "id": "kenney-roads/light-square-cross",
+   "url": "kit/kenney-roads/light-square-cross.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    3.4,
+    4.8,
+    3.4
+   ]
+  },
+  {
+   "id": "kenney-roads/light-square-double",
+   "url": "kit/kenney-roads/light-square-double.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.4,
+    4.8,
+    3.4
+   ]
+  },
+  {
+   "id": "kenney-roads/light-square",
+   "url": "kit/kenney-roads/light-square.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.4,
+    4.8,
+    1.9
+   ]
+  },
+  {
+   "id": "kenney-roads/road-bend-barrier",
+   "url": "kit/kenney-roads/road-bend-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-bend-sidewalk",
+   "url": "kit/kenney-roads/road-bend-sidewalk.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-bend-square-barrier",
+   "url": "kit/kenney-roads/road-bend-square-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-bend-square",
+   "url": "kit/kenney-roads/road-bend-square.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-bend",
+   "url": "kit/kenney-roads/road-bend.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-bridge",
+   "url": "kit/kenney-roads/road-bridge.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    4.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-crossing",
+   "url": "kit/kenney-roads/road-crossing.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-crossroad-barrier",
+   "url": "kit/kenney-roads/road-crossroad-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-crossroad-line",
+   "url": "kit/kenney-roads/road-crossroad-line.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-crossroad-path",
+   "url": "kit/kenney-roads/road-crossroad-path.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-crossroad",
+   "url": "kit/kenney-roads/road-crossroad.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-curve-barrier",
+   "url": "kit/kenney-roads/road-curve-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    0.64,
+    16
+   ]
+  },
+  {
+   "id": "kenney-roads/road-curve-intersection-barrier",
+   "url": "kit/kenney-roads/road-curve-intersection-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    0.64,
+    16
+   ]
+  },
+  {
+   "id": "kenney-roads/road-curve-intersection",
+   "url": "kit/kenney-roads/road-curve-intersection.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    0.16,
+    16
+   ]
+  },
+  {
+   "id": "kenney-roads/road-curve-pavement",
+   "url": "kit/kenney-roads/road-curve-pavement.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    0.16,
+    16
+   ]
+  },
+  {
+   "id": "kenney-roads/road-curve",
+   "url": "kit/kenney-roads/road-curve.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    0.16,
+    16
+   ]
+  },
+  {
+   "id": "kenney-roads/road-driveway-double-barrier",
+   "url": "kit/kenney-roads/road-driveway-double-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-driveway-double",
+   "url": "kit/kenney-roads/road-driveway-double.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-driveway-single-barrier",
+   "url": "kit/kenney-roads/road-driveway-single-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-driveway-single",
+   "url": "kit/kenney-roads/road-driveway-single.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-end-barrier",
+   "url": "kit/kenney-roads/road-end-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-end-round-barrier",
+   "url": "kit/kenney-roads/road-end-round-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-end-round",
+   "url": "kit/kenney-roads/road-end-round.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-end",
+   "url": "kit/kenney-roads/road-end.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-intersection-barrier",
+   "url": "kit/kenney-roads/road-intersection-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-intersection-line",
+   "url": "kit/kenney-roads/road-intersection-line.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-intersection-path",
+   "url": "kit/kenney-roads/road-intersection-path.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-intersection",
+   "url": "kit/kenney-roads/road-intersection.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-roundabout-barrier",
+   "url": "kit/kenney-roads/road-roundabout-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    24,
+    0.64,
+    24
+   ]
+  },
+  {
+   "id": "kenney-roads/road-roundabout",
+   "url": "kit/kenney-roads/road-roundabout.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    24,
+    0.16,
+    24
+   ]
+  },
+  {
+   "id": "kenney-roads/road-side-barrier",
+   "url": "kit/kenney-roads/road-side-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.48,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-side-entry-barrier",
+   "url": "kit/kenney-roads/road-side-entry-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.48,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-side-entry",
+   "url": "kit/kenney-roads/road-side-entry.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    10.48
+   ]
+  },
+  {
+   "id": "kenney-roads/road-side-exit-barrier",
+   "url": "kit/kenney-roads/road-side-exit-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.48,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-side-exit",
+   "url": "kit/kenney-roads/road-side-exit.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    10.48
+   ]
+  },
+  {
+   "id": "kenney-roads/road-side",
+   "url": "kit/kenney-roads/road-side.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    10.48
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-empty-hanging",
+   "url": "kit/kenney-roads/road-sign-empty-hanging.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.72,
+    3.8,
+    2.36
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-empty",
+   "url": "kit/kenney-roads/road-sign-empty.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.4,
+    3.8,
+    0.4
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-object-stop",
+   "url": "kit/kenney-roads/road-sign-object-stop.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.62,
+    1.01,
+    1.01
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-object-street",
+   "url": "kit/kenney-roads/road-sign-object-street.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "nature"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.34,
+    0.48,
+    1.54
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-object-warning",
+   "url": "kit/kenney-roads/road-sign-object-warning.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.62,
+    1.07,
+    1.07
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-stop",
+   "url": "kit/kenney-roads/road-sign-stop.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.62,
+    3.95,
+    1.1
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-street",
+   "url": "kit/kenney-roads/road-sign-street.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "nature"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.57,
+    3.8,
+    1.57
+   ]
+  },
+  {
+   "id": "kenney-roads/road-sign-warning",
+   "url": "kit/kenney-roads/road-sign-warning.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.62,
+    3.99,
+    1.18
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-barrier",
+   "url": "kit/kenney-roads/road-slant-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    2.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-curve-barrier",
+   "url": "kit/kenney-roads/road-slant-curve-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    4.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-curve",
+   "url": "kit/kenney-roads/road-slant-curve.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    4.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-flat-curve",
+   "url": "kit/kenney-roads/road-slant-flat-curve.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    16,
+    4.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-flat-high",
+   "url": "kit/kenney-roads/road-slant-flat-high.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    4.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-flat",
+   "url": "kit/kenney-roads/road-slant-flat.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    2.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-high-barrier",
+   "url": "kit/kenney-roads/road-slant-high-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    4.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant-high",
+   "url": "kit/kenney-roads/road-slant-high.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    4.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-slant",
+   "url": "kit/kenney-roads/road-slant.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    2.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-split-barrier",
+   "url": "kit/kenney-roads/road-split-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    16
+   ]
+  },
+  {
+   "id": "kenney-roads/road-split",
+   "url": "kit/kenney-roads/road-split.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    16
+   ]
+  },
+  {
+   "id": "kenney-roads/road-square-barrier",
+   "url": "kit/kenney-roads/road-square-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-square",
+   "url": "kit/kenney-roads/road-square.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-straight-barrier-end",
+   "url": "kit/kenney-roads/road-straight-barrier-end.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-straight-barrier-half",
+   "url": "kit/kenney-roads/road-straight-barrier-half.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    4.0
+   ]
+  },
+  {
+   "id": "kenney-roads/road-straight-barrier",
+   "url": "kit/kenney-roads/road-straight-barrier.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.64,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-straight-half",
+   "url": "kit/kenney-roads/road-straight-half.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    4.0,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/road-straight",
+   "url": "kit/kenney-roads/road-straight.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/sign-highway-detailed",
+   "url": "kit/kenney-roads/sign-highway-detailed.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.06,
+    6.58,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/sign-highway-wide",
+   "url": "kit/kenney-roads/sign-highway-wide.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.06,
+    5.66,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/sign-highway",
+   "url": "kit/kenney-roads/sign-highway.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.06,
+    5.66,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/tile-high",
+   "url": "kit/kenney-roads/tile-high.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    2.0,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/tile-low",
+   "url": "kit/kenney-roads/tile-low.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/tile-slant",
+   "url": "kit/kenney-roads/tile-slant.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    2.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/tile-slantHigh",
+   "url": "kit/kenney-roads/tile-slantHigh.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    8,
+    4.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-roads/traffic-light-hanging",
+   "url": "kit/kenney-roads/traffic-light-hanging.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.94,
+    4.07,
+    2.36
+   ]
+  },
+  {
+   "id": "kenney-roads/traffic-light-object-hanging",
+   "url": "kit/kenney-roads/traffic-light-object-hanging.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.78,
+    1.14,
+    0.49
+   ]
+  },
+  {
+   "id": "kenney-roads/traffic-light-object-horizontal",
+   "url": "kit/kenney-roads/traffic-light-object-horizontal.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.78,
+    0.49,
+    1.14
+   ]
+  },
+  {
+   "id": "kenney-roads/traffic-light-object-vertical",
+   "url": "kit/kenney-roads/traffic-light-object-vertical.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.78,
+    1.14,
+    0.49
+   ]
+  },
+  {
+   "id": "kenney-roads/traffic-light",
+   "url": "kit/kenney-roads/traffic-light.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    0.94,
+    4.12,
+    0.72
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-a",
+   "url": "kit/kenney-suburban/building-type-a.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.4,
+    6.67,
+    8.22
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-b",
+   "url": "kit/kenney-suburban/building-type-b.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    14.62,
+    9.1,
+    9.12
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-c",
+   "url": "kit/kenney-suburban/building-type-c.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.29,
+    8.27,
+    8.22
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-d",
+   "url": "kit/kenney-suburban/building-type-d.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    14.05,
+    9.9,
+    8.22
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-e",
+   "url": "kit/kenney-suburban/building-type-e.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.4,
+    9.1,
+    8.22
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-f",
+   "url": "kit/kenney-suburban/building-type-f.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    11.42,
+    9.1,
+    11.25
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-g",
+   "url": "kit/kenney-suburban/building-type-g.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    11.6,
+    6.14,
+    9.42
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-h",
+   "url": "kit/kenney-suburban/building-type-h.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.4,
+    5.9,
+    7.33
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-i",
+   "url": "kit/kenney-suburban/building-type-i.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.29,
+    5.9,
+    8.22
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-j",
+   "url": "kit/kenney-suburban/building-type-j.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.96,
+    8.3,
+    7.33
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-k",
+   "url": "kit/kenney-suburban/building-type-k.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.37,
+    9.2,
+    8.16
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-l",
+   "url": "kit/kenney-suburban/building-type-l.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    8.27,
+    8.39,
+    8.16
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-m",
+   "url": "kit/kenney-suburban/building-type-m.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    11.42,
+    5.9,
+    11.42
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-n",
+   "url": "kit/kenney-suburban/building-type-n.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    14.27,
+    9.1,
+    11.02
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-o",
+   "url": "kit/kenney-suburban/building-type-o.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.16,
+    9.1,
+    8.22
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-p",
+   "url": "kit/kenney-suburban/building-type-p.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    9.92,
+    7.34,
+    7.92
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-q",
+   "url": "kit/kenney-suburban/building-type-q.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    9.92,
+    7.34,
+    7.09
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-r",
+   "url": "kit/kenney-suburban/building-type-r.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    8.22,
+    9.13,
+    8.16
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-s",
+   "url": "kit/kenney-suburban/building-type-s.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    11.25,
+    9.1,
+    8.69
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-t",
+   "url": "kit/kenney-suburban/building-type-t.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.51,
+    9.25,
+    11.25
+   ]
+  },
+  {
+   "id": "kenney-suburban/building-type-u",
+   "url": "kit/kenney-suburban/building-type-u.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 8,
+   "size_m": [
+    11.42,
+    9.1,
+    8.7
+   ]
+  },
+  {
+   "id": "kenney-suburban/driveway-long",
+   "url": "kit/kenney-suburban/driveway-long.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    2.88,
+    0.08,
+    3.2
+   ]
+  },
+  {
+   "id": "kenney-suburban/driveway-short",
+   "url": "kit/kenney-suburban/driveway-short.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    2.88,
+    0.08,
+    1.6
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-1x2",
+   "url": "kit/kenney-suburban/fence-1x2.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.0,
+    2.16,
+    3.5
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-1x3",
+   "url": "kit/kenney-suburban/fence-1x3.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.2,
+    2.16,
+    3.5
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-1x4",
+   "url": "kit/kenney-suburban/fence-1x4.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    13.4,
+    2.16,
+    3.5
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-2x2",
+   "url": "kit/kenney-suburban/fence-2x2.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.0,
+    2.16,
+    6.7
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-2x3",
+   "url": "kit/kenney-suburban/fence-2x3.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.2,
+    2.16,
+    6.7
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-3x2",
+   "url": "kit/kenney-suburban/fence-3x2.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    7.0,
+    2.16,
+    9.9
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-3x3",
+   "url": "kit/kenney-suburban/fence-3x3.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.2,
+    2.16,
+    9.9
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence-low",
+   "url": "kit/kenney-suburban/fence-low.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    10.2,
+    1.36,
+    6.7
+   ]
+  },
+  {
+   "id": "kenney-suburban/fence",
+   "url": "kit/kenney-suburban/fence.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 8,
+   "size_m": [
+    3.8,
+    2.16,
+    0.6
+   ]
+  },
+  {
+   "id": "kenney-suburban/path-long",
+   "url": "kit/kenney-suburban/path-long.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.6,
+    0.08,
+    3.2
+   ]
+  },
+  {
+   "id": "kenney-suburban/path-short",
+   "url": "kit/kenney-suburban/path-short.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.6,
+    0.08,
+    1.6
+   ]
+  },
+  {
+   "id": "kenney-suburban/path-stones-long",
+   "url": "kit/kenney-suburban/path-stones-long.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.12,
+    0.08,
+    3.2
+   ]
+  },
+  {
+   "id": "kenney-suburban/path-stones-messy",
+   "url": "kit/kenney-suburban/path-stones-messy.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.25,
+    0.08,
+    2.89
+   ]
+  },
+  {
+   "id": "kenney-suburban/path-stones-short",
+   "url": "kit/kenney-suburban/path-stones-short.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.12,
+    0.08,
+    1.6
+   ]
+  },
+  {
+   "id": "kenney-suburban/planter",
+   "url": "kit/kenney-suburban/planter.glb",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 8,
+   "size_m": [
+    3.2,
+    1.42,
+    2.4
+   ]
+  },
+  {
+   "id": "kenney-suburban/tree-large",
+   "url": "kit/kenney-suburban/tree-large.glb",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.68,
+    6.14,
+    1.94
+   ]
+  },
+  {
+   "id": "kenney-suburban/tree-small",
+   "url": "kit/kenney-suburban/tree-small.glb",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 8,
+   "size_m": [
+    1.68,
+    4.54,
+    1.94
+   ]
+  },
+  {
+   "id": "kenney-racing/bannerTowerGreen",
+   "url": "kit/kenney-racing/bannerTowerGreen.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.54,
+    4.98,
+    1.54
+   ]
+  },
+  {
+   "id": "kenney-racing/bannerTowerRed",
+   "url": "kit/kenney-racing/bannerTowerRed.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.54,
+    4.98,
+    1.54
+   ]
+  },
+  {
+   "id": "kenney-racing/barrierRed",
+   "url": "kit/kenney-racing/barrierRed.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.0,
+    0.52,
+    0.49
+   ]
+  },
+  {
+   "id": "kenney-racing/barrierWall",
+   "url": "kit/kenney-racing/barrierWall.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.52,
+    0.49
+   ]
+  },
+  {
+   "id": "kenney-racing/barrierWhite",
+   "url": "kit/kenney-racing/barrierWhite.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.0,
+    0.52,
+    0.49
+   ]
+  },
+  {
+   "id": "kenney-racing/billboard",
+   "url": "kit/kenney-racing/billboard.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    4,
+    1.9
+   ]
+  },
+  {
+   "id": "kenney-racing/billboardDouble_exclusive",
+   "url": "kit/kenney-racing/billboardDouble_exclusive.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    4,
+    1.46
+   ]
+  },
+  {
+   "id": "kenney-racing/billboardLow",
+   "url": "kit/kenney-racing/billboardLow.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.76,
+    1.9
+   ]
+  },
+  {
+   "id": "kenney-racing/billboardLower",
+   "url": "kit/kenney-racing/billboardLower.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.0,
+    1.12,
+    0.29
+   ]
+  },
+  {
+   "id": "kenney-racing/camera_exclusive",
+   "url": "kit/kenney-racing/camera_exclusive.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.43,
+    1.64,
+    1.06
+   ]
+  },
+  {
+   "id": "kenney-racing/fenceCurved",
+   "url": "kit/kenney-racing/fenceCurved.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    3.28,
+    1.28
+   ]
+  },
+  {
+   "id": "kenney-racing/fenceStraight",
+   "url": "kit/kenney-racing/fenceStraight.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.0,
+    0.14
+   ]
+  },
+  {
+   "id": "kenney-racing/flagCheckers",
+   "url": "kit/kenney-racing/flagCheckers.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.79,
+    5.0,
+    0.14
+   ]
+  },
+  {
+   "id": "kenney-racing/flagCheckersSmall",
+   "url": "kit/kenney-racing/flagCheckersSmall.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.76,
+    1.2,
+    0.14
+   ]
+  },
+  {
+   "id": "kenney-racing/flagGreen",
+   "url": "kit/kenney-racing/flagGreen.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.79,
+    5.0,
+    0.14
+   ]
+  },
+  {
+   "id": "kenney-racing/flagRed",
+   "url": "kit/kenney-racing/flagRed.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.79,
+    5.0,
+    0.14
+   ]
+  },
+  {
+   "id": "kenney-racing/flagTankco",
+   "url": "kit/kenney-racing/flagTankco.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.79,
+    5.0,
+    0.14
+   ]
+  },
+  {
+   "id": "kenney-racing/grandStand",
+   "url": "kit/kenney-racing/grandStand.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    3.58,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/grandStandAwning",
+   "url": "kit/kenney-racing/grandStandAwning.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    5.54,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/grandStandCovered",
+   "url": "kit/kenney-racing/grandStandCovered.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    4.74,
+    4.08
+   ]
+  },
+  {
+   "id": "kenney-racing/grandStandCoveredRound",
+   "url": "kit/kenney-racing/grandStandCoveredRound.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    6.55,
+    4.74,
+    6.55
+   ]
+  },
+  {
+   "id": "kenney-racing/grandStandRound",
+   "url": "kit/kenney-racing/grandStandRound.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    6.55,
+    3.58,
+    6.55
+   ]
+  },
+  {
+   "id": "kenney-racing/grass",
+   "url": "kit/kenney-racing/grass.glb",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/lightColored",
+   "url": "kit/kenney-racing/lightColored.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.28,
+    2.58,
+    0.44
+   ]
+  },
+  {
+   "id": "kenney-racing/lightPostLarge",
+   "url": "kit/kenney-racing/lightPostLarge.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.52,
+    3.18,
+    0.39
+   ]
+  },
+  {
+   "id": "kenney-racing/lightPostModern",
+   "url": "kit/kenney-racing/lightPostModern.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.2,
+    3.12,
+    0.71
+   ]
+  },
+  {
+   "id": "kenney-racing/lightPost_exclusive",
+   "url": "kit/kenney-racing/lightPost_exclusive.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.8,
+    3.18,
+    0.39
+   ]
+  },
+  {
+   "id": "kenney-racing/lightRed",
+   "url": "kit/kenney-racing/lightRed.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.28,
+    2.85,
+    0.44
+   ]
+  },
+  {
+   "id": "kenney-racing/lightRedDouble",
+   "url": "kit/kenney-racing/lightRedDouble.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.57,
+    2.73,
+    0.44
+   ]
+  },
+  {
+   "id": "kenney-racing/overhead",
+   "url": "kit/kenney-racing/overhead.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    5.04,
+    2.67,
+    0.76
+   ]
+  },
+  {
+   "id": "kenney-racing/overheadLights",
+   "url": "kit/kenney-racing/overheadLights.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    5.04,
+    2.78,
+    0.76
+   ]
+  },
+  {
+   "id": "kenney-racing/overheadRound",
+   "url": "kit/kenney-racing/overheadRound.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    7.47,
+    3.73,
+    1.32
+   ]
+  },
+  {
+   "id": "kenney-racing/overheadRoundColored",
+   "url": "kit/kenney-racing/overheadRoundColored.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    7.47,
+    3.73,
+    1.32
+   ]
+  },
+  {
+   "id": "kenney-racing/pitsGarage",
+   "url": "kit/kenney-racing/pitsGarage.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.8,
+    4.36
+   ]
+  },
+  {
+   "id": "kenney-racing/pitsGarageClosed",
+   "url": "kit/kenney-racing/pitsGarageClosed.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.8,
+    4.36
+   ]
+  },
+  {
+   "id": "kenney-racing/pitsGarageCorner",
+   "url": "kit/kenney-racing/pitsGarageCorner.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4.2,
+    2.8,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/pitsOffice",
+   "url": "kit/kenney-racing/pitsOffice.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.04,
+    4.16
+   ]
+  },
+  {
+   "id": "kenney-racing/pitsOfficeCorner",
+   "url": "kit/kenney-racing/pitsOfficeCorner.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4.16,
+    2.04,
+    4.16
+   ]
+  },
+  {
+   "id": "kenney-racing/pitsOfficeRoof",
+   "url": "kit/kenney-racing/pitsOfficeRoof.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    3.41,
+    4.16
+   ]
+  },
+  {
+   "id": "kenney-racing/pylon",
+   "url": "kit/kenney-racing/pylon.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    0.48,
+    0.53,
+    0.48
+   ]
+  },
+  {
+   "id": "kenney-racing/raceCarGreen",
+   "url": "kit/kenney-racing/raceCarGreen.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.92,
+    1.59,
+    5.38
+   ]
+  },
+  {
+   "id": "kenney-racing/raceCarOrange",
+   "url": "kit/kenney-racing/raceCarOrange.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.92,
+    1.59,
+    5.38
+   ]
+  },
+  {
+   "id": "kenney-racing/raceCarRed",
+   "url": "kit/kenney-racing/raceCarRed.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.92,
+    1.59,
+    5.38
+   ]
+  },
+  {
+   "id": "kenney-racing/raceCarWhite",
+   "url": "kit/kenney-racing/raceCarWhite.glb",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.92,
+    1.59,
+    5.38
+   ]
+  },
+  {
+   "id": "kenney-racing/radarEquipment",
+   "url": "kit/kenney-racing/radarEquipment.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.36,
+    2.17,
+    1.65
+   ]
+  },
+  {
+   "id": "kenney-racing/rail",
+   "url": "kit/kenney-racing/rail.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.64,
+    0.2
+   ]
+  },
+  {
+   "id": "kenney-racing/railDouble",
+   "url": "kit/kenney-racing/railDouble.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    1.12,
+    0.2
+   ]
+  },
+  {
+   "id": "kenney-racing/ramp",
+   "url": "kit/kenney-racing/ramp.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.2,
+    1.32,
+    2.92
+   ]
+  },
+  {
+   "id": "kenney-racing/roadBump",
+   "url": "kit/kenney-racing/roadBump.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.4,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerBridgeLarge",
+   "url": "kit/kenney-racing/roadCornerBridgeLarge.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.51,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerBridgeLarger",
+   "url": "kit/kenney-racing/roadCornerBridgeLarger.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    12,
+    0.51,
+    12
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerBridgeSmall",
+   "url": "kit/kenney-racing/roadCornerBridgeSmall.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.51,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLarge",
+   "url": "kit/kenney-racing/roadCornerLarge.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargeBorder",
+   "url": "kit/kenney-racing/roadCornerLargeBorder.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8.84,
+    0.08,
+    8.84
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargeBorderInner",
+   "url": "kit/kenney-racing/roadCornerLargeBorderInner.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargeSand",
+   "url": "kit/kenney-racing/roadCornerLargeSand.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    10.12,
+    0,
+    10.12
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargeSandInner",
+   "url": "kit/kenney-racing/roadCornerLargeSandInner.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargeWall",
+   "url": "kit/kenney-racing/roadCornerLargeWall.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    10.32,
+    0.16,
+    10.32
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargeWallInner",
+   "url": "kit/kenney-racing/roadCornerLargeWallInner.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.88,
+    0.16,
+    1.88
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLarger",
+   "url": "kit/kenney-racing/roadCornerLarger.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    12,
+    0.08,
+    12
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargerBorder",
+   "url": "kit/kenney-racing/roadCornerLargerBorder.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    12.84,
+    0.08,
+    12.84
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargerBorderInner",
+   "url": "kit/kenney-racing/roadCornerLargerBorderInner.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargerSand",
+   "url": "kit/kenney-racing/roadCornerLargerSand.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    14.12,
+    0,
+    14.12
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargerSandInner",
+   "url": "kit/kenney-racing/roadCornerLargerSandInner.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargerWall",
+   "url": "kit/kenney-racing/roadCornerLargerWall.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    14.32,
+    0.16,
+    14.32
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerLargerWallInner",
+   "url": "kit/kenney-racing/roadCornerLargerWallInner.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    5.88,
+    0.16,
+    5.88
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerSmall",
+   "url": "kit/kenney-racing/roadCornerSmall.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerSmallBorder",
+   "url": "kit/kenney-racing/roadCornerSmallBorder.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4.84,
+    0.08,
+    4.84
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerSmallSand",
+   "url": "kit/kenney-racing/roadCornerSmallSand.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    6.12,
+    0,
+    6.12
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerSmallSquare",
+   "url": "kit/kenney-racing/roadCornerSmallSquare.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCornerSmallWall",
+   "url": "kit/kenney-racing/roadCornerSmallWall.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    6.32,
+    0.16,
+    6.32
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCrossing",
+   "url": "kit/kenney-racing/roadCrossing.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCurved",
+   "url": "kit/kenney-racing/roadCurved.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    6.0,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadCurvedSplit",
+   "url": "kit/kenney-racing/roadCurvedSplit.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadEnd",
+   "url": "kit/kenney-racing/roadEnd.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    6.0
+   ]
+  },
+  {
+   "id": "kenney-racing/roadPitEntry",
+   "url": "kit/kenney-racing/roadPitEntry.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadPitGarage",
+   "url": "kit/kenney-racing/roadPitGarage.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadPitStraight",
+   "url": "kit/kenney-racing/roadPitStraight.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadPitStraightLong",
+   "url": "kit/kenney-racing/roadPitStraightLong.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadRamp",
+   "url": "kit/kenney-racing/roadRamp.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    1.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadRampLong",
+   "url": "kit/kenney-racing/roadRampLong.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadRampLongCurved",
+   "url": "kit/kenney-racing/roadRampLongCurved.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadRampLongCurvedWall",
+   "url": "kit/kenney-racing/roadRampLongCurvedWall.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadRampLongWall",
+   "url": "kit/kenney-racing/roadRampLongWall.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadRampWall",
+   "url": "kit/kenney-racing/roadRampWall.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    1.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadSide",
+   "url": "kit/kenney-racing/roadSide.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadSplit",
+   "url": "kit/kenney-racing/roadSplit.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    12,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadSplitLarge",
+   "url": "kit/kenney-racing/roadSplitLarge.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadSplitLarger",
+   "url": "kit/kenney-racing/roadSplitLarger.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    12,
+    0.08,
+    12
+   ]
+  },
+  {
+   "id": "kenney-racing/roadSplitRound",
+   "url": "kit/kenney-racing/roadSplitRound.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    12,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadSplitRoundLarge",
+   "url": "kit/kenney-racing/roadSplitRoundLarge.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    20,
+    0.08,
+    12
+   ]
+  },
+  {
+   "id": "kenney-racing/roadSplitSmall",
+   "url": "kit/kenney-racing/roadSplitSmall.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStart",
+   "url": "kit/kenney-racing/roadStart.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    5.04,
+    2.67,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStartPositions",
+   "url": "kit/kenney-racing/roadStartPositions.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraight",
+   "url": "kit/kenney-racing/roadStraight.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightArrow",
+   "url": "kit/kenney-racing/roadStraightArrow.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "weapon"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightBridge",
+   "url": "kit/kenney-racing/roadStraightBridge.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightBridgeMid",
+   "url": "kit/kenney-racing/roadStraightBridgeMid.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.51,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightBridgeStart",
+   "url": "kit/kenney-racing/roadStraightBridgeStart.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.08,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightLong",
+   "url": "kit/kenney-racing/roadStraightLong.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightLongBump",
+   "url": "kit/kenney-racing/roadStraightLongBump.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    1.04,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightLongBumpRound",
+   "url": "kit/kenney-racing/roadStraightLongBumpRound.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.16,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightLongMid",
+   "url": "kit/kenney-racing/roadStraightLongMid.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/roadStraightSkew",
+   "url": "kit/kenney-racing/roadStraightSkew.glb",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    0.08,
+    8
+   ]
+  },
+  {
+   "id": "kenney-racing/tent",
+   "url": "kit/kenney-racing/tent.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.8,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/tentClosed",
+   "url": "kit/kenney-racing/tentClosed.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4,
+    2.8,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/tentClosedLong",
+   "url": "kit/kenney-racing/tentClosedLong.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    2.8,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/tentLong",
+   "url": "kit/kenney-racing/tentLong.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    8,
+    2.8,
+    4
+   ]
+  },
+  {
+   "id": "kenney-racing/tentRoof",
+   "url": "kit/kenney-racing/tentRoof.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    2.24,
+    2.52,
+    3.96
+   ]
+  },
+  {
+   "id": "kenney-racing/tentRoofDouble",
+   "url": "kit/kenney-racing/tentRoofDouble.glb",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4,
+   "size_m": [
+    4.48,
+    2.52,
+    3.96
+   ]
+  },
+  {
+   "id": "kenney-racing/treeLarge",
+   "url": "kit/kenney-racing/treeLarge.glb",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.43,
+    6.03,
+    1.65
+   ]
+  },
+  {
+   "id": "kenney-racing/treeSmall",
+   "url": "kit/kenney-racing/treeSmall.glb",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4,
+   "size_m": [
+    1.01,
+    4.28,
+    1.17
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-a",
+   "url": "kit/kenney-blasters/blaster-a.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.18,
+    0.46,
+    0.8
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-b",
+   "url": "kit/kenney-blasters/blaster-b.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.15,
+    0.31,
+    0.42
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-c",
+   "url": "kit/kenney-blasters/blaster-c.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.34,
+    0.47
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-d",
+   "url": "kit/kenney-blasters/blaster-d.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.37,
+    0.91
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-e",
+   "url": "kit/kenney-blasters/blaster-e.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.41,
+    1.39
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-f",
+   "url": "kit/kenney-blasters/blaster-f.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.45,
+    1.31
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-g",
+   "url": "kit/kenney-blasters/blaster-g.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.2,
+    0.36,
+    0.79
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-h",
+   "url": "kit/kenney-blasters/blaster-h.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.28,
+    0.65
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-i",
+   "url": "kit/kenney-blasters/blaster-i.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.32,
+    0.52
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-j",
+   "url": "kit/kenney-blasters/blaster-j.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.15,
+    0.36,
+    0.61
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-k",
+   "url": "kit/kenney-blasters/blaster-k.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.15,
+    0.33,
+    0.46
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-l",
+   "url": "kit/kenney-blasters/blaster-l.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.24,
+    0.33,
+    0.55
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-m",
+   "url": "kit/kenney-blasters/blaster-m.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.34,
+    0.62
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-n",
+   "url": "kit/kenney-blasters/blaster-n.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.33,
+    0.64
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-o",
+   "url": "kit/kenney-blasters/blaster-o.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.24,
+    0.33,
+    0.48
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-p",
+   "url": "kit/kenney-blasters/blaster-p.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.16,
+    0.37,
+    0.86
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-q",
+   "url": "kit/kenney-blasters/blaster-q.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.32,
+    0.71
+   ]
+  },
+  {
+   "id": "kenney-blasters/blaster-r",
+   "url": "kit/kenney-blasters/blaster-r.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.18,
+    0.4,
+    0.68
+   ]
+  },
+  {
+   "id": "kenney-blasters/bullet-foam-thick",
+   "url": "kit/kenney-blasters/bullet-foam-thick.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.03,
+    0.05,
+    0.03
+   ]
+  },
+  {
+   "id": "kenney-blasters/bullet-foam-tip-thick",
+   "url": "kit/kenney-blasters/bullet-foam-tip-thick.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.03,
+    0.05,
+    0.03
+   ]
+  },
+  {
+   "id": "kenney-blasters/bullet-foam-tip",
+   "url": "kit/kenney-blasters/bullet-foam-tip.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.02,
+    0.06,
+    0.02
+   ]
+  },
+  {
+   "id": "kenney-blasters/bullet-foam",
+   "url": "kit/kenney-blasters/bullet-foam.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.02,
+    0.05,
+    0.02
+   ]
+  },
+  {
+   "id": "kenney-blasters/clip-large",
+   "url": "kit/kenney-blasters/clip-large.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.06,
+    0.26,
+    0.15
+   ]
+  },
+  {
+   "id": "kenney-blasters/clip-small",
+   "url": "kit/kenney-blasters/clip-small.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.06,
+    0.16,
+    0.15
+   ]
+  },
+  {
+   "id": "kenney-blasters/crate-medium",
+   "url": "kit/kenney-blasters/crate-medium.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    0.37,
+    1
+   ],
+   "animations": [
+    "open",
+    "close",
+    "open-close"
+   ]
+  },
+  {
+   "id": "kenney-blasters/crate-small",
+   "url": "kit/kenney-blasters/crate-small.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    0.37,
+    0.8
+   ],
+   "animations": [
+    "open",
+    "close",
+    "open-close"
+   ]
+  },
+  {
+   "id": "kenney-blasters/crate-wide",
+   "url": "kit/kenney-blasters/crate-wide.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    0.37,
+    1.2
+   ],
+   "animations": [
+    "open",
+    "close",
+    "open-close"
+   ]
+  },
+  {
+   "id": "kenney-blasters/grenade-a",
+   "url": "kit/kenney-blasters/grenade-a.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.24,
+    0.16
+   ]
+  },
+  {
+   "id": "kenney-blasters/grenade-b",
+   "url": "kit/kenney-blasters/grenade-b.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.18,
+    0.21,
+    0.2
+   ]
+  },
+  {
+   "id": "kenney-blasters/scope-large-a",
+   "url": "kit/kenney-blasters/scope-large-a.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.11,
+    0.11,
+    0.44
+   ]
+  },
+  {
+   "id": "kenney-blasters/scope-large-b",
+   "url": "kit/kenney-blasters/scope-large-b.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.11,
+    0.11,
+    0.44
+   ]
+  },
+  {
+   "id": "kenney-blasters/scope-small",
+   "url": "kit/kenney-blasters/scope-small.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.11,
+    0.11,
+    0.28
+   ]
+  },
+  {
+   "id": "kenney-blasters/silencer-larger",
+   "url": "kit/kenney-blasters/silencer-larger.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.12,
+    0.12,
+    0.28
+   ]
+  },
+  {
+   "id": "kenney-blasters/silencer-small",
+   "url": "kit/kenney-blasters/silencer-small.glb",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.1,
+    0.1,
+    0.24
+   ]
+  },
+  {
+   "id": "kenney-blasters/smoke",
+   "url": "kit/kenney-blasters/smoke.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.28,
+    0.17,
+    0.28
+   ]
+  },
+  {
+   "id": "kenney-blasters/target-detail",
+   "url": "kit/kenney-blasters/target-detail.glb",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.13,
+    0.36,
+    0.36
+   ]
+  },
+  {
+   "id": "kenney-blasters/target-fragment-large",
+   "url": "kit/kenney-blasters/target-fragment-large.glb",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.05,
+    0.17,
+    0.12
+   ]
+  },
+  {
+   "id": "kenney-blasters/target-fragment-small",
+   "url": "kit/kenney-blasters/target-fragment-small.glb",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.05,
+    0.05,
+    0.06
+   ]
+  },
+  {
+   "id": "kenney-blasters/target-large",
+   "url": "kit/kenney-blasters/target-large.glb",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.1,
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "id": "kenney-blasters/target-small",
+   "url": "kit/kenney-blasters/target-small.glb",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.1,
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "id": "kenney-people/character-feminine",
+   "url": "kit/kenney-people/character-feminine.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1.55,
+   "size_m": [
+    0.74,
+    0.89,
+    0.78
+   ],
+   "animation_files": [
+    "kit/kenney-people/anim/attack.glb",
+    "kit/kenney-people/anim/crouch.glb",
+    "kit/kenney-people/anim/death.glb",
+    "kit/kenney-people/anim/idle.glb",
+    "kit/kenney-people/anim/jump.glb",
+    "kit/kenney-people/anim/kick.glb",
+    "kit/kenney-people/anim/punch.glb",
+    "kit/kenney-people/anim/run.glb",
+    "kit/kenney-people/anim/shoot.glb",
+    "kit/kenney-people/anim/walk.glb"
+   ],
+   "skins": [
+    "kit/kenney-people/skins/adventurer.png",
+    "kit/kenney-people/skins/criminal-masculine.png",
+    "kit/kenney-people/skins/cyborg-feminine.png",
+    "kit/kenney-people/skins/skater-feminine.png",
+    "kit/kenney-people/skins/skater-masculine.png"
+   ]
+  },
+  {
+   "id": "kenney-people/character-large",
+   "url": "kit/kenney-people/character-large.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1.55,
+   "size_m": [
+    0.74,
+    0.96,
+    0.77
+   ],
+   "animation_files": [
+    "kit/kenney-people/anim/attack.glb",
+    "kit/kenney-people/anim/crouch.glb",
+    "kit/kenney-people/anim/death.glb",
+    "kit/kenney-people/anim/idle.glb",
+    "kit/kenney-people/anim/jump.glb",
+    "kit/kenney-people/anim/kick.glb",
+    "kit/kenney-people/anim/punch.glb",
+    "kit/kenney-people/anim/run.glb",
+    "kit/kenney-people/anim/shoot.glb",
+    "kit/kenney-people/anim/walk.glb"
+   ],
+   "skins": [
+    "kit/kenney-people/skins/adventurer.png",
+    "kit/kenney-people/skins/criminal-masculine.png",
+    "kit/kenney-people/skins/cyborg-feminine.png",
+    "kit/kenney-people/skins/skater-feminine.png",
+    "kit/kenney-people/skins/skater-masculine.png"
+   ]
+  },
+  {
+   "id": "kenney-people/character-medium",
+   "url": "kit/kenney-people/character-medium.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1.55,
+   "size_m": [
+    1.36,
+    1.79,
+    1.63
+   ],
+   "animation_files": [
+    "kit/kenney-people/anim/attack.glb",
+    "kit/kenney-people/anim/crouch.glb",
+    "kit/kenney-people/anim/death.glb",
+    "kit/kenney-people/anim/idle.glb",
+    "kit/kenney-people/anim/jump.glb",
+    "kit/kenney-people/anim/kick.glb",
+    "kit/kenney-people/anim/punch.glb",
+    "kit/kenney-people/anim/run.glb",
+    "kit/kenney-people/anim/shoot.glb",
+    "kit/kenney-people/anim/walk.glb"
+   ],
+   "skins": [
+    "kit/kenney-people/skins/adventurer.png",
+    "kit/kenney-people/skins/criminal-masculine.png",
+    "kit/kenney-people/skins/cyborg-feminine.png",
+    "kit/kenney-people/skins/skater-feminine.png",
+    "kit/kenney-people/skins/skater-masculine.png"
+   ]
+  },
+  {
+   "id": "kenney-people/character-small",
+   "url": "kit/kenney-people/character-small.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1.55,
+   "size_m": [
+    1.71,
+    2.34,
+    2.14
+   ],
+   "animation_files": [
+    "kit/kenney-people/anim/attack.glb",
+    "kit/kenney-people/anim/crouch.glb",
+    "kit/kenney-people/anim/death.glb",
+    "kit/kenney-people/anim/idle.glb",
+    "kit/kenney-people/anim/jump.glb",
+    "kit/kenney-people/anim/kick.glb",
+    "kit/kenney-people/anim/punch.glb",
+    "kit/kenney-people/anim/run.glb",
+    "kit/kenney-people/anim/shoot.glb",
+    "kit/kenney-people/anim/walk.glb"
+   ],
+   "skins": [
+    "kit/kenney-people/skins/adventurer.png",
+    "kit/kenney-people/skins/criminal-masculine.png",
+    "kit/kenney-people/skins/cyborg-feminine.png",
+    "kit/kenney-people/skins/skater-feminine.png",
+    "kit/kenney-people/skins/skater-masculine.png"
+   ]
+  },
+  {
+   "id": "sky/kloofendal_48d_partly_cloudy_puresky",
+   "url": "kit/polyhaven/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+   "type": "hdri",
+   "tags": [
+    "sky",
+    "lighting"
+   ]
+  },
+  {
+   "id": "sky/venice_sunset",
+   "url": "kit/polyhaven/hdri/venice_sunset_1k.hdr",
+   "type": "hdri",
+   "tags": [
+    "sky",
+    "lighting"
+   ]
+  },
+  {
+   "id": "tex/aerial_grass_rock",
+   "type": "texture",
+   "tags": [
+    "pbr",
+    "ground"
+   ],
+   "maps": {
+    "arm": "kit/polyhaven/tex/aerial_grass_rock_arm_1k.jpg",
+    "diff": "kit/polyhaven/tex/aerial_grass_rock_diff_1k.jpg",
+    "nor_gl": "kit/polyhaven/tex/aerial_grass_rock_nor_gl_1k.jpg",
+    "rough": "kit/polyhaven/tex/aerial_grass_rock_rough_1k.jpg"
+   }
+  },
+  {
+   "id": "tex/asphalt_02",
+   "type": "texture",
+   "tags": [
+    "pbr",
+    "ground"
+   ],
+   "maps": {
+    "arm": "kit/polyhaven/tex/asphalt_02_arm_1k.jpg",
+    "diff": "kit/polyhaven/tex/asphalt_02_diff_1k.jpg",
+    "nor_gl": "kit/polyhaven/tex/asphalt_02_nor_gl_1k.jpg",
+    "rough": "kit/polyhaven/tex/asphalt_02_rough_1k.jpg"
+   }
+  },
+  {
+   "id": "tex/concrete_wall_008",
+   "type": "texture",
+   "tags": [
+    "pbr",
+    "wall"
+   ],
+   "maps": {
+    "arm": "kit/polyhaven/tex/concrete_wall_008_arm_1k.jpg",
+    "diff": "kit/polyhaven/tex/concrete_wall_008_diff_1k.jpg",
+    "nor_gl": "kit/polyhaven/tex/concrete_wall_008_nor_gl_1k.jpg",
+    "rough": "kit/polyhaven/tex/concrete_wall_008_rough_1k.jpg"
+   }
+  },
+  {
+   "id": "tex/rock_wall_10",
+   "type": "texture",
+   "tags": [
+    "pbr",
+    "wall"
+   ],
+   "maps": {
+    "arm": "kit/polyhaven/tex/rock_wall_10_arm_1k.jpg",
+    "diff": "kit/polyhaven/tex/rock_wall_10_diff_1k.jpg",
+    "nor_gl": "kit/polyhaven/tex/rock_wall_10_nor_gl_1k.jpg",
+    "rough": "kit/polyhaven/tex/rock_wall_10_rough_1k.jpg"
+   }
+  }
+ ]
+}

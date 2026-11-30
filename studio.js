@@ -1,4 +1,4 @@
-// Playbook Studio: free asset makers that run entirely in the browser (no AI, no server, no account).
+// Gamie Studio: free asset makers that run entirely in the browser (no AI, no server, no account).
 // Loaded on demand by app.js for #/studio. Everything a person makes here is theirs (CC0-style: no strings).
 //   PB_STUDIO.mountSfx(root, host)      sound effects: presets, sliders, WAV export, copy-paste game code
 //   PB_STUDIO.mountSprites(root, host)  pixel sprites: seeded generator, animation frames, PNG sheet + manifest
@@ -98,10 +98,10 @@
     playbookSfx(ctx, p, 0);
     return ctx.startRendering();
   };
-  const sfxCode = (p, name) => `// ${name}: made with Playbook Studio (https://rexgu9911.github.io/playbook/#/studio). Free to use, no credit needed.
+  const sfxCode = (p, name) => `// ${name}: made with Gamie Studio (https://rexgu9911.github.io/playbook/#/studio). Free to use, no credit needed.
 const ${name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^[^a-z]+/, '') || 'sfx'} = ${JSON.stringify(round(p))};
 
-// Plays a sound made in Playbook Studio. Call it from a click or key press (browsers need a user gesture first).
+// Plays a sound made in Gamie Studio. Call it from a click or key press (browsers need a user gesture first).
 ${playbookSfx.toString()}
 
 // usage: const audio = new AudioContext(); playbookSfx(audio, ${name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^[^a-z]+/, '') || 'sfx'});`;
@@ -306,7 +306,7 @@ ${playbookSfx.toString()}
       drawFrame(c, s.grid, sc, ox, oy + FRAMES[frame % 4] * sc); frame++;
     }, 160);
     const manifest = () => { const s = cur(), nm = fileName(nameIn.value); return { name: nm, image: `${nm}-sheet.png`, frameWidth: s.size * st.scale, frameHeight: (s.size + 2) * st.scale, frames: 5,
-      animations: { idle: { frames: [0, 1, 2, 3], fps: 6, loop: true }, hit: { frames: [4], fps: 1 } }, made_with: 'Playbook Studio', seed: s.seed, type: s.type }; };
+      animations: { idle: { frames: [0, 1, 2, 3], fps: 6, loop: true }, hit: { frames: [4], fps: 1 } }, made_with: 'Gamie Studio', seed: s.seed, type: s.type }; };
     root.addEventListener('click', e => {
       const t = e.target.closest('[data-type]'); if (t) { st.type = t.dataset.type; batch(); return; }
       const z = e.target.closest('[data-size]'); if (z) { st.size = +z.dataset.size; batch(); return; }
@@ -320,7 +320,7 @@ ${playbookSfx.toString()}
       if (a === 'png') { const s = cur(), cv = document.createElement('canvas'); cv.width = cv.height = s.size * st.scale; drawFrame(cv.getContext('2d'), s.grid, st.scale, 0, 0); cv.toBlob(b => download(b, `${nm}.png`)); host.track('studio/sprite/png', '', true); }
       if (a === 'manifest') host.copy(JSON.stringify(manifest(), null, 2));
       if (a === 'add') { const { type, size, seed, pal, mut } = cur(); const added = pack.add({ kind: 'sprite', name: nm, spec: { type, size, seed, pal, mut }, scale: st.scale }); host.toast(`Added to pack: ${added}`); host.track('studio/pack/add-sprite', '', true); }
-      if (a === 'phaser') { const m = manifest(); host.copy(`// ${m.name}: made with Playbook Studio. Free to use, no credit needed.
+      if (a === 'phaser') { const m = manifest(); host.copy(`// ${m.name}: made with Gamie Studio. Free to use, no credit needed.
 // preload()
 this.load.spritesheet('${m.name}', '${m.image}', { frameWidth: ${m.frameWidth}, frameHeight: ${m.frameHeight} });
 // create()
@@ -497,7 +497,7 @@ const ${m.name.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/^[^
   const bytes = async blob => new Uint8Array(await blob.arrayBuffer());
   const camel = n => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^[^a-z]+/, '') || 'asset';
   const buildPack = async list => {
-    const files = [], man = { made_with: 'Playbook Studio', url: 'https://rexgu9911.github.io/playbook/#/studio', license: 'Yours to use however you like; no credit needed.', sounds: [], music: [], sprites: [] };
+    const files = [], man = { made_with: 'Gamie Studio', url: 'https://rexgu9911.github.io/playbook/#/studio', license: 'Yours to use however you like; no credit needed.', sounds: [], music: [], sprites: [] };
     for (const it of list) {
       if (it.kind === 'sfx') {
         files.push({ name: `sounds/${it.name}.wav`, data: await bytes(toWav(await renderSfx(tidy(it.params)))) });
@@ -512,7 +512,7 @@ const ${m.name.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/^[^
           animations: { idle: { frames: [0, 1, 2, 3], fps: 6, loop: true }, hit: { frames: [4], fps: 1 } }, seed: it.spec.seed, type: it.spec.type });
       }
     }
-    const js = `// Playbook Studio asset pack. Import it, then call playSound('name') after the first click or key press.
+    const js = `// Gamie Studio asset pack. Import it, then call playSound('name') after the first click or key press.
 export const sounds = ${JSON.stringify(Object.fromEntries(man.sounds.map(x => [x.name, x.settings])), null, 1)};
 export const sprites = ${JSON.stringify(man.sprites.map(({ name, file, frameWidth, frameHeight, animations }) => ({ name, file, frameWidth, frameHeight, animations })), null, 1)};
 
@@ -533,7 +533,7 @@ export function makeAnimations(scene) {
 
 ${playbookSfx.toString()}
 `;
-    const readme = `Playbook Studio asset pack
+    const readme = `Gamie Studio asset pack
 ==========================
 Made at ${man.url}
 ${man.sounds.length} sound(s), ${man.music.length} music loop(s), ${man.sprites.length} sprite sheet(s). Everything here is yours to use however you like; no credit needed.

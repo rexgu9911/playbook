@@ -1,5 +1,5 @@
-// Playbook accounts and credits on the client: session token, API calls, sign-in and top-up dialogs.
-// Loaded on demand (with create.js, and on Made-on-Playbook game pages). Talks to the Playbook Create Worker.
+// Gamie accounts and credits on the client: session token, API calls, sign-in and top-up dialogs.
+// Loaded on demand (with create.js, and on Made-on-Gamie game pages). Talks to the Gamie Create Worker.
 // The session token is kept in localStorage ('pb-session') and sent as a bearer token; no cookies.
 (() => {
   let inst = null;
@@ -12,11 +12,11 @@
     const st = { user: null, health: null, ready: null };
     const emit = () => subs.forEach(f => { try { f(st.user); } catch {} });
 
-    async function req(path, { method = 'GET', body, signal } = {}) {
+    async function req(path, { method = 'GET', body, raw, signal } = {}) {
       let r;
       try {
-        r = await fetch(api + path, { method, signal, headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: body ? JSON.stringify(body) : undefined });
-      } catch (e) { const err = new Error(e.name === 'AbortError' ? 'Stopped.' : T('Could not reach Playbook. Check your connection.', '连不上 Playbook，请检查网络。')); err.status = 0; err.abort = e.name === 'AbortError'; throw err; }
+        r = await fetch(api + path, { method, signal, headers: { ...(body ? { 'Content-Type': 'application/json' } : raw ? { 'Content-Type': raw.type || 'application/octet-stream' } : {}), ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: body ? JSON.stringify(body) : raw || undefined });
+      } catch (e) { const err = new Error(e.name === 'AbortError' ? 'Stopped.' : T('Could not reach Gamie. Check your connection.', '连不上 Gamie，请检查网络。')); err.status = 0; err.abort = e.name === 'AbortError'; throw err; }
       if (r.status === 401 && tok && path !== '/api/me') { setToken(null); st.user = null; emit(); }
       if (!r.ok) { const j = await r.json().catch(() => ({})); const err = new Error(tr ? tr(j.error || `Request failed (${r.status})`) : (j.error || `Request failed (${r.status})`)); err.status = r.status; err.data = j; throw err; }
       return r;
@@ -67,9 +67,9 @@
     async function signIn(reason) {
       await st.ready;
       const a = st.health?.auth || {};
-      if (!st.health) { toast?.(T('Could not reach Playbook. Check your connection.', '连不上 Playbook，请检查网络。')); return null; }
+      if (!st.health) { toast?.(T('Could not reach Gamie. Check your connection.', '连不上 Gamie，请检查网络。')); return null; }
       return dialog(`
-        <h2>${T('Sign in to Playbook', '登录 Playbook')}</h2>
+        <h2>${T('Sign in to Gamie', '登录 Gamie')}</h2>
         <p class="pbd-p">${esc(reason || T('Save your games to your account, publish them and use AI models with credits.', '把游戏存进账号、发布游戏，用 credits 使用 AI 模型。'))}</p>
         ${a.email ? `<form class="pbd-form" data-step="email">
           <label class="pbd-l" for="pbdEmail">${T('Email', '邮箱')}</label>

@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Playbook
+Copyright (c) 2026 Gamie
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,10 +21,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-Scope: this license covers Playbook's own code and content in this repository
+Scope: this license covers Gamie's own code and content in this repository
 (the website, games/, mechanics/, and the recipe and mechanic data in data.js
 and api/recipes.json, api/mechanics.json).
 
 It does NOT cover games listed under Discover (discover.js, api/discover.json).
 Those games, their names, code, images and other assets belong to their
-creators. Playbook only links to them and credits them.
+creators. Gamie only links to them and credits them.
