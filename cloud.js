@@ -7,6 +7,8 @@
 
   function make({ api, esc, toast, zh, apply, tr }) {
     const T = (en, cn) => (zh ? cn : en);
+    // links to the legal pages open in a new tab, so a dialog in progress isn't lost
+    const legal = (route, text) => `<a class="link" href="${location.pathname}#/${route}" target="_blank" rel="noopener">${text}</a>`;
     let tok = null; try { tok = localStorage.getItem('pb-session'); } catch {}
     const subs = new Set();
     const st = { user: null, health: null, ready: null };
@@ -85,11 +87,12 @@
         </form>` : `<p class="pbd-p">${T('Sign-in is not set up on this server yet.', '这个服务器还没有开通登录。')}</p>`}
         ${a.dev ? `<div class="pbd-dev"><span>${T('Local development', '本地开发')}</span><button class="btn btn-sm" data-dev>${T('Quick dev sign-in', '开发者快速登录')}</button></div>` : ''}
         <p class="pbd-err" id="pbdErr" role="alert"></p>
-        <p class="pbd-fine">${T('New accounts get a few free credits to try the AI models.', '新账号送少量 credits，用来试用 AI 模型。')}</p>`,
+        <p class="pbd-fine">${T('New accounts get a few free credits to try the AI models.', '新账号送少量 credits，用来试用 AI 模型。')}</p>
+        <p class="pbd-fine">${T(`By continuing you agree to the ${legal('terms', 'Terms of Service')} and ${legal('privacy', 'Privacy Policy')}. You must be 13 or older.`, `继续即表示你同意${legal('terms', '服务条款')}和${legal('privacy', '隐私政策')}。需年满 13 岁。`)}</p>`,
       (box, close) => {
         let email = '';
         const err = m => { box.querySelector('#pbdErr').textContent = m || ''; };
-        const done = async j => { setToken(j.token); st.user = j.user; emit(); toast?.(j.created ? T(`Welcome! ${j.user.balance} free credits added.`, `欢迎！已送你 ${j.user.balance} credits。`) : T('Signed in', '已登录')); close(st.user); };
+        const done = async j => { setToken(j.token); st.user = j.user; emit(); toast?.(!j.created ? T('Signed in', '已登录') : j.user.balance > 0 ? T(`Welcome! ${j.user.balance} free credits added.`, `欢迎！已送你 ${j.user.balance} credits。`) : T('Welcome! Free trial credits have already been claimed from this inbox or network today. You can top up any time.', '欢迎！这个邮箱或网络今天已经领过试用 credits，随时可以充值。')); close(st.user); };
         box.querySelector('[data-step="email"]')?.addEventListener('submit', async e => {
           e.preventDefault(); err(''); email = box.querySelector('#pbdEmail').value.trim();
           const b = e.target.querySelector('button'); b.disabled = true;
@@ -125,7 +128,8 @@
         <div class="pbd-packs">${b.packs.map(p => `<button class="pbd-pack" data-pack="${esc(p.id)}"><b>${p.credits.toLocaleString()} credits</b><span>${money(p)}</span></button>`).join('')}</div>
         ${b.test ? `<p class="pbd-note">${T('Test mode: no payment is taken and credits are added straight away.', '测试模式：不会扣款，credits 立即到账。')}</p>` : !b.stripe ? `<p class="pbd-note">${T('Payments are not set up on this server yet.', '这个服务器还没有开通付款。')}</p>` : `<p class="pbd-fine">${T('Payment is handled by Stripe. Credits do not expire.', '由 Stripe 处理付款。credits 不会过期。')}</p>`}
         <p class="pbd-err" id="pbdErr" role="alert"></p>
-        <p class="pbd-fine">${T('A generation that fails is refunded automatically. Fixing an error the game reports is free for the first two tries.', '生成失败会自动退还。修复游戏报错的前两次免费。')}</p>`,
+        <p class="pbd-fine">${T('A generation that fails is refunded automatically. Fixing an error the game reports is free for the first two tries.', '生成失败会自动退还。修复游戏报错的前两次免费。')}</p>
+        <p class="pbd-fine">${T(`Credits have no cash value. Buying them means you agree to the ${legal('terms', 'Terms of Service')}, including ${legal('terms/credits', 'refunds')}.`, `credits 没有现金价值。购买即表示你同意${legal('terms', '服务条款')}，包括其中的${legal('terms/credits', '退款说明')}。`)}</p>`,
       (box, close) => {
         box.querySelectorAll('[data-pack]').forEach(btn => btn.addEventListener('click', async () => {
           if (!b.test && !b.stripe) return;

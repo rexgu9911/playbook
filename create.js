@@ -569,7 +569,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (cloud?.user) { await sync(p); if (!p.cloud) throw Object.assign(new Error(st.syncErr || T('Could not save the project to your account.', '无法把项目存进账号。')), { status: 0 }); }
         const body = { model: meta.model, prompt: error ? 'Fix the error so the game runs.' : prompt, html: base?.html, error, history, plan: p.plan, setup: p.setup, projectId: cloud?.user ? p.id : undefined, image: image?.data, assets: (p.assets || []).map(({ name, kind, w, h, dur }) => ({ name, kind, w, h, dur })) };
         const r = await apiReq('/api/generate', { method: 'POST', body, signal: st.busy.ctl.signal });
-        if (!r.ok || !r.body) { out.status = r.status; out.failed = (await r.json().catch(() => ({}))).error || `Request failed (${r.status})`; }
+        if (!r.ok || !r.body) { const j = await r.json().catch(() => ({})); out.status = r.status; out.failData = j; out.failed = j.error || `Request failed (${r.status})`; }
         else out = await follow(p, r, meta);
       } catch (e) { out = { done: null, status: e.status ?? 0, failData: e.data, failed: e.abort || e.name === 'AbortError' ? 'Stopped.' : (e.status ? e.message : T('Could not reach Gamie Create. Is the local server running?', '连不上 Gamie Create，本地服务器开着吗？')) }; }
       finishGen(p, out, meta);
@@ -649,8 +649,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       } else {
         if (error) st.fixStreak--;
         const msg = status === 402 ? T('Not enough credits for this. Top up to continue.', 'credits 不够了，充值后继续。') : status === 401 ? T('Sign in to continue.', '请先登录。') : host.tr(failed || 'Something went wrong while generating.');
-        p.messages.push({ role: 'error', text: msg + (failData?.refunded ? ' ' + T('Your credits were refunded.', '已退还 credits。') : ''), retry: !pending && failed !== 'Stopped.' && status !== 402 && status !== 401, pending: !!pending, topup: status === 402, signin: status === 401 });
-        if (error && st.fixStreak >= st.credit.freeFixes) p.messages.push({ role: 'error', text: host.tr('Automatic fixes did not solve it. Describe what you see going wrong, or open an earlier version.') });
+        const capped = failData?.capped;   // the site-wide daily limit (worker/src/spend.ts): retrying today won't help; a trial account can top up
+        p.messages.push({ role: 'error', text: msg + (failData?.refunded ? ' ' + T('Your credits were refunded.', '已退还 credits。') : ''), retry: !pending && !capped && failed !== 'Stopped.' && status !== 402 && status !== 401, pending: !!pending, topup: status === 402 || capped === 'trial', signin: status === 401 });
+        if (error && !capped && st.fixStreak >= st.credit.freeFixes) p.messages.push({ role: 'error', text: host.tr('Automatic fixes did not solve it. Describe what you see going wrong, or open an earlier version.') });
         drawMsgs(); drawPrice();
         if (status === 402) cloud?.topUp();
       }

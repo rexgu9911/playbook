@@ -2106,3 +2106,30 @@ html:lang(zh) .bd-say { font-family: var(--body); letter-spacing: .04em; text-tr
 }
 /* grid cards may shrink below their one-line byline (otherwise a long model list widens the page on phones) */
 .wall > *, .rail-track > * { min-width: 0; }
+/* legal pages (#/terms, #/privacy): a sticky table of contents beside a readable column; placeholders the owner fills in are highlighted */
+.lg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; font-size: 13.5px; color: var(--dim); }
+.lg-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 11px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.lg-tabs a { height: 30px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 8px; font-weight: 550; color: var(--muted); }
+.lg-tabs a.on { background: var(--panel-3); color: var(--ink); }
+.lg { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; padding-bottom: 72px; }
+.lg-toc { position: sticky; top: calc(var(--nav-h) + 20px); display: flex; flex-direction: column; gap: 2px; }
+.lg-toc b { font-size: 12px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.lg-toc button { text-align: left; padding: 6px 10px; border-radius: 8px; font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.lg-toc button:hover { background: var(--panel); color: var(--ink); }
+.lg-body { max-width: 44em; min-width: 0; }
+.lg-body section { padding-top: 8px; margin-bottom: 34px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.lg-body h2 { font-family: var(--display); font-size: 21px; letter-spacing: -0.02em; margin-bottom: 12px; }
+.lg-body p, .lg-body li { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+.lg-body p + p, .lg-body ul + p, .lg-body p + ul { margin-top: 12px; }
+.lg-body ul { display: flex; flex-direction: column; gap: 8px; padding-left: 0; list-style: none; }
+.lg-body li { position: relative; padding-left: 20px; }
+.lg-body li::before { content: ""; position: absolute; left: 4px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.lg-body a.link { overflow-wrap: anywhere; }
+.lg-ph { background: rgba(255, 91, 31, .14); color: var(--ink); border-radius: 5px; padding: 1px 5px; box-shadow: inset 0 0 0 1px rgba(255, 91, 31, .35); }
+.lg-note { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px !important; color: var(--dim) !important; }
+@media (max-width: 860px) {
+  .lg { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lg-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .lg-toc b { width: 100%; margin-bottom: 2px; }
+  .lg-toc button { padding: 6px 10px; box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 999px; font-size: 13px; }
+}
