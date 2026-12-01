@@ -6,7 +6,7 @@
 
   function mount(root, host) {
     const { esc, cloud } = host, T = (en, cn) => (host.zh ? cn : en);
-    const st = { tab: 'queue', queue: null, log: null, look: null, busy: false };
+    const st = { tab: 'queue', queue: null, log: null, look: null, busy: false, stats: null, days: 30 };
     const when = t => new Date(t).toLocaleString(host.zh ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     const hue = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
     const STATUS = { live: T('Live', '在线'), hidden: T('Hidden', '已下架'), removed: T('Unpublished by owner', '作者已取消发布'), missing: T('Deleted', '已删除') };
@@ -77,13 +77,47 @@
         <div class="adm-tabs" role="tablist">
           <button role="tab" aria-selected="${st.tab === 'queue'}" class="${st.tab === 'queue' ? 'on' : ''}" data-tab="queue">${T('Open reports', '待处理举报')} <span class="adm-n">${n}</span></button>
           <button role="tab" aria-selected="${st.tab === 'log'}" class="${st.tab === 'log' ? 'on' : ''}" data-tab="log">${T('Recent actions', '最近操作')}</button>
+          <button role="tab" aria-selected="${st.tab === 'stats'}" class="${st.tab === 'stats' ? 'on' : ''}" data-tab="stats">${T('Numbers', '数据')}</button>
         </div>
-        ${st.tab === 'queue'
+        ${st.tab === 'stats' ? statsHTML() : st.tab === 'queue'
           ? (q.games.length ? `<div class="adm-list">${q.games.map(card).join('')}</div>` : `<div class="empty"><b>${T('No open reports', '没有待处理的举报')}</b>${T('New reports show up here.', '新的举报会出现在这里。')}</div>`)
           : (st.log.length ? `<ul class="adm-log">${st.log.map(e => `<li><span class="adm-when">${when(e.created)}</span><b>${ACTION[e.action] || esc(e.action)}</b><span data-noi18n>${esc(e.targetName || e.target)}</span>${e.note ? `<em data-noi18n>${esc(e.note)}</em>` : ''}<span class="adm-who" data-noi18n>${esc(e.admin || '')}</span></li>`).join('')}</ul>`
             : `<div class="empty"><b>${T('Nothing yet', '还没有操作')}</b>${T('Actions moderators take show up here.', '审核员的操作会显示在这里。')}</div>`)}`;
       host.apply?.(body);
       if (typed) body.querySelector('#admLookIn').value = typed;
+    }
+
+    // ---------- beta numbers (HANDOFF B4): counts only, read from /api/admin/stats ----------
+    async function loadStats() {
+      try { st.stats = await call(`/api/admin/stats?days=${st.days}`); }
+      catch (e) { st.stats = { error: e.message }; }
+      if (st.tab === 'stats') draw();
+    }
+    const COLS = [['signup', T('Sign-ups', '注册')], ['gen_start', T('Started', '开始生成')], ['gen_ok', T('Finished', '生成成功')], ['gen_fail', T('Failed', '生成失败')],
+      ['publish', T('Published', '发布')], ['share', T('Shared', '分享')], ['pay', T('Paid', '付费')]];
+    const fmtDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString(host.zh ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    function statsHTML() {
+      const range = `<div class="adm-range" role="group" aria-label="${T('Time range', '时间范围')}">${[7, 30, 90].map(d => `<button class="${st.days === d ? 'on' : ''}" aria-pressed="${st.days === d}" data-days="${d}">${host.zh ? `${d} 天` : `${d} days`}</button>`).join('')}</div>`;
+      const s = st.stats;
+      if (!s) return range + `<div class="empty"><b>${T('Loading…', '加载中…')}</b></div>`;
+      if (s.error) return range + `<div class="empty"><b>${T('Could not load the numbers', '加载数据失败')}</b><span data-noi18n>${esc(s.error)}</span></div>`;
+      const f = s.funnel || {}, steps = [['signup', T('Signed up', '注册')], ['made', T('Finished a first game', '做完第一款游戏')], ['shared', T('Published or shared', '发布或分享')], ['paid', T('Paid', '付费')]];
+      const top = Math.max(1, f.signup || 0);
+      const funnel = steps.map(([k, label], i) => {
+        const n = f[k] || 0, rate = i && f.signup ? Math.round((n / f.signup) * 100) : null;   // of sign-ups: the steps aren't nested (paying needs no publishing)
+        const tip = i ? (host.zh ? `${label}：${n} 人，占注册的 ${rate == null ? '—' : rate + '%'}` : `${label}: ${n}, ${rate == null ? '—' : rate + '%'} of sign-ups`) : (host.zh ? `${label}：${n} 人` : `${label}: ${n}`);
+        return `<div class="fn-row" title="${esc(tip)}"><span class="fn-l">${label}</span><span class="fn-bar"><i style="width:${n ? Math.max(1.5, (n / top) * 100) : 0}%"></i></span><b class="fn-n">${n}</b><span class="fn-r">${i ? (rate == null ? '—' : `${rate}%`) : ''}</span></div>`;
+      }).join('');
+      const rows = s.daily || [], total = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
+      const table = rows.length
+        ? `<div class="adm-tbl"><table><thead><tr><th>${T('Day (UTC)', '日期（UTC）')}</th>${COLS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(r => `<tr><td>${fmtDay(r.day)}</td>${COLS.map(([k]) => `<td>${r[k] || 0}</td>`).join('')}</tr>`).join('')}</tbody>
+            <tfoot><tr><td>${T('Total', '合计')}</td>${COLS.map(([k]) => `<td>${total(k)}</td>`).join('')}</tr></tfoot></table></div>`
+        : `<div class="empty"><b>${T('No activity in this range yet', '这段时间还没有数据')}</b></div>`;
+      return range + `<section class="adm-sec"><h3>${host.zh ? `最近 ${s.days} 天注册的账号走到了哪一步` : `Where accounts made in the last ${s.days} days got to`}</h3>
+          <div class="adm-funnel">${funnel}</div><p class="adm-fine">${T('Percentages are of sign-ups. Each step counts an account once, whenever it got there.', '百分比都是占注册人数的比例。每一步每个账号只算一次，不管是哪天做到的。')}</p></section>
+        <section class="adm-sec"><h3>${T('Daily counts', '每天的次数')}</h3>${table}</section>
+        <p class="adm-fine">${T('Counts only: no names, emails or game content are stored for these numbers.', '只有计数：这些数字不保存名字、邮箱或游戏内容。')}</p>`;
     }
 
     // hide and block ask first (with an optional note for the log); dismiss and restore act at once
@@ -123,7 +157,8 @@
 
     root.addEventListener('click', e => {
       const b = e.target.closest('[data-a],[data-tab]'); if (!b) return;
-      if (b.dataset.tab) { st.tab = b.dataset.tab; draw(); return; }
+      if (b.dataset.tab) { st.tab = b.dataset.tab; draw(); if (st.tab === 'stats' && !st.stats) loadStats(); return; }
+      if (b.dataset.days) { st.days = +b.dataset.days; st.stats = null; draw(); loadStats(); return; }
       if (b.dataset.a === 'signin') { cloud.signIn().then(() => { if (root.isConnected) start(); }); return; }
       act(b.dataset.a, b);
     });

@@ -143,14 +143,15 @@
       });
     }
 
-    // "This will use about N credits" — skipped when the person turned it off.
+    // "You pay what it really costs" — no quote, since the cost of a change is only known afterwards. Shows the balance and,
+    // when there is one, what the last change in this project really cost. Skipped when the person turned it off.
     const askKey = 'pb-ask-spend';
     const askOn = () => { try { return localStorage.getItem(askKey) !== '0'; } catch { return true; } };
-    async function confirmSpend(n, what) {
+    async function confirmSpend(n, what, last = 0, fixed = 0) {
       if (!n || !askOn()) return true;
       const r = await dialog(`
         <h2>${esc(what)}</h2>
-        <p class="pbd-p">${T(`This uses about <b>${n} credits</b>. You pay what it really costs, usually a bit less; a failed generation is refunded.`, `这一步大约用 <b>${n} credits</b>。按实际消耗扣费，通常会少一点；生成失败会退还。`)}</p>
+        ${fixed ? `<p class="pbd-p">${T(`A new game costs a fixed <b>${fixed} credits</b>, however much work it takes. If it fails, you get them all back.`, `一款新游戏固定 <b>${fixed} credits</b>，不管实际用了多少。生成失败全额退回。`)}</p>` : `<p class="pbd-p">${T('You pay what this really uses. How much a step uses can\'t be known in advance; you see the exact amount as soon as it is done. A failed generation is refunded.', '按实际消耗扣费。这一步要用多少，事先没法准确知道，做完后马上显示实际花了多少。生成失败会退还。')}</p>${last ? `<p class="pbd-p">${T(`For reference, the last change in this project used ${last} credits.`, `参考：这个项目上一次修改实际用了 ${last} credits。`)}</p>` : ''}`}
         <p class="pbd-bal">${T('Balance', '余额')}: <b>${st.user?.balance ?? 0}</b> credits</p>
         <label class="pbd-chk"><input type="checkbox" id="pbdNoAsk"> ${T("Don't ask me again", '以后不再询问')}</label>
         <div class="pbd-acts"><button class="btn btn-accent" data-ok>${T('Go ahead', '确定')}</button><button class="btn" data-pbd-close>${T('Cancel', '取消')}</button></div>`,

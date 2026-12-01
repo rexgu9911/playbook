@@ -1260,7 +1260,7 @@ html[lang="zh-CN"] .tag, html[lang="zh-CN"] .chip.hot { letter-spacing: .04em; }
 @keyframes crScan { from { background-position: -50% 0; } to { background-position: 150% 0; } }
 .cr-build-h { display: flex; align-items: center; gap: 10px; }
 .cr-build-h b { flex: 1; font-size: 15px; }
-.cr-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cr-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
 .cr-steps li { display: grid; gap: 7px; font-size: 12.5px; color: var(--dim); }
 .cr-steps li i { height: 4px; border-radius: 4px; background: var(--panel-3); overflow: hidden; position: relative; }
 .cr-steps li.done { color: var(--ink-2); }
@@ -2133,3 +2133,75 @@ html:lang(zh) .bd-say { font-family: var(--body); letter-spacing: .04em; text-tr
   .lg-toc b { width: 100%; margin-bottom: 2px; }
   .lg-toc button { padding: 6px 10px; box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 999px; font-size: 13px; }
 }
+
+/* Made with Gamie: portrait games get a tall screen */
+.player .screen.tall { aspect-ratio: 10 / 16; max-height: 78vh; margin: 0 auto; }
+
+/* ---------- genre cards: create hub + studio idea step (HANDOFF B2) ----------
+   Quiet surfaces, hairline borders and real game screenshots; the accent only marks the chosen card. */
+.ch-genres { width: 100%; max-width: 760px; min-width: 0; margin: 26px auto 0; }
+.ch-genres-k { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.cr-genres { margin-top: 18px; min-width: 0; }
+.cr-genres .sx-k { margin-bottom: 10px; }
+.gs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gs { display: flex; flex-direction: column; text-align: left; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.025);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.04);
+  transition: box-shadow .18s var(--ease), background .18s var(--ease), transform .18s var(--ease); }
+.gs-img { display: block; aspect-ratio: 2 / 1; overflow: hidden; background: var(--media); box-shadow: 0 1px 0 var(--line); }
+.gs-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) brightness(.92); transition: transform .45s var(--ease), filter .2s var(--ease); }
+.gs-name { display: block; padding: 9px 12px 10px; font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gs:hover { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line-2), inset 0 1px 0 rgba(255,255,255,.06); }
+.gs:hover .gs-img img { transform: scale(1.04); filter: none; }
+.gs:hover .gs-name, .gs.on .gs-name { color: var(--ink); }
+.gs:active { transform: scale(.985); }
+.gs.on { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px var(--accent-soft); }
+.gs.on .gs-img img { filter: none; }
+.gs-grid.sm { gap: 8px; }
+.gs-grid.sm .gs-name { padding: 7px 10px 8px; }
+@media (max-width: 640px) {
+  .gs-grid { contain: inline-size; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 6px; margin: -4px -4px 0; scrollbar-width: none; }
+  .gs-grid::-webkit-scrollbar { display: none; }
+  .gs { flex: 0 0 144px; scroll-snap-align: start; }
+}
+
+/* the tip after the first game: a change to try, or publish and share */
+.cr-tip { padding: 14px 14px 12px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,91,31,.07), rgba(255,255,255,.015));
+  box-shadow: inset 0 0 0 1px rgba(255,91,31,.22); }
+.cr-tip b { display: block; font-size: 14px; font-weight: 600; }
+.cr-tip p { margin-top: 3px; font-size: 13px; color: var(--muted); }
+.cr-tip-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 11px; }
+.cr-tip-acts .chip { height: 30px; padding: 0 11px; font-size: 13px; }
+.cr-tip-acts .btn { margin-left: auto; }
+
+/* "Tell me when done" toggle in the build card (HANDOFF B3) */
+.cr-notify { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; font-size: 13px; color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line); transition: color .15s, box-shadow .15s, background .15s; }
+.cr-notify .ico { width: 14px; height: 14px; }
+.cr-notify:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.cr-notify.on { color: var(--ink); background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(255,91,31,.45); }
+@media (max-width: 640px) { .cr-notify span { display: none; } .cr-notify { width: 28px; padding: 0; justify-content: center; } }
+.cr-build.launch .cr-steps { display: grid; }
+
+/* admin "Numbers" tab (HANDOFF B4): one series, so one colour; exact values sit next to each bar and in the table */
+.adm-range { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 18px; }
+.adm-range button { height: 30px; padding: 0 13px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+.adm-range button.on { background: var(--panel-3); color: var(--ink); }
+.adm-sec { margin-bottom: 28px; }
+.adm-sec h3 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+.adm-funnel { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.025); box-shadow: inset 0 0 0 1px var(--line); }
+.fn-row { display: grid; grid-template-columns: minmax(120px, 190px) 1fr 52px 44px; align-items: center; gap: 12px; padding: 6px 0; font-size: 14px; }
+.fn-l { color: var(--ink-2); }
+.fn-bar { height: 10px; border-radius: 4px; background: var(--panel-3); overflow: hidden; }
+.fn-bar i { display: block; height: 100%; border-radius: 4px; background: var(--ink-2); }
+.fn-row:hover .fn-bar i { background: var(--ink); }
+.fn-n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.fn-r { text-align: right; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.adm-tbl { overflow-x: auto; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.adm-tbl table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.adm-tbl th, .adm-tbl td { padding: 9px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.adm-tbl th:first-child, .adm-tbl td:first-child { text-align: left; }
+.adm-tbl th { color: var(--muted); font-weight: 500; }
+.adm-tbl tbody tr:hover td { background: rgba(255,255,255,.03); }
+.adm-tbl tfoot td { border-bottom: 0; font-weight: 600; color: var(--ink); }
+.adm-fine { margin-top: 10px; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .fn-row { grid-template-columns: 1fr 44px 40px; row-gap: 6px; } .fn-bar { grid-column: 1 / -1; grid-row: 2; } }

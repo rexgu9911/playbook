@@ -330,6 +330,7 @@
       </section>
 
       <div class="wrap idx">
+        ${MADE.length ? rail({ title: 'Made with Gamie', sub: 'Games our AI studio made. Open one to play it and see the prompt behind it.', cls: 'made', items: MADE.map(showCard).join('') }) : ''}
         ${rec.length ? rail({ title: 'Continue playing', href: '#/library', more: 'Your library', items: rec.map(gcard).join('') }) : ''}
         ${morePicks.length ? rail({ title: 'This week’s picks', href: issue ? `#/week/${issue.id}` : '#/weeks', more: 'Read the issue', items: morePicks.map(gcard).join('') }) : ''}
         ${CREATE_API ? '<section class="section tight" id="madeRail" hidden></section>' : ''}
@@ -361,7 +362,27 @@
 
   // ---------- create: one hub for making games (AI studio, asset makers, templates, game feel, MCP) ----------
   // The prompt box hands its choices to the studio through sessionStorage ('pb-create-seed'); create.js picks them up.
-  const IDEAS = ['A neon snake that leaves a glowing trail', 'A one-button runner where you jump to the beat', 'A cozy marble maze you tilt to roll', 'A top-down space shooter with a boss'];
+  // Genre cards under the studio prompt (HANDOFF B2). Each picture is a real screenshot of a game made with Gamie or one of our
+  // templates. A click fills in a written prompt the person can edit; the 3D ones say "3D" so the studio loads the free model kit.
+  const STARTER_GENRES = [
+    { id: 'racing', name: ['3D racing', '3D 赛车'], img: 'made/covers/sunset-coast-gp.jpg', orient: 'landscape',
+      prompt: ['A 3D arcade racer on a seaside circuit at sunset: three laps against five rival cars, drift through the corners, and a clean drift fills a boost meter.', '一款 3D 街机赛车，赛道在日落的海边：和 5 辆对手车跑 3 圈，过弯漂移，漂得干净就攒满加速条。'] },
+    { id: 'driving', name: ['3D city driving', '3D 城市驾驶'], img: 'made/covers/neon-fare.jpg', orient: 'landscape',
+      prompt: ['A 3D taxi game in a small, colourful city: pick up passengers, follow the arrow to their stop before the meter runs out, and earn tips for fast, clean rides.', '一款 3D 出租车游戏，在一座色彩鲜艳的小城里：接上乘客，跟着箭头在计时结束前送到，开得又快又稳就有小费。'] },
+    { id: 'shooter', name: ['Arena shooter', '射击'], img: 'games/covers/swarm-arena.jpg',
+      prompt: ['A top-down arena shooter: waves of enemies pour in from every side, you dodge and fire, pick one of three upgrades between waves, and a boss arrives every fifth wave.', '一款俯视角竞技场射击：敌人一波波从四面涌来，你边躲边打，每波之间三选一升级，每 5 波来一个 Boss。'] },
+    { id: 'platformer', name: ['Platformer', '平台跳跃'], img: 'made/covers/moss-hop.jpg',
+      prompt: ['A platformer about a small moss creature hopping across floating ruins at dusk: collect glowing seeds, avoid thorns, and reach the lantern at the end of each level.', '一款平台跳跃游戏：一只苔藓小生物在黄昏的空中废墟间跳跃，收集发光的种子，躲开荆棘，跑到每关尽头的灯笼。'] },
+    { id: 'puzzle', name: ['Puzzle', '解谜'], img: 'games/covers/tile-forge.jpg',
+      prompt: ['A calm sliding-tile puzzle: push tiles on a small grid so matching colours meet and merge, with a move limit and a new twist every few levels.', '一款安静的滑块解谜：在小网格里推动方块，让同色的碰在一起合并，有步数限制，每隔几关加一个新规则。'] },
+    { id: 'rhythm', name: ['Rhythm', '节奏'], img: 'made/covers/neon-lanes.jpg',
+      prompt: ['A four-lane rhythm game: notes fall to the beat of a built-in synth track, tap each lane in time, and long combos light up the stage.', '一款四轨节奏游戏：音符跟着内置的电子乐往下落，按节拍点对应的轨道，连击越长舞台越亮。'] },
+    { id: 'defense', name: ['Tower defense', '塔防'], img: 'games/covers/bloom-guard.jpg',
+      prompt: ['A cozy garden tower defense: snails crawl along a path, you plant flowers that shoot seeds in the pots beside it, and spend coins to upgrade them between waves.', '一款温馨的花园塔防：蜗牛沿着小路爬过来，你在路边的花盆里种会射种子的花，每波之间用金币升级。'] },
+    { id: 'runner', name: ['Runner', '跑酷'], img: 'games/covers/trail-dash.jpg',
+      prompt: ['A one-button runner at night: a fox dashes through a forest, tap to jump over logs, hold to jump higher, and the pace rises the longer you last.', '一款单键跑酷：一只狐狸在夜晚的森林里奔跑，点一下跳过木头，按住跳得更高，坚持越久速度越快。'] },
+  ];
+  const gsCard = g => `<button type="button" class="gs" data-genre="${g.id}" data-noi18n><span class="gs-img"><img src="${g.img}" alt="" loading="lazy" decoding="async"></span><span class="gs-name">${esc(ZH ? g.name[1] : g.name[0])}</span></button>`;
   const SEG = {
     platform: [['phone', 'Phone'], ['computer', 'Computer'], ['both', 'Both']],
     orientation: [['portrait', 'Portrait'], ['landscape', 'Landscape']],
@@ -397,8 +418,8 @@
             <div class="ch-acts"><button class="btn ch-surprise" type="button" data-surprise><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Surprise me</button><button class="btn btn-accent ch-go" type="submit">Start planning<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
           </div>
         </form>
-        <div class="ch-ideas"><span>Try</span>${IDEAS.map(x => `<button class="chip" type="button" data-idea="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-        <p class="ch-expect">You see the price before anything is charged.</p>
+        <div class="ch-genres"><p class="ch-genres-k">Or start from a genre</p><div class="gs-grid">${STARTER_GENRES.map(gsCard).join('')}</div></div>
+        <p class="ch-expect">Planning is free. You see the price of a new game before you start.</p>
       </div></section>
       <section class="wrap ch-how" aria-label="How it works">
         <div class="ch-step"><div class="ch-viz v1"><span class="ch-fake-in" data-noi18n>${esc(ZH ? '跟着节拍跳的单键跑酷' : 'A one-button runner where you jump to the beat')}</span><span class="ch-fake-go"></span></div><b><i>1</i>Describe it</b><p>One sentence is enough. Add a sketch or a screenshot if you have one.</p></div>
@@ -441,8 +462,14 @@
       $$('button', b.parentElement).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
       sync();
     });
-    $('[data-surprise]', form).addEventListener('click', () => { const c = $$('.ch-ideas [data-idea]'); const t = $('#chIdea'); let pick; do { pick = c[Math.floor(Math.random() * c.length)].textContent.trim(); } while (c.length > 1 && pick === t.value); t.value = pick; t.focus(); });
-    $('.ch-ideas').addEventListener('click', e => { const c = e.target.closest('[data-idea]'); if (!c) return; const t = $("#chIdea"); t.value = c.textContent.trim(); t.focus(); });
+    // a genre card fills in its prompt (and landscape for the driving games); "Surprise me" picks one at random
+    const useGenre = g => {
+      const t = $('#chIdea'); t.value = ZH ? g.prompt[1] : g.prompt[0]; t.focus();
+      if (g.orient && seed.platform !== 'computer') { seed.orientation = g.orient; $$('[data-seg="orientation"] button', form).forEach(x => { x.classList.toggle('on', x.dataset.v === g.orient); x.setAttribute('aria-pressed', x.dataset.v === g.orient); }); }
+      $$('.ch-genres [data-genre]').forEach(x => x.classList.toggle('on', x.dataset.genre === g.id));
+    };
+    $('[data-surprise]', form).addEventListener('click', () => { const cur = $('.ch-genres .gs.on')?.dataset.genre; let g; do { g = STARTER_GENRES[Math.floor(Math.random() * STARTER_GENRES.length)]; } while (g.id === cur); useGenre(g); });
+    $('.ch-genres').addEventListener('click', e => { const c = e.target.closest('[data-genre]'); if (!c) return; useGenre(STARTER_GENRES.find(g => g.id === c.dataset.genre)); track('create/hub-genre', c.dataset.genre, true); });
     $('#chIdea').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); form.requestSubmit(); } });
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -779,6 +806,60 @@
       <div class="gmeta"><h3>${esc(d.title)}</h3><div class="gby">${d.creator ? `<a class="who" href="${crLink(d.creator)}">${crAva(d.creator)}<span data-noi18n>${esc(d.creator)}</span></a>` : ''}<span class="gsub">${[d.genre, d.model].filter(Boolean).map(esc).join(' · ') || 'Web game'}</span></div></div>
     </article>`;
   };
+  // ---------- Made with Gamie: games our own AI studio made (made.js); each page shows the prompt behind it ----------
+  const MADE = (window.PB_MADE || []).map(m => ({ ...m, title: ZH && m.title_zh ? m.title_zh : m.title, blurb: m.blurb[ZH ? 1 : 0], genre: m.genre[ZH ? 1 : 0], controls: m.controls[ZH ? 1 : 0] }));
+  const showCard = (m, i = 0) => `
+    <article class="card dcard gcard rv" style="--d:${Math.min(i, 8) * 30}ms" data-noi18n>
+      <a class="dlink" href="#/made/${m.id}" aria-label="${esc(m.title)}: ${ZH ? '玩' : 'play'}">
+        <div class="media has-cover"><img class="cover" src="made/covers/${m.id}.jpg?v=${m.v || 1}" alt="" loading="lazy" decoding="async"><div class="scan"></div>
+          <div class="top"><span><span class="chip">${m.kind}</span></span><span></span></div>
+          <span class="playbtn" aria-hidden="true">${playIco}</span>
+        </div>
+      </a>
+      <div class="gmeta"><h3>${esc(m.title)}</h3><div class="gby"><span class="gsub">${esc(m.genre)} · ${ZH ? 'Gamie 制作' : 'Made with Gamie'}</span></div></div>
+    </article>`;
+  function madeGamePage(id) {
+    const m = MADE.find(x => x.id === id); if (!m) return notFound();
+    const others = MADE.filter(x => x.id !== id);
+    app.innerHTML = `
+      <section class="gpage"><div class="wrap">
+        <div class="crumbs"><a href="#/">${ZH ? '首页' : 'Home'}</a><span>/</span><span>Made with Gamie</span></div>
+        <div class="ggrid" data-noi18n>
+          <div class="player bezel rv">
+            <div class="core"><div class="screen ${m.portrait ? 'tall' : ''}"><iframe id="game" src="made/${m.id}.html?v=${m.v || 1}" title="${esc(m.title)}" allow="fullscreen; autoplay" allowfullscreen></iframe></div></div>
+            <div class="pbar">
+              <div><h1>${esc(m.title)}</h1><div class="by"><span>${esc(m.genre)} · ${ZH ? 'Gamie AI 工作室制作' : 'Made in the Gamie AI studio'}</span></div></div>
+              <div class="pact">
+                <button class="icon-btn" id="redo" aria-label="${ZH ? '重新开始' : 'Restart'}">${icon.redo}</button>
+                <button class="icon-btn" data-copy="${LIVE}#/made/${m.id}" aria-label="${ZH ? '复制链接' : 'Copy link'}">${icon.link}</button>
+                <button class="icon-btn" id="full" aria-label="${ZH ? '全屏' : 'Fullscreen'}">${icon.full}</button>
+              </div>
+            </div>
+            <div class="hint">${esc(m.controls)}</div>
+          </div>
+          <aside class="recipe bezel rv" style="--d:100ms"><div class="core">
+            <h2>${ZH ? '怎么做出来的' : 'How it was made'} <span class="chip">${m.kind === '3D' ? 'Three.js' : 'Canvas 2D'} · ${ZH ? '1 个文件' : '1 file'}</span></h2>
+            <p class="lead">${esc(m.blurb)}</p>
+            ${CREATE_API ? `<button class="btn btn-accent btn-lg btn-block" id="madeRemix"><span>${ZH ? '在工作室里改编' : 'Remix in the studio'}</span><span class="btn-ico">↗</span></button>` : `<a class="btn btn-accent btn-lg btn-block" href="#/create"><span>${ZH ? '去做你自己的游戏' : 'Make your own game'}</span><span class="btn-ico">↗</span></a>`}
+            <div class="rsec"><label>${ZH ? '我们输入的提示词' : 'The prompt we typed'}</label><div class="prompt">${esc(m.prompt)}</div><div class="prompt-row"><button class="copy" data-copy="${esc(m.prompt)}">${ZH ? '复制提示词' : 'Copy prompt'}</button></div></div>
+            ${m.edits?.length ? `<div class="rsec"><label>${ZH ? '之后在对话里提的修改' : 'Changes we asked for in the chat'}</label>${m.edits.map(e => `<div class="prompt">${esc(e)}</div>`).join('')}</div>` : ''}
+            <div class="rsec"><label>${ZH ? '模型' : 'Model'}</label><div style="font-size:14px">${esc(m.model)}${m.kind === '3D' ? (ZH ? ' · 模型和天空来自 Gamie 素材库（CC0）' : ' · models and sky from the Gamie kit (CC0)') : ''}</div></div>
+          </div></aside>
+        </div>
+      </div></section>
+      <section class="section tight"><div class="wrap">
+        <div class="sec-head"><div><h2>${ZH ? '更多 Gamie 做的游戏' : 'More made with Gamie'}</h2></div></div>
+        <div class="wall">${others.map(showCard).join('')}</div>
+      </div></section>`;
+    const f = $('#game');
+    $('#redo').onclick = () => { f.src = f.src; };
+    $('#full').onclick = () => { (f.requestFullscreen || f.webkitRequestFullscreen)?.call(f); };
+    $('#madeRemix')?.addEventListener('click', () => {
+      try { sessionStorage.setItem('pb-create-seed', JSON.stringify({ platform: m.platform || 'both', orientation: m.platform === 'computer' ? '' : (m.portrait ? 'portrait' : 'landscape'), mode: m.mode || 'arcade', idea: m.prompt })); } catch {}
+      track('create/made-remix', m.id, true);
+      location.hash = '#/create/studio';
+    });
+  }
   const byNew = (a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title);
 
   // ---------- creators: built from the games we list (link + credit only) ----------
@@ -1117,7 +1198,7 @@
   const PROD_CREATE_API = '';
   const previewApi = () => { try { const v = localStorage.getItem('pb-create-api') || ''; return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? 'http://127.0.0.1:8787' : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 24, CLOUD_V = 5;
+  const CREATE_V = 32, CLOUD_V = 8;
   const libs = {};
   const loadLib = (file, v, name) => libs[file] || (libs[file] = new Promise(res => {
     const sc = document.createElement('script'); sc.src = `${file}?v=${v}`;
@@ -1131,12 +1212,12 @@
       const box = $('#crRoot'); if (!box?.isConnected) return;
       if (!lib) { box.innerHTML = '<div class="empty"><b>Could not load the studio</b>Check your connection and reload the page.</div>'; I18N?.apply(box); return; }
       lib.mount(box, { api: CREATE_API, cloud, open: open || null, esc, toast, track, copy: txt => copy(txt), apply: I18N ? r => I18N.apply(r) : null, tr: t => (I18N ? I18N.tr(t) : t), zh: ZH,
-        recipes: games.filter(g => !g.parent).map(g => ({ id: g.id, title: g.title, src: g.src, cover: g.cover || '', genre: g.genres?.[0] || '' })) });
+        recipes: games.filter(g => !g.parent).map(g => ({ id: g.id, title: g.title, src: g.src, cover: g.cover || '', genre: g.genres?.[0] || '' })), genres: STARTER_GENRES });
     });
   }
 
   // ---------- moderation (#/create/admin): the report queue, for moderators only (admin.js, loaded on demand) ----------
-  const ADMIN_V = 3;
+  const ADMIN_V = 5;
   function adminPage() {
     app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty"><b>Loading…</b></div></div></section>`;
     Promise.all([loadLib('admin.js', ADMIN_V, 'PB_ADMIN'), loadCloud()]).then(([lib, cloud]) => {
@@ -1214,7 +1295,7 @@
         if (!cloud.user && !(await cloud.signIn(ZH ? '登录后可以改编这款游戏，改编免费。' : 'Sign in to remix this game. Remixing is free.'))) return;
         try { const j = await cloud.getJSON(`/api/games/${gid}/remix`, { method: 'POST' }); location.hash = `#/create/studio/${j.projectId}`; } catch (e) { toast(e.message); }
       });
-      $('#mdShare').addEventListener('click', () => copy(location.href.split('?')[0]));
+      $('#mdShare').addEventListener('click', () => { copy(location.href.split('?')[0]); cloud.req('/api/metrics/share', { method: 'POST' }).catch(() => {}); });
       $('#mdReport')?.addEventListener('click', () => cloud.dialog(`<h2>${ZH ? '举报这款游戏' : 'Report this game'}</h2><form class="pbd-form" id="pbdRep"><label class="pbd-l" for="pbdR">${ZH ? '哪里有问题？' : "What's wrong with it?"}</label><input id="pbdR" maxlength="500" required><button class="btn btn-accent" type="submit">${ZH ? '提交' : 'Send report'}</button></form><p class="pbd-err" id="pbdErr"></p>`, (box, close) => {
         box.querySelector('#pbdRep').addEventListener('submit', async e => { e.preventDefault(); try { await cloud.req(`/api/games/${gid}/report`, { method: 'POST', body: { reason: box.querySelector('#pbdR').value } }); toast(ZH ? '谢谢，我们会看一下。' : 'Thanks, we will take a look.'); close(true); } catch (x) { box.querySelector('#pbdErr').textContent = x.message; } });
       }));
@@ -1796,20 +1877,20 @@
     unhydrate(app);
     stopPreview(); closeSearch();
     closeModal();
-    const nav = { '': 'home', play: 'play', discover: 'play', g: 'play', week: 'weeks', weeks: 'weeks', guides: 'play', guide: 'play', standards: 'play', creators: 'creators', c: 'creators', review: 'play', m: 'play',
+    const nav = { '': 'home', play: 'play', discover: 'play', g: 'play', week: 'weeks', weeks: 'weeks', guides: 'play', guide: 'play', standards: 'play', creators: 'creators', c: 'creators', review: 'play', m: 'play', made: 'home',
       create: 'create', studio: 'create', game: 'create', games: 'create', mechanics: 'create', mechanic: 'create', mcp: 'create', library: 'library', saved: 'library' }[page];
     $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     const tab = { home: 'home', play: 'play', weeks: 'play', creators: 'play', create: 'create', library: 'library' }[nav];
     $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
     const a = decodeURIComponent(arg);
-    ({ '': home, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), studio: () => studioPage(a), library: savedPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
+    ({ '': home, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
     hydrate();
     fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'Made on Gamie', '');
     fillMade($('#myGames'), '/api/me/games', 'Your published games', 'Games you made in the studio and published.', true);
     window.scrollTo(0, back || 0);
     if (sub === 'kit') requestAnimationFrame(() => $('.kit')?.scrollIntoView({ block: 'start' }));
     if (sub === 'claim') { if (page === 'g' && G_BY[a]) claimModal(G_BY[a]._i); if (page === 'c' && crBySlug[a]) claimCreatorModal(a); }
-    const ttl = page === 'game' && byId[a] ? byId[a].title : page === 'mechanic' && mechBySlug[a] ? mechBySlug[a].name : page === 'c' && crBySlug[a] ? crBySlug[a].handle : page === 'g' && G_BY[a] ? G_BY[a].title : page === 'week' && WEEKS.find(w => w.id === a) ? `Week of ${weekName(a)}` : page === 'guide' && GUIDES.find(x => x.slug === a) ? GUIDES.find(x => x.slug === a).title
+    const ttl = page === 'game' && byId[a] ? byId[a].title : page === 'made' && MADE.find(x => x.id === a) ? MADE.find(x => x.id === a).title : page === 'mechanic' && mechBySlug[a] ? mechBySlug[a].name : page === 'c' && crBySlug[a] ? crBySlug[a].handle : page === 'g' && G_BY[a] ? G_BY[a].title : page === 'week' && WEEKS.find(w => w.id === a) ? `Week of ${weekName(a)}` : page === 'guide' && GUIDES.find(x => x.slug === a) ? GUIDES.find(x => x.slug === a).title
       : { m: CREATE_API ? 'Made on Gamie' : '', create: a === 'studio' ? (CREATE_API ? 'AI game studio' : '') : a === 'admin' ? (CREATE_API ? 'Moderation' : '') : 'Create', studio: 'Studio', library: 'Library', standards: 'Quality standards', saved: 'Library', guides: 'Guides', weeks: 'Weekly picks', play: 'Play', discover: 'Play', creators: 'Creators', mechanics: 'Game feel', games: 'Templates', mcp: 'Connect MCP', 'open-source': 'Open source', terms: 'Terms of Service', privacy: 'Privacy Policy' }[page];
     document.title = ttl ? `${ttl} — Gamie` : 'Gamie — the home of vibe gaming';
     track('/' + path.replace(/^\//, ''), document.title);
