@@ -98,7 +98,7 @@
     playbookSfx(ctx, p, 0);
     return ctx.startRendering();
   };
-  const sfxCode = (p, name) => `// ${name}: made with Gamie Studio (https://rexgu9911.github.io/playbook/#/studio). Free to use, no credit needed.
+  const sfxCode = (p, name) => `// ${name}: made with Gamie Studio (https://gamie.io/#/studio). Free to use, no credit needed.
 const ${name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^[^a-z]+/, '') || 'sfx'} = ${JSON.stringify(round(p))};
 
 // Plays a sound made in Gamie Studio. Call it from a click or key press (browsers need a user gesture first).
@@ -497,7 +497,7 @@ const ${m.name.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/^[^
   const bytes = async blob => new Uint8Array(await blob.arrayBuffer());
   const camel = n => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^[^a-z]+/, '') || 'asset';
   const buildPack = async list => {
-    const files = [], man = { made_with: 'Gamie Studio', url: 'https://rexgu9911.github.io/playbook/#/studio', license: 'Yours to use however you like; no credit needed.', sounds: [], music: [], sprites: [] };
+    const files = [], man = { made_with: 'Gamie Studio', url: 'https://gamie.io/#/studio', license: 'Yours to use however you like; no credit needed.', sounds: [], music: [], sprites: [] };
     for (const it of list) {
       if (it.kind === 'sfx') {
         files.push({ name: `sounds/${it.name}.wav`, data: await bytes(toWav(await renderSfx(tidy(it.params)))) });

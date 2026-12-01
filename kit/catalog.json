@@ -1,6 +1,6 @@
 {
  "about": "Gamie kit: free (CC0) 3D models, characters, skies and textures that generated games may load by URL. Sources and licenses in kit/README.md.",
- "base": "https://rexgu9911.github.io/playbook/",
+ "base": "https://gamie.io/",
  "units": "size_m is in metres after applying 'scale' (object.scale.setScalar(scale)).",
  "packs": {
   "kaykit-city": {

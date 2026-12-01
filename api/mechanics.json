@@ -25,9 +25,9 @@
     "note": "horizontal acceleration"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/platformer-controller.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/platformer-controller",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/platformer-controller.html",
+  "demo_url": "https://gamie.io/mechanics/platformer-controller.html",
+  "page_url": "https://gamie.io/#/mechanic/platformer-controller",
+  "source_url": "https://gamie.io/mechanics/platformer-controller.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/platformer-controller.html",
   "works_with": [
    "Canvas 2D",
@@ -66,9 +66,9 @@
     "note": "shake amount = trauma²"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/screen-shake.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/screen-shake",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/screen-shake.html",
+  "demo_url": "https://gamie.io/mechanics/screen-shake.html",
+  "page_url": "https://gamie.io/#/mechanic/screen-shake",
+  "source_url": "https://gamie.io/mechanics/screen-shake.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/screen-shake.html",
   "works_with": [
    "Canvas 2D",
@@ -121,9 +121,9 @@
     "note": "target shake while frozen"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/hit-stop.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/hit-stop",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/hit-stop.html",
+  "demo_url": "https://gamie.io/mechanics/hit-stop.html",
+  "page_url": "https://gamie.io/#/mechanic/hit-stop",
+  "source_url": "https://gamie.io/mechanics/hit-stop.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/hit-stop.html",
   "works_with": [
    "Canvas 2D",
@@ -155,9 +155,9 @@
     "note": "hard cap across all layers"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/particle-burst.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/particle-burst",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/particle-burst.html",
+  "demo_url": "https://gamie.io/mechanics/particle-burst.html",
+  "page_url": "https://gamie.io/#/mechanic/particle-burst",
+  "source_url": "https://gamie.io/mechanics/particle-burst.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/particle-burst.html",
   "works_with": [
    "Canvas 2D",
@@ -193,9 +193,9 @@
     "note": "gravity while swinging"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/grapple-hook.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/grapple-hook",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/grapple-hook.html",
+  "demo_url": "https://gamie.io/mechanics/grapple-hook.html",
+  "page_url": "https://gamie.io/#/mechanic/grapple-hook",
+  "source_url": "https://gamie.io/mechanics/grapple-hook.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/grapple-hook.html",
   "works_with": [
    "Canvas 2D",
@@ -221,9 +221,9 @@
     "note": "length of the dash burst"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/dash-trail.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/dash-trail",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/dash-trail.html",
+  "demo_url": "https://gamie.io/mechanics/dash-trail.html",
+  "page_url": "https://gamie.io/#/mechanic/dash-trail",
+  "source_url": "https://gamie.io/mechanics/dash-trail.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/dash-trail.html",
   "works_with": [
    "Canvas 2D",
@@ -245,9 +245,9 @@
   "description": "Level-up cards that deal in, tilt on hover and confirm with a burst.",
   "prompt": "Add a level-up screen that pauses the game and deals three upgrade cards with stagger, 3D tilt on hover and a confirm burst.",
   "key_numbers": [],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/upgrade-cards.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/upgrade-cards",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/upgrade-cards.html",
+  "demo_url": "https://gamie.io/mechanics/upgrade-cards.html",
+  "page_url": "https://gamie.io/#/mechanic/upgrade-cards",
+  "source_url": "https://gamie.io/mechanics/upgrade-cards.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/upgrade-cards.html",
   "works_with": [
    "Canvas 2D",
@@ -267,9 +267,9 @@
   "description": "Shake, crack, rarity beam, confetti.",
   "prompt": "Add a loot reveal: the capsule shakes with rising intensity, cracks open, shows the item with a rarity-coloured beam and confetti.",
   "key_numbers": [],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/loot-reveal.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/loot-reveal",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/loot-reveal.html",
+  "demo_url": "https://gamie.io/mechanics/loot-reveal.html",
+  "page_url": "https://gamie.io/#/mechanic/loot-reveal",
+  "source_url": "https://gamie.io/mechanics/loot-reveal.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/loot-reveal.html",
   "works_with": [
    "Canvas 2D",
@@ -288,9 +288,9 @@
   "description": "Pop, arc and fade, with crits that look like crits.",
   "prompt": "Add floating damage numbers: pop-scale in, arc sideways, fade out; crits are larger, coloured and shake; nearby numbers stack.",
   "key_numbers": [],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/damage-numbers.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/damage-numbers",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/damage-numbers.html",
+  "demo_url": "https://gamie.io/mechanics/damage-numbers.html",
+  "page_url": "https://gamie.io/#/mechanic/damage-numbers",
+  "source_url": "https://gamie.io/mechanics/damage-numbers.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/damage-numbers.html",
   "works_with": [
    "Canvas 2D",
@@ -313,9 +313,9 @@
   "description": "Smooth-damped follow with look-ahead and a dead zone.",
   "prompt": "Add a camera that follows with critically damped smoothing, look-ahead in the movement direction and a small dead zone.",
   "key_numbers": [],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/camera-follow.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/camera-follow",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/camera-follow.html",
+  "demo_url": "https://gamie.io/mechanics/camera-follow.html",
+  "page_url": "https://gamie.io/#/mechanic/camera-follow",
+  "source_url": "https://gamie.io/mechanics/camera-follow.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/camera-follow.html",
   "works_with": [
    "Canvas 2D",
@@ -446,9 +446,9 @@
     "note": "collision height"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/wall-jump.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/wall-jump",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/wall-jump.html",
+  "demo_url": "https://gamie.io/mechanics/wall-jump.html",
+  "page_url": "https://gamie.io/#/mechanic/wall-jump",
+  "source_url": "https://gamie.io/mechanics/wall-jump.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/wall-jump.html",
   "works_with": [
    "Canvas 2D",
@@ -580,9 +580,9 @@
     "note": "collision height"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/double-jump.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/double-jump",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/double-jump.html",
+  "demo_url": "https://gamie.io/mechanics/double-jump.html",
+  "page_url": "https://gamie.io/#/mechanic/double-jump",
+  "source_url": "https://gamie.io/mechanics/double-jump.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/double-jump.html",
   "works_with": [
    "Canvas 2D",
@@ -662,9 +662,9 @@
     "note": "collision radius of the ship"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/topdown-movement.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/topdown-movement",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/topdown-movement.html",
+  "demo_url": "https://gamie.io/mechanics/topdown-movement.html",
+  "page_url": "https://gamie.io/#/mechanic/topdown-movement",
+  "source_url": "https://gamie.io/mechanics/topdown-movement.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/topdown-movement.html",
   "works_with": [
    "Canvas 2D",
@@ -778,9 +778,9 @@
     "note": "body height standing"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/dodge-roll.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/dodge-roll",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/dodge-roll.html",
+  "demo_url": "https://gamie.io/mechanics/dodge-roll.html",
+  "page_url": "https://gamie.io/#/mechanic/dodge-roll",
+  "source_url": "https://gamie.io/mechanics/dodge-roll.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/dodge-roll.html",
   "works_with": [
    "Canvas 2D",
@@ -870,9 +870,9 @@
     "note": "bounces slower than this stop and the blob settles"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/squash-stretch.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/squash-stretch",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/squash-stretch.html",
+  "demo_url": "https://gamie.io/mechanics/squash-stretch.html",
+  "page_url": "https://gamie.io/#/mechanic/squash-stretch",
+  "source_url": "https://gamie.io/mechanics/squash-stretch.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/squash-stretch.html",
   "works_with": [
    "Canvas 2D",
@@ -965,9 +965,9 @@
     "note": "screen trauma added by hit 3"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/combo-window.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/combo-window",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/combo-window.html",
+  "demo_url": "https://gamie.io/mechanics/combo-window.html",
+  "page_url": "https://gamie.io/#/mechanic/combo-window",
+  "source_url": "https://gamie.io/mechanics/combo-window.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/combo-window.html",
   "works_with": [
    "Canvas 2D",
@@ -1069,9 +1069,9 @@
     "note": "upward pop given to a deflected hazard"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/iframes-blink.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/iframes-blink",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/iframes-blink.html",
+  "demo_url": "https://gamie.io/mechanics/iframes-blink.html",
+  "page_url": "https://gamie.io/#/mechanic/iframes-blink",
+  "source_url": "https://gamie.io/mechanics/iframes-blink.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/iframes-blink.html",
   "works_with": [
    "Canvas 2D",
@@ -1209,9 +1209,9 @@
     "note": "how fast the gun turns toward its aim point"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/muzzle-flash.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/muzzle-flash",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/muzzle-flash.html",
+  "demo_url": "https://gamie.io/mechanics/muzzle-flash.html",
+  "page_url": "https://gamie.io/#/mechanic/muzzle-flash",
+  "source_url": "https://gamie.io/mechanics/muzzle-flash.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/muzzle-flash.html",
   "works_with": [
    "Canvas 2D",
@@ -1337,9 +1337,9 @@
     "note": "particle cap"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/charge-shot.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/charge-shot",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/charge-shot.html",
+  "demo_url": "https://gamie.io/mechanics/charge-shot.html",
+  "page_url": "https://gamie.io/#/mechanic/charge-shot",
+  "source_url": "https://gamie.io/mechanics/charge-shot.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/charge-shot.html",
   "works_with": [
    "Canvas 2D",
@@ -1453,9 +1453,9 @@
     "note": "smoke puff cap"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/homing-missile.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/homing-missile",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/homing-missile.html",
+  "demo_url": "https://gamie.io/mechanics/homing-missile.html",
+  "page_url": "https://gamie.io/#/mechanic/homing-missile",
+  "source_url": "https://gamie.io/mechanics/homing-missile.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/homing-missile.html",
   "works_with": [
    "Canvas 2D",
@@ -1521,9 +1521,9 @@
     "note": "how far the view centre slides toward the impact point"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/impact-zoom.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/impact-zoom",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/impact-zoom.html",
+  "demo_url": "https://gamie.io/mechanics/impact-zoom.html",
+  "page_url": "https://gamie.io/#/mechanic/impact-zoom",
+  "source_url": "https://gamie.io/mechanics/impact-zoom.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/impact-zoom.html",
   "works_with": [
    "Canvas 2D",
@@ -1577,9 +1577,9 @@
     "note": "opacity of the dark wash over the world at full slow-mo"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/slow-motion.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/slow-motion",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/slow-motion.html",
+  "demo_url": "https://gamie.io/mechanics/slow-motion.html",
+  "page_url": "https://gamie.io/#/mechanic/slow-motion",
+  "source_url": "https://gamie.io/mechanics/slow-motion.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/slow-motion.html",
   "works_with": [
    "Canvas 2D",
@@ -1681,9 +1681,9 @@
     "note": "the bar's new edge flashes white on a hit"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/health-bar-lag.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/health-bar-lag",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/health-bar-lag.html",
+  "demo_url": "https://gamie.io/mechanics/health-bar-lag.html",
+  "page_url": "https://gamie.io/#/mechanic/health-bar-lag",
+  "source_url": "https://gamie.io/mechanics/health-bar-lag.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/health-bar-lag.html",
   "works_with": [
    "Canvas 2D",
@@ -1770,9 +1770,9 @@
     "note": "digit columns always shown (leading zeros dimmed)"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/number-roll.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/number-roll",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/number-roll.html",
+  "demo_url": "https://gamie.io/mechanics/number-roll.html",
+  "page_url": "https://gamie.io/#/mechanic/number-roll",
+  "source_url": "https://gamie.io/mechanics/number-roll.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/number-roll.html",
   "works_with": [
    "Canvas 2D",
@@ -1870,9 +1870,9 @@
     "note": "chime gain"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/pickup-magnet.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/pickup-magnet",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/pickup-magnet.html",
+  "demo_url": "https://gamie.io/mechanics/pickup-magnet.html",
+  "page_url": "https://gamie.io/#/mechanic/pickup-magnet",
+  "source_url": "https://gamie.io/mechanics/pickup-magnet.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/pickup-magnet.html",
   "works_with": [
    "Canvas 2D",
@@ -2034,9 +2034,9 @@
     "note": "after user input before attract mode resumes"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/button-juice.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/button-juice",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/button-juice.html",
+  "demo_url": "https://gamie.io/mechanics/button-juice.html",
+  "page_url": "https://gamie.io/#/mechanic/button-juice",
+  "source_url": "https://gamie.io/mechanics/button-juice.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/button-juice.html",
   "works_with": [
    "Canvas 2D",
@@ -2132,9 +2132,9 @@
     "note": "after user input before attract mode resumes"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/screen-transition.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/screen-transition",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/screen-transition.html",
+  "demo_url": "https://gamie.io/mechanics/screen-transition.html",
+  "page_url": "https://gamie.io/#/mechanic/screen-transition",
+  "source_url": "https://gamie.io/mechanics/screen-transition.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/screen-transition.html",
   "works_with": [
    "Canvas 2D",
@@ -2344,9 +2344,9 @@
     "note": "after user input before attract mode resumes"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/procedural-sfx.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/procedural-sfx",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/procedural-sfx.html",
+  "demo_url": "https://gamie.io/mechanics/procedural-sfx.html",
+  "page_url": "https://gamie.io/#/mechanic/procedural-sfx",
+  "source_url": "https://gamie.io/mechanics/procedural-sfx.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/procedural-sfx.html",
   "works_with": [
    "Canvas 2D",
@@ -2466,9 +2466,9 @@
     "note": "after user input before attract mode resumes"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/dungeon-gen.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/dungeon-gen",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/dungeon-gen.html",
+  "demo_url": "https://gamie.io/mechanics/dungeon-gen.html",
+  "page_url": "https://gamie.io/#/mechanic/dungeon-gen",
+  "source_url": "https://gamie.io/mechanics/dungeon-gen.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/dungeon-gen.html",
   "works_with": [
    "Canvas 2D",
@@ -2618,9 +2618,9 @@
     "note": "after user input before the turret aims itself again"
    }
   ],
-  "demo_url": "https://rexgu9911.github.io/playbook/mechanics/wave-spawner.html",
-  "page_url": "https://rexgu9911.github.io/playbook/#/mechanic/wave-spawner",
-  "source_url": "https://rexgu9911.github.io/playbook/mechanics/wave-spawner.html",
+  "demo_url": "https://gamie.io/mechanics/wave-spawner.html",
+  "page_url": "https://gamie.io/#/mechanic/wave-spawner",
+  "source_url": "https://gamie.io/mechanics/wave-spawner.html",
   "source_raw": "https://raw.githubusercontent.com/rexgu9911/playbook/main/mechanics/wave-spawner.html",
   "works_with": [
    "Canvas 2D",

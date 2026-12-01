@@ -665,7 +665,7 @@
   const GUIDES = (window.PB_GUIDES || []).map(g => ({ ...g, title: ZH && g.title_zh ? g.title_zh : g.title, intro: ZH && g.intro_zh ? g.intro_zh : g.intro,
     games: g.urls.map(u => DISC.find(d => d.url === u)).filter(Boolean) })).filter(g => g.games.length >= 3);
   // weekly issues ("This week in vibe gaming"), newest first; picks point at listed games by URL
-  const LIVE = 'https://rexgu9911.github.io/playbook/';
+  const LIVE = 'https://gamie.io/';
   const WEEKS = (window.PB_WEEKS || []).map(w => ({ ...w, intro: ZH && w.intro_zh ? w.intro_zh : w.intro, games: w.picks.map(p => ({ why: ZH && p.why_zh ? p.why_zh : p.why, d: DISC.find(x => x.url === p.url) })).filter(p => p.d) }))
     .filter(w => w.games.length);
   const pickOf = d => WEEKS.filter(w => w.games.some(p => p.d === d)).sort((a, b) => b.no - a.no).map(w => ({ w, why: w.games.find(p => p.d === d).why }))[0];
@@ -1360,7 +1360,7 @@
 
   // ---------- studio: free asset makers that run in the browser (studio.js, loaded on demand) ----------
   // AI generation (prepaid credits) comes later; these tools stay free and need no account or server.
-  const STUDIO_V = 5;
+  const STUDIO_V = 6;
   let studioLib = null;
   const loadStudio = () => studioLib || (studioLib = new Promise(res => {
     const sc = document.createElement('script'); sc.src = `studio.js?v=${STUDIO_V}`;

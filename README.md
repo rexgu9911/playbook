@@ -2,7 +2,7 @@
 
 The best AI-made web games, in one place, plus open recipes you can remake in your own coding agent.
 
-**Live:** https://rexgu9911.github.io/playbook/
+**Live:** https://gamie.io/
 
 ## Discover: how listings work
 - Every game in Discover belongs to its creator. We link to the creator's own page and credit the post where it was shared.
@@ -25,7 +25,7 @@ claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp
 Setup for Cursor, Codex and Claude Desktop: [playbook-mcp](https://github.com/rexgu9911/playbook-mcp).
 
 ## Public API
-Static JSON, read by the MCP server and free for anyone to use: [`api/index.json`](https://rexgu9911.github.io/playbook/api/index.json), `api/recipes.json`, `api/mechanics.json`, `api/discover.json`.
+Static JSON, read by the MCP server and free for anyone to use: [`api/index.json`](https://gamie.io/api/index.json), `api/recipes.json`, `api/mechanics.json`, `api/discover.json`.
 
 ## License
 Gamie's own code, recipes and mechanics are MIT. Games listed under Discover belong to their creators and are not covered; see [LICENSE](LICENSE).

@@ -1,8 +1,8 @@
 {
  "name": "Gamie API",
  "version": 1,
- "updated": "2026-12-01T12:22:51+00:00",
- "base": "https://rexgu9911.github.io/playbook/api",
+ "updated": "2026-12-01T14:40:11+00:00",
+ "base": "https://gamie.io/api",
  "endpoints": {
   "recipes": "recipes.json",
   "mechanics": "mechanics.json",
