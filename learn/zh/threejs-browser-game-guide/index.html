@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南） · Gamie</title>
+<meta name="description" content="不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。">
+<link rel="canonical" href="https://gamie.io/learn/zh/threejs-browser-game-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南） · Gamie"><meta property="og:description" content="不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。">
+<meta property="og:image" content="https://gamie.io/learn/media/covers/threejs.jpg"><meta property="og:url" content="https://gamie.io/learn/zh/threejs-browser-game-guide/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南） · Gamie">
+<meta name="twitter:description" content="不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。"><meta name="twitter:image" content="https://gamie.io/learn/media/covers/threejs.jpg">
+<link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../s/s.css?v=f465ff0a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南）", "description": "不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "zh-CN", "image": "https://gamie.io/learn/media/covers/threejs.jpg", "mainEntityOfPage": "https://gamie.io/learn/zh/threejs-browser-game-guide/", "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "publisher": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/", "logo": {"@type": "ImageObject", "url": "https://gamie.io/brand/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "学做游戏", "item": "https://gamie.io/learn/zh/"}, {"@type": "ListItem", "position": 2, "name": "如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南）", "item": "https://gamie.io/learn/zh/threejs-browser-game-guide/"}]}</script><link rel="alternate" hreflang="en" href="https://gamie.io/learn/threejs-browser-game-guide/"><link rel="alternate" hreflang="zh-CN" href="https://gamie.io/learn/zh/threejs-browser-game-guide/"><link rel="alternate" hreflang="x-default" href="https://gamie.io/learn/threejs-browser-game-guide/"><script>if(/\.github\.io$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="主导航"><a href="../../../?lang=zh#/play">玩游戏</a><a href="../../../?lang=zh#/weeks">每周精选</a><a href="../../../?lang=zh#/guides">游戏指南</a><a href="../../../learn/zh/">学做游戏</a><a href="../../../s/">游戏索引</a></nav>
+<a class="lang" href="../../../learn/threejs-browser-game-guide/" lang="en" hreflang="en">English</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/zh/">学做游戏</a><span>/</span><a href="/learn/zh/?c=tutorial">教程</a></nav>
+<article class="art">
+<header class="art-h"><div class="kicker">教程 · 8 分钟读完</div>
+<h1>如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南）</h1><p class="lead">不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。</p>
+<p class="byline">Gamie 团队 · <time datetime="2026-12-03">2026年12月3日</time></p></header>
+<figure class="art-cover"><img src="/learn/media/covers/threejs.jpg" alt="" fetchpriority="high"></figure>
+<div class="art-grid"><div class="prose"><p>编程 agent 一次回复就能让 Three.js 场景显示出来。但从那里走到一个加载快、在手机上流畅、改了二十轮之后还理得清的 3D 游戏，才是大多数项目卡住的地方。这篇指南是我们希望每个 agent 都照着做的清单，依据是当前的 Three.js（r187，2026 年 10 月 30 日发布）、它的官方文档，以及 Gamie 自己的工作室做的三款 3D 游戏：《Sunset Coast GP》《Neon Fare》《Yard Siege》。</p>
+<p><strong>要点：</strong></p>
+<ul><li>用一个 HTML 文件加一个 import map，并且<strong>锁定一个确切的 Three.js 版本</strong>。不需要构建工具。</li><li>先用 <code>WebGLRenderer</code>，有明确理由时再换 <code>WebGPURenderer</code>。</li><li>分阶段做，每一阶段能玩了再进入下一阶段：灰盒、规则、美术、手感，最后是性能和手机。</li><li>大多数&quot;卡&quot;的问题出在<strong>绘制调用（draw call）和像素比</strong>，而不是三角面数。</li><li>大多数&quot;坏了&quot;的问题会出现在浏览器控制台里。让你的 agent 去读。</li></ul>
+<figure class="playbox" style="--ar:16 / 9"><button type="button" class="playcover" data-load="/made/sunset-coast-gp.html" data-title="Sunset Coast GP"><img src="/made/covers/sunset-coast-gp.jpg" alt="" loading="lazy"><span class="playbtn">▶ 点击开始玩</span></button><figcaption><b>Sunset Coast GP</b> · 方向键或 WASD 驾驶 · 空格或 Shift 漂移 · 触屏有按钮 · <a href="/made/sunset-coast-gp.html" target="_blank" rel="noopener">全屏 ↗</a></figcaption></figure>
+<h2 id="搭建-一个文件-一个-import-map-一个锁定的版本">搭建：一个文件、一个 import map、一个锁定的版本</h2>
+<p>做 Three.js 游戏不需要 npm、Vite 或任何打包工具。一个 import map 告诉浏览器 <code>three</code> 在哪里：</p>
+<div class="code"><div class="code-h"><span>html</span><button type="button" data-copy>复制</button></div><pre><code>&lt;script type=&quot;importmap&quot;&gt;
+{ &quot;imports&quot;: {
+  &quot;three&quot;: &quot;https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js&quot;,
+  &quot;three/addons/&quot;: &quot;https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/&quot;
+} }
+&lt;/script&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import * as THREE from &#x27;three&#x27;;
+  import { GLTFLoader } from &#x27;three/addons/loaders/GLTFLoader.js&#x27;;
+  // 你的游戏
+&lt;/script&gt;</code></pre></div>
+<p><strong>锁定确切版本</strong>（写 <code>three@0.187.0</code>，不要写 <code>three@latest</code> 或 <code>three@0</code>）。Three.js 每个版本之间都会有改动：r187 删掉了从 r177 开始标记为废弃的代码，更早的版本删掉了 <code>examples/js</code>、旧的光照模式和一些色彩管理函数。锁定版本，游戏就会一直能用，直到*你*决定升级。Gamie 的三款 3D 游戏都锁在 <code>three@0.160.0</code>，比现在的版本老了一年，正是因为这样才至今都正常。</p>
+<p>告诉你的 agent 你用的是哪个版本。模型是从多年的 Three.js 代码里学的，其中很多 API 已经不存在了（翻译附后）：</p>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>We use three.js r187 (three@0.187.0) from jsDelivr through an import map, with no build step. Only use APIs that exist in r187; import addons from &#x27;three/addons/...&#x27;. If you&#x27;re unsure whether something still exists, say so instead of guessing.</code></pre></div>
+<p>意思是：我们通过 import map 从 jsDelivr 使用 three.js r187，没有构建步骤。只用 r187 里存在的 API，插件从 &#x27;three/addons/...&#x27; 导入。如果不确定某个东西是否还存在，直接说，不要猜。</p>
+<h2 id="webgl-还是-webgpu">WebGL 还是 WebGPU？</h2>
+<p><code>WebGPURenderer</code>（从 <code>three/webgpu</code> 导入）是 Three.js 较新的渲染器。按照它的文档，浏览器支持 WebGPU 时就用 WebGPU，不支持时自动退回 WebGL 2。WebGPU 现在已经进入 iOS 26 及以上的 Safari，以及当前的 Chrome 和 Edge；你的玩家用的浏览器可以在 <a href="https://caniuse.com/webgpu" rel="noopener">caniuse.com/webgpu</a> 查。</p>
+<p>对 2026 年底的一般游戏，我们仍然建议从 <code>WebGLRenderer</code> 开始：你的 agent 见过的几乎所有示例、教程和回答都是针对它的，一些插件和后期处理也还默认它。等你需要 WebGPU 带来的东西时再换，比如用计算着色器做超大规模粒子，或者 Three.js 基于节点的着色语言（TSL），并在你在意的设备上测试。</p>
+<h2 id="分阶段做">分阶段做</h2>
+<p>想把游戏做坏，最快的办法就是一次要所有东西。下面每个阶段都应该先能玩，再开始下一个。提示词是模板，换成你自己的游戏。</p>
+<h3 id="第-1-阶段-灰盒">第 1 阶段：灰盒</h3>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>Stage 1 only. Make a grey-box version of [game]: a flat ground, simple boxes for the player and obstacles, the camera I want ([third-person chase / top-down / first-person]), controls on keyboard and touch, and a fixed-size game loop using delta time. No art, no menus, no sound. Put every tuning number (speeds, camera distance, gravity) in one CONFIG object at the top of the file.</code></pre></div>
+<p>意思是：只做第 1 阶段。做一个 [游戏] 的灰盒版本：平地、用简单方块代表玩家和障碍物、我想要的镜头（第三人称追尾 / 俯视 / 第一人称）、键盘和触屏操作、基于帧间隔时间（delta time）的游戏循环。不要美术、菜单和声音。所有可调数值（速度、镜头距离、重力）放进文件顶部的一个 CONFIG 对象。</p>
+<p>这个 <code>CONFIG</code> 对象会在整个项目里一直有用：每次&quot;快一点&quot;&quot;镜头太近&quot;都变成改一个数字，而不是在代码里到处找。</p>
+<h3 id="第-2-阶段-规则">第 2 阶段：规则</h3>
+<p>加上计分、胜负、重开和难度，仍然用方块。如果用方块不好玩，美术也救不了它。</p>
+<h3 id="第-3-阶段-美术">第 3 阶段：美术</h3>
+<p>把方块换成模型，加上光照和天空。用 CC0 素材包，不要让 agent 什么几何体都自己编。Gamie 的游戏加载的是 Kenney 的汽车和赛车素材包、KayKit 的角色和 Poly Haven 的 HDR 天空（用来打光），而每个游戏文件本身只有 24 到 29 KB 代码。怎么做模型、给模型瘦身，见我们的 <a href="/learn/zh/blender-claude-code-game-assets/">Blender + Claude Code 指南</a>。</p>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>Stage 3. Replace the grey boxes with these models: [list of .glb files with their real-world sizes]. Load them once with GLTFLoader and clone them for repeats. Scale everything so 1 unit = 1 metre. Light the scene with this HDR sky as the environment map plus one directional light for shadows. Keep the CONFIG object and the game rules exactly as they are.</code></pre></div>
+<p>意思是：第 3 阶段。用这些模型替换灰色方块（附 .glb 文件列表和真实尺寸）。用 GLTFLoader 每个只加载一次，重复的用克隆。统一缩放到 1 单位 = 1 米。用这张 HDR 天空作为环境贴图打光，再加一盏投影的平行光。CONFIG 对象和游戏规则保持完全不变。</p>
+<h3 id="第-4-阶段-手感">第 4 阶段：手感</h3>
+<p>镜头平滑、屏幕震动、打击停顿、粒子、声音。这些让一个 3D 游戏显得&quot;做完了&quot;。<a href="/?lang=zh#/mechanics">Gamie 上的每个手感组件</a>都有在线演示和一段带精确数值的提示词，可以直接贴到这一步。</p>
+<h3 id="第-5-阶段-性能和手机">第 5 阶段：性能和手机</h3>
+<p>见下面两节。这一阶段要在真的手机上做，不要用桌面浏览器的手机模拟视图。</p>
+<h2 id="性能-真正要紧的是什么">性能：真正要紧的是什么</h2>
+<p>网页游戏要和设备上的其他东西共享资源，而且经常跑在手机上。下面这些是可以调的杠杆，大致按&quot;出问题的频率&quot;排序：</p>
+<div class="tbl"><table><thead><tr><th>杠杆</th><th>怎么做</th><th>怎么检查</th></tr></thead><tbody><tr><td><strong>绘制调用</strong></td><td>每个使用自己材质的独立网格通常就是一次绘制调用。几百棵一样的树或金币应该做成一个 <code>InstancedMesh</code>；永远不动的静态场景可以用 <code>BufferGeometryUtils.mergeGeometries</code> 合并；很多不同网格共用一个材质可以放进 <code>BatchedMesh</code></td><td>每帧看 <code>renderer.info.render.calls</code>；大致来说，手机上控制在一两百以内</td></tr><tr><td><strong>像素比</strong></td><td>手机屏幕是 3 倍密度，把每个像素都渲染出来非常昂贵。加上限：<code>renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))</code></td><td>Gamie 的三款 3D 游戏都把上限设在 1.5</td></tr><tr><td><strong>阴影</strong></td><td>只用一盏投影的平行光。阴影贴图用 1024 或 2048，并让阴影相机紧紧包住游戏区域</td><td>Gamie 的赛车游戏用 1024 × 1024，射击游戏用 2048 × 2048</td></tr><tr><td><strong>贴图</strong></td><td>一张 4096 × 4096 的贴图占用的显存远比它的文件大小看起来多。大多数游戏道具 1024 或更小就够了</td><td>检查 .glb 文件里的贴图尺寸</td></tr><tr><td><strong>下载体积</strong></td><td>删掉没用的动画、压缩网格、贴图用 WebP</td><td>见 Blender 指南里的骑士例子：3.66 MB 降到 421 KB</td></tr><tr><td><strong>内存泄漏</strong></td><td>彻底移除物体时（旧关卡、不再复用的敌人），对它们的几何体、材质和贴图调用 <code>.dispose()</code>。更好的办法是用对象池复用，而不是不停新建</td><td>玩的过程中 <code>renderer.info.memory</code> 应该保持平稳</td></tr></tbody></table></div>
+<p>三角面数很少是第一个问题。手机能承受的三角面通常远多于绘制调用，所以几个大网格比很多小网格好。</p>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>Profile this game: log renderer.info.render.calls, triangles and renderer.info.memory once per second. Then reduce draw calls without changing how the game looks: instance repeated objects, merge static scenery, share materials. Cap the pixel ratio at 1.5. Report the numbers before and after.</code></pre></div>
+<p>意思是：给这个游戏做性能分析：每秒记录一次绘制调用、三角面数和内存。然后在不改变画面的前提下减少绘制调用：重复物体用实例化，静态场景合并，共用材质。像素比上限设为 1.5。报告优化前后的数字。</p>
+<h2 id="手机">手机</h2>
+<ul><li><strong>用 Pointer Events</strong>（<code>pointerdown</code>、<code>pointermove</code>、<code>pointerup</code>），一套代码同时处理鼠标、触屏和手写笔。触屏要加屏幕按钮或虚拟摇杆。</li><li><strong>触屏不要依赖鼠标锁定（pointer lock）。</strong> 它是桌面鼠标功能，支持有限。触屏游戏要用拖动转视角或屏幕上的按钮。</li><li><strong>不要假设 iPhone 能全屏。</strong> 让游戏适配浏览器的可见区域，并留出屏幕的安全区域。</li><li><strong>声音要等玩家先点一下。</strong> 浏览器会在玩家互动之前拦截声音。在第一次点击或按键时创建或恢复 <code>AudioContext</code>。</li><li><strong>切到后台时暂停。</strong> 监听 <code>visibilitychange</code>，标签页进入后台时暂停游戏循环和声音。《Neon Fare》就是这么做的。</li></ul>
+<h2 id="物理-需要物理引擎吗">物理：需要物理引擎吗？</h2>
+<p>通常不需要。Gamie 的三款 3D 游戏都没有用物理引擎：赛车、出租车和射击游戏都用的是简单的手写移动和碰撞，这对 agent 来说更容易调和排错。街机式驾驶、平地上的跳跃、射击，很少需要真正的物理。</p>
+<p>需要堆叠、布娃娃、带悬挂的车辆或大量物体互相碰撞时：</p>
+<div class="tbl"><table><thead><tr><th>选项</th><th>状态（2026 年 12 月）</th><th>说明</th></tr></thead><tbody><tr><td><strong>Rapier</strong>（<code>@dimforge/rapier3d-compat</code>）</td><td>活跃开发中；0.21.0 于 2026 年 9 月发布</td><td>很快（Rust 编译成 WebAssembly）。Three.js r187 把自带的 Rapier 辅助代码升级到了 0.21</td></tr><tr><td>Three.js 自带的物理辅助</td><td><code>examples/jsm/physics/</code> 里有 <code>RapierPhysics.js</code>、<code>AmmoPhysics.js</code>、<code>JoltPhysics.js</code></td><td>简单场景很方便；依赖之前先读一读代码</td></tr><tr><td>cannon-es</td><td>最后一个版本是 2022 年 8 月的 0.20.0</td><td>还能用，但已经不怎么更新</td></tr></tbody></table></div>
+<p>不管用哪个，物理都要按<strong>固定步长</strong>更新（比如每秒 60 步，帧率低时一帧里多跑几步），而不是每渲染一帧更新一次。否则帧率一掉，快速移动的物体就会穿墙。</p>
+<h2 id="agent-最常犯的错误">agent 最常犯的错误</h2>
+<div class="tbl"><table><thead><tr><th>症状</th><th>常见原因</th><th>让 agent 做什么</th></tr></thead><tbody><tr><td>黑屏或空白</td><td>某个导入失败了（路径错误、插件换了位置、import map 写错）</td><td>打开浏览器控制台，先修第一个红色报错，再做别的</td></tr><tr><td>模型加载了但看不见</td><td>尺寸不对（1 厘米或 100 米的模型），或者在相机后面，或者超出了相机的 near/far 范围</td><td>打印模型的包围盒尺寸和位置，再让相机对准它</td></tr><tr><td>颜色发灰或太暗</td><td>色调映射和色彩空间不一致；明亮的自发光颜色被推向白色</td><td>全程使用同一种输出色彩空间和色调映射，自发光颜色在浏览器里判断</td></tr><tr><td>表面闪烁</td><td>两个面在同一位置（z-fighting），或者相机 near 太小</td><td>把其中一个面挪开一点，调大 <code>camera.near</code></td></tr><tr><td>电脑上流畅，手机上卡</td><td>绘制调用太多、像素比没设上限、阴影贴图太大</td><td>按上面的性能表格处理，并测量</td></tr><tr><td>游戏速度随帧率变化</td><td>移动没有乘以帧间隔时间</td><td>所有地方都用 delta time，物理用固定步长</td></tr><tr><td>没有声音</td><td>在玩家第一次点击前就开始播放</td><td>在第一次互动时恢复 <code>AudioContext</code></td></tr><tr><td>改了很多次之后到处出问题</td><td>文件变大，agent 理不清了</td><td>让它先简要总结文件结构，并坚持把数值都放在 CONFIG 里</td></tr></tbody></table></div>
+<p>第一行最重要。很大一部分&quot;agent 把游戏改坏了&quot;，其实只是控制台里的一个报错，而 agent 根本没看到。如果你的 agent 能操作浏览器，让它每次改完都检查控制台；如果不能，把第一条报错贴给它。</p>
+<h2 id="开发时有用的工具">开发时有用的工具</h2>
+<p>这三个都随 Three.js 一起提供，从 <code>three/addons/</code> 加载：</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>import { OrbitControls } from &#x27;three/addons/controls/OrbitControls.js&#x27;;  // 自由飞行查看场景
+import Stats from &#x27;three/addons/libs/stats.module.js&#x27;;                    // 帧率表
+import GUI from &#x27;three/addons/libs/lil-gui.module.min.js&#x27;;               // 用滑块调 CONFIG 里的数值</code></pre></div>
+<p>一个接到 <code>CONFIG</code> 对象上的 lil-gui 面板，是最值得早点要的东西之一：你可以用滑块调速度、镜头距离和光照，然后把喜欢的数值告诉 agent。</p>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="是不是应该改用-react-three-fiber-babylon-js-或-playcanvas">是不是应该改用 React Three Fiber、Babylon.js 或 PlayCanvas？</h3>
+<p>都很好。纯 Three.js 加 import map 是 agent 在单个文件里最容易做对的方案。它也是大多数 AI 3D 网页游戏的选择：Gamie 收录的 173 款 3D 游戏里，有 121 款写明用的是 Three.js，其余大多没有写。如果你已经熟悉别的引擎，就用你熟悉的。</p>
+<h3 id="游戏可以做多大">游戏可以做多大？</h3>
+<p>没有硬性上限，但每多 1 MB，玩家就要多等一会儿才能看到东西。先加载第一个场景要用的素材，立刻显示点什么，其余的在后台加载。</p>
+<h3 id="gamie-的游戏用的是哪个模型">Gamie 的游戏用的是哪个模型？</h3>
+<p>Claude Opus 5.5，通过 Gamie 自己的工作室。三款游戏都可以在<a href="/?lang=zh">首页</a>玩，也能看到它们背后的提示词。</p></div><nav class="toc" aria-label="本页目录"><b>本页目录</b><a href="#搭建-一个文件-一个-import-map-一个锁定的版本">搭建：一个文件、一个 import map、一个锁定的版本</a><a href="#webgl-还是-webgpu">WebGL 还是 WebGPU？</a><a href="#分阶段做">分阶段做</a><a href="#性能-真正要紧的是什么">性能：真正要紧的是什么</a><a href="#手机">手机</a><a href="#物理-需要物理引擎吗">物理：需要物理引擎吗？</a><a href="#agent-最常犯的错误">agent 最常犯的错误</a><a href="#开发时有用的工具">开发时有用的工具</a><a href="#常见问题">常见问题</a></nav></div>
+</article>
+<section class="mine"><h2>接着学</h2><p>Gamie 上的每个手感组件都有在线演示，还有一段可以直接贴给你的编程 agent 的提示词。</p>
+<div class="acts"><a class="btn hot" href="/?lang=zh#/mechanics">手感组件</a><a class="btn" href="/?lang=zh#/games">开源配方</a><a class="btn" href="/?lang=zh#/mcp">在编程 agent 里用 Gamie</a></div></section>
+<section class="sec"><h2>更多文章</h2><div class="lgrid"><a class="lcard" href="/learn/zh/blender-claude-code-game-assets/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/blender.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测）</b><span class="ldesc">怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。</span></span></a><a class="lcard" href="/learn/zh/gamie-mcp-coding-agent/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/mcp.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何在 Claude Code、Cursor、Codex 里用 Gamie MCP（安装指南）</b><span class="ldesc">怎么把 Gamie 免费的 MCP 服务接到 Claude Code、Cursor、Codex 或 Claude Desktop，它的四个工具分别做什么，接好之后可以怎么问你的编程 agent。不需要账号，也不需要 API key。</span></span></a><a class="lcard" href="/learn/zh/game-music-sound-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/music.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南）</b><span class="ldesc">怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。</span></span></a></div></section>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (b) {
+    const t = b.closest('.code').querySelector('code').innerText;
+    navigator.clipboard?.writeText(t).then(() => { const o = b.textContent; b.textContent = "\u5df2\u590d\u5236"; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+    return;
+  }
+  const p = ev.target.closest('[data-load]'); if (p) {
+    const f = document.createElement('iframe'); f.src = p.dataset.load; f.title = p.dataset.title; f.allow = 'autoplay; fullscreen; gamepad';
+    f.setAttribute('allowfullscreen', ''); p.replaceWith(f); f.focus();
+  }
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>游戏玩家和创作者的家。玩最好的 AI 网页游戏，认识做游戏的人，也让你自己的游戏这么好玩。</p></div>
+<div class="cols"><div><b>玩游戏</b><a href="../../../?lang=zh#/play">全部游戏</a><a href="../../../?lang=zh#/weeks">每周精选</a><a href="../../../?lang=zh#/guides">游戏指南</a><a href="../../../?lang=zh#/creators">创作者</a></div>
+<div><b>创作</b><a href="../../../learn/zh/">学做游戏</a><a href="../../../?lang=zh#/studio/sfx">音效</a><a href="../../../?lang=zh#/studio/sprites">像素素材</a><a href="../../../?lang=zh#/games">模板</a><a href="../../../?lang=zh#/mechanics">手感组件</a></div>
+<div><b>关于</b><a href="../../../s/standards/">收录标准</a><a href="../../../?lang=zh#/mcp">开发者（MCP）</a><a href="../../../s/">游戏索引</a><a href="../../../s/terms/">条款</a><a href="../../../s/privacy/">隐私</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Gamie 上收录的游戏属于它们的创作者。我们只链接到他们自己的页面、显示他们公开的封面，不复制也不托管任何内容；创作者随时可以认领或下架。</p>
+</div></footer>
+</body></html>

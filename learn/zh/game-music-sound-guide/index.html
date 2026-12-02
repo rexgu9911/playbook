@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南） · Gamie</title>
+<meta name="description" content="怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。">
+<link rel="canonical" href="https://gamie.io/learn/zh/game-music-sound-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南） · Gamie"><meta property="og:description" content="怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。">
+<meta property="og:image" content="https://gamie.io/learn/media/covers/music.jpg"><meta property="og:url" content="https://gamie.io/learn/zh/game-music-sound-guide/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南） · Gamie">
+<meta name="twitter:description" content="怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。"><meta name="twitter:image" content="https://gamie.io/learn/media/covers/music.jpg">
+<link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../s/s.css?v=f465ff0a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南）", "description": "怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "zh-CN", "image": "https://gamie.io/learn/media/covers/music.jpg", "mainEntityOfPage": "https://gamie.io/learn/zh/game-music-sound-guide/", "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "publisher": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/", "logo": {"@type": "ImageObject", "url": "https://gamie.io/brand/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "学做游戏", "item": "https://gamie.io/learn/zh/"}, {"@type": "ListItem", "position": 2, "name": "游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南）", "item": "https://gamie.io/learn/zh/game-music-sound-guide/"}]}</script><link rel="alternate" hreflang="en" href="https://gamie.io/learn/game-music-sound-guide/"><link rel="alternate" hreflang="zh-CN" href="https://gamie.io/learn/zh/game-music-sound-guide/"><link rel="alternate" hreflang="x-default" href="https://gamie.io/learn/game-music-sound-guide/"><script>if(/\.github\.io$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="主导航"><a href="../../../?lang=zh#/play">玩游戏</a><a href="../../../?lang=zh#/weeks">每周精选</a><a href="../../../?lang=zh#/guides">游戏指南</a><a href="../../../learn/zh/">学做游戏</a><a href="../../../s/">游戏索引</a></nav>
+<a class="lang" href="../../../learn/game-music-sound-guide/" lang="en" hreflang="en">English</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/zh/">学做游戏</a><span>/</span><a href="/learn/zh/?c=tutorial">教程</a></nav>
+<article class="art">
+<header class="art-h"><div class="kicker">教程 · 7 分钟读完</div>
+<h1>游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南）</h1><p class="lead">怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。</p>
+<p class="byline">Gamie 团队 · <time datetime="2026-12-03">2026年12月3日</time></p></header>
+<figure class="art-cover"><img src="/learn/media/covers/music.jpg" alt="" fetchpriority="high"></figure>
+<div class="art-grid"><div class="prose"><p>没有声音，是 AI 做的游戏显得&quot;没做完&quot;最常见的原因。游戏能玩，但要么一点声音都没有，要么只放一首很响的 MP3，每次循环都&quot;咔&quot;一声，切到别的标签页还在响。这篇指南讲做好声音的三个部分：选对音乐、从你有权使用的地方拿到它、用正确的浏览器代码播放它。授权细节在 2026 年 12 月对照了各个服务自己的条款；每段代码都在浏览器里测试过。</p>
+<p><strong>要点：</strong></p>
+<ul><li>搜索或生成之前，先写一份简短的<strong>音乐需求</strong>：情绪、速度、能量、循环长度。</li><li><strong>授权比音质更重要。</strong> 一些很流行的来源在免费方案下根本不允许用在游戏里，或者只允许&quot;用在你的视频里&quot;。</li><li>所有声音都通过<strong>一个 <code>AudioContext</code></strong> 播放，在玩家第一次点击时启动，音乐和音效分开控制音量。</li><li>音乐循环用 <code>AudioBufferSourceNode</code>，不要用 <code>&lt;audio loop&gt;</code> 标签，这样才不会有空隙。</li></ul>
+<h2 id="先写需求-再去搜">先写需求，再去搜</h2>
+<p>搜&quot;游戏音乐&quot;会得到成千上万首&quot;都还行&quot;的曲子。先写清楚音乐是做什么用的，才能找到对的那首；如果用 AI 生成音乐，这份需求也可以直接当提示词（翻译附后）：</p>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>Music brief: [genre and instruments], [mood in three words], about [tempo] BPM, [energy: calm / steady / intense], loops cleanly every [length], no vocals, leaves room for sound effects (no busy high melody during gameplay).</code></pre></div>
+<p>意思是：音乐需求：[风格和乐器]，[三个词描述情绪]，大约 [速度] BPM，[能量：平静 / 平稳 / 激烈]，每 [时长] 能干净地循环，没有人声，给音效留出空间（游戏进行时不要有繁忙的高音旋律）。</p>
+<p>有几件事值得先想好：</p>
+<ul><li><strong>速度跟着游戏节奏走。</strong> 安静的解谜游戏和赛车游戏不该用同一个速度。Gamie 的节奏游戏《Neon Lanes》有三首歌，分别是 100、118 和 136 BPM，关卡越难越快。</li><li><strong>游戏中的音乐要在动作下面。</strong> 繁忙的旋律和人声会和音效抢、和玩家的注意力抢。大主题留给标题画面或胜利画面。</li><li><strong>规划好循环。</strong> 大多数玩家会一遍遍听第一分钟。一段 60 到 120 秒、没有明显&quot;结尾&quot;的循环，比一首三分钟带淡出的歌更耐听。</li><li><strong>不止一首。</strong> 哪怕只有两首（菜单和游戏中）再加上短短的胜利和失败音效，游戏也会显得完整得多。</li></ul>
+<figure class="playbox" style="--ar:9 / 16"><button type="button" class="playcover" data-load="/made/neon-lanes.html" data-title="Neon Lanes"><img src="/made/covers/neon-lanes.jpg" alt="" loading="lazy"><span class="playbtn">▶ 点击开始玩</span></button><figcaption><b>Neon Lanes</b> · D F J K，或点击轨道 · <a href="/made/neon-lanes.html" target="_blank" rel="noopener">全屏 ↗</a></figcaption></figure>
+<p>上面的《Neon Lanes》没有任何音频文件：鼓、贝斯和主旋律都是在浏览器里用 Web Audio 实时合成的。对电子和芯片音乐风格来说，这是个真实可行的选择，后面会讲。</p>
+<h2 id="去哪里拿真正能用的音乐和音效">去哪里拿真正能用的音乐和音效</h2>
+<p>下面是 2026 年 12 月各服务自己页面上写的条款。授权会变，上线前请读一遍当前页面，并保留你用到的每个文件的授权信息。</p>
+<h3 id="免费素材库">免费素材库</h3>
+<div class="tbl"><table><thead><tr><th>来源</th><th>常见授权</th><th>需要署名吗？</th><th>注意</th></tr></thead><tbody><tr><td><a href="https://kenney.nl/support" rel="noopener">Kenney</a> 音效包</td><td>CC0</td><td>不需要（欢迎署名）</td><td>看一下每个包里的授权文件</td></tr><tr><td><a href="https://freesound.org/help/faq/" rel="noopener">Freesound</a></td><td>CC0、CC-BY、CC-BY-NC、旧的 Sampling+</td><td>CC-BY 和 CC-BY-NC 需要</td><td><strong>CC-BY-NC 意味着不能用它赚钱。</strong> 游戏里有广告、打赏或付费版本的话，避开 NC 的声音</td></tr><tr><td><a href="https://opengameart.org" rel="noopener">OpenGameArt</a></td><td>每个素材不同：CC0、CC-BY、OGA-BY、CC-BY-SA、GPL</td><td>看具体素材</td><td>CC-BY-SA 要求你的修改也用同样的授权共享；每个素材页都要读</td></tr><tr><td><a href="https://incompetech.com/music/royalty-free/faq.html" rel="noopener">Incompetech</a>（Kevin MacLeod）</td><td>CC-BY 4.0</td><td>需要，而且有固定格式（见下）</td><td>买付费授权可以免署名</td></tr><tr><td><a href="https://pixabay.com/service/license-summary/" rel="noopener">Pixabay</a> 音乐和音效</td><td>Pixabay 内容许可</td><td>不需要</td><td>不能单独再分发这些文件；按条款，放在游戏里使用没问题</td></tr><tr><td><a href="https://support.google.com/youtube/answer/3376882" rel="noopener">YouTube 音频库</a></td><td>YouTube 标准许可，或知识共享许可</td><td>只有 CC 曲目需要</td><td>Google 自己的页面只说&quot;在你的视频中&quot;使用。我们不会把标准许可的曲目用在游戏里</td></tr></tbody></table></div>
+<p>Incompetech 要求的署名格式是这样的（Title 换成曲名）：</p>
+<div class="code"><div class="code-h"><span>text</span><button type="button" data-copy>复制</button></div><pre><code>Title Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/</code></pre></div>
+<p>署名可以放在游戏的制作人员画面，或者游戏页面的介绍里。不确定要不要署名时，就署上。</p>
+<h3 id="ai-音乐生成器">AI 音乐生成器</h3>
+<p>AI 音乐现在对很多游戏来说已经够用了，但你有什么权利，很大程度上取决于你用的方案：</p>
+<div class="tbl"><table><thead><tr><th>服务</th><th>条款怎么说（2026 年 12 月）</th></tr></thead><tbody><tr><td><a href="https://suno.com/terms" rel="noopener">Suno</a></td><td>免费版和 Basic：只能个人、非商业使用。Pro 和 Premier：在你的方案额度内下载的歌曲，Suno 把它的权利转让给你，可以商用。Suno 不保证 AI 生成的内容存在版权。华纳音乐 2025 年 11 月与 Suno 和解，并宣布 2026 年推出新的授权模型，所以条款还会变</td></tr><tr><td><a href="https://elevenlabs.io/music-terms" rel="noopener">ElevenLabs Music</a></td><td>免费版：不能下载。Starter 及以上：可以下载，允许商用，<strong>但在 Enterprise 方案以下不包括电影、电视、广播和&quot;Studio Games&quot;</strong>。我们读到的条款没有定义&quot;Studio Games&quot;，商业游戏用之前先问 ElevenLabs</td></tr><tr><td>Udio</td><td>我们没能读到它当前的条款。2025 年 10 月和环球音乐和解之后，Udio 限制了下载。视为不明确，用之前先查</td></tr><tr><td><a href="https://stability.ai/license" rel="noopener">Stable Audio</a></td><td>Stability 的社区许可对年收入低于 100 万美元的创作者免费；超过需要企业许可</td></tr></tbody></table></div>
+<p>凡是 AI 生成的音乐，都记一份简单的<strong>授权记录</strong>：文件名、服务、你生成那天用的方案、日期和条款链接。以后有人问起，这份记录就是你的答案。</p>
+<h2 id="或者-用代码做音乐">或者，用代码做音乐</h2>
+<p>对电子、芯片音乐和氛围类风格，可以完全不用音频文件，像《Neon Lanes》那样用 Web Audio 合成。好处：下载体积为零，没有授权问题，音乐还能对游戏做出反应（加速、加层次、快输的时候换调）。代价：很难做得丰满，也需要 agent 花更多功夫才能做好。</p>
+<p>音效方面，合成往往是最好的选择。Gamie 的<a href="/?lang=zh#/mechanic/procedural-sfx">程序化音效组件</a>给出了跳跃、金币、命中、爆炸和激光声的精确配方。</p>
+<h2 id="让它正常工作的代码">让它正常工作的代码</h2>
+<p>下面的代码是放在一起在浏览器里测试过的。可以让 agent 照着做一个这样的音频模块，或者直接贴进去作为起点。</p>
+<h3 id="1-一个-audiocontext-在第一次互动时解锁">1. 一个 AudioContext，在第一次互动时解锁</h3>
+<p>浏览器会在玩家和页面互动之前拦截声音。提前创建的 <code>AudioContext</code> 处于&quot;暂停&quot;状态，必须在一次点击、触摸或按键之后调用 <code>resume()</code>。</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>const ctx = new AudioContext();
+const unlock = () =&gt; { if (ctx.state !== &#x27;running&#x27;) ctx.resume(); };
+addEventListener(&#x27;pointerdown&#x27;, unlock);
+addEventListener(&#x27;keydown&#x27;, unlock);</code></pre></div>
+<h3 id="2-音量总线-总音量-音乐-音效">2. 音量总线：总音量、音乐、音效</h3>
+<p>所有声音都经过增益节点，这样玩家可以调低音乐而不影响音效，你也可以淡入淡出或压低音乐。</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>const master = ctx.createGain(); master.connect(ctx.destination);
+const MUSIC = 0.6;                                   // 音乐放在音效下面
+const music = ctx.createGain(); music.gain.value = MUSIC; music.connect(master);
+const sfx = ctx.createGain(); sfx.connect(master);</code></pre></div>
+<p>保存玩家选的音量（用 <code>try</code> 包起来，因为存储可能被禁用），并给一个静音按钮。很多人是关着声音玩的，要尊重这一点。</p>
+<h3 id="3-只加载一次-无缝循环">3. 只加载一次，无缝循环</h3>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>async function load(url) {
+  const res = await fetch(url);
+  return ctx.decodeAudioData(await res.arrayBuffer());
+}
+function loop(buffer) {
+  const src = ctx.createBufferSource();
+  src.buffer = buffer; src.loop = true;
+  src.connect(music); src.start();
+  return src;                                        // 留着它，之后调用 src.stop()
+}</code></pre></div>
+<p>把整个文件解码到内存里再循环这段缓冲，就能避开 <code>&lt;audio loop&gt;</code> 元素常有的&quot;咔&quot;声或空隙，MP3 尤其明显，因为编码时会在开头加一点静音。如果循环还是有咔声，说明文件本身不能干净地循环：在音频编辑器里在过零点剪切，或者导出专门用于循环的版本。</p>
+<h3 id="4-不让人听烦的音效">4. 不让人听烦的音效</h3>
+<p>同一个声音一分钟放 200 次就成了噪音。两个小技巧能解决大部分问题：每次稍微改变音高，以及限制同一个声音同时播放的数量。</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>const live = new Map();
+function play(buffer, { volume = 1, pitch = 0.08, max = 4 } = {}) {
+  const n = live.get(buffer) || 0;
+  if (n &gt;= max) return null;                         // 已经有 4 个在播：跳过这次
+  const src = ctx.createBufferSource(), gain = ctx.createGain();
+  src.buffer = buffer;
+  src.playbackRate.value = 1 + (Math.random() * 2 - 1) * pitch;   // 音高 ±8%
+  gain.gain.value = volume;
+  src.connect(gain).connect(sfx); src.start();
+  live.set(buffer, n + 1);
+  src.onended = () =&gt; live.set(buffer, live.get(buffer) - 1);
+  return src;
+}</code></pre></div>
+<p>在我们的测试里，同一个声音同时触发六次，播放了四次、跳过两次，播完后计数回到零。</p>
+<h3 id="5-重要时刻压低音乐">5. 重要时刻压低音乐</h3>
+<p>发生重要的事情时（Boss 出现、玩家升级），短暂压低音乐让这一刻突显出来，然后再恢复。</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>function duck(to = 0.35, hold = 0.6) {
+  const t = ctx.currentTime;
+  music.gain.cancelScheduledValues(t);
+  music.gain.setTargetAtTime(MUSIC * to, t, 0.03);   // 快速压低
+  music.gain.setTargetAtTime(MUSIC, t + hold, 0.25); // 慢慢恢复
+}</code></pre></div>
+<p>测试中，音乐音量在十分之一秒内从 0.6 降到约 0.22，大约一秒半后回到接近 0.6。</p>
+<h3 id="6-玩家离开时暂停">6. 玩家离开时暂停</h3>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>document.addEventListener(&#x27;visibilitychange&#x27;, () =&gt; document.hidden ? ctx.suspend() : ctx.resume());</code></pre></div>
+<p>没有人希望后台标签页里的游戏还在放音乐。</p>
+<h2 id="文件格式和响度">文件格式和响度</h2>
+<p><strong>格式。</strong> MP3 在所有当前浏览器里都能播放，<code>.m4a</code> 里的 AAC 支持也很广。Ogg Vorbis 和 Opus 在同样音质下更小，Safari 从 18.4 版开始支持，但仍有不少旧 iPhone 和 Mac 不支持。稳妥的选择是 MP3 或 M4A，或者 Ogg/Opus 加一个 MP3 备用。短音效用小的 WAV 文件就行，循环也完美。</p>
+<p><strong>响度。</strong> 网页游戏没有官方的响度标准。我们找到的公开目标都是别的平台的：一份 ITU 报告里主机约 −24 LKFS、便携设备约 −18，Meta Quest 应用是 −16 LUFS。实际上最重要的是：让所有音乐的听感响度一致，音效比音乐稍微响一点，留出余量免得响的时候失真，并且用手机外放和耳机都试一下。</p>
+<h2 id="让-agent-一次做好整个系统">让 agent 一次做好整个系统</h2>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>Add an audio system to this game: one AudioContext resumed on the first pointerdown or keydown; master, music and sfx gain buses (music at 0.6); load each file once with fetch and decodeAudioData; loop music with an AudioBufferSourceNode; play() for sound effects with ±8% random pitch and at most 4 copies of the same sound at once; duck() to drop music to 35% for big moments; suspend audio when the tab is hidden; a mute button and music/sfx volume sliders saved in localStorage (wrapped in try/catch). Don&#x27;t play anything before the first interaction.</code></pre></div>
+<p>意思是：给游戏加一个音频系统：一个 AudioContext，在第一次 pointerdown 或 keydown 时恢复；总音量、音乐、音效三条增益总线（音乐 0.6）；每个文件用 fetch 和 decodeAudioData 只加载一次；音乐用 AudioBufferSourceNode 循环；play() 播放音效，音高随机 ±8%，同一个声音最多同时 4 个；duck() 在重要时刻把音乐压到 35%；标签页隐藏时暂停声音；静音按钮和音乐/音效音量滑块，保存在 localStorage 里（用 try/catch 包起来）。第一次互动之前不播放任何声音。</p>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="我喜欢一首歌-署上作者名就能用吗">我喜欢一首歌，署上作者名就能用吗？</h3>
+<p>不能。署名不等于获得许可。你需要一个允许用在游戏里的授权，比如 CC0、CC-BY 或付费授权。</p>
+<h3 id="ai-生成的音乐没有版权吗">AI 生成的音乐没有版权吗？</h3>
+<p>不一定。你能怎么用它，取决于服务的条款和你的方案；AI 生成内容到底有没有版权，在很多国家还没有定论。遵守服务条款，保留好你的授权记录。</p>
+<h3 id="一个小游戏需要多少声音">一个小游戏需要多少声音？</h3>
+<p>比你想的少，但要用好：一段游戏中的循环、一首菜单音乐、一个胜利音效、一个失败音效，再加五到十个玩家最常重复的动作音效。先把这些做好，再加更多。</p>
+<h3 id="gamie-用的是哪些曲子">Gamie 用的是哪些曲子？</h3>
+<p>Gamie 自己的游戏都用代码做声音：《Neon Lanes》实时合成音乐，其他游戏合成音效。所以它们都不需要授权记录。</p></div><nav class="toc" aria-label="本页目录"><b>本页目录</b><a href="#先写需求-再去搜">先写需求，再去搜</a><a href="#去哪里拿真正能用的音乐和音效">去哪里拿真正能用的音乐和音效</a><a href="#或者-用代码做音乐">或者，用代码做音乐</a><a href="#让它正常工作的代码">让它正常工作的代码</a><a href="#文件格式和响度">文件格式和响度</a><a href="#让-agent-一次做好整个系统">让 agent 一次做好整个系统</a><a href="#常见问题">常见问题</a></nav></div>
+</article>
+<section class="mine"><h2>接着学</h2><p>Gamie 上的每个手感组件都有在线演示，还有一段可以直接贴给你的编程 agent 的提示词。</p>
+<div class="acts"><a class="btn hot" href="/?lang=zh#/mechanics">手感组件</a><a class="btn" href="/?lang=zh#/games">开源配方</a><a class="btn" href="/?lang=zh#/mcp">在编程 agent 里用 Gamie</a></div></section>
+<section class="sec"><h2>更多文章</h2><div class="lgrid"><a class="lcard" href="/learn/zh/blender-claude-code-game-assets/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/blender.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测）</b><span class="ldesc">怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。</span></span></a><a class="lcard" href="/learn/zh/threejs-browser-game-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/threejs.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南）</b><span class="ldesc">不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。</span></span></a><a class="lcard" href="/learn/zh/gamie-mcp-coding-agent/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/mcp.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何在 Claude Code、Cursor、Codex 里用 Gamie MCP（安装指南）</b><span class="ldesc">怎么把 Gamie 免费的 MCP 服务接到 Claude Code、Cursor、Codex 或 Claude Desktop，它的四个工具分别做什么，接好之后可以怎么问你的编程 agent。不需要账号，也不需要 API key。</span></span></a></div></section>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (b) {
+    const t = b.closest('.code').querySelector('code').innerText;
+    navigator.clipboard?.writeText(t).then(() => { const o = b.textContent; b.textContent = "\u5df2\u590d\u5236"; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+    return;
+  }
+  const p = ev.target.closest('[data-load]'); if (p) {
+    const f = document.createElement('iframe'); f.src = p.dataset.load; f.title = p.dataset.title; f.allow = 'autoplay; fullscreen; gamepad';
+    f.setAttribute('allowfullscreen', ''); p.replaceWith(f); f.focus();
+  }
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>游戏玩家和创作者的家。玩最好的 AI 网页游戏，认识做游戏的人，也让你自己的游戏这么好玩。</p></div>
+<div class="cols"><div><b>玩游戏</b><a href="../../../?lang=zh#/play">全部游戏</a><a href="../../../?lang=zh#/weeks">每周精选</a><a href="../../../?lang=zh#/guides">游戏指南</a><a href="../../../?lang=zh#/creators">创作者</a></div>
+<div><b>创作</b><a href="../../../learn/zh/">学做游戏</a><a href="../../../?lang=zh#/studio/sfx">音效</a><a href="../../../?lang=zh#/studio/sprites">像素素材</a><a href="../../../?lang=zh#/games">模板</a><a href="../../../?lang=zh#/mechanics">手感组件</a></div>
+<div><b>关于</b><a href="../../../s/standards/">收录标准</a><a href="../../../?lang=zh#/mcp">开发者（MCP）</a><a href="../../../s/">游戏索引</a><a href="../../../s/terms/">条款</a><a href="../../../s/privacy/">隐私</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Gamie 上收录的游戏属于它们的创作者。我们只链接到他们自己的页面、显示他们公开的封面，不复制也不托管任何内容；创作者随时可以认领或下架。</p>
+</div></footer>
+</body></html>

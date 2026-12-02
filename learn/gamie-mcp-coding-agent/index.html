@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide) · Gamie</title>
+<meta name="description" content="How to connect Gamie&#x27;s free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it&#x27;s connected. No account or API key.">
+<link rel="canonical" href="https://gamie.io/learn/gamie-mcp-coding-agent/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide) · Gamie"><meta property="og:description" content="How to connect Gamie&#x27;s free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it&#x27;s connected. No account or API key.">
+<meta property="og:image" content="https://gamie.io/learn/media/covers/mcp.jpg"><meta property="og:url" content="https://gamie.io/learn/gamie-mcp-coding-agent/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide) · Gamie">
+<meta name="twitter:description" content="How to connect Gamie&#x27;s free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it&#x27;s connected. No account or API key."><meta name="twitter:image" content="https://gamie.io/learn/media/covers/mcp.jpg">
+<link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../s/s.css?v=f465ff0a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide)", "description": "How to connect Gamie's free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it's connected. No account or API key.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en", "image": "https://gamie.io/learn/media/covers/mcp.jpg", "mainEntityOfPage": "https://gamie.io/learn/gamie-mcp-coding-agent/", "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "publisher": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/", "logo": {"@type": "ImageObject", "url": "https://gamie.io/brand/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://gamie.io/learn/"}, {"@type": "ListItem", "position": 2, "name": "How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide)", "item": "https://gamie.io/learn/gamie-mcp-coding-agent/"}]}</script><link rel="alternate" hreflang="en" href="https://gamie.io/learn/gamie-mcp-coding-agent/"><link rel="alternate" hreflang="zh-CN" href="https://gamie.io/learn/zh/gamie-mcp-coding-agent/"><link rel="alternate" hreflang="x-default" href="https://gamie.io/learn/gamie-mcp-coding-agent/"><script>if(/\.github\.io$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../" aria-label="Gamie home"><img class="brand-logo" src="../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="Main"><a href="../../#/play">Play</a><a href="../../#/weeks">Weekly picks</a><a href="../../#/guides">Guides</a><a href="../../learn/">Learn</a><a href="../../s/">Game index</a></nav>
+<a class="lang" href="../../learn/zh/gamie-mcp-coding-agent/" lang="zh-CN" hreflang="zh-CN">中文</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/">Learn</a><span>/</span><a href="/learn/?c=tutorial">Tutorials</a></nav>
+<article class="art">
+<header class="art-h"><div class="kicker">Tutorial · 3 min read</div>
+<h1>How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide)</h1><p class="lead">How to connect Gamie&#x27;s free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it&#x27;s connected. No account or API key.</p>
+<p class="byline">By the Gamie team · <time datetime="2026-12-03">Dec 3, 2026</time></p></header>
+<figure class="art-cover"><img src="/learn/media/covers/mcp.jpg" alt="" fetchpriority="high"></figure>
+<div class="art-grid"><div class="prose"><p>If you make games with a coding agent, you can give that agent direct access to Gamie: every game-feel mechanic with its exact numbers and a working reference implementation, Gamie&#x27;s open game recipes, and the index of AI-made games from around the web. It works through <strong>MCP</strong> (Model Context Protocol), the standard way coding agents connect to outside tools.</p>
+<p>It&#x27;s free and open source, needs no account and no API key, and runs on your own machine. You need Node 18 or newer.</p>
+<h2 id="install">Install</h2>
+<p>Pick your agent. Each one is a single step.</p>
+<h3 id="claude-code">Claude Code</h3>
+<p>Run this once in your terminal:</p>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<p>Then run <code>claude mcp list</code> to check that it shows as connected.</p>
+<h3 id="cursor">Cursor</h3>
+<p>Add this to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> inside a project), then reload Cursor:</p>
+<div class="code"><div class="code-h"><span>json</span><button type="button" data-copy>Copy</button></div><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;playbook&quot;: { &quot;type&quot;: &quot;stdio&quot;, &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
+  }
+}</code></pre></div>
+<h3 id="codex">Codex</h3>
+<p>Run this once (it writes <code>~/.codex/config.toml</code> for you):</p>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>Copy</button></div><pre><code>codex mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>In the macOS menu bar choose Claude → Settings… → Developer → Edit Config, add this to <code>claude_desktop_config.json</code>, then quit and reopen Claude:</p>
+<div class="code"><div class="code-h"><span>json</span><button type="button" data-copy>Copy</button></div><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;playbook&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
+  }
+}</code></pre></div>
+<aside class="note"><p>The server is still called &quot;playbook&quot;, Gamie&#x27;s name before it became Gamie. The name only matters inside your config file.</p></aside>
+<h2 id="what-your-agent-gets">What your agent gets</h2>
+<div class="tbl"><table><thead><tr><th>Tool</th><th>What it returns</th></tr></thead><tbody><tr><td><code>search</code></td><td>Recipes, mechanics and AI-made games from the web that match your words</td></tr><tr><td><code>get_mechanic</code></td><td>A mechanic&#x27;s prompt, its key numbers (named, with units) and a small working reference implementation</td></tr><tr><td><code>get_recipe</code></td><td>A Gamie game&#x27;s prompt, mechanics, art direction, palette, sound and controls, and optionally its full single-file source</td></tr><tr><td><code>list</code></td><td>Every recipe by genre, or every mechanic by category</td></tr></tbody></table></div>
+<p>You don&#x27;t call these yourself. You ask in plain words and the agent decides which tool to use.</p>
+<h2 id="what-to-ask">What to ask</h2>
+<p>Once it&#x27;s connected, try things like:</p>
+<ul><li>&quot;Add hit-stop to my game.&quot;</li><li>&quot;My platformer&#x27;s jumps feel floaty. Find a mechanic that fixes that and apply it.&quot;</li><li>&quot;Find AI-made racing games for inspiration.&quot;</li><li>&quot;Remake the Pulse Lanes recipe, but set it underwater.&quot;</li></ul>
+<p>Here is what happens with the first one. The agent calls <code>get_mechanic</code> for hit-stop and gets back the same prompt you&#x27;d see on the <a href="/#/mechanic/hit-stop">hit-stop page</a>, the named numbers (for example a 70 ms base freeze plus 75 ms per unit of hit power) and a short reference implementation. It then adapts that to your code instead of guessing. The difference from asking &quot;make hits feel better&quot; is that you get a known technique with known numbers, which you can then tune.</p>
+<div class="embed mech"><a class="cover demo" href="/mechanics/hit-stop.html" target="_blank" rel="noopener"><iframe src="/mechanics/hit-stop.html" title="Hit Stop" loading="lazy" tabindex="-1"></iframe></a><div><span class="kicker">Game feel · Feel</span><b>Hit Stop</b><p>Freeze frames, white flash and knockback so every hit lands.</p><div class="acts"><a class="btn" href="/mechanics/hit-stop.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn" href="/#/mechanic/hit-stop">Open in Gamie</a></div></div></div>
+<h2 id="about-games-from-the-web">About games from the web</h2>
+<p><code>search</code> also covers games that people have made with AI and shared online. Those belong to their creators. Gamie, and the MCP server, only describe them and link to them, so your agent can use them for ideas but shouldn&#x27;t copy their code or art. Gamie&#x27;s own recipes and mechanics are open source (MIT), so those you can use freely.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul><li>Browse every mechanic with its live demo on <a href="/#/mechanics">Game feel</a>.</li><li>Read the <a href="/learn/threejs-browser-game-guide/">Three.js field guide</a> for how to plan and build a 3D game with your agent.</li><li>The server&#x27;s source and issues are on <a href="https://github.com/rexgu9911/playbook-mcp" rel="noopener">GitHub</a>.</li></ul></div><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#install">Install</a><a href="#what-your-agent-gets">What your agent gets</a><a href="#what-to-ask">What to ask</a><a href="#about-games-from-the-web">About games from the web</a><a href="#where-to-go-next">Where to go next</a></nav></div>
+</article>
+<section class="mine"><h2>Keep going</h2><p>Every mechanic on Gamie comes with a live demo and a prompt you can paste into your own coding agent.</p>
+<div class="acts"><a class="btn hot" href="/#/mechanics">Game feel mechanics</a><a class="btn" href="/#/games">Open recipes</a><a class="btn" href="/#/mcp">Gamie in your coding agent</a></div></section>
+<section class="sec"><h2>More from Learn</h2><div class="lgrid"><a class="lcard" href="/learn/blender-claude-code-game-assets/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/blender.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">Tutorial · Dec 3, 2026</span><b>How to Make 3D Game Assets with Blender and Claude Code (Real Test, 2026)</b><span class="ldesc">How to connect Claude Code to Blender, what an agent is good and bad at in 3D, a real modelling run from request to .glb with every mistake it made, and how we cut a 3.66 MB animated character to 421 KB for the browser.</span></span></a><a class="lcard" href="/learn/threejs-browser-game-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/threejs.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">Tutorial · Dec 3, 2026</span><b>How to Make a 3D Browser Game with Three.js and AI (2026 Guide)</b><span class="ldesc">How to set up Three.js without a build step, which renderer and physics to pick in late 2026, a stage-by-stage plan with prompts for your agent, the performance rules that matter on phones, and the bugs agents make most often, with how to fix them.</span></span></a><a class="lcard" href="/learn/game-music-sound-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/music.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">Tutorial · Dec 3, 2026</span><b>How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026)</b><span class="ldesc">How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don&#x27;t get tiring.</span></span></a></div></section>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (b) {
+    const t = b.closest('.code').querySelector('code').innerText;
+    navigator.clipboard?.writeText(t).then(() => { const o = b.textContent; b.textContent = "Copied"; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+    return;
+  }
+  const p = ev.target.closest('[data-load]'); if (p) {
+    const f = document.createElement('iframe'); f.src = p.dataset.load; f.title = p.dataset.title; f.allow = 'autoplay; fullscreen; gamepad';
+    f.setAttribute('allowfullscreen', ''); p.replaceWith(f); f.focus();
+  }
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../" aria-label="Gamie home"><img class="brand-logo" src="../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>The home of vibe gaming. Play the best AI-made web games, meet the people making them, and make yours feel this good.</p></div>
+<div class="cols"><div><b>Play</b><a href="../../#/play">All games</a><a href="../../#/weeks">Weekly picks</a><a href="../../#/guides">Guides</a><a href="../../#/creators">Creators</a></div>
+<div><b>Create</b><a href="../../learn/">Learn</a><a href="../../#/studio/sfx">Sound effects</a><a href="../../#/studio/sprites">Pixel sprites</a><a href="../../#/games">Templates</a><a href="../../#/mechanics">Game feel</a></div>
+<div><b>About</b><a href="../../s/standards/">Quality standards</a><a href="../../#/mcp">Developers (MCP)</a><a href="../../s/">Game index</a><a href="../../s/terms/">Terms</a><a href="../../s/privacy/">Privacy</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.</p>
+</div></footer>
+</body></html>

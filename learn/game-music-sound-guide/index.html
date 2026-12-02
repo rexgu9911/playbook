@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026) · Gamie</title>
+<meta name="description" content="How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don&#x27;t get tiring.">
+<link rel="canonical" href="https://gamie.io/learn/game-music-sound-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026) · Gamie"><meta property="og:description" content="How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don&#x27;t get tiring.">
+<meta property="og:image" content="https://gamie.io/learn/media/covers/music.jpg"><meta property="og:url" content="https://gamie.io/learn/game-music-sound-guide/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026) · Gamie">
+<meta name="twitter:description" content="How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don&#x27;t get tiring."><meta name="twitter:image" content="https://gamie.io/learn/media/covers/music.jpg">
+<link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../s/s.css?v=f465ff0a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026)", "description": "How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don't get tiring.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en", "image": "https://gamie.io/learn/media/covers/music.jpg", "mainEntityOfPage": "https://gamie.io/learn/game-music-sound-guide/", "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "publisher": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/", "logo": {"@type": "ImageObject", "url": "https://gamie.io/brand/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://gamie.io/learn/"}, {"@type": "ListItem", "position": 2, "name": "How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026)", "item": "https://gamie.io/learn/game-music-sound-guide/"}]}</script><link rel="alternate" hreflang="en" href="https://gamie.io/learn/game-music-sound-guide/"><link rel="alternate" hreflang="zh-CN" href="https://gamie.io/learn/zh/game-music-sound-guide/"><link rel="alternate" hreflang="x-default" href="https://gamie.io/learn/game-music-sound-guide/"><script>if(/\.github\.io$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../" aria-label="Gamie home"><img class="brand-logo" src="../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="Main"><a href="../../#/play">Play</a><a href="../../#/weeks">Weekly picks</a><a href="../../#/guides">Guides</a><a href="../../learn/">Learn</a><a href="../../s/">Game index</a></nav>
+<a class="lang" href="../../learn/zh/game-music-sound-guide/" lang="zh-CN" hreflang="zh-CN">中文</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/">Learn</a><span>/</span><a href="/learn/?c=tutorial">Tutorials</a></nav>
+<article class="art">
+<header class="art-h"><div class="kicker">Tutorial · 10 min read</div>
+<h1>How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026)</h1><p class="lead">How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don&#x27;t get tiring.</p>
+<p class="byline">By the Gamie team · <time datetime="2026-12-03">Dec 3, 2026</time></p></header>
+<figure class="art-cover"><img src="/learn/media/covers/music.jpg" alt="" fetchpriority="high"></figure>
+<div class="art-grid"><div class="prose"><p>Sound is the most common reason a game made with AI feels unfinished. The game works, but it&#x27;s silent, or it plays one loud MP3 that clicks every time it loops and keeps playing when you switch tabs. This guide covers the three parts of getting it right: choosing music that fits, getting it from somewhere you&#x27;re allowed to use it, and the browser code that plays it properly. The licence details were checked against each service&#x27;s own terms in December 2026, and every code sample was tested in a browser.</p>
+<p><strong>In short:</strong></p>
+<ul><li>Write a short <strong>music brief</strong> before you search or generate anything: mood, tempo, energy, loop length.</li><li><strong>Licences matter more than quality.</strong> Some popular sources don&#x27;t allow use in games at all on free plans, or only allow use &quot;in your videos&quot;.</li><li>Play everything through <strong>one <code>AudioContext</code></strong>, started on the player&#x27;s first tap, with separate volume controls for music and sound effects.</li><li>Loop music with an <code>AudioBufferSourceNode</code>, not an <code>&lt;audio loop&gt;</code> tag, to avoid gaps.</li></ul>
+<h2 id="start-with-a-brief-not-a-search">Start with a brief, not a search</h2>
+<p>Searching &quot;game music&quot; gets you thousands of tracks that are all roughly fine. Writing down what the music is for gets you the right one, and it doubles as the prompt if you generate music with AI:</p>
+<div class="code prompt"><div class="code-h"><span>Prompt</span><button type="button" data-copy>Copy</button></div><pre><code>Music brief: [genre and instruments], [mood in three words], about [tempo] BPM, [energy: calm / steady / intense], loops cleanly every [length], no vocals, leaves room for sound effects (no busy high melody during gameplay).</code></pre></div>
+<p>A few things worth deciding up front:</p>
+<ul><li><strong>Tempo follows the game&#x27;s pace.</strong> A calm puzzle and a racing game shouldn&#x27;t share a tempo. Gamie&#x27;s rhythm game Neon Lanes uses three songs at 100, 118 and 136 BPM, getting faster as the levels get harder.</li><li><strong>Gameplay music sits under the action.</strong> Busy melodies and vocals fight with sound effects and with the player&#x27;s attention. Save the big theme for the title screen or the win screen.</li><li><strong>Plan the loop.</strong> Most players hear the first minute over and over. A 60 to 120 second loop with no obvious &quot;ending&quot; wears better than a three-minute song with a fade-out.</li><li><strong>More than one track.</strong> Even two tracks (menu and gameplay) plus short win and lose stings make a game feel much more complete.</li></ul>
+<figure class="playbox" style="--ar:9 / 16"><button type="button" class="playcover" data-load="/made/neon-lanes.html" data-title="Neon Lanes"><img src="/made/covers/neon-lanes.jpg" alt="" loading="lazy"><span class="playbtn">▶ Click to play</span></button><figcaption><b>Neon Lanes</b> · D F J K, or tap the lanes · <a href="/made/neon-lanes.html" target="_blank" rel="noopener">Full screen ↗</a></figcaption></figure>
+<p>Neon Lanes, above, has no audio files at all: its drums, bass and lead melody are synthesised live in the browser with Web Audio. That&#x27;s a real option for electronic and chiptune styles, covered later.</p>
+<h2 id="where-to-get-music-and-sound-you-can-actually-use">Where to get music and sound you can actually use</h2>
+<p>These are the terms as each service&#x27;s own pages stated them in December 2026. Licences change, so read the current page before you ship, and keep the licence for every file you use.</p>
+<h3 id="free-libraries">Free libraries</h3>
+<div class="tbl"><table><thead><tr><th>Source</th><th>Licences you&#x27;ll see</th><th>Credit required?</th><th>Watch out for</th></tr></thead><tbody><tr><td><a href="https://kenney.nl/support" rel="noopener">Kenney</a> audio packs</td><td>CC0</td><td>No (appreciated)</td><td>Check the licence file in each pack</td></tr><tr><td><a href="https://freesound.org/help/faq/" rel="noopener">Freesound</a></td><td>CC0, CC-BY, CC-BY-NC, older Sampling+</td><td>Yes for CC-BY and CC-BY-NC</td><td><strong>CC-BY-NC means no earning money from it.</strong> If your game has ads, a tip jar or a paid version, avoid NC sounds</td></tr><tr><td><a href="https://opengameart.org" rel="noopener">OpenGameArt</a></td><td>Mixed per asset: CC0, CC-BY, OGA-BY, CC-BY-SA, GPL</td><td>Depends on the asset</td><td>CC-BY-SA asks you to share changes under the same licence; read each asset&#x27;s page</td></tr><tr><td><a href="https://incompetech.com/music/royalty-free/faq.html" rel="noopener">Incompetech</a> (Kevin MacLeod)</td><td>CC-BY 4.0</td><td>Yes, in a specific format (below)</td><td>A paid licence removes the credit requirement</td></tr><tr><td><a href="https://pixabay.com/service/license-summary/" rel="noopener">Pixabay</a> music and sound effects</td><td>Pixabay Content License</td><td>No</td><td>You can&#x27;t redistribute the files on their own; using them inside a game is fine under the terms</td></tr><tr><td><a href="https://support.google.com/youtube/answer/3376882" rel="noopener">YouTube Audio Library</a></td><td>Standard YouTube licence, or Creative Commons</td><td>CC tracks only</td><td>Google&#x27;s own page only talks about use &quot;in your videos&quot;. We wouldn&#x27;t use standard-licence tracks in a game</td></tr></tbody></table></div>
+<p>Incompetech&#x27;s required credit looks like this (with the track&#x27;s title):</p>
+<div class="code"><div class="code-h"><span>text</span><button type="button" data-copy>Copy</button></div><pre><code>Title Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/</code></pre></div>
+<p>Put credits on a Credits screen or in the game&#x27;s page description. If you&#x27;re unsure whether a sound needs credit, credit it anyway.</p>
+<h3 id="ai-music-generators">AI music generators</h3>
+<p>AI music is good enough for many games now, but the rights depend heavily on your plan:</p>
+<div class="tbl"><table><thead><tr><th>Service</th><th>What the terms said (December 2026)</th></tr></thead><tbody><tr><td><a href="https://suno.com/terms" rel="noopener">Suno</a></td><td>Free and Basic: personal, non-commercial use only. Pro and Premier: Suno assigns you its rights in songs you download within your plan, and you can use them commercially. Suno doesn&#x27;t promise that copyright exists in AI output. Warner Music settled with Suno in November 2025 and new licensed models were announced for 2026, so expect changes</td></tr><tr><td><a href="https://elevenlabs.io/music-terms" rel="noopener">ElevenLabs Music</a></td><td>Free: no downloads. Starter and up: downloads, and commercial use is permitted <strong>except film, TV, radio and &quot;Studio Games&quot;</strong> below the Enterprise plans. The excerpt we read didn&#x27;t define &quot;Studio Games&quot;, so ask ElevenLabs before using it in a commercial game</td></tr><tr><td>Udio</td><td>We couldn&#x27;t read its current terms. After Universal Music&#x27;s settlement in October 2025, Udio restricted downloads. Treat it as unclear and check before using</td></tr><tr><td><a href="https://stability.ai/license" rel="noopener">Stable Audio</a></td><td>Stability&#x27;s Community License is free for creators under $1M annual revenue; above that you need an Enterprise licence</td></tr></tbody></table></div>
+<p>For anything AI-generated, keep a small <strong>licence log</strong>: the file name, the service, your plan on the day you made it, the date, and a link to the terms. If a question ever comes up, that log is your answer.</p>
+<h2 id="or-make-the-music-in-code">Or make the music in code</h2>
+<p>For electronic, chiptune and ambient styles, you can skip audio files entirely and synthesise sound in Web Audio, as Neon Lanes does. Advantages: zero download size, no licence questions, and music that can react to the game (speed up, add layers, change key when you&#x27;re losing). The cost: it&#x27;s harder to make it sound rich, and it takes more of your agent&#x27;s effort to get right.</p>
+<p>For sound effects, synthesis is often the best option. Gamie&#x27;s <a href="/#/mechanic/procedural-sfx">Procedural SFX mechanic</a> gives exact recipes for jump, coin, hit, explosion and laser sounds.</p>
+<h2 id="the-code-that-makes-it-work">The code that makes it work</h2>
+<p>Everything below was tested together in a browser. Ask your agent to build an audio module like this, or paste it in as a starting point.</p>
+<h3 id="1-one-audiocontext-unlocked-on-the-first-interaction">1. One AudioContext, unlocked on the first interaction</h3>
+<p>Browsers block sound until the player interacts with the page. An <code>AudioContext</code> created earlier starts &quot;suspended&quot;, and you have to <code>resume()</code> it after a tap, click or key press.</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>Copy</button></div><pre><code>const ctx = new AudioContext();
+const unlock = () =&gt; { if (ctx.state !== &#x27;running&#x27;) ctx.resume(); };
+addEventListener(&#x27;pointerdown&#x27;, unlock);
+addEventListener(&#x27;keydown&#x27;, unlock);</code></pre></div>
+<h3 id="2-volume-buses-master-music-sound-effects">2. Volume buses: master, music, sound effects</h3>
+<p>Route everything through gain nodes so players can turn music down without losing sound effects, and so you can fade or duck the music.</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>Copy</button></div><pre><code>const master = ctx.createGain(); master.connect(ctx.destination);
+const MUSIC = 0.6;                                   // music sits under the effects
+const music = ctx.createGain(); music.gain.value = MUSIC; music.connect(master);
+const sfx = ctx.createGain(); sfx.connect(master);</code></pre></div>
+<p>Save the player&#x27;s volume choices (wrapped in <code>try</code>, because storage can be blocked) and give them a mute button. Many people play with sound off; respect that.</p>
+<h3 id="3-load-once-loop-without-gaps">3. Load once, loop without gaps</h3>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>Copy</button></div><pre><code>async function load(url) {
+  const res = await fetch(url);
+  return ctx.decodeAudioData(await res.arrayBuffer());
+}
+function loop(buffer) {
+  const src = ctx.createBufferSource();
+  src.buffer = buffer; src.loop = true;
+  src.connect(music); src.start();
+  return src;                                        // keep it to call src.stop() later
+}</code></pre></div>
+<p>Decoding the whole file into memory and looping the buffer is how you avoid the click or gap that an <code>&lt;audio loop&gt;</code> element often has, especially with MP3 files, which add a little silence at the start when they&#x27;re encoded. If a loop still clicks, the file itself doesn&#x27;t loop cleanly: trim it at zero crossings in an audio editor, or export a loop-ready version.</p>
+<h3 id="4-sound-effects-that-don-t-get-tiring">4. Sound effects that don&#x27;t get tiring</h3>
+<p>The same sound played 200 times in a minute becomes noise. Two small tricks fix most of it: vary the pitch slightly each time, and cap how many copies of one sound can play at once.</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>Copy</button></div><pre><code>const live = new Map();
+function play(buffer, { volume = 1, pitch = 0.08, max = 4 } = {}) {
+  const n = live.get(buffer) || 0;
+  if (n &gt;= max) return null;                         // already 4 playing: skip this one
+  const src = ctx.createBufferSource(), gain = ctx.createGain();
+  src.buffer = buffer;
+  src.playbackRate.value = 1 + (Math.random() * 2 - 1) * pitch;   // ±8% pitch
+  gain.gain.value = volume;
+  src.connect(gain).connect(sfx); src.start();
+  live.set(buffer, n + 1);
+  src.onended = () =&gt; live.set(buffer, live.get(buffer) - 1);
+  return src;
+}</code></pre></div>
+<p>In our test, firing the same sound six times at once played four and skipped two, and the counter returned to zero once they finished.</p>
+<h3 id="5-duck-the-music-for-big-moments">5. Duck the music for big moments</h3>
+<p>When something important happens (a boss appears, the player levels up), drop the music briefly so the moment cuts through, then bring it back.</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>Copy</button></div><pre><code>function duck(to = 0.35, hold = 0.6) {
+  const t = ctx.currentTime;
+  music.gain.cancelScheduledValues(t);
+  music.gain.setTargetAtTime(MUSIC * to, t, 0.03);   // fast down
+  music.gain.setTargetAtTime(MUSIC, t + hold, 0.25); // slow back up
+}</code></pre></div>
+<p>In testing, the music volume dropped from 0.6 to about 0.22 within a tenth of a second and was back near 0.6 about a second and a half later.</p>
+<h3 id="6-pause-when-the-player-leaves">6. Pause when the player leaves</h3>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>Copy</button></div><pre><code>document.addEventListener(&#x27;visibilitychange&#x27;, () =&gt; document.hidden ? ctx.suspend() : ctx.resume());</code></pre></div>
+<p>Nobody wants a game playing music from a background tab.</p>
+<h2 id="file-formats-and-loudness">File formats and loudness</h2>
+<p><strong>Formats.</strong> MP3 plays in every current browser, and AAC in an <code>.m4a</code> file is also widely supported. Ogg Vorbis and Opus are smaller for the same quality, and Safari supports them from version 18.4, but older iPhones and Macs still in use don&#x27;t. The safe choice is MP3 or M4A, or Ogg/Opus with an MP3 fallback. For short sound effects, small WAV files are fine and loop perfectly.</p>
+<p><strong>Loudness.</strong> There&#x27;s no official loudness standard for web games. The published targets we found are for other platforms: around −24 LKFS for consoles and −18 for portable devices in an ITU report, and −16 LUFS for Meta Quest apps. What matters most in practice: make all your music tracks the same perceived loudness, keep sound effects a little louder than music, leave headroom so loud moments don&#x27;t distort, and test on phone speakers as well as headphones.</p>
+<h2 id="ask-your-agent-for-the-whole-system">Ask your agent for the whole system</h2>
+<div class="code prompt"><div class="code-h"><span>Prompt</span><button type="button" data-copy>Copy</button></div><pre><code>Add an audio system to this game: one AudioContext resumed on the first pointerdown or keydown; master, music and sfx gain buses (music at 0.6); load each file once with fetch and decodeAudioData; loop music with an AudioBufferSourceNode; play() for sound effects with ±8% random pitch and at most 4 copies of the same sound at once; duck() to drop music to 35% for big moments; suspend audio when the tab is hidden; a mute button and music/sfx volume sliders saved in localStorage (wrapped in try/catch). Don&#x27;t play anything before the first interaction.</code></pre></div>
+<h2 id="questions">Questions</h2>
+<h3 id="can-i-use-a-song-i-like-if-i-credit-the-artist">Can I use a song I like if I credit the artist?</h3>
+<p>No. Credit doesn&#x27;t give you permission. You need a licence that allows use in a game, like CC0, CC-BY or a paid licence.</p>
+<h3 id="is-ai-generated-music-copyright-free">Is AI-generated music copyright-free?</h3>
+<p>Not automatically. What you may do with it depends on the service&#x27;s terms and your plan, and whether copyright exists in AI output at all is still unsettled in many countries. Follow the terms of the service and keep your licence log.</p>
+<h3 id="how-many-sounds-does-a-small-game-need">How many sounds does a small game need?</h3>
+<p>Fewer than you&#x27;d think, used well: one gameplay loop, a menu track, a win sting, a lose sting, and five to ten sound effects for the actions players repeat most. Make those great before adding more.</p>
+<h3 id="which-tracks-does-gamie-use">Which tracks does Gamie use?</h3>
+<p>Gamie&#x27;s own games make their sound in code: Neon Lanes synthesises its music live, and the others synthesise their effects. That&#x27;s why none of them needs a licence log.</p></div><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-with-a-brief-not-a-search">Start with a brief, not a search</a><a href="#where-to-get-music-and-sound-you-can-actually-use">Where to get music and sound you can actually use</a><a href="#or-make-the-music-in-code">Or make the music in code</a><a href="#the-code-that-makes-it-work">The code that makes it work</a><a href="#file-formats-and-loudness">File formats and loudness</a><a href="#ask-your-agent-for-the-whole-system">Ask your agent for the whole system</a><a href="#questions">Questions</a></nav></div>
+</article>
+<section class="mine"><h2>Keep going</h2><p>Every mechanic on Gamie comes with a live demo and a prompt you can paste into your own coding agent.</p>
+<div class="acts"><a class="btn hot" href="/#/mechanics">Game feel mechanics</a><a class="btn" href="/#/games">Open recipes</a><a class="btn" href="/#/mcp">Gamie in your coding agent</a></div></section>
+<section class="sec"><h2>More from Learn</h2><div class="lgrid"><a class="lcard" href="/learn/blender-claude-code-game-assets/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/blender.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">Tutorial · Dec 3, 2026</span><b>How to Make 3D Game Assets with Blender and Claude Code (Real Test, 2026)</b><span class="ldesc">How to connect Claude Code to Blender, what an agent is good and bad at in 3D, a real modelling run from request to .glb with every mistake it made, and how we cut a 3.66 MB animated character to 421 KB for the browser.</span></span></a><a class="lcard" href="/learn/threejs-browser-game-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/threejs.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">Tutorial · Dec 3, 2026</span><b>How to Make a 3D Browser Game with Three.js and AI (2026 Guide)</b><span class="ldesc">How to set up Three.js without a build step, which renderer and physics to pick in late 2026, a stage-by-stage plan with prompts for your agent, the performance rules that matter on phones, and the bugs agents make most often, with how to fix them.</span></span></a><a class="lcard" href="/learn/gamie-mcp-coding-agent/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/mcp.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">Tutorial · Dec 3, 2026</span><b>How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide)</b><span class="ldesc">How to connect Gamie&#x27;s free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it&#x27;s connected. No account or API key.</span></span></a></div></section>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (b) {
+    const t = b.closest('.code').querySelector('code').innerText;
+    navigator.clipboard?.writeText(t).then(() => { const o = b.textContent; b.textContent = "Copied"; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+    return;
+  }
+  const p = ev.target.closest('[data-load]'); if (p) {
+    const f = document.createElement('iframe'); f.src = p.dataset.load; f.title = p.dataset.title; f.allow = 'autoplay; fullscreen; gamepad';
+    f.setAttribute('allowfullscreen', ''); p.replaceWith(f); f.focus();
+  }
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../" aria-label="Gamie home"><img class="brand-logo" src="../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>The home of vibe gaming. Play the best AI-made web games, meet the people making them, and make yours feel this good.</p></div>
+<div class="cols"><div><b>Play</b><a href="../../#/play">All games</a><a href="../../#/weeks">Weekly picks</a><a href="../../#/guides">Guides</a><a href="../../#/creators">Creators</a></div>
+<div><b>Create</b><a href="../../learn/">Learn</a><a href="../../#/studio/sfx">Sound effects</a><a href="../../#/studio/sprites">Pixel sprites</a><a href="../../#/games">Templates</a><a href="../../#/mechanics">Game feel</a></div>
+<div><b>About</b><a href="../../s/standards/">Quality standards</a><a href="../../#/mcp">Developers (MCP)</a><a href="../../s/">Game index</a><a href="../../s/terms/">Terms</a><a href="../../s/privacy/">Privacy</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.</p>
+</div></footer>
+</body></html>

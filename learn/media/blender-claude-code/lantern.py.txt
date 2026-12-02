@@ -1,0 +1,73 @@
+# Request: model a low-poly hanging lantern for a browser game: under 1,500 triangles, flat-shaded,
+# dark iron frame, warm glowing glass, ring handle on top; origin at the base, about 40 cm tall;
+# export a .glb for Three.js and render a preview.
+import bpy, bmesh, math, sys, os
+out = sys.argv[sys.argv.index("--") + 1]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+
+def mat(name, color, emit=None, strength=0.0, rough=0.6, metal=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1)
+        b.inputs["Emission Strength"].default_value = strength
+    return m
+
+iron = mat("Iron", (0.06, 0.055, 0.05), rough=0.55, metal=0.8)
+glass = mat("Glow", (1.0, 0.5, 0.18), emit=(1.0, 0.45, 0.12), strength=1.6, rough=0.3)
+
+parts = []
+def add(obj, m):
+    obj.data.materials.append(m); parts.append(obj); return obj
+
+# all sizes in metres; base sits on z = 0
+bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.11, depth=0.03, location=(0, 0, 0.015)); add(bpy.context.object, iron)
+bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.085, depth=0.22, location=(0, 0, 0.14)); add(bpy.context.object, glass)
+for i in range(4):  # corner bars
+    a = math.radians(45 + 90 * i)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(math.cos(a) * 0.088, math.sin(a) * 0.088, 0.14)); add(bpy.context.object, iron)
+    bpy.context.object.scale = (0.014, 0.014, 0.24)
+bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.1, depth=0.025, location=(0, 0, 0.262)); add(bpy.context.object, iron)
+bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.1, radius2=0.025, depth=0.08, location=(0, 0, 0.315)); add(bpy.context.object, iron)
+bpy.ops.mesh.primitive_torus_add(major_segments=12, minor_segments=4, major_radius=0.04, minor_radius=0.008,
+                                     location=(0, 0, 0.385), rotation=(math.radians(90), 0, 0)); add(bpy.context.object, iron)
+
+# one object, scale applied, flat shading, origin at the base centre
+for o in parts: o.select_set(True)
+bpy.context.view_layer.objects.active = parts[0]
+bpy.ops.object.join()
+lantern = bpy.context.object; lantern.name = "Lantern"
+bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+bpy.ops.object.shade_flat()
+scene.cursor.location = (0, 0, 0)
+bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+
+me = lantern.data
+tris = sum(len(p.vertices) - 2 for p in me.polygons)
+dims = tuple(round(d, 3) for d in lantern.dimensions)
+print(f"STATS triangles={tris} vertices={len(me.vertices)} size_m={dims}")
+
+bpy.ops.export_scene.gltf(filepath=os.path.join(out, "lantern.glb"), export_format="GLB", export_yup=True,
+                          export_apply=True, use_selection=True)
+
+# preview render: camera, warm key light, dark backdrop
+bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0, 0))
+bpy.context.object.data.materials.append(mat("Floor", (0.03, 0.03, 0.035), rough=0.9))
+bpy.ops.object.camera_add(location=(0.95, -1.2, 0.55))
+cam = bpy.context.object; scene.camera = cam; cam.data.lens = 60
+bpy.ops.object.empty_add(location=(0, 0, 0.2)); target = bpy.context.object
+c = cam.constraints.new("TRACK_TO"); c.target = target; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
+bpy.ops.object.light_add(type="AREA", location=(-0.6, -0.5, 0.9)); bpy.context.object.data.energy = 60
+bpy.ops.object.light_add(type="POINT", location=(0, 0, 0.14)); bpy.context.object.data.energy = 8; bpy.context.object.data.color = (1, 0.6, 0.25)
+world = bpy.data.worlds.new("W"); scene.world = world; world.use_nodes = True
+world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.012, 0.01, 0.016, 1)
+engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+scene.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines else ("BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "CYCLES")
+print("ENGINE", scene.render.engine)
+scene.render.resolution_x, scene.render.resolution_y = 1600, 900
+scene.render.filepath = os.path.join(out, "lantern-preview.png")
+bpy.ops.render.render(write_still=True)

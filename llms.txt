@@ -1,0 +1,64 @@
+# Gamie
+
+> Gamie (gamie.io) is the home of vibe gaming: a curated index of AI-made web games that credits and links to their creators, open game recipes and game-feel mechanics you can add to your own game, an MCP server for coding agents, and Learn, our articles on making games with AI.
+
+Games listed from the web belong to their creators: Gamie links to them and never copies or hosts their code or images. Gamie's own games, recipes and mechanics are open (MIT).
+
+## Learn
+
+- [How to Make 3D Game Assets with Blender and Claude Code (Real Test, 2026)](https://gamie.io/learn/blender-claude-code-game-assets/): How to connect Claude Code to Blender, what an agent is good and bad at in 3D, a real modelling run from request to .glb with every mistake it made, and how we cut a 3.66 MB animated character to 421 KB for the browser.
+- [How to Make a 3D Browser Game with Three.js and AI (2026 Guide)](https://gamie.io/learn/threejs-browser-game-guide/): How to set up Three.js without a build step, which renderer and physics to pick in late 2026, a stage-by-stage plan with prompts for your agent, the performance rules that matter on phones, and the bugs agents make most often, with how to fix them.
+- [How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide)](https://gamie.io/learn/gamie-mcp-coding-agent/): How to connect Gamie's free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it's connected. No account or API key.
+- [How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026)](https://gamie.io/learn/game-music-sound-guide/): How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don't get tiring.
+
+## Games
+
+- [Game index](https://gamie.io/s/): every listed AI-made web game, grouped by genre, each with its own page
+- [Quality standards](https://gamie.io/s/standards/): how games are chosen for Gamie and for the weekly picks
+- [Sunset Coast GP](https://gamie.io/made/sunset-coast-gp.html): A three-lap race against three AI cars on a seaside circuit at golden hour. Drift through corners to charge your boost. Made by Gamie from one prompt.
+- [Neon Fare](https://gamie.io/made/neon-fare.html): A three-minute taxi shift in a small city: pick up passengers at the glowing markers and get them there before their timer runs out. Made by Gamie from one prompt.
+- [Yard Siege](https://gamie.io/made/yard-siege.html): A hooded ranger with a sci-fi blaster holds a walled training yard against waves of armoured knights. Roll out of the way, keep shooting, survive the waves. Made by Gamie from one prompt.
+- [Neon Lanes](https://gamie.io/made/neon-lanes.html): A four-lane rhythm game with music made live in the browser. Three songs, each faster than the last. Made by Gamie from one prompt.
+- [Mossling's Dusk](https://gamie.io/made/moss-hop.html): A small moss sprite hops through a forest at dusk. Five short levels, glowing seeds to collect and up to three stars each. Made by Gamie from one prompt.
+- [Prism Garden](https://gamie.io/made/prism-garden.html): Rotate mirrors and prisms to guide a beam of light from the lamp to every crystal. Twelve handmade levels that slowly add new pieces, with up to three stars each. Made by Gamie from one prompt.
+
+## Game feel mechanics
+
+Each has a live demo page and a prompt with exact numbers you can give a coding agent.
+
+- [Platformer Controller](https://gamie.io/mechanics/platformer-controller.html): Acceleration, variable jump height, coyote time and jump buffering, with squash and stretch.
+- [Trauma Screen Shake](https://gamie.io/mechanics/screen-shake.html): Trauma-based camera shake that stacks and decays, instead of random jitter.
+- [Hit Stop](https://gamie.io/mechanics/hit-stop.html): Freeze frames, white flash and knockback so every hit lands.
+- [Layered Particle Burst](https://gamie.io/mechanics/particle-burst.html): Sparks, smoke, shockwave ring and debris in one call.
+- [Grapple Hook](https://gamie.io/mechanics/grapple-hook.html): Pendulum rope physics with a release fling.
+- [Dash + Afterimage](https://gamie.io/mechanics/dash-trail.html): A snappy dash with afterimages, speed lines and a cooldown ring.
+- [Pick 1 of 3](https://gamie.io/mechanics/upgrade-cards.html): Level-up cards that deal in, tilt on hover and confirm with a burst.
+- [Loot Reveal](https://gamie.io/mechanics/loot-reveal.html): Shake, crack, rarity beam, confetti.
+- [Damage Numbers](https://gamie.io/mechanics/damage-numbers.html): Pop, arc and fade, with crits that look like crits.
+- [Smooth Camera](https://gamie.io/mechanics/camera-follow.html): Smooth-damped follow with look-ahead and a dead zone.
+- [Wall Slide & Jump](https://gamie.io/mechanics/wall-jump.html): Grip walls to slide at a capped speed, then kick off with a short input lock.
+- [Double Jump](https://gamie.io/mechanics/double-jump.html): A smaller second jump in mid-air with a flip and ring puff; hold longer to jump higher.
+- [Top-Down Movement](https://gamie.io/mechanics/topdown-movement.html): 8-way movement with acceleration, friction, even diagonals and a lean into turns.
+- [Dodge Roll](https://gamie.io/mechanics/dodge-roll.html): A burst-speed roll with i-frames, a short recovery and a cooldown so timing matters.
+- [Squash & Stretch](https://gamie.io/mechanics/squash-stretch.html): Area-preserving squash on landing and stretch with speed, sprung back with damping.
+- [Combo Window](https://gamie.io/mechanics/combo-window.html): A 3-hit melee string with an input buffer and a late-swing cancel window to chain hits.
+- [I-Frames & Blink](https://gamie.io/mechanics/iframes-blink.html): After a hit you blink, get knocked back and flash red; further hits bounce off.
+- [Muzzle Flash & Recoil](https://gamie.io/mechanics/muzzle-flash.html): Every shot sells itself: flash, tracer, bouncing shell casings and a recoil kick.
+- [Charge Shot](https://gamie.io/mechanics/charge-shot.html): Hold to charge through visible stages, release for a shot that scales with the charge.
+- [Homing Missile](https://gamie.io/mechanics/homing-missile.html): Salvos of missiles arc out of the tube, then curve, accelerate and smoke toward a target.
+- [Impact Zoom](https://gamie.io/mechanics/impact-zoom.html): A quick camera punch toward big hits, with a touch of roll, that stacks without popping.
+- [Slow Motion](https://gamie.io/mechanics/slow-motion.html): Bullet time on the final hit: the world brakes to 10% speed, holds, then snaps back.
+- [Health Bar Lag](https://gamie.io/mechanics/health-bar-lag.html): Hits snap the bar down while a light chunk lingers then drains; heals preview, then fill.
+- [Number Roll](https://gamie.io/mechanics/number-roll.html): A score counter that odometer-rolls to new values, pops on gain and floats a +N.
+- [Pickup Magnet](https://gamie.io/mechanics/pickup-magnet.html): Gems wake when you get close, hop back, then spiral in and chime higher in fast chains.
+- [Button Juice](https://gamie.io/mechanics/button-juice.html): Menu buttons that lift on hover, squash on press and spring back with a ripple and click.
+- [Screen Transitions](https://gamie.io/mechanics/screen-transition.html): Iris, diagonal wipe and pixel dissolve scene changes that cover, hold, then reveal.
+- [Procedural SFX](https://gamie.io/mechanics/procedural-sfx.html): Jump, coin, hit, explosion and laser synthesised live in WebAudio, no sound files.
+- [Dungeon Generator](https://gamie.io/mechanics/dungeon-gen.html): Seeded rooms-and-corridors dungeons: random rooms, MST links, carved L-shaped halls.
+- [Wave Spawner](https://gamie.io/mechanics/wave-spawner.html): Enemy waves that grow in size and speed, with spawn warnings and a breather banner.
+
+## For developers
+
+- [MCP server](https://github.com/rexgu9911/playbook-mcp): search Gamie's recipes, mechanics and listed games from Claude Code, Cursor, Codex or Claude Desktop. Install in Claude Code: `claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp`
+- [Mechanics JSON](https://gamie.io/api/mechanics.json), [recipes JSON](https://gamie.io/api/recipes.json), [listed games JSON](https://gamie.io/api/discover.json)
+- [Site source](https://github.com/rexgu9911/playbook)

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测） · Gamie</title>
+<meta name="description" content="怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。">
+<link rel="canonical" href="https://gamie.io/learn/zh/blender-claude-code-game-assets/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测） · Gamie"><meta property="og:description" content="怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。">
+<meta property="og:image" content="https://gamie.io/learn/media/covers/blender.jpg"><meta property="og:url" content="https://gamie.io/learn/zh/blender-claude-code-game-assets/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测） · Gamie">
+<meta name="twitter:description" content="怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。"><meta name="twitter:image" content="https://gamie.io/learn/media/covers/blender.jpg">
+<link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../s/s.css?v=f465ff0a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测）", "description": "怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "zh-CN", "image": "https://gamie.io/learn/media/covers/blender.jpg", "mainEntityOfPage": "https://gamie.io/learn/zh/blender-claude-code-game-assets/", "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "publisher": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/", "logo": {"@type": "ImageObject", "url": "https://gamie.io/brand/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "学做游戏", "item": "https://gamie.io/learn/zh/"}, {"@type": "ListItem", "position": 2, "name": "如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测）", "item": "https://gamie.io/learn/zh/blender-claude-code-game-assets/"}]}</script><link rel="alternate" hreflang="en" href="https://gamie.io/learn/blender-claude-code-game-assets/"><link rel="alternate" hreflang="zh-CN" href="https://gamie.io/learn/zh/blender-claude-code-game-assets/"><link rel="alternate" hreflang="x-default" href="https://gamie.io/learn/blender-claude-code-game-assets/"><script>if(/\.github\.io$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="主导航"><a href="../../../?lang=zh#/play">玩游戏</a><a href="../../../?lang=zh#/weeks">每周精选</a><a href="../../../?lang=zh#/guides">游戏指南</a><a href="../../../learn/zh/">学做游戏</a><a href="../../../s/">游戏索引</a></nav>
+<a class="lang" href="../../../learn/blender-claude-code-game-assets/" lang="en" hreflang="en">English</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/zh/">学做游戏</a><span>/</span><a href="/learn/zh/?c=tutorial">教程</a></nav>
+<article class="art">
+<header class="art-h"><div class="kicker">教程 · 8 分钟读完</div>
+<h1>如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测）</h1><p class="lead">怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。</p>
+<p class="byline">Gamie 团队 · <time datetime="2026-12-03">2026年12月3日</time></p></header>
+<figure class="art-cover"><img src="/learn/media/covers/blender.jpg" alt="" fetchpriority="high"></figure>
+<div class="art-grid"><div class="prose"><p>大多数用 AI 做的 3D 网页游戏都会撞上同一堵墙：代码没问题，但模型要么是灰色方块，要么一个就 4 MB。Blender 能同时解决这两个问题，而现在编程 agent 已经可以替你操作 Blender。这篇指南讲怎么接、能期待什么、要注意什么。内容来自一次真实操作：我们让 Claude Code（运行 Claude Opus 5.5）在 Blender 5.2 里做一个游戏道具、导出、放进 Three.js，再用同一套工具给 Gamie 自己游戏里用的一个动画角色瘦身。</p>
+<p><strong>要点：</strong></p>
+<ul><li>让 agent 操作 Blender 有两种方式：<strong>MCP 插件</strong>（实时，你能看着它做）和 <strong>无界面运行 Blender 脚本</strong>（不用装插件，可重复，适合批量处理）。</li><li>agent 擅长硬表面低多边形模型、批量出变体、批量清理和导出；不擅长有机雕刻、UV 和角色动画，而且除非你让它渲染出来自己看，它判断不了好不好看。</li><li>对网页来说，文件大小比多边形数量重要得多。我们的动画骑士从 <strong>3.66 MB 降到 421 KB</strong>（小了 89%），几乎全部来自删掉游戏用不到的动画，而不是网格压缩。</li></ul>
+<h2 id="把-claude-code-接到-blender-的两种方式">把 Claude Code 接到 Blender 的两种方式</h2>
+<div class="tbl"><table><thead><tr><th></th><th>MCP 插件</th><th>无界面脚本</th></tr></thead><tbody><tr><td>原理</td><td>插件在你打开的 Blender 里跑一个小服务，agent 给它发命令</td><td>agent 写一个 Python 文件，用 <code>blender -b -P 文件.py</code> 运行</td></tr><tr><td>能看到过程</td><td>能，在视口里实时看到</td><td>不能，看到的是输出文件和渲染图</td></tr><tr><td>安装</td><td>要装 uv、插件和 MCP 服务</td><td>只要有 Blender</td></tr><tr><td>可重复</td><td>取决于这次对话</td><td>可以：脚本就是配方，随时重跑</td></tr><tr><td>适合</td><td>探索、和 agent 一起手动调场景</td><td>生成素材、批量导出、以后还要重做的事</td></tr></tbody></table></div>
+<p>下面的实操用的是无界面脚本，因为每一步都会留下一个可以重跑的文件。两种方式最后做的是同一件事：调用 Blender 的 Python 接口（<code>bpy</code>）。</p>
+<h3 id="方式-a-mcp-插件">方式 A：MCP 插件</h3>
+<p>用得最多的是开源项目 <strong>MCP for Blender</strong>（<a href="https://github.com/ahujasid/blender-mcp" rel="noopener">github.com/ahujasid/blender-mcp</a>）。按它 2026 年 12 月的 README：</p>
+<ol><li>用官方安装程序装 <strong>uv</strong>（README 特别要求用安装程序，不要 <code>pip install uv</code>）。还需要 Blender 3.0 以上和 Python 3.10 以上。</li><li>安装插件：<code>uvx mcp-for-blender install-addon</code>，然后在 Blender 里打开 Edit → Preferences → Add-ons，启用 <strong>Interface: MCP for Blender</strong>。</li><li>在 3D 视口按 <strong>N</strong>，打开 <strong>MCP for Blender</strong> 标签页，选择允许的功能，启动服务。</li><li>加到 Claude Code：</li></ol>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>复制</button></div><pre><code>claude mcp add blender uvx mcp-for-blender</code></pre></div>
+<p>插件提供的工具包括 <code>get_scene_info</code>、<code>execute_blender_code</code>、<code>look</code>（让 agent 看到视口画面），以及从 Poly Haven、Sketchfab、Poly Pizza 搜索和导入素材，还有可选的 3D 生成服务。README 说旧的 <code>uvx blender-mcp</code> 配置仍然可以用。</p>
+<aside class="note"><p>开启之前先读安全说明：插件的 socket 服务没有任何认证，<code>execute_blender_code</code> 会在 Blender 里执行任意 Python 代码。只在自己电脑上用，先保存好工作，不要把端口暴露到网络上。README 还说同一时间只能连一个客户端。</p></aside>
+<p>Anthropic 的连接器目录里也列了一个由 Blender Lab 制作的 Blender 连接器。依赖它之前，先去 blender.org 确认它现在的状态和要求。</p>
+<h3 id="方式-b-无界面脚本">方式 B：无界面脚本</h3>
+<p>什么都不用装。让 agent 写一个 Python 脚本，在后台用 Blender 运行：</p>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>复制</button></div><pre><code>/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P lantern.py -- ./out</code></pre></div>
+<p><code>-b</code> 表示不开窗口，<code>--factory-startup</code> 忽略你的个人设置，让每台电脑上的结果一致，<code>--</code> 后面的内容会传给脚本。Windows 和 Linux 上换成你自己的 <code>blender</code> 程序路径。</p>
+<p>让这种方式和 agent 配合好的关键是：<strong>让脚本打印出它做了什么。</strong> 比如一行 <code>STATS triangles=256 size_m=(0.22, 0.22, 0.433)</code>，agent 就能自己检查结果；任何 Python 报错都会以 traceback 的形式回来，agent 能读懂并修复。</p>
+<h2 id="实操-从一句话到一个-glb">实操：从一句话到一个 .glb</h2>
+<p>这是我们给 Claude Code 的原话（翻译附后）：</p>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>In Blender, model a low-poly hanging lantern for a browser game: under 1,500 triangles, flat-shaded, a dark iron frame, warm glowing glass, a ring handle on top; origin at the base, about 40 cm tall; export it as a .glb for Three.js and render a preview.</code></pre></div>
+<p>意思是：在 Blender 里为网页游戏做一盏低多边形的提灯：1,500 个三角面以内，平直着色，深色铁框，暖色发光玻璃，顶部一个圆环提手；原点在底部，高约 40 厘米；导出 Three.js 用的 .glb，并渲染一张预览图。</p>
+<p>agent 写了一个脚本（<a href="/learn/media/blender-claude-code/lantern.py.txt">完整脚本在这里</a>）：八边形底座、玻璃圆柱、四根角柱、顶盖、圆锥形屋顶和圆环提手，合并成一个物体，应用缩放，平直着色，原点移到底部。一共跑了三次：</p>
+<div class="tbl"><table><thead><tr><th>第几次</th><th>发生了什么</th><th>agent 改了什么</th></tr></thead><tbody><tr><td>1</td><td>报错：<code>AttributeError: &#x27;set&#x27; object has no attribute &#x27;data&#x27;</code></td><td>Blender 的操作命令返回的是 <code>{&#x27;FINISHED&#x27;}</code> 这样的状态，不是新建的物体。改成每次操作后读取 <code>bpy.context.object</code></td></tr><tr><td>2</td><td>跑通了，但渲染图把提手和底座裁掉了，玻璃亮成纯白</td><td>用 Track To 约束让相机对准提灯中心并拉远，把发光强度从 4.0 降到 1.6</td></tr><tr><td>3</td><td>完成</td><td>—</td></tr></tbody></table></div>
+<p>最终结果：<strong>256 个三角面、144 个顶点、0.22 × 0.22 × 0.43 米、19 KB 的 .glb</strong>，用 Eevee 渲染预览大约 3 秒。</p>
+<figure class="fig img"><img src="/learn/media/blender-claude-code/lantern-preview.jpg" alt="第三次运行的最终预览图（Blender 5.2，Eevee）。" loading="lazy"><figcaption>第三次运行的最终预览图（Blender 5.2，Eevee）。</figcaption></figure>
+<p>下面就是这个文件在 Three.js 里的样子，可以拖动旋转。</p>
+<figure class="fig frame"><iframe src="/learn/media/blender-claude-code/viewer.html?m=lantern.glb" title="lantern.glb 在 three.js r187 里：256 个三角面，19 KB。注意玻璃比在 Blender 里显得更白。" loading="lazy" style="aspect-ratio:16 / 9"></iframe><figcaption>lantern.glb 在 three.js r187 里：256 个三角面，19 KB。注意玻璃比在 Blender 里显得更白。</figcaption></figure>
+<p>这次操作里有两条经验，几乎适用于所有素材：</p>
+<ul><li><strong>一定要让 agent 渲染出来看。</strong> 第二次运行打印出来的每个数字都对，但画面是错的。用 MCP 插件时让它调用 <code>look</code>；用脚本时让它渲染预览图，并先描述看到了什么再继续。</li><li><strong>发光的颜色在转换中会变。</strong> 明亮的自发光颜色会被色调映射（tone mapping）冲淡成接近白色，而 Blender 和 Three.js 的色调映射不一样。发光效果要在浏览器里判断；如果显得发白，应该降低发光强度或者用饱和度更高的颜色，而不是调得更亮。</li></ul>
+<h2 id="agent-在-blender-里擅长什么-不擅长什么">agent 在 Blender 里擅长什么、不擅长什么</h2>
+<div class="tbl"><table><thead><tr><th>擅长</th><th>不擅长</th></tr></thead><tbody><tr><td>用基础几何体搭出的硬表面低多边形道具：箱子、灯、木桶、房子、车</td><td>有机造型：脸、生物、布料，任何需要雕刻的东西</td></tr><tr><td>批量变体：&quot;做 12 个屋顶高度和颜色不同的版本&quot;</td><td>干净的 UV 展开和手绘贴图</td></tr><tr><td>跨很多文件的清理：应用缩放、修正原点、重命名、合并材质、重新导出</td><td>从零开始绑定骨骼、做角色动画</td></tr><tr><td>纯色材质和简单的发光、金属效果</td><td>没有渲染图时判断审美</td></tr><tr><td>搭场景、打光、出商店页用的预览图</td><td>在很长的对话里记住之前的改动（用脚本可以解决）</td></tr></tbody></table></div>
+<p>角色和有机造型，建议从一个好的 CC0 模型开始（文末有来源），让 agent 负责它周边的清理和导出工作。Gamie 自己的 3D 游戏也是这么做的。</p>
+<h2 id="一开始就交给-agent-的规则">一开始就交给 agent 的规则</h2>
+<p>把这段贴进你的需求，或者放进 agent 会读的项目说明文件里（翻译附后）：</p>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>Blender rules for this project: metric units, 1 unit = 1 metre; apply scale and rotation before export; origin at the base centre so the model sits on the ground at y = 0; name every object; flat colours unless I ask for textures; stay under the triangle budget I give you; export .glb with +Y up; after every run print the triangle count, size in metres and file size, and render a preview I can see.</code></pre></div>
+<p>意思是：使用公制单位，1 单位 = 1 米；导出前应用缩放和旋转；原点放在底部中心，让模型正好立在 y = 0 的地面上；每个物体都要命名；除非我要求贴图，否则用纯色；不要超过我给的三角面预算；导出 +Y 朝上的 .glb；每次运行后打印三角面数、以米为单位的尺寸和文件大小，并渲染一张我能看的预览图。</p>
+<h2 id="放进浏览器-真正要紧的是文件大小">放进浏览器：真正要紧的是文件大小</h2>
+<p>网页游戏必须先把模型下载下来才能显示，而且经常是在手机网络上。所以真正要看的是文件大小，而最大的节省往往不在你以为的地方。</p>
+<p>Gamie 的游戏会加载 KayKit 的免费 CC0 角色。其中一个 <code>Knight.glb</code> 有 3.66 MB。下面是让 agent 用不同设置从 Blender 重新导出的结果：</p>
+<div class="tbl"><table><thead><tr><th>版本</th><th>大小</th><th>比原文件</th></tr></thead><tbody><tr><td>原文件（16 个网格、7,032 个三角面、76 段动画、一张 1024 × 1024 贴图）</td><td>3.66 MB</td><td>—</td></tr><tr><td>从 Blender 按默认设置重新导出</td><td>3.16 MB</td><td>−14%</td></tr><tr><td>+ Draco 网格压缩（等级 6）</td><td>2.89 MB</td><td>−21%</td></tr><tr><td>+ 贴图改成 WebP</td><td>2.89 MB</td><td>−21%</td></tr><tr><td><strong>只保留游戏需要的 9 段动画</strong>，不压缩</td><td>685 KB</td><td>−81%</td></tr><tr><td><strong>9 段动画 + Draco</strong></td><td><strong>421 KB</strong></td><td><strong>−89%</strong></td></tr></tbody></table></div>
+<p>问题从来不在网格：7,000 个三角面很少。重量来自 76 段动画，其中大部分一个游戏根本不会播放（四种双手攻击、躺下、欢呼……）。Draco 压缩的是几何体，所以单靠它几乎没用。只保留待机、走、跑、跳、一种攻击、闪避、受击和死亡（算上死亡姿势一共 9 段），就完成了几乎全部工作。</p>
+<figure class="fig frame"><iframe src="/learn/media/blender-claude-code/viewer.html?m=knight-trimmed.glb" title="瘦身后的骑士：加 Draco 后 421 KB，9 段动画都还能播放。点按钮切换。" loading="lazy" style="aspect-ratio:16 / 9"></iframe><figcaption>瘦身后的骑士：加 Draco 后 421 KB，9 段动画都还能播放。点按钮切换。</figcaption></figure>
+<p>压缩之前，先让 agent 查清楚文件里到底有什么（翻译附后）：</p>
+<div class="code prompt"><div class="code-h"><span>提示词</span><button type="button" data-copy>复制</button></div><pre><code>Open this .glb in Blender headless and tell me: mesh count, triangles, every animation name, every texture with its size, and the file size. Then export a copy that keeps only these animations: Idle, Walking_A, Running_A, Jump_Full_Short, 1H_Melee_Attack_Chop, Dodge_Forward, Hit_A, Death_A. Use Draco compression and report the new size.</code></pre></div>
+<p>意思是：用无界面 Blender 打开这个 .glb，告诉我网格数量、三角面数、每段动画的名字、每张贴图和它的尺寸，以及文件大小。然后导出一份只保留这几段动画的副本，使用 Draco 压缩，并报告新文件的大小。</p>
+<p>我们用到的 Blender 导出选项（全部是 Blender 自带 glTF 导出器的功能）：</p>
+<div class="tbl"><table><thead><tr><th><code>bpy.ops.export_scene.gltf</code> 选项</th><th>值</th><th>原因</th></tr></thead><tbody><tr><td><code>export_format</code></td><td><code>&quot;GLB&quot;</code></td><td>单个二进制文件，最容易托管</td></tr><tr><td><code>export_yup</code></td><td><code>True</code></td><td>Three.js 是 Y 轴朝上，Blender 是 Z 轴朝上</td></tr><tr><td><code>export_apply</code></td><td><code>True</code></td><td>应用修改器，导出的就是你看到的</td></tr><tr><td><code>export_animations</code></td><td><code>True</code></td><td>只用于有动画的模型</td></tr><tr><td><code>export_draco_mesh_compression_enable</code></td><td><code>True</code>（等级 6）</td><td>几何体更小；Three.js 里需要 Draco 解码器</td></tr><tr><td><code>export_image_format</code></td><td><code>&quot;WEBP&quot;</code></td><td>对贴图很大的模型能明显减小体积</td></tr></tbody></table></div>
+<p>如果更想在 Blender 之外做优化，<a href="https://gltf-transform.dev/cli" rel="noopener">glTF Transform</a> 是标准的命令行工具：<code>gltf-transform inspect model.glb</code> 查看文件内容，<code>gltf-transform optimize in.glb out.glb --compress draco --texture-compress webp</code> 一次完成常见优化。上面表格里的数字不是用它得到的。</p>
+<h3 id="在-three-js-里加载-draco-文件">在 Three.js 里加载 Draco 文件</h3>
+<p>用 Draco 压缩的文件需要解码器。下面是上面那个查看器里的代码，在 three.js r187 上测试过：</p>
+<div class="code"><div class="code-h"><span>js</span><button type="button" data-copy>复制</button></div><pre><code>import { GLTFLoader } from &#x27;three/addons/loaders/GLTFLoader.js&#x27;;
+import { DRACOLoader } from &#x27;three/addons/loaders/DRACOLoader.js&#x27;;
+
+const draco = new DRACOLoader()
+  .setDecoderPath(&#x27;https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/gltf/&#x27;);
+const loader = new GLTFLoader().setDRACOLoader(draco);
+
+loader.load(&#x27;knight-trimmed.glb&#x27;, gltf =&gt; {
+  scene.add(gltf.scene);
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  mixer.clipAction(gltf.animations.find(a =&gt; a.name === &#x27;Idle&#x27;)).play();
+  // 每一帧调用 mixer.update(deltaSeconds)
+});</code></pre></div>
+<p>解码器版本要和 three.js 版本一致。Three.js 文档建议把解码器文件复制到你自己的网站上，而不是从 CDN 加载，正式上线时这样更稳。</p>
+<h2 id="可以直接拿来用的免费模型">可以直接拿来用的免费模型</h2>
+<div class="tbl"><table><thead><tr><th>来源</th><th>许可</th><th>说明</th></tr></thead><tbody><tr><td><a href="https://kenney.nl" rel="noopener">Kenney</a></td><td>CC0，不需要署名</td><td>大量低多边形素材包：车、城市、地牢、武器</td></tr><tr><td><a href="https://github.com/KayKit-Game-Assets" rel="noopener">KayKit</a>（Kay Lousberg）</td><td>CC0</td><td>带大量动画的绑定角色，以及城市、原型素材包</td></tr><tr><td><a href="https://polyhaven.com/license" rel="noopener">Poly Haven</a></td><td>CC0</td><td>HDR 天空、PBR 贴图和写实模型</td></tr><tr><td><a href="https://quaternius.com/license.html" rel="noopener">Quaternius</a></td><td>Quaternius Asset License：可以商用、不需要署名，但不能把素材本身转卖或再分发</td><td>不是 CC0，用之前读一下许可</td></tr></tbody></table></div>
+<p>Gamie 自己的 3D 游戏用的就是这些素材包：《Sunset Coast GP》用了 Kenney 的汽车和赛车素材包加一张 Poly Haven 天空，《Yard Siege》用了 KayKit 的冒险者角色。</p>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="一定要装-mcp-插件吗">一定要装 MCP 插件吗？</h3>
+<p>不用。想在视口里看着它做、随时调整，就用插件；想要可重复的素材，无界面脚本更简单，还会留下一份能重跑的配方。</p>
+<h3 id="agent-能做我的主角吗">agent 能做我的主角吗？</h3>
+<p>它可以用基础几何体搭一个粗模，但比不上熟练的美术或一个好的 CC0 角色。道具和清理交给 agent，角色从现成的绑定模型开始。</p>
+<h3 id="你们用的是哪个模型">你们用的是哪个模型？</h3>
+<p>Claude Code 运行 Claude Opus 5.5，Mac 上的 Blender 5.2.2 LTS。上面的三次运行和体积表格都是真实发生的。</p>
+<h3 id="要担心多边形数量吗">要担心多边形数量吗？</h3>
+<p>没有文件大小和绘制调用（draw call）那么重要。浏览器里每个道具几千个三角面没问题；本来可以合成一个却拆成二十个的物体，或者 4096 × 4096 的贴图，伤害更大。Three.js 那一侧该怎么做，见我们的 <a href="/learn/zh/threejs-browser-game-guide/">Three.js 实战指南</a>。</p></div><nav class="toc" aria-label="本页目录"><b>本页目录</b><a href="#把-claude-code-接到-blender-的两种方式">把 Claude Code 接到 Blender 的两种方式</a><a href="#实操-从一句话到一个-glb">实操：从一句话到一个 .glb</a><a href="#agent-在-blender-里擅长什么-不擅长什么">agent 在 Blender 里擅长什么、不擅长什么</a><a href="#一开始就交给-agent-的规则">一开始就交给 agent 的规则</a><a href="#放进浏览器-真正要紧的是文件大小">放进浏览器：真正要紧的是文件大小</a><a href="#可以直接拿来用的免费模型">可以直接拿来用的免费模型</a><a href="#常见问题">常见问题</a></nav></div>
+</article>
+<section class="mine"><h2>接着学</h2><p>Gamie 上的每个手感组件都有在线演示，还有一段可以直接贴给你的编程 agent 的提示词。</p>
+<div class="acts"><a class="btn hot" href="/?lang=zh#/mechanics">手感组件</a><a class="btn" href="/?lang=zh#/games">开源配方</a><a class="btn" href="/?lang=zh#/mcp">在编程 agent 里用 Gamie</a></div></section>
+<section class="sec"><h2>更多文章</h2><div class="lgrid"><a class="lcard" href="/learn/zh/threejs-browser-game-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/threejs.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南）</b><span class="ldesc">不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。</span></span></a><a class="lcard" href="/learn/zh/gamie-mcp-coding-agent/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/mcp.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何在 Claude Code、Cursor、Codex 里用 Gamie MCP（安装指南）</b><span class="ldesc">怎么把 Gamie 免费的 MCP 服务接到 Claude Code、Cursor、Codex 或 Claude Desktop，它的四个工具分别做什么，接好之后可以怎么问你的编程 agent。不需要账号，也不需要 API key。</span></span></a><a class="lcard" href="/learn/zh/game-music-sound-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/music.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南）</b><span class="ldesc">怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。</span></span></a></div></section>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (b) {
+    const t = b.closest('.code').querySelector('code').innerText;
+    navigator.clipboard?.writeText(t).then(() => { const o = b.textContent; b.textContent = "\u5df2\u590d\u5236"; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+    return;
+  }
+  const p = ev.target.closest('[data-load]'); if (p) {
+    const f = document.createElement('iframe'); f.src = p.dataset.load; f.title = p.dataset.title; f.allow = 'autoplay; fullscreen; gamepad';
+    f.setAttribute('allowfullscreen', ''); p.replaceWith(f); f.focus();
+  }
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>游戏玩家和创作者的家。玩最好的 AI 网页游戏，认识做游戏的人，也让你自己的游戏这么好玩。</p></div>
+<div class="cols"><div><b>玩游戏</b><a href="../../../?lang=zh#/play">全部游戏</a><a href="../../../?lang=zh#/weeks">每周精选</a><a href="../../../?lang=zh#/guides">游戏指南</a><a href="../../../?lang=zh#/creators">创作者</a></div>
+<div><b>创作</b><a href="../../../learn/zh/">学做游戏</a><a href="../../../?lang=zh#/studio/sfx">音效</a><a href="../../../?lang=zh#/studio/sprites">像素素材</a><a href="../../../?lang=zh#/games">模板</a><a href="../../../?lang=zh#/mechanics">手感组件</a></div>
+<div><b>关于</b><a href="../../../s/standards/">收录标准</a><a href="../../../?lang=zh#/mcp">开发者（MCP）</a><a href="../../../s/">游戏索引</a><a href="../../../s/terms/">条款</a><a href="../../../s/privacy/">隐私</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Gamie 上收录的游戏属于它们的创作者。我们只链接到他们自己的页面、显示他们公开的封面，不复制也不托管任何内容；创作者随时可以认领或下架。</p>
+</div></footer>
+</body></html>
