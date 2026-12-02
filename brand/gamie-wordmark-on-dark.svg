@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 20 289 120"><g color="#EDEDED">
-  <circle cx="25" cy="75" r="17.5" fill="none" stroke="currentColor" stroke-width="15"/>
-  <path d="M42.5 50 V108 A21 21 0 0 1 21.5 129 H10" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
-  <circle cx="81" cy="75" r="17.5" fill="none" stroke="currentColor" stroke-width="15"/>
-  <line x1="98.5" y1="50" x2="98.5" y2="100" stroke="currentColor" stroke-width="15" stroke-linecap="butt"/>
-  <path d="M119.5 100 V50 M119.5 72 A17 17 0 0 1 153.5 72 V100 M153.5 72 A17 17 0 0 1 187.5 72 V100" fill="none" stroke="currentColor" stroke-width="15"/>
-  <rect x="199.5" y="92" width="27" height="9" rx="4.5" fill="currentColor"/>
-  <g class="lever" transform="rotate(9 213 96)"><line x1="213" y1="94" x2="213" y2="58" stroke="currentColor" stroke-width="15" stroke-linecap="round"/><circle cx="213" cy="36" r="11.5" fill="#FF5A1F"/></g>
-  <path d="M231 75 H280.5 M273.5 75 A17.5 17.5 0 1 0 269.01 86.71" fill="none" stroke="currentColor" stroke-width="15"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 16 289 120"><g class="wordmark" color="#EDEDED" fill="none" stroke="currentColor" stroke-width="15">
+  <circle cx="24.5" cy="75" r="18"/>
+  <path d="M42.5 50 V103 A18 18 0 0 1 24.5 121 H18.5" stroke-linecap="round"/>
+  <circle cx="80.5" cy="75" r="18"/>
+  <line x1="98.5" y1="50" x2="98.5" y2="100"/>
+  <path d="M119.5 100 V50 M119.5 72 A17 17 0 0 1 153.5 72 V100 M153.5 72 A17 17 0 0 1 187.5 72 V100"/>
+  <rect x="198.5" y="92" width="25" height="9" rx="4.5" fill="currentColor" stroke="none"/>
+  <g transform="rotate(9 211 96)"><g><line x1="211" y1="92" x2="211" y2="58" stroke-linecap="round"/><circle cx="211" cy="36" r="11.5" fill="#FF5A1F" stroke="none"/></g></g>
+  <path d="M277.505 80.000 A25.5 25.5 0 1 0 261.222 98.962 A7.5 7.5 0 0 0 256.091 84.867 A10.5 10.5 0 1 1 261.733 80.000 Z" fill="currentColor" stroke="none"/>
+  <rect x="238" y="72" width="29" height="8" fill="currentColor" stroke="none"/>
 </g></svg>

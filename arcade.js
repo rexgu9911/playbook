@@ -453,5 +453,45 @@
     };
   }
 
-  window.GamieArcade = { svg, url, stage, cabinet, has: n => !!SPR[n] };
+  // ---------- the crew (docs/DESIGN.md v6 §3): one play-button body on a 16×16 grid, a colour and a prop per genre ----------
+  // Ported as-is from research_notes/设计学习/prototypes/p14-brand (sprite(), CREW). States: idle, working, blink, done.
+  const CREW = { gamie: '#ff5a1f', racer: '#ff3d57', ops: '#8ea4be', hopper: '#7bd23c', blocks: '#3da5ff', beat: '#f052c8', cabby: '#ffc43d' };
+  const BODY16 = [[4, 3, 6], [5, 2, 8], [6, 2, 10], [7, 2, 12], [8, 2, 13], [9, 2, 13], [10, 2, 12], [11, 2, 10], [12, 2, 8], [13, 3, 6]];
+  function crewMap(id, state) {
+    const m = Array.from({ length: 16 }, () => Array(16).fill('.'));
+    const put = (x, y, c) => { if (x >= 0 && x < 16 && y >= 0 && y < 16) m[y][x] = c; };
+    const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(x + i, y + j, c); };
+    BODY16.forEach(([y, a, b]) => { for (let x = a; x <= b; x++) put(x, y, 'b'); });
+    rect(2, 15, 3, 1, 'b'); rect(6, 15, 3, 1, 'b');
+    if (id === 'racer') { rect(4, 0, 1, 4, 'w'); [[5, 0, 'w'], [6, 0, 'i'], [7, 0, 'w'], [8, 0, 'i'], [5, 1, 'i'], [6, 1, 'w'], [7, 1, 'i'], [8, 1, 'w']].forEach(([x, y, c]) => put(x, y, c)); }
+    if (id === 'ops') { rect(4, 1, 1, 3, 'w'); put(4, 0, 'r'); }
+    if (id === 'hopper') { rect(5, 1, 1, 3, 'l'); put(3, 1, 'l'); put(4, 1, 'l'); put(3, 0, 'l'); put(6, 0, 'l'); put(7, 0, 'l'); put(6, 1, 'l'); }
+    if (id === 'blocks') { rect(4, 0, 3, 3, 'w'); put(5, 1, 'b'); put(8, 1, 'w'); put(8, 2, 'w'); }
+    if (id === 'beat') { rect(8, 2, 2, 2, 'w'); rect(10, 0, 1, 4, 'w'); put(11, 0, 'w'); put(12, 1, 'w'); }
+    if (id === 'cabby') { rect(3, 3, 4, 1, 'w'); rect(4, 2, 2, 1, 'o'); }
+    if (id === 'ops') {
+      rect(4, 6, 7, 3, 'i');
+      if (state === 'idle') { put(6, 7, 'r'); put(9, 7, 'r'); }
+      if (state === 'working') { put(7, 7, 'r'); put(10, 7, 'r'); put(8, 7, 'r'); }
+      if (state === 'blink') { put(6, 8, 'r'); put(9, 8, 'r'); }
+      if (state === 'done') [[5, 8], [6, 7], [7, 8], [8, 8], [9, 7], [10, 8]].forEach(([x, y]) => put(x, y, 'r'));
+    } else {
+      if (state === 'idle') { rect(5, 6, 2, 3, 'i'); rect(8, 6, 2, 3, 'i'); put(6, 6, 'w'); put(9, 6, 'w'); }
+      if (state === 'working') { rect(6, 7, 2, 2, 'i'); rect(9, 7, 2, 2, 'i'); put(7, 7, 'w'); put(10, 7, 'w'); }
+      if (state === 'blink') { rect(5, 8, 2, 1, 'i'); rect(8, 8, 2, 1, 'i'); }
+      if (state === 'done') [[4, 8], [5, 7], [6, 8], [8, 8], [9, 7], [10, 8]].forEach(([x, y]) => put(x, y, 'i'));
+    }
+    if (state === 'done') [[12, 4], [13, 5], [14, 4], [15, 3]].forEach(([x, y]) => put(x, y, 'k'));
+    if (state === 'working' && id !== 'beat') { put(13, 2, 'k'); put(14, 1, 'k'); }
+    return m;
+  }
+  // crew('racer', 'idle', 2) → an SVG string, drawn at a whole-number scale only
+  function crew(id, state = 'idle', px = 2) {
+    const c = CREW[id] || CREW.gamie, pal = { b: c, i: '#0c0c0e', w: '#f2f2ee', r: '#ff3d57', l: '#d7f7a0', o: '#ff5a1f', k: '#f2f2ee' };
+    const m = crewMap(id, state); let r = '';
+    m.forEach((row, y) => { let x = 0; while (x < 16) { const ch = row[x]; if (ch === '.') { x++; continue; } let n = 1; while (row[x + n] === ch) n++; r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[ch]}"/>`; x += n; } });
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="crew" viewBox="0 0 16 16" width="${16 * px}" height="${16 * px}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  }
+
+  window.GamieArcade = { svg, url, stage, cabinet, crew, CREW, has: n => !!SPR[n] };
 })();

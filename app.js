@@ -240,84 +240,6 @@
   // hand-picked lists live in curation.js (shared with tools/build_guides.py)
   const BEST = window.PB_CURATION?.best || [];
   const SHOWCASE = window.PB_CURATION?.showcase || [];
-  // Games first (like the big game platforms): a slim "describe a game" bar, then the hero, then the rails.
-  // Hero = a big stage that cycles through this week's picks + an "up next" list of the others. Title and credits sit
-  // under the picture, never on it (covers often carry their own title). A card grows into the stage,
-  // and the stage grows into the game page (View Transitions where the browser has them; a plain swap elsewhere).
-  const HERO_SKIP = new Set(window.PB_CURATION?.heroSkip || []);
-  const vt = fn => (document.startViewTransition && !CALM ? document.startViewTransition(fn) : (fn(), null));
-  function bindHero3(list, picks, whyOf) {
-    const stage = $('#hxStage'), hand = $('#hxHand'); if (!stage || !hand) return;
-    let c = 0;
-    const kick = d => picks.includes(d) ? 'This week’s pick' : 'All-time best';
-    const drawStage = () => {
-      const d = list[c], pi = picks.indexOf(d);
-      stage.href = gLink(d); stage.setAttribute('aria-label', d.title); stage.style.cssText = calm(d);
-      stage.innerHTML = `<span class="hx3-media"><img class="hx3-art" src="${esc(d.cover)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
-          <span class="hx3-play" aria-hidden="true">${playIco}</span>
-          <i class="hx3-bar" aria-hidden="true"><i></i></i></span>
-        <span class="hx3-meta">
-          <span class="hx3-line"><b data-noi18n>${esc(d.title)}</b><span class="chip ${pi > -1 ? 'hot' : ''}">${kick(d)}</span></span>
-          <span class="ft-by">${d.creator ? crAva(d.creator) : ''}<span data-noi18n>${esc(d.creator || host(d.url))}</span>${d.genre ? `<span class="dim">${esc(d.genre)}</span>` : ''}</span>
-          <span class="hx3-why" data-noi18n>${esc((pi > -1 && whyOf(d)) || d.note || '')}</span>
-        </span>`;
-      if (I18N) I18N.apply(stage);
-      $('.hx3-bar i', stage).addEventListener('animationend', () => { if (stage.isConnected) go(c + 1); });
-    };
-    const drawHand = () => {
-      const rest = list.map((d, i) => ({ d, i })).filter(x => x.i !== c);
-      const order = [...rest.filter(x => x.i > c), ...rest.filter(x => x.i < c)].slice(0, 4);
-      hand.innerHTML = `<span class="hx3-next">Up next</span>` + order.map(({ d, i }, k) => `<button class="hx3-card" data-i="${i}" style="--k:${k};${calm(d)}" aria-label="${esc(d.title)}"><span class="hx3-thumb"><img src="${esc(d.cover)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="hx3-card-t"><b data-noi18n>${esc(d.title)}</b><span class="hx3-card-by" data-noi18n>${esc(d.creator || host(d.url))}</span><span class="hx3-card-k">${kick(d)}</span></span></button>`).join('');
-      if (I18N) I18N.apply(hand);
-    };
-    // a card flies into the stage: the card's picture and the new stage picture share one view-transition name
-    const go = (i, fromCard) => {
-      i = (i + list.length) % list.length; if (i === c) return;
-      const card = fromCard || $(`.hx3-card[data-i="${i}"]`, hand), img = card && $('img', card);
-      if (img) img.style.viewTransitionName = 'hx-art';
-      const t = vt(() => { c = i; drawStage(); drawHand(); const a = $('.hx3-art', stage); if (a && img) a.style.viewTransitionName = 'hx-art'; });
-      const clear = () => { const a = $('.hx3-art', stage); if (a) a.style.viewTransitionName = ''; };
-      if (t) t.finished.then(clear, clear); else clear();
-    };
-    hand.addEventListener('click', e => { const b = e.target.closest('.hx3-card'); if (b) go(+b.dataset.i, b); });
-    // the stage grows into the game page
-    stage.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || !document.startViewTransition || CALM) return;
-      e.preventDefault();
-      const a = $('.hx3-art', stage), href = stage.getAttribute('href');
-      if (a) a.style.viewTransitionName = 'game-art';
-      window.__vtArt = true;
-      vt(() => new Promise(res => { addEventListener('hashchange', () => setTimeout(res, 20), { once: true }); location.hash = href; setTimeout(res, 800); }));
-    });
-    drawStage(); drawHand();
-  }
-  // ---------- home layout trial (2026-12-02): A = make-first (like Higgsfield's game page), B = big playable card + make strip (like Remix).
-  // Picked with ?home=a|b|now (remembered in this browser). The live default stays the current home until one is chosen.
-  // A local-only switch in the corner flips between them for review.
-  const HOME_KEY = 'pb-home';
-  const homeVariant = () => {
-    const q = (location.search.match(/[?&]home=(a|b|now|v4|v5)\b/) || [])[1];
-    if (q) try { localStorage.setItem(HOME_KEY, q); } catch {}
-    const v = q || (() => { try { return localStorage.getItem(HOME_KEY); } catch { return null; } })();
-    return v === 'a' || v === 'b' || v === 'now' || v === 'v4' ? v : 'v5';
-  };
-  const homeSwitch = v => !LOCAL ? '' : `<div class="hv-switch" role="group" aria-label="Home layout (local preview)" data-noi18n><span>Home</span>${[['v5', 'V5'], ['v4', 'V4'], ['now', 'Old']].map(([k, t]) => `<button data-hv="${k}" class="${k === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
-  const bindHomeSwitch = () => { $$('[data-hv]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem(HOME_KEY, b.dataset.hv); } catch {} history.replaceState(null, '', location.pathname + location.hash); scrollTo(0, 0); home(); })); };
-
-  // the make box shared by A and B: genre picks fill in a written prompt; the idea goes to the studio like the Create page
-  const homeMake = ({ id, tiles = 'tall', rows = 2 }) => `
-    <form class="hk hk-${tiles}" id="${id}" aria-label="Make a game">
-      <div class="hk-genres" role="list">${STARTER_GENRES.map(g => `<button type="button" role="listitem" class="hk-g" data-genre="${g.id}" data-noi18n><span class="hk-gi" style="--gc:${GENRE_COLOR[g.id] || '#333'}"><img src="${tiles === 'glass' ? `assets/v4/genre/${g.id}-sm.webp` : g.img}" alt="" loading="lazy" decoding="async"></span><span class="hk-gn">${esc(ZH ? g.name[1] : g.name[0])}</span></button>`).join('')}</div>
-      <div class="hk-box">
-        <textarea class="hk-idea" rows="${rows}" maxlength="4000" placeholder="Describe a game you want to play…" aria-label="Describe a game you want to play"></textarea>
-        <div class="hk-row">
-          <span class="hk-pick" hidden data-noi18n></span>
-          <button type="button" class="btn hk-surprise" data-surprise><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Surprise me</span></button>
-          <button class="btn btn-accent hk-go" type="submit"><span>${tiles === 'glass' ? 'Create game' : 'Make it'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-      <p class="hk-note">${CREATE_API ? 'Planning is free. You see the price before anything is made.' : 'Free asset makers, open templates and game feel.'}</p>
-    </form>`;
   // ideas typed into the empty box's placeholder, one after another, until the person starts typing
   const IDEAS = [
     ['A pixel-art platformer about a lost robot', '一个迷路小机器人的像素平台跳跃'],
@@ -338,36 +260,6 @@
     };
     setTimeout(tick, 900);
   }
-  function bindHomeMake(form, typing) {
-    if (!form) return;
-    const idea = $('.hk-idea', form), pick = $('.hk-pick', form);
-    if (typing) typePlaceholder(idea);
-    let orient = 'portrait';
-    const choose = g => {
-      $$('.hk-g', form).forEach(b => b.classList.toggle('on', b.dataset.genre === g?.id));
-      if (!g) { pick.hidden = true; orient = 'portrait'; return; }
-      idea.value = ZH ? g.prompt[1] : g.prompt[0];
-      orient = g.orient || 'portrait';
-      pick.hidden = false;
-      pick.innerHTML = `${esc(ZH ? g.name[1] : g.name[0])}<button type="button" aria-label="${ZH ? '清除' : 'Clear'}">×</button>`;
-      idea.focus(); idea.setSelectionRange(idea.value.length, idea.value.length);
-    };
-    form.addEventListener('click', e => {
-      const g = e.target.closest('.hk-g'); if (g) { choose(STARTER_GENRES.find(x => x.id === g.dataset.genre)); return; }
-      if (e.target.closest('.hk-pick button')) { idea.value = ''; choose(null); idea.focus(); return; }
-      if (e.target.closest('[data-surprise]')) choose(STARTER_GENRES[Math.floor(Math.random() * STARTER_GENRES.length)]);
-    });
-    idea.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) form.requestSubmit(); });
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const v = idea.value.trim(); if (!v) { idea.focus(); form.classList.remove('nudge'); void form.offsetWidth; form.classList.add('nudge'); return; }
-      if (!CREATE_API) { location.hash = '#/create'; return; }
-      try { sessionStorage.setItem('pb-create-seed', JSON.stringify({ platform: 'both', orientation: orient, mode: 'arcade', idea: v })); } catch {}
-      track('create/home-start', 'both', true);
-      location.hash = '#/create/studio';
-    });
-  }
-
   // "Pick up where you left off": the studio's projects in this browser (IndexedDB 'pb-create'), newest first
   const readProjects = () => new Promise(res => {
     if (!CREATE_API || !window.indexedDB) return res([]);
@@ -384,52 +276,6 @@
     const h = Math.round(m / 60); if (h < 24) return ZH ? `${h} 小时前` : `${h} h ago`;
     const d = Math.round(h / 24); return ZH ? `${d} 天前` : `${d} ${d === 1 ? 'day' : 'days'} ago`;
   };
-  async function fillProjects(el) {
-    if (!el) return;
-    const list = (await readProjects()).filter(p => p.versions?.length || p.title).slice(0, 3);
-    if (!el.isConnected || !list.length) return;
-    el.hidden = false;
-    el.innerHTML = `<div class="hp-head"><h2>${ZH ? '接着做' : 'Pick up where you left off'}</h2><a class="link" href="#/create/studio">${ZH ? '我的游戏' : 'My games'}</a></div>
-      <div class="hp-row">${list.map(p => `<a class="hp-card" href="#/create/studio/${esc(p.id)}" style="--h:${hueOf(p.id)}" data-noi18n><span class="hp-art"><b>${esc((p.title || '?')[0].toUpperCase())}</b></span><span class="hp-t"><b>${esc(p.title || (ZH ? '未命名游戏' : 'Untitled game'))}</b><span>${ZH ? `${p.versions?.length || 0} 个版本` : `${p.versions?.length || 0} ${p.versions?.length === 1 ? 'version' : 'versions'}`} · ${ago(p.updated)}</span></span></a>`).join('')}
-      <a class="hp-card hp-new" href="#/create/studio"><span class="hp-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="hp-t"><b>New game</b><span>${ZH ? '从一句话开始' : 'Start from one sentence'}</span></span></a></div>`;
-    if (I18N) I18N.apply(el);
-  }
-
-  // the rails under both layouts (real data only; nothing invented)
-  const homeRails = ({ made = true } = {}) => {
-    const issue = WEEKS[0];
-    const picks = issue ? issue.games.map(p => p.d) : [];
-    const best = BEST.map(t => DISC.find(d => d.title === t)).filter(d => d && !picks.includes(d));
-    const rec = recentGames().slice(0, 12);
-    const newest = [...DISC].sort(byNew).filter(d => !picks.includes(d) && !best.includes(d)).slice(0, 18);
-    const fresh = [...newest.filter(d => d.cover), ...newest.filter(d => !d.cover)].slice(0, 12);
-    const seen = new Set([...picks, ...best, ...fresh].map(d => d.url));
-    const newCover = c => c.games.some(g => !seen.has(g.url) && g.cover) ? 1 : 0;
-    const follow = CREATORS.filter(c => c.games.some(g => !seen.has(g.url) && (g.cover || g.embeddable))).sort((x, y) => newCover(y) - newCover(x) || y.games.length - x.games.length).slice(0, 10);
-    return `
-      ${made && MADE.length ? rail({ title: 'Made with Gamie', sub: 'Each one started as a single sentence. Open it to play and read the prompt.', cls: 'made', items: MADE.map(madePromptCard).join('') }) : ''}
-      ${rec.length ? rail({ title: 'Continue playing', href: '#/library', more: 'Your library', items: rec.map(gcard).join('') }) : ''}
-      ${picks.length ? rail({ title: 'This week’s picks', badge: issue ? ` <span class="chip">#${issue.no}</span>` : '', href: issue ? `#/week/${issue.id}` : '#/weeks', more: 'Read the issue', items: picks.map(gcard).join('') }) : ''}
-      ${best.length ? rail({ title: 'All-time best', href: '#/play', more: `All ${DISC.length}`, items: best.map(gcard).join('') }) : ''}
-      ${rail({ title: 'New this week', href: '#/play', more: `All ${DISC.length}`, items: fresh.map(gcard).join('') })}
-      ${rail({ title: 'Creators to follow', href: '#/creators', more: `All ${CREATORS.length}`, cls: 'cr', items: follow.map((c, i) => crcard(c, i, seen)).join('') })}
-      <section class="section">
-        <div class="sec-head"><div><h2>Browse by genre</h2></div><a class="link" href="#/play">All ${DISC.length} games</a></div>
-        <div class="gtiles">${genreTiles(8)}</div>
-      </section>`;
-  };
-  // a Gamie game card that also shows the sentence it was made from
-  const madePromptCard = (m, i = 0) => `
-    <article class="card dcard gcard mpc rv" style="--d:${Math.min(i, 8) * 30}ms" data-noi18n>
-      <a class="dlink" href="#/made/${m.id}" aria-label="${esc(m.title)}: ${ZH ? '玩' : 'play'}">
-        <div class="media has-cover"><img class="cover" src="made/covers/${m.id}-art.webp" alt="" loading="lazy" decoding="async"><div class="scan"></div>
-          <div class="top"><span><span class="chip">${m.kind}</span></span><span></span></div>
-          <span class="playbtn" aria-hidden="true">${playIco}</span>
-        </div>
-      </a>
-      <div class="gmeta"><h3>${esc(m.title)}</h3><p class="mpc-p"><span>${ZH ? '提示词' : 'Prompt'}</span>${esc(m.prompt)}</p></div>
-    </article>`;
-
   // ---------- home v5 (2026-12-02): like a studio app. Sidebar on the left (index.html), the make box on the right:
   // a row of genre characters fused to the box, a game wallpaper behind it, then Explore / My games. ----------
   // genre pictures: art from our own games for now (distinct characters per genre are queued as generated art)
@@ -693,310 +539,178 @@
     });
   }
 
-  function homeV5() {
-    const order = ['racing', 'shooter', 'platformer', 'puzzle', 'rhythm', 'driving'];
-    const tabs = order.map(id => STARTER_GENRES.find(g => g.id === id)).filter(Boolean);
+  // ---------- home (phase 2, 2026-12-02; prototype research_notes/设计学习/prototypes/p7-home, "Mood" look) ----------
+  // Home is the tool: everyone lands here, signed in or not. The top is the same for all: an arcade screen drawn in one night
+  // palette, the genre crew (DESIGN.md v6) and the prompt. Picking a genre re-grades the whole scene into that genre's light.
+  // What sits under it depends on who is visiting: first visit / been here before (plays or projects in this browser) / signed in.
+  const KH_GENRES = [['racing', 'racer'], ['driving', 'cabby'], ['shooter', 'ops'], ['platformer', 'hopper'], ['puzzle', 'blocks'], ['rhythm', 'beat']];
+  // the stage's original colours, mapped to one curated palette per mood (sky from the mood, city in neutral slate)
+  const KH_ORIG = { sky: ['#0a0820', '#0f0b2b', '#151036', '#1c1444', '#251953', '#321e62', '#45246f', '#5e2a79'], far: ['#4a3596', '#3b2a80', '#261b5e'],
+    city: ['#2a1a58', '#3a2672', '#19133f', '#1f174b', '#281f5c', '#120c30', '#3d1f6e'], grass: ['#5fe68a', '#2fb85c', '#1f8f4a'], brick: ['#a5592f', '#7a3b22', '#3a1c12'] };
+  const KH_SLATE = { far: ['#2a2c33', '#22252c', '#191b21'], city: ['#14181f', '#1d232c', '#10141a', '#12161d', '#181d25', '#0b0e13', '#1c222b'], grass: ['#59654f', '#424c3b', '#303829'], brick: ['#694934', '#4d3527', '#2a1d16'] };
+  const KH_MOODS = {
+    dusk:       { sky: ['#06080d', '#090c13', '#0c1119', '#10161f', '#151b25', '#1d1f28', '#2c2629', '#3d2d28'], win: '#ffc86b', win2: '#ff9a52', sign: '#ff7a45', ink: '#f0c48a' },
+    racing:     { sky: ['#08070a', '#0d0a0e', '#140d12', '#1d1116', '#2a151a', '#3d1b1d', '#5a2620', '#7a3522'], win: '#ffb15e', win2: '#ff8a4a', sign: '#ff6a3d', ink: '#ff9f6e' },
+    driving:    { sky: ['#07080b', '#0b0c10', '#111216', '#18181b', '#211f1f', '#2d2722', '#413124', '#5a3f25'], win: '#ffd27a', win2: '#ffb35a', sign: '#ffb347', ink: '#f5c86a' },
+    shooter:    { sky: ['#06080b', '#090c11', '#0d1218', '#121820', '#18202a', '#1f2834', '#283240', '#323d4c'], win: '#cfe3f0', win2: '#9fbfd8', sign: '#8fb3d9', ink: '#b8c8dd' },
+    platformer: { sky: ['#05080a', '#08100f', '#0c1714', '#101e19', '#15261f', '#1b2f25', '#25392b', '#2f4430'], win: '#d8f08a', win2: '#ffd27a', sign: '#a8d86a', ink: '#bfe08f' },
+    puzzle:     { sky: ['#05070d', '#070b16', '#0a1020', '#0d152b', '#111b37', '#162243', '#1c2b52', '#243663'], win: '#8fd3ff', win2: '#c6e6ff', sign: '#5fb0ff', ink: '#9cc8ff' },
+    rhythm:     { sky: ['#08060b', '#0e0812', '#150a1a', '#1d0c23', '#270e2d', '#331138', '#421544', '#541a50'], win: '#ff8fd0', win2: '#ffb0e0', sign: '#ff5fb0', ink: '#ff9fd6' },
+  };
+  const khRecolor = name => {
+    const m = KH_MOODS[name] || KH_MOODS.dusk, map = {};
+    KH_ORIG.sky.forEach((h, i) => { map[h] = m.sky[i]; });
+    ['far', 'city', 'grass', 'brick'].forEach(k => KH_ORIG[k].forEach((h, i) => { map[h] = KH_SLATE[k][i]; }));
+    Object.assign(map, { '#ffd34d': m.win, '#ff9e5e': m.win2, '#7fe8ff': m.win, '#ff3b5c': m.sign, '#ff5fae': m.sign, '#6b2a5a': '#2a2020', '#2f5a7a': '#2a2622', '#5a4f9e': '#3c4250', '#c9c1ff': '#a0a8b8', '#2e2370': '#151a22' });
+    return map;
+  };
+  const khCoins = () => { try { return +localStorage.getItem('pb-coins') || 0; } catch { return 0; } };
+  const khTag = t => `<span class="kh-tag">${esc(t)}</span>`;
+  const khMade = m => {
+    const raw = (window.PB_MADE || []).find(x => x.id === m.id), g = raw ? raw.genre[0] : m.genre;
+    return `<a class="kh-card" href="#/made/${m.id}"><span class="kh-m"><img src="made/covers/${m.id}-art.webp" alt="" loading="lazy" decoding="async"><span class="kh-tl">${khTag(m.kind)}${khTag(g)}</span><span class="kh-play">▶ PLAY</span><span class="kh-pr"><b>›</b> ${esc(m.prompt)}</span></span>
+      <span class="kh-meta"><h3>${esc(m.title)}</h3><span class="kh-by"><span class="kh-made"><i></i>${ZH ? '在 Gamie 上做的' : 'Made on Gamie'}</span></span></span></a>`;
+  };
+  const khPick = d0 => {
+    const weak = WEAK_COVER.has(d0.title) || !d0.cover, d = d0;
+    return `<a class="kh-card" href="${gLink(d)}"><span class="kh-m">${pixPoster(d)}${weak ? '' : `<img src="${esc(d.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`}<span class="kh-tl">${d.genre ? khTag(d.genre) : ''}</span><span class="kh-play">▶ PLAY</span></span>
+      <span class="kh-meta"><h3>${esc(d.title)}</h3>${d.creator ? `<span class="kh-by">${crAva(d.creator)}<span>${ZH ? '作者 ' : 'by '}${esc(d.creator)}</span></span>` : ''}</span></a>`;
+  };
+  const khShelf = (k, title, sub, href, more, items, cls = '') => `
+    <section class="kh-shelf"><div class="kh-shead"><div><span class="kh-k">${k}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a href="${href}">${more} ›</a>` : ''}</div><div class="kh-grid ${cls}">${items}</div></section>`;
+  const khProject = p => `<a class="kh-card kh-proj" href="#/create/studio/${esc(p.id)}" style="--h:${hueOf(p.id)}"><span class="kh-m"><b>${esc((p.title || '?')[0].toUpperCase())}</b><span class="kh-play">▶ ${ZH ? '继续' : 'CONTINUE'}</span></span>
+      <span class="kh-meta"><h3>${esc(p.title || (ZH ? '未命名游戏' : 'Untitled game'))}</h3><span class="kh-by">${ZH ? `v${p.versions?.length || 0} · ${ago(p.updated)}` : `v${p.versions?.length || 0} · changed ${ago(p.updated)}`}</span></span></a>`;
+
+  function home() {
+    heroStages.forEach(x => x.destroy()); heroStages = [];
+    const tabs = KH_GENRES.map(([id, crew]) => ({ ...STARTER_GENRES.find(g => g.id === id), crew })).filter(g => g.id);
+    const issue = WEEKS[0];
+    const good = d => d && d.cover && !WEAK_COVER.has(d.title);
+    const picks = [...(issue ? issue.games.map(p => p.d) : []).filter(good), ...BEST.map(t => DISC.find(d => d.title === t)).filter(good)].filter((d, i, a) => a.indexOf(d) === i).slice(0, 4);
+    const madeOrder = ['sunset-coast-gp', 'neon-fare', 'yard-siege', 'neon-lanes', 'moss-hop', 'prism-garden'].map(id => MADE.find(m => m.id === id)).filter(Boolean);
+    const fineOut = CREATE_API
+      ? (ZH ? '<b>出方案免费</b>，不用账号。开做之前先看到价格。' : '<b>Planning is free</b> and needs no account. You see the price before anything is built.')
+      : (ZH ? '<b>免费</b>的素材工具、开源模板和手感组件。' : '<b>Free</b> asset makers, open templates and game feel.');
     app.innerHTML = `
-      <section class="h5">
-        <div class="h5-hero">
-          <div class="h5-scene" aria-hidden="true"><canvas class="h5-stage"></canvas></div>
-          <div class="ah-hud" data-noi18n><span class="ah-1up"><i>1UP</i><b id="ahName">${ZH ? '玩家' : 'PLAYER'}</b><span class="ah-coins" id="ahCoins" title="${ZH ? '点画面里的金币收集' : 'Click the coins in the scene to collect them'}"><img src="${STK('coin')}" alt="">×<b>${String((() => { try { return +localStorage.getItem('pb-coins') || 0; } catch { return 0; } })()).padStart(3, '0')}</b></span></span><span class="ah-cr" id="ahCredit"><span class="ah-blink">${ZH ? '投币开始' : 'INSERT COIN'}</span></span></div>
-          <div class="h5-in">
-            <h1 class="h5-title"><span>Type an idea. Play it in minutes.</span></h1>
-            <form class="h5-make" id="h5Make" aria-label="Make a game">
-              <div class="h5-gs" role="tablist" aria-label="${ZH ? '游戏类型' : 'Genre'}">${tabs.map(g => `<button type="button" role="tab" class="h5-tab" data-genre="${g.id}" aria-selected="false" data-noi18n style="--c:${GENRE_COLOR[g.id]}"><span class="h5-gi">${PIX(GENRE_STK[g.id], 2)}</span><span class="h5-tn">${esc(ZH ? g.name[1].replace(/^3D /, '') : GENRE_CAP[g.id])}</span></button>`).join('')}</div>
-              <div class="h5-box">
-                <img class="h5-buddy" id="h5Buddy" src="${STK('mascot')}" alt="" width="96" height="88">
-                <textarea class="h5-idea" rows="2" maxlength="4000" placeholder="Describe a game you want to play…" aria-label="Describe a game you want to play"></textarea>
-                <div class="h5-row">
-                  <span class="h5-pick" hidden data-noi18n></span>
-                  <button type="button" class="h5-chip h5-dice" data-surprise><img src="${STK('dice')}" alt=""><span>Surprise me</span></button>
-                  <button type="button" class="h5-chip" data-plat aria-pressed="false"><img src="${STK('phone')}" alt=""><span>Phone first</span></button>
-                  <button class="h5-send" type="submit"><span>${ZH ? '开做' : 'MAKE IT'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <section class="kh" data-noi18n>
+        <div class="kh-hero" id="khHero">
+          <div class="kh-stage" aria-hidden="true"></div>
+          <div class="kh-hud"><span class="kh-hl"><span><i>1UP</i> <b id="khName">PLAYER</b></span><span class="kh-coins" id="khCoins" title="${ZH ? '点画面里的金币收集' : 'Click the coins in the scene to collect them'}">${PIX('coin', 2)} × <b>${String(khCoins()).padStart(3, '0')}</b></span></span><span id="khHudR"><span class="kh-insert">INSERT COIN</span></span></div>
+          <div class="kh-in">
+            <h1 class="kh-title"><span>${ZH ? '写下一个点子。' : 'Type an idea.'}</span><span>${ZH ? '几分钟后就能玩。' : 'Play it in minutes.'}</span></h1>
+            <p class="kh-sub">${ZH ? '用一句话描述一个游戏。Gamie 先和你一起规划，再把它做出来，你直接在这里玩。' : 'Describe a game in a sentence. Gamie plans it with you, builds it, and you play it right here.'}</p>
+            <a class="kh-cont" id="khCont" hidden></a>
+            <form class="kh-make" id="khMake" aria-label="${ZH ? '做一个游戏' : 'Make a game'}">
+              <div class="kh-tabs" role="tablist" aria-label="${ZH ? '从一个类型开始' : 'Start from a genre'}">${tabs.map(g => `<button type="button" role="tab" aria-selected="false" class="kh-tab" data-genre="${g.id}"><span class="kh-gi" data-crew="${g.crew}">${window.GamieArcade?.crew ? GamieArcade.crew(g.crew, 'idle', 2) : ''}</span>${esc(ZH ? g.name[1].replace(/^3D /, '') : GENRE_CAP[g.id])}</button>`).join('')}</div>
+              <div class="kh-box">
+                <textarea class="kh-idea" rows="3" maxlength="4000" aria-label="${ZH ? '描述你的游戏' : 'Describe your game'}"></textarea>
+                <div class="kh-bar">
+                  <button type="button" class="kh-tool" data-surprise><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><span>${ZH ? '随便来一个' : 'Surprise me'}</span></button>
+                  <button type="button" class="kh-tool" data-plat aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span>${ZH ? '手机优先' : 'Phone first'}</span></button>
+                  <span class="kh-sp"></span>
+                  <button type="submit" class="kh-go"><span>MAKE IT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
                 </div>
               </div>
+              <p class="kh-fine" id="khFine">${fineOut}</p>
             </form>
-            <ol class="h5-steps" aria-label="${ZH ? '怎么开始' : 'How to start'}"><li data-step="1"><i>1</i>${ZH ? '选一个类型' : 'Pick a genre'}</li><li data-step="2"><i>2</i>${ZH ? '写下你的点子' : 'Describe your game'}</li><li data-step="3"><i>3</i>${ZH ? '按「开做」' : 'Press MAKE IT'}</li></ol>
-            <a class="h5-mcp" href="#/mcp"><span>Or build it in your own agent with</span><b><img src="brand/favicon.svg" alt="" width="16" height="16">Gamie MCP</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
           </div>
         </div>
-        <section class="hp h5-proj" id="hmProjects" hidden></section>
-        <div class="h5-ex">
-          <div class="h5-extabs" role="tablist"><button class="on" role="tab" aria-selected="true" data-ex="explore">Explore</button><button role="tab" aria-selected="false" data-ex="mine">My games</button></div>
-          <div class="h5-exbar">
-            <button class="h5-search" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
-            <span class="sp"></span>
-            <a class="h5-sel" href="#/play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg><span>All categories</span></a>
-          </div>
-          <div id="h5Body">${homeShelves()}</div>
-          <section class="h5-end">
-            <div class="h5-end-stage" aria-hidden="true"><canvas></canvas></div>
-            <div class="h5-end-in"><span class="hud-k">${ZH ? '轮到你了' : 'YOUR TURN'}</span><b>${ZH ? '有个点子？把它做成游戏。' : 'Got an idea? Make it a game.'}</b><button type="button" class="h5-send" data-totop><span>${ZH ? '开做' : 'MAKE A GAME'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
-          </section>
-        </div>
-      </section>${homeSwitch('v5')}`;
-    heroStages.forEach(x => x.destroy()); heroStages = [];
-    if (window.GamieArcade) { heroStages.push(GamieArcade.stage($('.h5-stage'), { typing: () => !!document.activeElement?.classList.contains('h5-idea') })); heroStages.push(GamieArcade.stage($('.h5-end-stage canvas'), { mode: 'strip', seed: 5 })); }
-    $('[data-totop]')?.addEventListener('click', () => { scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); setTimeout(() => $('.h5-idea')?.focus({ preventScroll: true }), CALM ? 0 : 450); });
-    if (CREATE_API) loadCloud().then(async cloud => { if (!cloud) return; await cloud.ready; const u = cloud.user; if (!u) return; const n = acctName(u); if (n && $('#ahName')) $('#ahName').textContent = n.toUpperCase(); if ($('#ahCredit')) $('#ahCredit').innerHTML = `<i>${ZH ? '余额' : 'CREDIT'}</i><b>${fmtN(u.balance ?? 0)}</b>`; });
-    const form = $('#h5Make'), idea = $('.h5-idea', form), pick = $('.h5-pick', form);
-    let orient = 'portrait', platform = 'both';
+        <div id="khMine"></div>
+        ${madeOrder.length ? khShelf('STAGE 01 · MADE WITH GAMIE', ZH ? '每款都来自一句话。' : 'One sentence each.', ZH ? '这些都是在 Gamie 上做的。鼠标移上去，看看背后那句话。' : 'Every game here was made on Gamie. Hover one to see the sentence behind it.', '#/play', ZH ? '全部游戏' : 'All games', madeOrder.map(khMade).join('')) : ''}
+        ${picks.length ? khShelf("STAGE 02 · THIS WEEK'S PICKS", ZH ? '这周值得一玩。' : 'Worth playing this week.', ZH ? '创作者用 AI 工具做的，由人来挑选。每款都链接到作者。' : 'Made by creators with AI tools, picked by a person. Each links to the creator.', issue ? `#/week/${issue.id}` : '#/weeks', ZH ? '每周精选' : 'Weekly picks', picks.map(khPick).join(''), 'kh-g4') : ''}
+        <section class="kh-end"><div class="kh-endstage" aria-hidden="true"><canvas></canvas></div><div class="kh-endin"><span class="kh-k">YOUR TURN</span><b>${ZH ? '你会做一款什么游戏？' : 'What game would you make?'}</b><button type="button" class="kh-go" data-totop><span>MAKE A GAME</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div></section>
+      </section>`;
+
+    const form = $('#khMake'), idea = $('.kh-idea', form), host = $('.kh-stage');
+    let orient = 'portrait', platform = 'both', hero = null, end = null;
+    // one stage per mood; a new mood fades in over the old one, then the old one is dropped
+    const setMood = name => {
+      if (!window.GamieArcade) return;
+      const old = hero, c = document.createElement('canvas');
+      if (old && !CALM) c.className = 'fade';
+      host.appendChild(c);
+      hero = { c, st: GamieArcade.stage(c, { typing: () => document.activeElement === idea, recolor: khRecolor(name) }) };
+      heroStages.push(hero.st);
+      if (old) { if (!CALM) requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('fade'))); setTimeout(() => { old.st.destroy(); old.c.remove(); heroStages = heroStages.filter(x => x !== old.st); }, CALM ? 0 : 650); }
+      $('#khHero')?.style.setProperty('--mood-ink', (KH_MOODS[name] || KH_MOODS.dusk).ink);
+      if (end) { end.destroy(); heroStages = heroStages.filter(x => x !== end); }
+      end = GamieArcade.stage($('.kh-endstage canvas'), { mode: 'strip', seed: 5, recolor: khRecolor(name) });
+      heroStages.push(end);
+    };
+    setMood('dusk');
+
+    // the placeholder types example ideas until the person starts
     typePlaceholder(idea);
-    const syncText = () => form.classList.toggle('has-text', idea.value.trim().length > 3);
-    idea.addEventListener('input', () => { heroStages[0]?.hop(); syncText(); });
-    const onCoin = e => { const b = $('#ahCoins b'), c = $('#ahCoins'); if (!b) return removeEventListener('gamie:coin', onCoin); b.textContent = String(e.detail.total).padStart(3, '0'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); };
-    addEventListener('gamie:coin', onCoin);
-    setTimeout(() => { let gid = null, iv = null; try { gid = sessionStorage.getItem('pb-home-genre'); iv = sessionStorage.getItem('pb-home-idea'); sessionStorage.removeItem('pb-home-genre'); sessionStorage.removeItem('pb-home-idea'); } catch {} const g = gid && STARTER_GENRES.find(x => x.id === gid); if (g) choose(g); if (iv) idea.value = iv; if (g || iv) { syncText(); idea.focus({ preventScroll: true }); } }, 0);
     const choose = g => {
-      $$('.h5-tab', form).forEach(b => { const on = b.dataset.genre === g?.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
-      form.classList.toggle('has-pick', !!g);
-      if (!g) { pick.hidden = true; orient = 'portrait'; return; }
-      idea.value = ZH ? g.prompt[1] : g.prompt[0]; orient = g.orient || 'portrait';
-      pick.hidden = false;
-      pick.innerHTML = `<img src="${charImg(g.id)}" alt="">${esc(ZH ? g.name[1] : g.name[0])}<button type="button" aria-label="${ZH ? '清除' : 'Clear'}">×</button>`;
-      idea.focus(); idea.setSelectionRange(idea.value.length, idea.value.length);
+      $$('.kh-tab', form).forEach(b => {
+        const on = b.dataset.genre === g?.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+        const gi = $('.kh-gi', b); if (gi && window.GamieArcade?.crew) gi.innerHTML = GamieArcade.crew(gi.dataset.crew, on ? 'working' : 'idle', 2);
+      });
+      if (!g) { orient = 'portrait'; setMood('dusk'); return; }
+      orient = g.orient || 'portrait';
+      const text = ZH ? g.prompt[1] : g.prompt[0];
+      if (CALM) idea.value = text; else { const job = (choose.job = (choose.job || 0) + 1); idea.value = ''; let i = 0; const step = () => { if (job !== choose.job) return; idea.value = text.slice(0, i += 2); if (i < text.length) setTimeout(step, 14); }; step(); }
+      setMood(g.id);
+      idea.focus({ preventScroll: true });
     };
     form.addEventListener('click', e => {
-      const t = e.target.closest('.h5-tab'); if (t) { const g = STARTER_GENRES.find(x => x.id === t.dataset.genre); choose(t.classList.contains('on') ? null : g); if (t.classList.contains('on') === false && !g) idea.value = ''; return; }
-      if (e.target.closest('.h5-pick button')) { idea.value = ''; choose(null); idea.focus(); return; }
-      const dz = e.target.closest('[data-surprise]'); if (dz) { dz.classList.remove('roll'); void dz.offsetWidth; dz.classList.add('roll'); const pool = STARTER_GENRES.filter(g => GENRE_ART[g.id]); choose(pool[Math.floor(Math.random() * pool.length)]); return; }
+      const t = e.target.closest('.kh-tab'); if (t) { choose(t.classList.contains('on') ? null : tabs.find(g => g.id === t.dataset.genre)); return; }
+      if (e.target.closest('[data-surprise]')) { const cur = $('.kh-tab.on', form)?.dataset.genre, pool = tabs.filter(g => g.id !== cur); choose(pool[Math.floor(Math.random() * pool.length)]); return; }
       const pl = e.target.closest('[data-plat]'); if (pl) { const on = pl.getAttribute('aria-pressed') !== 'true'; pl.setAttribute('aria-pressed', on); platform = on ? 'phone' : 'both'; }
     });
+    // editing the text keeps the genre's light but clears the selection, like the prototype
+    idea.addEventListener('input', e => { hero?.st.hop(); if (e.isTrusted) { choose.job = (choose.job || 0) + 1; $$('.kh-tab.on', form).forEach(b => { b.classList.remove('on'); b.setAttribute('aria-selected', false); const gi = $('.kh-gi', b); if (gi && window.GamieArcade?.crew) gi.innerHTML = GamieArcade.crew(gi.dataset.crew, 'idle', 2); }); } });
     idea.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const v = idea.value.trim(); if (!v) { idea.focus(); form.classList.remove('nudge'); void form.offsetWidth; form.classList.add('nudge'); return; }
-      const go = () => { if (!CREATE_API) { location.hash = '#/create'; return; } try { sessionStorage.setItem('pb-create-seed', JSON.stringify({ platform, orientation: platform === 'computer' ? '' : orient, mode: 'arcade', idea: v })); } catch {} track('create/home-start', platform, true); location.hash = '#/create/studio'; };
+      const v = idea.value.trim(); if (!v) { idea.focus(); form.classList.remove('kit-pulse'); void form.offsetWidth; form.classList.add('kit-pulse'); return; }
+      const go = () => { if (!CREATE_API) { location.hash = '#/create'; return; } try { sessionStorage.setItem('pb-create-seed', JSON.stringify({ platform, orientation: orient, mode: 'arcade', idea: v })); } catch {} track('create/home-start', platform, true); location.hash = '#/create/studio'; };
       if (CALM) return go();
-      burst($('.h5-send', form)); $('#h5Buddy')?.classList.add('jump'); heroStages[0]?.jump(); hud(ZH ? '开始做游戏！' : "LET'S BUILD!", 'star');
-      setTimeout(go, 750);
+      burst($('.kh-go', form)); hero?.st.jump(); hud(ZH ? '开始做游戏！' : "LET'S BUILD!", 'star');
+      setTimeout(go, 700);
     });
-    fillProjects($('#hmProjects')); bindHomeSwitch();
-    // Explore / My games
-    $$('.h5-extabs button').forEach(b => b.addEventListener('click', async () => {
-      $$('.h5-extabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
-      const body = $('#h5Body');
-      if (b.dataset.ex === 'explore') { body.innerHTML = homeShelves(); hydrate(body); return; }
-      const list = await readProjects();
-      body.innerHTML = list.length
-        ? `<div class="hp-row h5-mine">${list.map(p => `<a class="hp-card" href="#/create/studio/${esc(p.id)}" style="--h:${hueOf(p.id)}" data-noi18n><span class="hp-art"><b>${esc((p.title || '?')[0].toUpperCase())}</b></span><span class="hp-t"><b>${esc(p.title || (ZH ? '未命名游戏' : 'Untitled game'))}</b><span>${ZH ? `${p.versions?.length || 0} 个版本` : `${p.versions?.length || 0} versions`} · ${ago(p.updated)}</span></span></a>`).join('')}</div>`
-        : `<div class="h5-empty"><img src="assets/v4/mascot.webp" alt="" width="120"><b>${ZH ? '还没有游戏' : 'No games yet'}</b><span>${ZH ? '在上面写一句话，做出你的第一款。' : 'Write one sentence above to make your first.'}</span></div>`;
-    }));
-    if (CREATE_API) loadCloud().then(async cloud => { if (!cloud) return; await cloud.ready; const u = cloud.user, h = $('.h5-title span'); if (!u || !h) return; const n = acctName(u); if (n) h.textContent = ZH ? `${n}，今天做什么游戏？` : `What are we making today, ${n}?`; });
-  }
+    $('[data-totop]').addEventListener('click', () => { scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); setTimeout(() => { idea.focus({ preventScroll: true }); form.classList.remove('kit-pulse'); void form.offsetWidth; form.classList.add('kit-pulse'); }, CALM ? 0 : 450); });
+    // the coins in the scene count up in the HUD
+    const onCoin = e => { const b = $('#khCoins b'), c = $('#khCoins'); if (!b) return removeEventListener('gamie:coin', onCoin); b.textContent = String(e.detail.total).padStart(3, '0'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); };
+    addEventListener('gamie:coin', onCoin);
+    // a genre or idea handed over from the intro page
+    setTimeout(() => { let gid = null, iv = null; try { gid = sessionStorage.getItem('pb-home-genre'); iv = sessionStorage.getItem('pb-home-idea'); sessionStorage.removeItem('pb-home-genre'); sessionStorage.removeItem('pb-home-idea'); } catch {} const g = gid && tabs.find(x => x.id === gid); if (g) choose(g); if (iv) idea.value = iv; if (g || iv) idea.focus({ preventScroll: true }); }, 0);
 
-  // ---------- home v4 (docs/DESIGN.md): a painted meadow, one question, a glass make box; genre cards; shelves ----------
+    // who is visiting: projects and plays in this browser make a returning visitor; an account makes a signed-in one
+    const recent = recentGames().slice(0, 4);
+    const drawMine = (projects, user) => {
+      const mine = $('#khMine'), cont = $('#khCont'); if (!mine) return;
+      const last = projects[0], lastPlay = recent[0];
+      if (last) {
+        cont.href = `#/create/studio/${last.id}`; cont.hidden = false;
+        cont.innerHTML = `<span class="kh-ca" style="--h:${hueOf(last.id)}"><b>${esc((last.title || '?')[0].toUpperCase())}</b></span><span class="kh-ct"><i>CONTINUE</i><b>${esc(last.title || (ZH ? '未命名游戏' : 'Untitled game'))}</b><span>v${last.versions?.length || 0} · ${ZH ? `${ago(last.updated)}改过` : `changed ${ago(last.updated)}`}</span></span><span class="kh-cbtn">${ZH ? '继续 ▶' : 'Continue ▶'}</span>`;
+      } else if (lastPlay) {
+        cont.href = gLink(lastPlay); cont.hidden = false;
+        cont.innerHTML = `<span class="kh-ca">${lastPlay.cover && !WEAK_COVER.has(lastPlay.title) ? `<img src="${esc(lastPlay.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span class="kh-ct"><i>${ZH ? 'PLAY AGAIN' : 'PLAY AGAIN'}</i><b>${esc(lastPlay.title)}</b><span>${ZH ? '上次玩过' : 'You played this last'}${lastPlay.creator ? ` · ${esc(lastPlay.creator)}` : ''}</span></span><span class="kh-cbtn">${ZH ? '玩 ▶' : 'Play ▶'}</span>`;
+      } else cont.hidden = true;
+      let html = '';
+      if (user && (projects.length || CREATE_API)) html += khShelf('MY GAMES', ZH ? '你的游戏。' : 'Your games.', '', '#/create/studio', ZH ? '我的游戏' : 'My games',
+        projects.slice(0, 3).map(khProject).join('') + `<button type="button" class="kh-card kh-new" data-newgame><span class="kh-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="kh-meta"><h3>${ZH ? '新游戏' : 'New game'}</h3><span class="kh-by">${ZH ? '从一句话开始' : 'Start from one sentence'}</span></span></button>`, 'kh-g4');
+      if (recent.length) html += khShelf('CONTINUE PLAYING', ZH ? '接着玩。' : 'Jump back in.', '', '#/library', ZH ? '游戏库' : 'Your library', recent.map(khPick).join(''), 'kh-g4');
+      mine.innerHTML = html;
+    };
+    drawMine([], null);
+    readProjects().then(list => {
+      const projects = list.filter(p => p.versions?.length || p.title);
+      drawMine(projects, null);
+      if (!CREATE_API) return;
+      loadCloud().then(async cloud => {
+        if (!cloud) return; await cloud.ready; const u = cloud.user; if (!u || !$('#khMine')) return;
+        const n = acctName(u); if (n && $('#khName')) $('#khName').textContent = n.toUpperCase();
+        $('#khHudR').innerHTML = `<span class="kh-cr">${PIX('star', 1)}<b>${fmtN(u.balance ?? 0)}</b> CREDITS</span>`;
+        $('#khFine').innerHTML = ZH ? '<b>出方案免费。</b>新游戏 100 credits，做成才扣。' : '<b>Planning is free.</b> A new game is 100 credits, and you only pay if it builds.';
+        drawMine(projects, u);
+      });
+    });
+  }
+  // genre colours and short names (also used by the Create page)
   const GENRE_COLOR = { racing: 'var(--g-racer)', driving: 'var(--g-city)', shooter: 'var(--g-shooter)', platformer: 'var(--g-platform)', puzzle: 'var(--g-puzzle)', rhythm: 'var(--g-rhythm)', defense: 'var(--g-defense)', runner: 'var(--g-runner)' };
   const GENRE_CAP = { racing: 'Racer', driving: 'City drive', shooter: 'Shooter', platformer: 'Platform', puzzle: 'Puzzle', rhythm: 'Rhythm', defense: 'Defense', runner: 'Runner' };
-  const fanCards = () => {
-    const order = ['defense', 'shooter', 'platformer', 'racing', 'puzzle', 'rhythm', 'runner', 'driving'];
-    const mid = (order.length - 1) / 2;
-    return order.map((id, i) => {
-      const g = STARTER_GENRES.find(x => x.id === id); if (!g) return '';
-      const d = i - mid, r = (d * 2.6).toFixed(1), y = Math.round(Math.abs(d) ** 1.5 * 5);
-      return `<button type="button" class="gnc" data-pick="${id}" style="--c:${GENRE_COLOR[id]};--r:${r}deg;--y:${y}px;z-index:${i + 1}" data-noi18n aria-label="${esc(ZH ? g.name[1] : g.name[0])}">
-        <span class="kk">${ZH ? '类型' : 'GENRE'}</span><span class="nn">${esc(ZH ? g.name[1] : GENRE_CAP[id])}</span>
-        <img src="assets/v4/genre/${id}.webp" alt="" loading="lazy" decoding="async">
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`;
-    }).join('');
-  };
-  function homeV4() {
-    document.body.classList.add('on-scene');
-    app.innerHTML = `
-      <section class="v4-scene" id="v4Scene">
-        <picture class="v4-bg" aria-hidden="true"><source media="(max-width: 700px)" srcset="assets/v4/meadow-portrait.webp"><img src="assets/v4/meadow-1600.webp" srcset="assets/v4/meadow-1600.webp 1600w, assets/v4/meadow-2560.webp 2560w" sizes="100vw" alt="" decoding="async" fetchpriority="high"></picture>
-        <img class="v4-buddy" src="assets/v4/mascot-sm.webp" alt="" width="84" height="76" decoding="async">
-        <div class="v4-ask">
-          <h1 id="v4Hello">What game should we make?</h1>
-          ${homeMake({ id: 'v4Make', tiles: 'glass', rows: 2 })}
-        </div>
-        <section class="hp" id="hmProjects" hidden></section>
-      </section>
-      <div class="wrap idx v4-idx">
-        <section class="v4-genres">
-          <div class="v4-head"><div><span class="v4-k">Start from a genre</span><h2>Pick a genre</h2></div><p>Each card fills in a written idea you can change before you start.</p></div>
-          <div class="v4-fan" id="v4Fan">${fanCards()}</div>
-        </section>
-        ${homeShelves()}
-      </div>${homeSwitch('v4')}`;
-    const form = $('#v4Make');
-    bindHomeMake(form, true); fillProjects($('#hmProjects')); bindHomeSwitch(); syncNavOver();
-    $('#v4Fan').addEventListener('click', e => {
-      const c = e.target.closest('[data-pick]'); if (!c) return;
-      const chip = $(`.hk-g[data-genre="${c.dataset.pick}"]`, form);
-      scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' });
-      setTimeout(() => chip?.click(), CALM ? 0 : 380);
-    });
-    // say hello by name once the account is known
-    if (CREATE_API) loadCloud().then(async cloud => { if (!cloud) return; await cloud.ready; const u = cloud.user, h = $('#v4Hello'); if (!u || !h) return; const n = acctName(u); if (n) h.textContent = ZH ? `想做一款什么游戏，${n}？` : `What game should we make, ${n}?`; });
-  }
-
-  // A: make-first. A game scene behind one question, the make box with its genre tabs, your projects; then shelves of games.
-  const shelfIc = {
-    spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>',
-    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
-    trophy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>',
-    fresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
-    grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>',
-  };
-  const SHELF_STK = { spark: 'mascot', star: 'trophy', trophy: 'star', fresh: 'coin', clock: 'heart', grid: 'gamepad' };
-  const shelf = ({ title, ic, href = '', more = 'See all', items, cls = '' }) => items ? `
-    <section class="hg ${cls}"><div class="hg-head"><h2><img class="hg-stk" src="${STK(SHELF_STK[ic] || 'star')}" alt="" width="26" height="26"><span>${title}</span></h2>${href ? `<a class="link" href="${href}">${more}<span aria-hidden="true"> ›</span></a>` : ''}</div><div class="hg-grid">${items}</div></section>` : '';
-  const homeShelves = () => {
-    const issue = WEEKS[0];
-    const picks = issue ? issue.games.map(p => p.d) : [];
-    const best = BEST.map(t => DISC.find(d => d.title === t)).filter(d => d && !picks.includes(d));
-    const rec = recentGames().slice(0, 4);
-    const newest = [...DISC].sort(byNew).filter(d => !picks.includes(d) && !best.includes(d) && d.cover).slice(0, 8);
-    const made = ['sunset-coast-gp', 'yard-siege', 'neon-fare', 'prism-garden'].map(id => MADE.find(m => m.id === id)).filter(Boolean);
-    return `
-      ${shelf({ title: 'Made with Gamie', ic: 'spark', items: made.map(madePromptCard).join('') })}
-      ${rec.length ? shelf({ title: 'Continue playing', ic: 'clock', href: '#/library', more: 'Your library', items: rec.map(gcard).join('') }) : ''}
-      ${picks.length ? shelf({ title: 'This week’s picks', ic: 'star', cls: 'hg-picks', href: issue ? `#/week/${issue.id}` : '#/weeks', more: 'Read the issue', items: picks.slice(0, 4).map(gcard).join('') }) : ''}
-      ${best.length ? shelf({ title: 'All-time best', ic: 'trophy', href: '#/play', more: `All ${DISC.length}`, items: best.slice(0, 8).map(gcard).join('') }) : ''}
-      ${shelf({ title: 'New this week', ic: 'fresh', href: '#/play', more: `All ${DISC.length}`, items: newest.map(gcard).join('') })}
-      <section class="hg"><div class="hg-head"><h2><img class="hg-stk" src="${STK('gamepad')}" alt=""><span>Browse by genre</span></h2><a class="link" href="#/play">All ${DISC.length} games<span aria-hidden="true"> ›</span></a></div><div class="gtiles">${genreTiles(8)}</div></section>`;
-  };
-  function homeA() {
-    app.innerHTML = `
-      <section class="ha"><div class="ha-panel">
-        <div class="ha-bg" aria-hidden="true"><img src="made/covers/sunset-coast-gp.jpg?v=1" alt="" decoding="async" fetchpriority="high"></div>
-        <div class="ha-in">
-          <h1>Make a game from one sentence</h1>
-          <p class="ha-sub">Pick a genre or describe your own. The first playable version takes about 3 minutes.</p>
-          ${homeMake({ id: 'haMake', tiles: 'tall' })}
-          <section class="hp" id="hmProjects" hidden></section>
-        </div>
-      </div></section>
-      <div class="wrap idx">${homeShelves()}</div>${homeSwitch('a')}`;
-    bindHomeMake($('#haMake'), true); fillProjects($('#hmProjects')); bindHomeSwitch();
-  }
-
-  // B: a big card that plays our own games (we control the picture), two up next, a strip of all; the make strip right under.
-  function homeB() {
-    const list = MADE.length >= 3 ? MADE : [];
-    app.innerHTML = `
-      <section class="wrap hb">
-        ${list.length ? `<div class="hb-top">
-          <a class="hb-stage" id="hbStage" href="#"></a>
-          <div class="hb-side" id="hbSide"></div>
-        </div>
-        <div class="hb-strip" id="hbStrip">${list.map((m, i) => `<button class="hb-th" data-i="${i}" aria-label="${esc(m.title)}" data-noi18n><img src="made/covers/${m.id}-art.webp" alt="" loading="lazy" decoding="async"><span>${esc(m.title)}</span><i></i></button>`).join('')}</div>` : ''}
-        <div class="hb-make">
-          <div class="hb-make-t"><h2>Make your own</h2><p>One sentence is enough. About 3 minutes to the first version.</p></div>
-          ${homeMake({ id: 'hbMake', tiles: 'chips', rows: 1 })}
-        </div>
-        <section class="hp" id="hmProjects" hidden></section>
-      </section>
-      <div class="wrap idx">${homeRails({ made: false })}</div>${homeSwitch('b')}`;
-    bindRails(app); bindHomeMake($('#hbMake')); fillProjects($('#hmProjects')); bindHomeSwitch();
-    if (!list.length) return;
-    const stage = $('#hbStage'), side = $('#hbSide'), strip = $('#hbStrip');
-    let c = 0;
-    // warm every cover up front so a slide never flashes empty while its picture loads
-    list.forEach(m => { const im = new Image(); im.decoding = 'async'; im.src = `made/covers/${m.id}-art.webp`; });
-    const draw = () => {
-      const m = list[c];
-      stage.href = `#/made/${m.id}`; stage.setAttribute('aria-label', `${m.title}: ${ZH ? '玩' : 'play'}`);
-      stage.innerHTML = `<span class="hb-media"><img src="made/covers/${m.id}-art.webp" alt="" decoding="async" fetchpriority="high"></span>
-        <span class="hb-shade"></span>
-        <span class="hb-meta" data-noi18n>
-          <span class="hb-k"><span class="chip hot">${ZH ? 'Gamie 制作' : 'Made with Gamie'}</span><span class="chip">${m.kind}</span><span class="hb-genre">${esc(m.genre)}</span></span>
-          <b class="hb-title">${esc(m.title)}</b>
-          <span class="hb-prompt"><span>${ZH ? '一句话做出来的' : 'Made from one sentence'}</span>“${esc(m.prompt)}”</span>
-          <span class="hb-acts"><span class="btn btn-accent">${playIco}<span>${ZH ? '玩' : 'Play'}</span></span>${CREATE_API ? `<span class="btn hb-remix" data-remix="${m.id}">${ZH ? '改编' : 'Remix'}</span>` : ''}</span>
-        </span>
-        <i class="hb-bar" aria-hidden="true"><i></i></i>`;
-      const nx = [1, 2].map(k => list[(c + k) % list.length]);
-      side.innerHTML = nx.map(n => `<a class="hb-card" href="#/made/${n.id}" data-noi18n><span class="hb-cm"><img src="made/covers/${n.id}-art.webp" alt="" decoding="async"></span><span class="hb-ct"><b>${esc(n.title)}</b><span>${esc(n.genre)} · ${n.kind}</span></span></a>`).join('');
-      $$('.hb-th', strip).forEach((t, i) => t.classList.toggle('on', i === c));
-      const bar = $('.hb-bar i', stage);
-      if (!CALM) bar.addEventListener('animationend', () => { if (stage.isConnected) go(c + 1); }, { once: true });
-    };
-    const go = i => { c = (i + list.length) % list.length; draw(); };
-    strip.addEventListener('click', e => { const t = e.target.closest('.hb-th'); if (t) go(+t.dataset.i); });
-    stage.addEventListener('click', e => {
-      const r = e.target.closest('[data-remix]'); if (!r) return;
-      e.preventDefault(); location.hash = `#/made/${r.dataset.remix}`;
-    });
-    draw();
-  }
-
-  function home() {
-    const HV = homeVariant();
-    if (HV === 'v5') return homeV5();
-    if (HV === 'v4') return homeV4();
-    if (HV === 'a') return homeA();
-    if (HV === 'b') return homeB();
-    const issue = WEEKS[0];
-    const picks = issue ? issue.games.map(p => p.d) : [];
-    const whyOf = d => issue?.games.find(p => p.d === d)?.why;
-    const strong = d => d && d.cover && !HERO_SKIP.has(d.title);
-    const feat = [...picks.filter(strong), ...BEST.map(t => DISC.find(d => d.title === t)).filter(d => strong(d) && !picks.includes(d))].slice(0, 6);
-    const best = BEST.map(t => DISC.find(d => d.title === t)).filter(d => d && !feat.includes(d));
-    const rec = recentGames().slice(0, 12);
-    const morePicks = picks.filter(d => !feat.includes(d));
-    const newest = [...DISC].sort(byNew).filter(d => !picks.includes(d) && !best.includes(d) && !feat.includes(d)).slice(0, 18);
-    const fresh = [...newest.filter(d => d.cover), ...newest.filter(d => !d.cover)].slice(0, 12);
-    const seen = new Set([...picks, ...feat, ...best, ...fresh].map(d => d.url));
-    const newCover = c => c.games.some(g => !seen.has(g.url) && g.cover) ? 1 : 0;
-    const follow = CREATORS.filter(c => c.games.some(g => !seen.has(g.url) && (g.cover || g.embeddable)))
-      .sort((x, y) => newCover(y) - newCover(x) || y.games.length - x.games.length).slice(0, 10);
-    const followCards = follow.map((c, i) => crcard(c, i, seen)).join('');
-    const wk = issue ? weekName(issue.id).replace(/, \d{4}$/, '') : '';
-    const spark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>';
-    app.innerHTML = `
-      <section class="wrap hm">
-        <div class="hm-top">
-          <div class="hm-title">
-            <h1>AI games worth playing this week</h1>
-            <p>New picks every Monday. All free, open and play.</p>
-          </div>
-          <form class="hbar" id="hbar" role="search" aria-label="Make a game">
-            <span class="hbar-ic">${spark}</span>
-            <input id="hbarIdea" maxlength="4000" autocomplete="off" placeholder="Describe a game you want to play…" aria-label="Describe a game you want to play">
-            <button class="btn btn-accent" type="submit">Make it</button>
-          </form>
-        </div>
-        ${feat.length >= 3 ? `<div class="hx3"><a class="hx3-stage" id="hxStage" href="#"></a><div class="hx3-hand" id="hxHand" aria-label="Up next"></div></div>` : ''}
-        <div class="wk-head">
-          <span class="wk-date">${issue ? `Issue #${issue.no}` : ''}${issue && wk ? ' · ' : ''}${wk ? `Week of ${esc(wk)}` : ''}</span>
-          ${issue ? `<a class="link" href="#/week/${issue.id}">Read the issue</a><a class="link wk-past" href="#/weeks">Past issues</a>` : `<a class="link" href="#/play">Play all ${DISC.length}</a>`}
-        </div>
-      </section>
-
-      <div class="wrap idx">
-        ${MADE.length ? rail({ title: 'Made with Gamie', sub: 'Games our AI studio made. Open one to play it and see the prompt behind it.', cls: 'made', items: MADE.map(showCard).join('') }) : ''}
-        ${rec.length ? rail({ title: 'Continue playing', href: '#/library', more: 'Your library', items: rec.map(gcard).join('') }) : ''}
-        ${morePicks.length ? rail({ title: 'This week’s picks', href: issue ? `#/week/${issue.id}` : '#/weeks', more: 'Read the issue', items: morePicks.map(gcard).join('') }) : ''}
-        ${CREATE_API ? '<section class="section tight" id="madeRail" hidden></section>' : ''}
-        ${best.length ? rail({ title: 'All-time best', href: '#/play', more: `All ${DISC.length}`, items: best.map(gcard).join('') }) : ''}
-        ${rail({ title: 'New this week', href: '#/play', more: `All ${DISC.length}`, items: fresh.map(gcard).join('') })}
-        ${rail({ title: 'Creators to follow', href: '#/creators', more: `All ${CREATORS.length}`, cls: 'cr', items: followCards })}
-
-        <section class="section">
-          <div class="sec-head"><div><h2>Browse by genre</h2></div><a class="link" href="#/play">All ${DISC.length} games</a></div>
-          <div class="gtiles">${genreTiles(8)}</div>
-        </section>
-
-        ${CREATE_API
-          ? `<a class="hub-cta rv" href="#/create"><div><span class="tag"><span class="dot"></span>Gamie Create</span><h2>Describe a game. Play it right away.</h2><p>The AI plans it with you, writes it and tests it. Keep changing it by chatting, then publish it here.</p></div><span class="btn btn-accent">Start creating</span></a>`
-          : `<a class="hub-cta rv" href="#/create"><div><span class="tag"><span class="dot"></span>Create</span><h2>Make your own game</h2><p>Free sound effects, pixel sprites and music loops, open templates and game feel, all in one place.</p></div><span class="btn btn-accent">Start creating</span></a>`}
-      </div>${homeSwitch('now')}`;
-    bindRails(app); bindHomeSwitch();
-    if (feat.length >= 3) bindHero3(feat, picks, whyOf);
-    // the bar hands the idea to the studio the same way the Create page does; without the studio it opens Create
-    $('#hbar').addEventListener('submit', e => {
-      e.preventDefault();
-      const idea = $('#hbarIdea').value.trim(); if (!idea) { $('#hbarIdea').focus(); return; }
-      if (!CREATE_API) { location.hash = '#/create'; return; }
-      try { sessionStorage.setItem('pb-create-seed', JSON.stringify({ platform: 'both', orientation: 'portrait', mode: 'arcade', idea })); } catch {}
-      track('create/home-start', 'both', true);
-      location.hash = '#/create/studio';
-    });
-  }
-
   // ---------- create: one hub for making games (AI studio, asset makers, templates, game feel, MCP) ----------
   // The prompt box hands its choices to the studio through sessionStorage ('pb-create-seed'); create.js picks them up.
   // Genre cards under the studio prompt (HANDOFF B2). Each picture is a real screenshot of a game made with Gamie or one of our
@@ -1402,35 +1116,6 @@
   // cover image straight from the creator's site (their own share image); fallback handled in onerror
   const coverImg = d => d.cover ? `<img class="cover" src="${esc(d.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-cover');this.remove()">` : '';
   const calm = d => { const h = hashHue(d.title + d.url); return `--c1:hsl(${h} 32% 30%);--c2:hsl(${(h + 40) % 360} 24% 16%)`; };
-  const dcard = (d, i = 0) => {
-    const eng = d.engine && d.engine.toLowerCase() !== 'unknown' ? d.engine : '';
-    const auto = !d.cover && d.embeddable && AUTO_OK;
-    const hover = d.cover && d.embeddable && canHover;
-    return `
-    <article class="card dcard rv" style="--d:${Math.min(i, 8) * 30}ms">
-      <a class="dlink" href="${gLink(d)}" aria-label="${esc(d.title)}: details and play">
-        <div class="media ${d.cover ? 'has-cover' : ''}" ${auto ? `data-auto="${esc(d.url)}"` : ''} ${hover ? `data-ext="${esc(d.url)}"` : ''} style="${calm(d)}">
-          ${posterOf(d)}${coverImg(d)}<div class="scan"></div>
-          <div class="top">
-            <span>${auto ? '<span class="chip"><i class="livedot"></i>Playable</span>' : ''}</span>
-            <span><span class="chip">${dIc.out}${esc(host(d.url))}</span></span>
-          </div>
-          <span class="playbtn" aria-hidden="true">${playIco}</span>
-        </div>
-      </a>
-      ${favBtn(d, 'card-fav')}
-      <div class="dmeta">
-        <h3>${esc(d.title)}</h3>
-        <div class="dtags">${d.genre ? `<span class="chip">${esc(d.genre)}</span>` : ''}${eng ? `<span class="chip">${esc(eng)}</span>` : ''}${d.is3d ? '<span class="chip">3D</span>' : ''}${d.touch === true ? '<span class="chip">Touch</span>' : ''}${d.date ? `<span class="chip">${esc(dDate(d.date))}</span>` : ''}</div>
-        <p class="dnote">${esc(d.note || '')}</p>
-        <div class="dby">
-          ${d.creator ? `<a class="who" href="${crLink(d.creator)}">${crAva(d.creator)}${esc(d.creator)}${d.model ? `<span class="dim"> · ${esc(d.model)}</span>` : ''}</a>` : `<span class="who"><i class="ava" style="--h:${hashHue(d.title + d.url)}"></i>Unknown creator</span>`}
-          ${d.source ? `<a href="${esc(d.source)}" target="_blank" rel="noopener noreferrer">Source · ${esc(PLATFORMS[d.platform] || 'Web')} ↗</a>` : ''}
-        </div>
-        <button class="dclaim" data-claim="${d._i}">Is this yours? Claim or remove</button>
-      </div>
-    </article>`;
-  };
   // compact card for browsing (home rails, genre grid): picture, title, creator. Full details live on Play.
   // games whose live card preview shows a landing page or fails to start: we keep the link and credit but show our own
   // pixel poster instead of embedding their page in the card. Titles, matched exactly.
@@ -1595,7 +1280,7 @@
     const plats = [...new Set(c.games.map(g => PLATFORMS[g.platform] || 'Web'))];
     const engines = [...new Set(c.games.map(g => g.engine).filter(e => e && !/unknown/i.test(e)))];
     app.innerHTML = `
-      <section class="page-head"><div class="wrap">
+      <section class="page-head ph-sm"><div class="wrap">
         <div class="crumbs"><a href="#/creators">Creators</a><span>/</span><span>${esc(c.handle)}</span></div>
         <div class="chead2 rv">${crAva(c.handle, 'lg')}<div>
           <h1>${esc(c.handle)}</h1>
@@ -1603,7 +1288,7 @@
         </div></div>
         <div class="acts">${prof ? `<a class="btn" href="${prof.url}" target="_blank" rel="noopener noreferrer">${prof.name} profile ↗</a>` : ''}<button class="btn btn-accent" data-claim-creator="${esc(c.slug)}">Is this you? Claim this profile</button></div>
       </div></section>
-      <div class="wrap">${(picks => picks.length ? `<div class="cr-picks">${picks.join('')}</div>` : '')(c.games.map(g => [g, pickOf(g)]).filter(x => x[1]).map(([g, pk]) => pickBox(pk, g.title)))}<div class="wall">${c.games.map(dcard).join('')}</div></div>`;
+      <div class="wrap">${(picks => picks.length ? `<div class="cr-picks">${picks.join('')}</div>` : '')(c.games.map(g => [g, pickOf(g)]).filter(x => x[1]).map(([g, pk]) => pickBox(pk, g.title)))}<div class="wall">${c.games.map(gcard).join('')}</div></div>`;
   }
 
   function claimCreatorModal(slug) {
@@ -1638,11 +1323,11 @@
     const shown = list.slice(0, dstate.n);
     if (append) {   // "Show more": add the next cards without rebuilding the ones already on screen
       const have = grid.querySelectorAll('.dcard').length, box = document.createElement('div');
-      box.innerHTML = shown.slice(have).map((d, i) => dcard(d, i)).join('');
+      box.innerHTML = shown.slice(have).map((d, i) => gcard(d, i)).join('');
       const added = [...box.children]; grid.append(...added); hydrate(grid);
       added[0]?.querySelector('a')?.focus({ preventScroll: true });
     } else {
-      swap(grid, list.length ? shown.map(dcard).join('') : '<div class="empty"><b>Nothing matches yet</b>Try fewer filters, or <button class="link" data-submit-game>submit a game you found</button>.</div>');
+      swap(grid, list.length ? shown.map(gcard).join('') : '<div class="empty"><b>Nothing matches yet</b>Try fewer filters, or <button class="link" data-submit-game>submit a game you found</button>.</div>');
     }
     $('#discMore').hidden = shown.length >= list.length;
     $('#discCount').textContent = I18N ? I18N.tr(`${list.length} of ${DISC.length} games`) : `${list.length} of ${DISC.length} games`;
@@ -1843,7 +1528,7 @@
         return h + (b[i - 1]?.[0] === 'li' ? '' : '<ul>') + `<li>${x}</li>` + (b[i + 1]?.[0] === 'li' ? '' : '</ul>');
       }, '');
       app.innerHTML = `
-        <section class="page-head dots" data-noi18n><div class="wrap">
+        <section class="page-head ph-sm dots" data-noi18n><div class="wrap">
           <span class="tag"><span class="dot"></span>${L('Legal', '法律信息')}</span>
           <h1>${esc(d.title[k])}</h1>
           <p>${esc(d.lead[k])}</p>
@@ -2204,7 +1889,7 @@
 
   function savedPage() {
     const saved = DISC.filter(d => FAVS.has(d.url)), rec = recentGames();
-    const picks = (WEEKS[0]?.games || []).map(p => p.d);
+    const picks = (WEEKS[0]?.games || []).map(p => p.d).slice(0, 4);
     app.innerHTML = `
       <section class="page-head dots"><div class="wrap">
         <span class="tag"><span class="dot"></span>Library</span>
@@ -2274,8 +1959,8 @@
     Object.assign(dstate, { genre: g0, platform: plats.includes(q.get('p')) ? q.get('p') : 'All', d3: q.has('3d'), touch: q.has('touch'),
       sort: q.get('sort') === 'az' ? 'az' : 'new', n: Math.min(Math.max(+q.get('n') || DPAGE, DPAGE), 2000) });
     app.innerHTML = `
-      <section class="v4-phead"><div class="v4-gridbg" aria-hidden="true" style="position:absolute;inset:0;z-index:-1"></div><div class="wrap">
-        <span class="v4-k">${ZH ? `${DISC.length} 款游戏 · 每周更新` : `${DISC.length} games · updated every week`}</span>
+      <section class="page-head ph-play"><div class="wrap">
+        <span class="tag"><span class="dot"></span>${ZH ? `${DISC.length} 款游戏 · 每周更新` : `${DISC.length} games · updated every week`}</span>
         <h1>Play</h1>
         <button class="v4-search" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search games, creators…</span><kbd>/</kbd></button>
         <div class="v4-plinks"><a href="#/weeks">Weekly picks</a><a href="#/creators">Meet the creators</a><a href="#/saved">Saved (${FAVS.size})</a><a href="#/guides">Guides</a><button data-submit-game>Submit a game</button></div>
@@ -2617,7 +2302,7 @@
   // New game: Home is the one place to start a game; go there, put the cursor in the box and make it glow once
   let focusMakeNext = false;
   const focusMake = () => {
-    const t = $('.h5-idea, .hk-idea'); if (!t) return;
+    const t = $('.kh-idea, .h5-idea, .hk-idea'); if (!t) return;
     t.scrollIntoView({ block: 'center', behavior: CALM ? 'auto' : 'smooth' }); t.focus({ preventScroll: true });
     const f = t.closest('form') || t.parentElement; f.classList.remove('kit-pulse'); void f.offsetWidth; f.classList.add('kit-pulse');
     setTimeout(() => f.classList.remove('kit-pulse'), 1200);
