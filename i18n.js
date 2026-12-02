@@ -335,6 +335,10 @@
     'Copy link': '复制链接', 'Copy post for X': '复制 X 推文', 'Details': '详情', 'All issues': '全部期数', 'Every Monday': '每周一',
     'This week in vibe gaming ': '本周精选', 'This week in vibe gaming.': '本周精选',
     // search
+    // navigation kit (2026-12-02)
+    'Search games and creators': '搜索游戏和创作者',
+    'Cancel': '取消',
+    'Go to': '前往', 'More': '更多', 'MCP for coding agents': '给编程 agent 用的 MCP',
     'From the web': '网上的游戏', 'Fresh from the web': '最新游戏', 'Gamie recipes': 'Gamie 配方', 'Pages': '页面', 'Open': '打开', 'Go': '前往',
     'Make: start here': '制作：从这里开始', 'Game feel (mechanics)': '手感组件', 'Connect Playbook MCP': '接入 Playbook MCP', 'Gamie Jam': 'Gamie Jam',
   };

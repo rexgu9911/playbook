@@ -1,0 +1,107 @@
+/* =====================================================================================================
+   Gamie kit (2026-12-02). The design system from the approved prototypes (research_notes/设计学习/prototypes,
+   p6-kit … p15-nav). Loaded after styles.css and wins over its older layers. Rollout is in phases:
+   phase 1 = tokens + global navigation (sidebar, phone top bar + tab bar + More sheet, search).
+   Rules: neutral charcoal UI; one orange action per screen; yellow = selected / reward; pixel type only for HUD labels.
+   ===================================================================================================== */
+:root, html[data-look] {
+  --g1: #0c0c0e; --g2: #111113; --g3: #161619; --g4: #1b1b1f; --g5: #212125; --g6: #28282d; --g9: #7a7a82; --g10: #9d9da5; --g11: #b9b9c0; --g12: #e8e8ec;
+  --k-s1: var(--g3); --k-s2: var(--g4); --k-s3: var(--g5); --k-s4: var(--g6);
+  --k-line: rgba(255,255,255,.07); --k-line-2: rgba(255,255,255,.13); --k-line-3: rgba(255,255,255,.24);
+  --k-hov: rgba(255,255,255,.06); --k-sel: rgba(255,255,255,.14);
+  --k-act: #ff5a1f; --k-act-hi: #ff7a45; --k-act-edge: #b23a0c; --k-hud: #ffd34d;
+  --k-px: 'Silkscreen', var(--mono);
+  --k-ease: cubic-bezier(.2,.8,.2,1); --k-bounce: cubic-bezier(.3,1.4,.5,1); --k-lift: 0 24px 60px -28px rgba(0,0,0,.95);
+  /* the older layers read these names: neutral greys instead of the indigo tint */
+  --muted: var(--g10); --dim: var(--g9);
+}
+
+/* ---------- desktop sidebar ---------- */
+@media (min-width: 1100px) {
+  .nav { background: var(--g1); box-shadow: inset 0 0 0 1px var(--k-line); }
+  .nav.over { background: var(--g1); }
+  .side-new { height: 38px; margin-bottom: 4px; border-radius: 10px; background: var(--k-s2); box-shadow: inset 0 0 0 1px var(--k-line-2); font-size: 13.5px; font-weight: 600; }
+  .side-new:hover { background: var(--k-s3); }
+  .side-new svg { background: var(--k-act); stroke: #fff; color: #fff; }
+  .side-search { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; margin: 0 0 8px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: 500 13.5px/1 var(--body); text-align: left; cursor: pointer; }
+  .side-search svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .side-search span { flex: 1; }
+  .side-search kbd { font: 500 11px/1 var(--mono); padding: 4px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--k-line-2); color: var(--dim); }
+  .side-search:hover { background: var(--k-hov); color: var(--ink); }
+  .nav-links a { height: 36px; font-size: 13.5px; }
+  .nav-links a:hover { background: var(--k-hov); }
+  .nav-links a.on, .nav.over .nav-links a.on { background: var(--k-s3); }
+  .nav-sep.side-only { display: block; height: 1px; margin: 8px 10px; background: var(--k-line); }
+  /* the bottom holds the account and the language; search moved up, Submit lives on Play and in the footer */
+  .nav-right { margin-top: auto; border-top: 0; padding-top: 8px; }
+  .nav-right .searchbtn, .nav-right [data-submit-game] { display: none; }
+  .nav-right .langbtn { color: var(--dim); }
+  body.side-mini .side-search { justify-content: center; padding: 0; }
+  body.side-mini .side-search span, body.side-mini .side-search kbd { display: none; }
+}
+@media (max-width: 1099px) { .side-search { display: none; } }
+
+/* ---------- phone: top bar + tab bar + More sheet ---------- */
+@media (max-width: 860px) {
+  .burger, .nav-right .langbtn, .nav-right [data-submit-game] { display: none !important; }
+  .nav { background: rgba(12,12,14,.92); border-bottom: 1px solid var(--k-line); }
+  .tabbar { grid-template-columns: repeat(5, 1fr); align-items: center; height: calc(64px + env(safe-area-inset-bottom)); padding: 0 6px env(safe-area-inset-bottom); background: rgba(12,12,14,.94); border-top: 1px solid var(--k-line); }
+  .tabbar a, .tabbar button { position: relative; height: 100%; justify-content: center; gap: 4px; padding: 0; border: 0; background: none; font: 500 10.5px/1 var(--body); color: var(--dim); }
+  .tabbar svg { width: 21px; height: 21px; }
+  .tabbar .on { color: var(--ink); }
+  .tabbar .on svg { stroke: var(--ink); }
+  .tabbar .on::before { content: ''; position: absolute; top: 0; left: 50%; width: 22px; height: 2px; margin-left: -11px; border-radius: 0 0 2px 2px; background: var(--k-hud); }
+  /* New game: white, not orange (Home already has the one orange MAKE IT) */
+  .tabbar .tab-new i { display: grid; place-items: center; width: 46px; height: 36px; border-radius: 12px; background: #f2f2f4; box-shadow: 0 3px 0 #9a9aa2; transition: transform .1s; }
+  .tabbar .tab-new:active i { transform: translateY(2px); box-shadow: 0 1px 0 #9a9aa2; }
+  .tabbar .tab-new svg { stroke: #111; stroke-width: 2.4; width: 20px; height: 20px; }
+}
+.more { position: fixed; inset: 0; z-index: calc(var(--z-nav, 50) + 5); pointer-events: none; }
+.more-scrim { position: absolute; inset: 0; background: rgba(6,6,8,.6); opacity: 0; transition: opacity .2s; }
+.more-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow: auto; padding: 22px 14px calc(84px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #17171b; box-shadow: inset 0 1px 0 var(--k-line-2); transform: translateY(105%); transition: transform .3s var(--k-ease); }
+.more-sheet::before { content: ''; position: absolute; left: 50%; top: 8px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(255,255,255,.18); }
+.more.open { pointer-events: auto; } .more.open .more-scrim { opacity: 1; } .more.open .more-sheet { transform: none; }
+.more svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.more-grid a { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line); font-size: 14px; font-weight: 500; color: var(--ink); }
+.more-grid a svg { color: var(--muted); }
+.more-list { display: grid; margin-top: 12px; border-radius: 14px; overflow: hidden; }
+.more-list a, .more-list button { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; border: 0; border-bottom: 1px solid var(--k-line); background: var(--k-s1); font: 400 14.5px/1 var(--body); color: var(--ink-2); text-align: left; }
+.more-list > :last-child { border-bottom: 0; }
+.more-list svg { width: 18px; height: 18px; color: var(--dim); }
+.more-foot { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; padding: 0 4px; font-size: 12.5px; color: var(--dim); }
+.more-foot a, .more-foot button { border: 0; background: none; padding: 0; font: inherit; color: inherit; }
+@media (min-width: 861px) { .more { display: none; } }
+
+/* ---------- search (⌘K on desktop, full screen on a phone) ---------- */
+.cmdk-box { border-radius: 18px; background: #18181c; box-shadow: inset 0 0 0 1px var(--k-line-2), 0 40px 90px -30px #000; }
+.cmdk-in { height: 58px; border-bottom: 1px solid var(--k-line); }
+.cmdk-in input { font-size: 17px; }
+.cmdk-in kbd, .cmdk-foot kbd { font: 500 11px/1 var(--mono); padding: 4px 6px; border-radius: 5px; background: none; box-shadow: inset 0 0 0 1px var(--k-line-2); color: var(--dim); }
+.cmdk-group { margin: 12px 10px 6px; font: 600 11px/1 var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--dim); }
+.cmdk-try { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 4px; }
+.cmdk-try button { height: 32px; padding: 0 12px; border: 0; border-radius: 16px; background: var(--k-s3); color: var(--ink-2); font: 500 13px/1 var(--body); cursor: pointer; }
+.cmdk-try button:hover { background: var(--k-s4); color: var(--ink); }
+.cmdk-item { border-radius: 10px; }
+.cmdk-item.sel { background: var(--k-hov); box-shadow: inset 2px 0 0 var(--k-hud); }
+.cmdk-item .go { font: 500 11px/1 var(--mono); color: var(--dim); }
+.cmdk-empty { display: grid; gap: 6px; padding: 32px 12px; text-align: center; }
+.cmdk-empty b { font-size: 14.5px; font-weight: 500; color: var(--ink); }
+.cmdk-empty span { font-size: 13px; color: var(--dim); }
+@media (max-width: 860px) {
+  .cmdk-box { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border-radius: 0; box-shadow: none; background: var(--g1); display: flex; flex-direction: column; }
+  .cmdk-list { flex: 1; max-height: none; }
+  .cmdk-foot { display: none; }
+}
+
+/* New game: the make box glows once when the cursor lands in it */
+@keyframes kit-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,211,77,.55); } 100% { box-shadow: 0 0 0 14px rgba(255,211,77,0); } }
+.kit-pulse { animation: kit-pulse .9s var(--k-ease) 1; }
+@media (prefers-reduced-motion: reduce) { .kit-pulse { animation: none; } .more-sheet { transition: none; } }
+
+.cmdk-x { display: none; border: 0; background: none; padding: 0 4px 0 10px; font: 500 14.5px/1 var(--body); color: var(--ink-2); cursor: pointer; }
+@media (max-width: 860px) { .cmdk-in kbd { display: none; } .cmdk-x { display: block; } }
+/* one sign-in button (the email code covers new and returning people) */
+.acct .acct-login { background: var(--k-s3); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px var(--k-line-2); }
+.acct .acct-login:hover { background: var(--k-s4); }
+@media (max-width: 1099px) { .acct .acct-login { display: inline-flex; height: 34px; padding: 0 14px; font-size: 13.5px; } }

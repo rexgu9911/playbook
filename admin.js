@@ -94,7 +94,9 @@
       if (st.tab === 'stats') draw();
     }
     const COLS = [['signup', T('Sign-ups', '注册')], ['gen_start', T('Started', '开始生成')], ['gen_ok', T('Finished', '生成成功')], ['gen_fail', T('Failed', '生成失败')],
-      ['publish', T('Published', '发布')], ['share', T('Shared', '分享')], ['pay', T('Paid', '付费')]];
+      ['publish', T('Published', '发布')], ['share', T('Shared', '分享')], ['pay', T('Paid', '付费')], ['rating', T('First-game rating', '首款评分')]];
+    // first-game rating (studio, 1-5): the day's average and how many answered, from the rate_1..rate_5 counts
+    const rating = d => { let n = 0, sum = 0; for (let i = 1; i <= 5; i++) { n += d['rate_' + i] || 0; sum += i * (d['rate_' + i] || 0); } return n ? `${(sum / n).toFixed(1)} (${n})` : ''; };
     const fmtDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString(host.zh ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     function statsHTML() {
       const range = `<div class="adm-range" role="group" aria-label="${T('Time range', '时间范围')}">${[7, 30, 90].map(d => `<button class="${st.days === d ? 'on' : ''}" aria-pressed="${st.days === d}" data-days="${d}">${host.zh ? `${d} 天` : `${d} days`}</button>`).join('')}</div>`;
@@ -111,8 +113,8 @@
       const rows = s.daily || [], total = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
       const table = rows.length
         ? `<div class="adm-tbl"><table><thead><tr><th>${T('Day (UTC)', '日期（UTC）')}</th>${COLS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead>
-            <tbody>${rows.map(r => `<tr><td>${fmtDay(r.day)}</td>${COLS.map(([k]) => `<td>${r[k] || 0}</td>`).join('')}</tr>`).join('')}</tbody>
-            <tfoot><tr><td>${T('Total', '合计')}</td>${COLS.map(([k]) => `<td>${total(k)}</td>`).join('')}</tr></tfoot></table></div>`
+            <tbody>${rows.map(r => `<tr><td>${fmtDay(r.day)}</td>${COLS.map(([k]) => `<td>${k === 'rating' ? rating(r) || '–' : r[k] || 0}</td>`).join('')}</tr>`).join('')}</tbody>
+            <tfoot><tr><td>${T('Total', '合计')}</td>${COLS.map(([k]) => `<td>${k === 'rating' ? rating(rows.reduce((a, r) => { for (let i = 1; i <= 5; i++) a['rate_' + i] = (a['rate_' + i] || 0) + (r['rate_' + i] || 0); return a; }, {})) || '–' : total(k)}</td>`).join('')}</tr></tfoot></table></div>`
         : `<div class="empty"><b>${T('No activity in this range yet', '这段时间还没有数据')}</b></div>`;
       return range + `<section class="adm-sec"><h3>${host.zh ? `最近 ${s.days} 天注册的账号走到了哪一步` : `Where accounts made in the last ${s.days} days got to`}</h3>
           <div class="adm-funnel">${funnel}</div><p class="adm-fine">${T('Percentages are of sign-ups. Each step counts an account once, whenever it got there.', '百分比都是占注册人数的比例。每一步每个账号只算一次，不管是哪天做到的。')}</p></section>

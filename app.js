@@ -1019,7 +1019,8 @@
     { id: 'runner', name: ['Runner', '跑酷'], img: 'games/covers/trail-dash.jpg',
       prompt: ['A one-button runner at night: a fox dashes through a forest, tap to jump over logs, hold to jump higher, and the pace rises the longer you last.', '一款单键跑酷：一只狐狸在夜晚的森林里奔跑，点一下跳过木头，按住跳得更高，坚持越久速度越快。'] },
   ];
-  const gsCard = g => `<button type="button" class="gs gs-v4" data-genre="${g.id}" data-noi18n><span class="gs-img" style="--c:${GENRE_COLOR[g.id] || '#333'}"><img src="assets/v4/genre/${g.id}.webp" alt="" loading="lazy" decoding="async"></span><span class="gs-name">${esc(ZH ? g.name[1] : g.name[0])}</span></button>`;
+  const GS_PIX = { ...GENRE_STK, defense: 'flag', runner: 'coin' };
+  const gsCard = g => `<button type="button" class="gs gs-px" data-genre="${g.id}" data-noi18n style="--c:${GENRE_COLOR[g.id] || '#333'}"><span class="gs-ic" aria-hidden="true">${PIX(GS_PIX[g.id] || 'gamepad', 3)}</span><span class="gs-name">${esc(ZH ? g.name[1] : g.name[0])}</span><span class="gs-go" aria-hidden="true">▶</span></button>`;
   const SEG = {
     platform: [['phone', 'Phone'], ['computer', 'Computer'], ['both', 'Both']],
     orientation: [['portrait', 'Portrait'], ['landscape', 'Landscape']],
@@ -1034,6 +1035,9 @@
   };
   const originalsCover = i => { const g = games.filter(x => !x.parent && x.cover)[i]; return g ? `<img src="${esc(g.cover)}" alt="" loading="lazy" decoding="async">` : ''; };
   function createHub() {
+    heroStages.forEach(x => x.destroy()); heroStages = [];
+    // the stage starts once the page is in place (this runs right after the markup below is set)
+    queueMicrotask(() => { const c = document.querySelector('.ch-stage canvas'); if (c && window.GamieArcade) heroStages.push(GamieArcade.stage(c, { seed: 3, typing: () => document.activeElement?.id === 'chIdea' })); });
     const originals = games.filter(g => !g.parent);
     const show = SHOWCASE.map(s => mechBySlug[s]).filter(Boolean).slice(0, 4);
     const tools = [
@@ -1044,7 +1048,7 @@
     const seed = { platform: 'both', orientation: 'portrait', mode: 'arcade' };
     const seg = k => `<div class="seg ch-seg" role="group" aria-label="${{ platform: 'Platform', orientation: 'Orientation', mode: 'Mode' }[k]}" data-seg="${k}">${SEG[k].map(([v, t]) => `<button type="button" data-v="${v}" class="${seed[k] === v ? 'on' : ''}" aria-pressed="${seed[k] === v}">${t}</button>`).join('')}</div>`;
     const hero = CREATE_API ? `
-      <section class="ch-hero">${coverWall()}<div class="wrap">
+      <section class="ch-hero ch-arcade"><div class="ch-stage" aria-hidden="true"><canvas></canvas></div><div class="wrap">
         <span class="tag"><span class="dot"></span>Gamie Create</span>
         <h1>Say it. <em>Play it.</em></h1>
         <p>The AI asks you three questions, then builds a first version you can play. Keep changing it by chatting.</p>
@@ -1143,7 +1147,7 @@
     app.innerHTML = `
       <div class="subbar" id="clients">${Object.keys(CLIENTS).map(k => `<button class="${k === state.client ? 'on' : ''}" data-client="${k}"><i></i>${k}</button>`).join('')}</div>
       <section class="page-head dots" style="padding:96px 0 72px"><div class="wrap">
-        <h1>Remake <em>web games</em><br>in ${esc(state.client)} with Gamie</h1>
+        <h1>Remake <em>web games</em> <br>in ${esc(state.client)} with Gamie</h1>
         <p>${esc(c.how)}</p>
         <div class="mcp-code"><pre>${esc(c.cmd)}</pre><button class="copy" data-copy="${esc(c.cmd)}">Copy</button></div>
         <div class="acts"><a class="btn btn-lg" href="${MCP_REPO}" target="_blank" rel="noopener">Source on GitHub</a><a class="btn btn-lg" href="#/mechanics">Browse mechanics</a></div>
@@ -1212,7 +1216,7 @@
     app.innerHTML = `
       <section class="page-head"><div class="wrap">
         <span class="tag rv">Mechanics</span>
-        <h1 class="rv" style="--d:60ms">Small parts that make<br>a game feel good.</h1>
+        <h1 class="rv" style="--d:60ms">Small parts that make <br>a game feel good.</h1>
         <p class="rv" style="--d:120ms">Each one is a live demo, a prompt and an install command. Poke them. They react.</p>
       </div></section>
       <section class="section tight" style="padding-top:20px"><div class="wrap">
@@ -1864,9 +1868,14 @@
   const PROD_CREATE_API = '';
   const previewApi = () => { try { const v = localStorage.getItem('pb-create-api') || ''; return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? 'http://127.0.0.1:8787' : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 35, CLOUD_V = 8;
+  const CREATE_V = 36, CLOUD_V = 8;
   // the studio's projects get their own place in the side nav once the studio is reachable
-  if (CREATE_API) { const nm = document.getElementById('navMine'); if (nm) nm.hidden = false; }
+  if (CREATE_API) {
+    const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
+    // phone tab bar: the fourth tab is My games where the studio is reachable (Library moves into More)
+    const t4 = document.getElementById('tabFour');
+    if (t4) { t4.href = '#/create/studio'; t4.dataset.tab = 'mine'; t4.innerHTML = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="6" rx="1"/><rect x="14" y="5" width="6" height="6" rx="1"/><rect x="4" y="15" width="6" height="6" rx="1"/><rect x="14" y="15" width="6" height="6" rx="1"/></svg><span>My games</span>'; }
+  }
   const libs = {};
   const loadLib = (file, v, name) => libs[file] || (libs[file] = new Promise(res => {
     const sc = document.createElement('script'); sc.src = `${file}?v=${v}`;
@@ -1914,7 +1923,7 @@
       const draw = u => {
         closeMenu();
         if (!u) {
-          box.innerHTML = `<button class="btn acct-login" data-in>${ZH ? '登录' : 'Log in'}</button><button class="btn acct-signup" data-in>${ZH ? '注册' : 'Sign up'}</button>`;
+          box.innerHTML = `<button class="btn acct-login" data-in>${ZH ? '登录' : 'Sign in'}</button>`;
           $$('[data-in]', box).forEach(b => { b.onclick = () => cloud.signIn(); }); acctPrev = null; return;
         }
         const a = avaOf(u), bal = u.balance ?? 0;
@@ -1998,7 +2007,7 @@
   }
 
   // ---------- moderation (#/create/admin): the report queue, for moderators only (admin.js, loaded on demand) ----------
-  const ADMIN_V = 5;
+  const ADMIN_V = 6;
   function adminPage() {
     app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty"><b>Loading…</b></div></div></section>`;
     Promise.all([loadLib('admin.js', ADMIN_V, 'PB_ADMIN'), loadCloud()]).then(([lib, cloud]) => {
@@ -2549,17 +2558,23 @@
     const M = any ? mechanics.filter(m => hit(lc([m.name, m.cat, m.desc].join(' ')))).slice(0, 4).map(m => ({ group: 'Mechanics', title: m.name, sub: m.cat, href: `#/mechanic/${m.slug}`, c1: '#4a4337', c2: '#17150f', go: 'Open' })) : [];
     const C = any ? CREATORS.filter(c => hit(lc(c.handle + ' ' + c.games.map(g => g.title).join(' ')))).slice(0, 4).map(c => { const h = hashHue(c.handle); return { group: 'Creators', title: c.handle, sub: `${c.games.length} game${c.games.length > 1 ? 's' : ''} · ${c.games[0].title}`, href: crLink(c.handle), c1: `hsl(${h} 40% 46%)`, c2: `hsl(${(h + 40) % 360} 30% 24%)`, go: 'Profile' }; }) : [];
     const P = PAGES.filter(p => !any || hit(lc(p[0]))).map(p => ({ group: 'Pages', title: I18N ? I18N.tr(p[0]) : p[0], sub: '', href: p[1], go: 'Go' }));
-    return any ? [...D, ...C, ...G, ...M, ...P] : [...D, ...G, ...P];
+    if (any) return [...D, ...C, ...G, ...M, ...P];
+    // nothing typed yet: what you played last, three new games, and the pages people jump to
+    const R = recentGames().slice(0, 3).map(d => { const h = hashHue(d.title + d.url); return { group: 'Recently played', title: d.title, sub: [d.creator || host(d.url), d.genre].filter(Boolean).join(' · '), href: gLink(d), c1: `hsl(${h} 78% 54%)`, c2: `hsl(${(h + 80) % 360} 72% 40%)`, go: 'Open' }; });
+    const GO = ['#/weeks', '#/creators', '#/guides', '#/mechanics'].map(h => P.find(p => p.href === h)).filter(Boolean).map(p => ({ ...p, group: 'Go to' }));
+    return [...R, ...D.slice(0, R.length ? 3 : 4), ...GO];
   }
   function drawSearch() {
     cmdkItems = searchAll(cmdkIn.value);
     cmdkSel = Math.min(cmdkSel, Math.max(0, cmdkItems.length - 1));
     let last = '';
-    cmdkList.innerHTML = cmdkItems.length ? cmdkItems.map((it, i) => {
+    const empty = !cmdkIn.value.trim();
+    const tries = empty ? `<div class="cmdk-group">Try</div><div class="cmdk-try">${['Racing', 'Puzzle', 'Platformer', 'Cozy', '3D', 'Phone'].map(t => `<button type="button" data-q="${t.toLowerCase()}">${esc(ZH ? ({ Racing: '竞速', Puzzle: '解谜', Platformer: '平台跳跃', Cozy: '治愈', '3D': '3D', Phone: '手机' })[t] : t)}</button>`).join('')}</div>` : '';
+    cmdkList.innerHTML = tries + (cmdkItems.length ? cmdkItems.map((it, i) => {
       const head = it.group !== last ? `<div class="cmdk-group">${esc(it.group)}</div>` : ''; last = it.group;
       return head + `<div class="cmdk-item ${i === cmdkSel ? 'sel' : ''}" role="option" aria-selected="${i === cmdkSel}" data-i="${i}">
         ${it.c1 ? `<i class="sw2" style="--c1:${it.c1};--c2:${it.c2}"></i>` : ''}<div><b>${esc(it.title)}</b>${it.sub ? `<span>${esc(it.sub)}</span>` : ''}</div><span class="go">${esc(it.go)}</span></div>`;
-    }).join('') : `<div class="cmdk-empty">No games match “${esc(cmdkIn.value)}”. Try a genre like racing or puzzle.</div>`;
+    }).join('') : `<div class="cmdk-empty"><b>${ZH ? `没有找到“${esc(cmdkIn.value)}”` : `Nothing for “${esc(cmdkIn.value)}”`}</b><span>${CREATE_API ? (ZH ? '想要这样的游戏？去首页写一句话，我们帮你做。' : 'Want it to exist? Write it as a sentence on Home.') : (ZH ? '换个类型试试，比如竞速或解谜。' : 'Try a genre like racing or puzzle.')}</span></div>`);
     I18N?.apply(cmdkList);
     $('.cmdk-item.sel', cmdkList)?.scrollIntoView({ block: 'nearest' });
   }
@@ -2582,9 +2597,9 @@
     else if (e.key === 'ArrowUp') { e.preventDefault(); cmdkSel = Math.max(cmdkSel - 1, 0); drawSearch(); }
     else if (e.key === 'Enter') { e.preventDefault(); goItem(cmdkItems[cmdkSel]); }
   });
-  cmdkList.addEventListener('click', e => { const el = e.target.closest('[data-i]'); if (el) goItem(cmdkItems[+el.dataset.i]); });
+  cmdkList.addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (q) { cmdkIn.value = q.dataset.q; cmdkSel = 0; drawSearch(); cmdkIn.focus(); return; } const el = e.target.closest('[data-i]'); if (el) goItem(cmdkItems[+el.dataset.i]); });
   cmdkList.addEventListener('mousemove', e => { const el = e.target.closest('[data-i]'); if (el && +el.dataset.i !== cmdkSel) { cmdkSel = +el.dataset.i; $$('.cmdk-item', cmdkList).forEach(x => x.classList.toggle('sel', x === el)); } });
-  $('[data-cmdk-close]').addEventListener('click', closeSearch);
+  $$('[data-cmdk-close]').forEach(b => b.addEventListener('click', closeSearch));
 
   // ---------- global events ----------
   const toastEl = $('#toast'); let toastT;
@@ -2595,6 +2610,19 @@
     toast('Copied');
     if (btn?.classList.contains('copy')) { const old = btn.textContent; btn.textContent = I18N ? I18N.tr('Copied') : 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1400); }
   }
+  // phone "More" sheet (the tab bar's fifth tab)
+  const more = $('#more'), moreBtn = $('[data-more]');
+  const setMore = on => { if (!more) return; more.classList.toggle('open', on); more.setAttribute('aria-hidden', !on); more.inert = !on; moreBtn?.setAttribute('aria-expanded', on); moreBtn?.classList.toggle('on', on); };
+  if (more) more.inert = true;
+  // New game: Home is the one place to start a game; go there, put the cursor in the box and make it glow once
+  let focusMakeNext = false;
+  const focusMake = () => {
+    const t = $('.h5-idea, .hk-idea'); if (!t) return;
+    t.scrollIntoView({ block: 'center', behavior: CALM ? 'auto' : 'smooth' }); t.focus({ preventScroll: true });
+    const f = t.closest('form') || t.parentElement; f.classList.remove('kit-pulse'); void f.offsetWidth; f.classList.add('kit-pulse');
+    setTimeout(() => f.classList.remove('kit-pulse'), 1200);
+  };
+  const newGame = () => { if (location.hash === '' || location.hash === '#/' || location.hash === '#') focusMake(); else { focusMakeNext = true; location.hash = '#/'; } };
   const burger = $('#burger'), menu = $('#menu');
   const setMenu = on => { menu.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); menu.setAttribute('aria-hidden', !on); menu.inert = !on; };
   menu.inert = true;
@@ -2622,8 +2650,12 @@
     if (out && out.hostname !== location.hostname) track(`out/${out.hostname}${out.pathname}`.replace(/\/$/, ''), out.textContent.trim().slice(0, 80) || out.hostname, true);
     const c = e.target.closest('[data-copy]'); if (c) { e.preventDefault(); return copy(c.dataset.copy, c); }
     const r = e.target.closest('[data-remake]'); if (r) return remakeModal(r.dataset.remake);
-    if (e.target.closest('[data-submit-game]')) { e.preventDefault(); return submitGameModal(); }
-    if (e.target.closest('[data-search]')) { e.preventDefault(); setMenu(false); return openSearch(); }
+    if (e.target.closest('[data-newgame]')) { e.preventDefault(); setMore(false); return newGame(); }
+    if (e.target.closest('[data-more]')) { e.preventDefault(); return setMore(!more?.classList.contains('open')); }
+    if (e.target.closest('[data-more-close]')) return setMore(false);
+    if (e.target.closest('.more a')) setMore(false);
+    if (e.target.closest('[data-submit-game]')) { e.preventDefault(); setMore(false); return submitGameModal(); }
+    if (e.target.closest('[data-search]')) { e.preventDefault(); setMenu(false); setMore(false); return openSearch(); }
     const cl = e.target.closest('[data-claim]'); if (cl) return claimModal(+cl.dataset.claim);
     const cc = e.target.closest('[data-claim-creator]'); if (cc) return claimCreatorModal(cc.dataset.claimCreator);
     if (e.target.closest('[data-lang]')) { try { localStorage.setItem('pb-lang', ZH ? 'en' : 'zh'); } catch {} return location.reload(); }
@@ -2633,7 +2665,7 @@
     
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeModal(); setMenu(false); closeSearch(); return; }
+    if (e.key === 'Escape') { closeModal(); setMenu(false); setMore(false); closeSearch(); return; }
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
     if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openSearch(); }
   });
@@ -2661,7 +2693,8 @@
     const nav = { '': 'home', play: 'play', discover: 'play', g: 'play', week: 'weeks', weeks: 'weeks', guides: 'play', guide: 'play', standards: 'play', creators: 'creators', c: 'creators', review: 'play', m: 'play', made: 'play',
       create: 'create', studio: 'create', game: 'create', games: 'create', mechanics: 'create', mechanic: 'create', mcp: 'create', library: 'library', saved: 'library' }[page];
     $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
-    const tab = { home: 'home', play: 'play', weeks: 'play', creators: 'play', create: 'create', library: 'library' }[nav];
+    const tab = page === 'create' && arg === 'studio' ? 'mine' : { home: 'home', play: 'play', weeks: 'play', creators: 'play', library: 'library' }[nav];
+    setMore(false);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
     const a = decodeURIComponent(arg);
     document.body.classList.remove('on-scene'); if (navEl) navEl.classList.toggle('over', false);
@@ -2670,6 +2703,7 @@
     fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'Made on Gamie', '');
     fillMade($('#myGames'), '/api/me/games', 'Your published games', 'Games you made in the studio and published.', true);
     window.scrollTo(0, back || 0);
+    if (focusMakeNext) { focusMakeNext = false; requestAnimationFrame(() => setTimeout(focusMake, 60)); }
     if (sub === 'kit') requestAnimationFrame(() => $('.kit')?.scrollIntoView({ block: 'start' }));
     if (sub === 'claim') { if (page === 'g' && G_BY[a]) claimModal(G_BY[a]._i); if (page === 'c' && crBySlug[a]) claimCreatorModal(a); }
     const ttl = page === 'game' && byId[a] ? byId[a].title : page === 'made' && MADE.find(x => x.id === a) ? MADE.find(x => x.id === a).title : page === 'mechanic' && mechBySlug[a] ? mechBySlug[a].name : page === 'c' && crBySlug[a] ? crBySlug[a].handle : page === 'g' && G_BY[a] ? G_BY[a].title : page === 'week' && WEEKS.find(w => w.id === a) ? `Week of ${weekName(a)}` : page === 'guide' && GUIDES.find(x => x.slug === a) ? GUIDES.find(x => x.slug === a).title

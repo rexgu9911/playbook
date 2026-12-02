@@ -33,7 +33,41 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-const KIT = window.GAMIE_KIT || 'https://rexgu9911.github.io/playbook/kit/';
+// ---- Gamie look (v1): soft shadows, MSAA, gentle bloom, colour grade, vignette and fine grain. Use LOOK.render() instead of renderer.render. ----
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const GRADE = { uniforms: { tDiffuse: { value: null }, time: { value: 0 }, contrast: { value: 1.1 }, saturation: { value: 1.14 }, vignette: { value: 0.28 }, grain: { value: 0.035 },
+    shadowTint: { value: new THREE.Vector3(0.94, 0.98, 1.08) }, lightTint: { value: new THREE.Vector3(1.05, 1.0, 0.94) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time, contrast, saturation, vignette, grain; uniform vec3 shadowTint, lightTint; varying vec2 vUv;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + time * 61.7) * 43758.5453); }
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 col = c.rgb;
+      float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = mix(col * shadowTint, col * lightTint, smoothstep(0.15, 0.85, l));          // cool shadows, warm light
+      col = mix(vec3(l), col, saturation);                                               // a little richer
+      col = (col - 0.5) * contrast + 0.5;                                                // a little punchier
+      vec2 d = vUv - 0.5; col *= 1.0 - vignette * smoothstep(0.25, 0.85, dot(d, d) * 2.2); // soft vignette
+      col += (hash(vUv * 900.0) - 0.5) * grain;                                          // film grain, keeps gradients from banding
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a); }` };
+function gamieLook(renderer, scene, camera, o = {}) {
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const small = Math.min(innerWidth, innerHeight) < 600;
+  const sz = renderer.getSize(new THREE.Vector2());
+  const comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: small ? 2 : 4 }));
+  comp.addPass(new RenderPass(scene, camera));
+  if (o.bloom !== 0) comp.addPass(new UnrealBloomPass(new THREE.Vector2(sz.x / 2, sz.y / 2), o.bloom ?? 0.32, 0.55, o.threshold ?? 0.92));
+  comp.addPass(new OutputPass());
+  const grade = new ShaderPass(GRADE); Object.entries(o.grade || {}).forEach(([k, v]) => { grade.uniforms[k].value = v; }); comp.addPass(grade);
+  let t = 0;
+  return { render(dt = 1 / 60) { grade.uniforms.time.value = (t += dt) % 100; comp.render(dt); }, setSize(w, h) { comp.setSize(w, h); }, grade };
+}
+let LOOK = null;
+const lookRender = dt => { if (!LOOK) LOOK = gamieLook(renderer, scene, camera, window.LOOK_OPTS || {}); LOOK.render(dt); };
+// ---- end Gamie look ----
+const KIT = window.GAMIE_KIT || 'https://gamie.io/kit/';
 const CONFIG = {
   playerSpeed: 6.5, // m per second
   playerHP: 100, // starting health
@@ -232,10 +266,10 @@ function update(dt){
   S.shown += (S.score-S.shown)*Math.min(1,10*dt); $('score').textContent=Math.round(S.shown); $('wave').textContent='WAVE '+Math.max(1,S.wave);
   $('hp').style.width=(S.hp/CONFIG.playerHP*100)+'%'; $('cross').style.display=S.mode==='play'?'block':'none';
 }
-function resize(){ renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.fov=camera.aspect<1?75:65; camera.updateProjectionMatrix(); }
+function resize(){ renderer.setSize(innerWidth,innerHeight); LOOK&&LOOK.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.fov=camera.aspect<1?75:65; camera.updateProjectionMatrix(); }
 addEventListener('resize',resize);
 let last=0;
 function loop(now){ requestAnimationFrame(loop); const dt=Math.min((now-last)/1000||0,1/30); last=now; if(document.hidden) return;
-  try{ update(dt); renderer.render(scene,camera); }catch(e){ $('err').textContent=e.message; } }
+  try{ update(dt); lookRender(dt); }catch(e){ $('err').textContent=e.message; } }
 resize(); boot().catch(e=>{ $('err').textContent='Load error: '+e.message; }); requestAnimationFrame(loop);
 </script></body></html>

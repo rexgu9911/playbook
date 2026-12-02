@@ -264,6 +264,7 @@
   function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 
   function stage(canvas, opt = {}) {
+    const RC = opt.recolor || null, C = h => (RC && RC[h.toLowerCase()]) || h;   // palette swap; no option = the original colours
     const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const host = canvas.parentElement, ctx = canvas.getContext('2d');
     const strip = opt.mode === 'strip';
@@ -290,7 +291,7 @@
 
       // sky: flat bands with a short checker seam between them (cleaner than a full dither)
       const sky = layer(W, H);
-      const bands = ['#0a0820', '#0f0b2b', '#151036', '#1c1444', '#251953', '#321e62', '#45246f', '#5e2a79'].map(hex);
+      const bands = [C('#0a0820'), C('#0f0b2b'), C('#151036'), C('#1c1444'), C('#251953'), C('#321e62'), C('#45246f'), C('#5e2a79')].map(hex);
       for (let y = 0; y < horizon; y++) {
         const t = Math.pow(y / horizon, strip ? 1 : 1.5) * (bands.length - 1), i = Math.floor(t), fr = t - i, a = bands[i], b = bands[Math.min(i + 1, bands.length - 1)];
         for (let x = 0; x < W; x++) sky.put(x, y, fr > .9 ? (((x + y) & 1) ? b : a) : fr > .78 ? ((!(x & 1) && !(y & 1)) ? b : a) : a);
@@ -299,7 +300,7 @@
       for (let i = 0; i < W * H / 900; i++) {
         const x = Math.floor(R() * W), y = Math.floor(R() * horizon * .62);
         if (!strip && x > W * .26 && x < W * .74 && y > H * .1 && y < H * .34) continue;
-        if (R() < .16) twinkle.push([x, y, R() < .3 ? '#ffe9a8' : '#ffffff']); else sky.put(x, y, R() < .6 ? '#5a4f9e' : '#c9c1ff');
+        if (R() < .16) twinkle.push([x, y, R() < .3 ? C('#ffe9a8') : C('#ffffff')]); else sky.put(x, y, R() < .6 ? C('#5a4f9e') : C('#c9c1ff'));
       }
       sky.done();
 
@@ -309,10 +310,10 @@
         const small = W < 260, mr = small ? 7 : Math.max(9, Math.round(H * .062)), ml = layer(mr * 2 + 5, mr * 2 + 5), c0 = mr + 2;
         for (let y = -mr - 2; y <= mr + 2; y++) for (let x = -mr - 2; x <= mr + 2; x++) {
           const d = Math.sqrt(x * x + y * y);
-          if (d <= mr) ml.put(c0 + x, c0 + y, (x + y) > mr * .55 ? '#ecd38f' : '#fff3c8');
-          else if (d <= mr + 1.3) ml.put(c0 + x, c0 + y, '#2e2370');
+          if (d <= mr) ml.put(c0 + x, c0 + y, (x + y) > mr * .55 ? C('#ecd38f') : C('#fff3c8'));
+          else if (d <= mr + 1.3) ml.put(c0 + x, c0 + y, C('#2e2370'));
         }
-        [[-3, -2, 2], [2, 3, 3], [4, -4, 2], [-2, 4, 1]].forEach(([cx, cy, sz]) => ml.rect(c0 + Math.round(cx * mr / 8), c0 + Math.round(cy * mr / 8), sz, sz, '#e3c67d'));
+        [[-3, -2, 2], [2, 3, 3], [4, -4, 2], [-2, 4, 1]].forEach(([cx, cy, sz]) => ml.rect(c0 + Math.round(cx * mr / 8), c0 + Math.round(cy * mr / 8), sz, sz, C('#e3c67d')));
         moon = { c: ml.done(), x: Math.round(W * (small ? .7 : .1)) - c0, y: (small ? mr + 11 : Math.round(H * .3)) - c0 };
       }
 
@@ -320,7 +321,7 @@
       const far = layer(W + M * 2, H);
       if (!strip) {
         const mtn = x => Math.round(horizon - 20 - 12 * Math.sin(x * .019 + 1) - 7 * Math.sin(x * .051 + 3) - 3 * Math.sin(x * .13));
-        for (let x = 0; x < W + M * 2; x++) { const top = mtn(x); for (let y = top; y < horizon; y++) far.put(x, y, y === top ? '#4a3596' : (y < top + 2 && mtn(x - 1) > top) ? '#3b2a80' : '#261b5e'); }
+        for (let x = 0; x < W + M * 2; x++) { const top = mtn(x); for (let y = top; y < horizon; y++) far.put(x, y, y === top ? C('#4a3596') : (y < top + 2 && mtn(x - 1) > top) ? C('#3b2a80') : C('#261b5e')); }
       }
       far.done();
 
@@ -331,16 +332,16 @@
       while (x < W + M * 2) {
         const isArcade = !strip && x <= arcadeAt && x + 20 > arcadeAt && !sign.w;
         const w = isArcade ? 30 : 6 + Math.floor(R() * 12), h = isArcade ? 30 : (strip ? 6 + Math.floor(R() * 14) : 8 + Math.floor(R() * (H * .12)) + (R() < .1 ? Math.floor(H * .06) : 0));
-        const top = ground - h, col = isArcade ? '#2a1a58' : (R() < .5 ? '#19133f' : '#1f174b');
-        city.rect(x, top, w, h, col); city.rect(x, top, 1, h, isArcade ? '#3a2672' : '#281f5c');
+        const top = ground - h, col = isArcade ? C('#2a1a58') : (R() < .5 ? C('#19133f') : C('#1f174b'));
+        city.rect(x, top, w, h, col); city.rect(x, top, 1, h, isArcade ? C('#3a2672') : C('#281f5c'));
         if (isArcade) {
           sign.x = x + 2; sign.y = top - 9; sign.w = w - 4;
-          city.rect(x + 5, ground - 10, 8, 10, '#120c30'); city.rect(x + 17, ground - 10, 8, 10, '#120c30');
-          city.rect(x + 6, ground - 9, 6, 8, '#3d1f6e'); city.rect(x + 18, ground - 9, 6, 8, '#3d1f6e');
-          for (let i = 0; i < 4; i++) city.rect(x + 4 + i * 6, top + 8, 4, 3, '#7fe8ff');
+          city.rect(x + 5, ground - 10, 8, 10, C('#120c30')); city.rect(x + 17, ground - 10, 8, 10, C('#120c30'));
+          city.rect(x + 6, ground - 9, 6, 8, C('#3d1f6e')); city.rect(x + 18, ground - 9, 6, 8, C('#3d1f6e'));
+          for (let i = 0; i < 4; i++) city.rect(x + 4 + i * 6, top + 8, 4, 3, C('#7fe8ff'));
         } else {
-          for (let wy = top + 3; wy < ground - 3; wy += 4) for (let wx = x + 2; wx < x + w - 2; wx += 3) if (R() < .2) { const c = R() < .65 ? '#ffd34d' : R() < .6 ? '#ff9e5e' : '#7fe8ff'; city.rect(wx, wy, 1, 2, c); if (R() < .07) wins.push([wx, wy, c]); }
-          if (R() < .28 && h > 16) { city.rect(x + Math.floor(w / 2), top - 5, 1, 5, '#281f5c'); wins.push([x + Math.floor(w / 2), top - 6, '#ff3b5c', 1]); }
+          for (let wy = top + 3; wy < ground - 3; wy += 4) for (let wx = x + 2; wx < x + w - 2; wx += 3) if (R() < .2) { const c = R() < .65 ? C('#ffd34d') : R() < .6 ? C('#ff9e5e') : C('#7fe8ff'); city.rect(wx, wy, 1, 2, c); if (R() < .07) wins.push([wx, wy, c]); }
+          if (R() < .28 && h > 16) { city.rect(x + Math.floor(w / 2), top - 5, 1, 5, C('#281f5c')); wins.push([x + Math.floor(w / 2), top - 6, C('#ff3b5c'), 1]); }
         }
         x += w + (R() < .45 ? 2 + Math.floor(R() * 5) : 0);
       }
@@ -348,16 +349,16 @@
 
       // floor and the floating platform (the plane the mascot lives on; it does not shift)
       const floor = layer(W, H);
-      for (let gx = 0; gx < W; gx++) { floor.put(gx, ground, '#5fe68a'); floor.put(gx, ground + 1, (gx % 7 === 3) ? '#5fe68a' : '#2fb85c'); floor.put(gx, ground + 2, (gx % 5 === 1) ? '#2fb85c' : '#1f8f4a'); }
+      for (let gx = 0; gx < W; gx++) { floor.put(gx, ground, C('#5fe68a')); floor.put(gx, ground + 1, (gx % 7 === 3) ? C('#5fe68a') : C('#2fb85c')); floor.put(gx, ground + 2, (gx % 5 === 1) ? C('#2fb85c') : C('#1f8f4a')); }
       for (let y = ground + 3; y < H; y++) for (let gx = 0; gx < W; gx++) {
         const row = Math.floor((y - ground - 3) / 4), inX = (gx + (row % 2 ? 4 : 0)) % 8, inY = (y - ground - 3) % 4;
-        floor.put(gx, y, inY === 3 || inX === 7 ? '#3a1c12' : inY === 0 || inX === 0 ? '#a5592f' : '#7a3b22');
+        floor.put(gx, y, inY === 3 || inX === 7 ? C('#3a1c12') : inY === 0 || inX === 0 ? C('#a5592f') : C('#7a3b22'));
       }
       const coins = [];
       let flag = null, mascot;
       if (!strip) {
         const px = Math.round(W * .74), py = ground - 26;
-        for (let i = 0; i < 4; i++) { floor.rect(px + i * 8, py, 8, 6, '#7a3b22'); floor.rect(px + i * 8, py, 8, 1, '#a5592f'); floor.rect(px + i * 8 + 7, py, 1, 6, '#3a1c12'); floor.rect(px + i * 8, py + 5, 8, 1, '#3a1c12'); }
+        for (let i = 0; i < 4; i++) { floor.rect(px + i * 8, py, 8, 6, C('#7a3b22')); floor.rect(px + i * 8, py, 8, 1, C('#a5592f')); floor.rect(px + i * 8 + 7, py, 1, 6, C('#3a1c12')); floor.rect(px + i * 8, py + 5, 8, 1, C('#3a1c12')); }
         [[px + 4, py - 12], [px + 13, py - 15], [px + 22, py - 12], [Math.round(W * .32), ground - 20], [Math.round(W * .32) + 10, ground - 25], [Math.round(W * .32) + 20, ground - 20]].forEach(([cx, cy]) => coins.push({ x: cx, y: cy, at: -1 }));
         flag = [W - 16, ground - 10];
         mascot = { x: Math.round(W * .17), y: ground - 12 };
@@ -388,12 +389,12 @@
       ctx.drawImage(L.far, -M + off(3), 0);
       const cx = -M + off(7);
       ctx.drawImage(L.city, cx, 0);
-      a.wins.forEach(([x, y, c, blink], i) => { const on = blink ? (t % 20) < 10 : ((t + i * 17) % 80) > 5; ctx.fillStyle = on ? c : '#19133f'; ctx.fillRect(x + cx, y, 1, blink ? 1 : 2); });
+      a.wins.forEach(([x, y, c, blink], i) => { const on = blink ? (t % 20) < 10 : ((t + i * 17) % 80) > 5; ctx.fillStyle = on ? c : C('#19133f'); ctx.fillRect(x + cx, y, 1, blink ? 1 : 2); });
       if (a.sign.w) {
         const s = a.sign, on = (t % 34) < 30, sx = s.x + cx;
-        ctx.fillStyle = '#120c30'; ctx.fillRect(sx, s.y, s.w, 8);
-        ctx.fillStyle = on ? '#ff5fae' : '#6b2a5a'; ctx.fillRect(sx, s.y, s.w, 1); ctx.fillRect(sx, s.y + 7, s.w, 1); ctx.fillRect(sx, s.y, 1, 8); ctx.fillRect(sx + s.w - 1, s.y, 1, 8);
-        text('ARCADE', sx + Math.round((s.w - 23) / 2), s.y + 2, on ? '#7fe8ff' : '#2f5a7a');
+        ctx.fillStyle = C('#120c30'); ctx.fillRect(sx, s.y, s.w, 8);
+        ctx.fillStyle = on ? C('#ff5fae') : C('#6b2a5a'); ctx.fillRect(sx, s.y, s.w, 1); ctx.fillRect(sx, s.y + 7, s.w, 1); ctx.fillRect(sx, s.y, 1, 8); ctx.fillRect(sx + s.w - 1, s.y, 1, 8);
+        text('ARCADE', sx + Math.round((s.w - 23) / 2), s.y + 2, on ? C('#7fe8ff') : C('#2f5a7a'));
       }
       ctx.drawImage(L.floor, 0, 0);
       const frames = ['coin', 'coin2', 'coin3', 'coin2'];
@@ -410,7 +411,7 @@
       sprite(cabinet(expr, m.walk ? 1 : look), mx, m.y - lift - (lift || m.walk ? 0 : (Math.floor(t / 10) % 2)));
       // pickup sparkles and +1
       a.fx = a.fx.filter(f => t - f.at < 8);
-      a.fx.forEach(f => { const k = t - f.at, s = k < 2 ? 1 : k < 4 ? 3 : 5; ctx.fillStyle = k < 4 ? '#fff' : '#ffd34d'; ctx.fillRect(f.x + 3 - s, f.y + 3, 1, 1); ctx.fillRect(f.x + 3 + s, f.y + 3, 1, 1); ctx.fillRect(f.x + 3, f.y + 3 - s, 1, 1); ctx.fillRect(f.x + 3, f.y + 3 + s, 1, 1); text('+1', f.x - 1, f.y - 6 - k, '#ffd34d'); });
+      a.fx.forEach(f => { const k = t - f.at, s = k < 2 ? 1 : k < 4 ? 3 : 5; ctx.fillStyle = k < 4 ? '#fff' : C('#ffd34d'); ctx.fillRect(f.x + 3 - s, f.y + 3, 1, 1); ctx.fillRect(f.x + 3 + s, f.y + 3, 1, 1); ctx.fillRect(f.x + 3, f.y + 3 - s, 1, 1); ctx.fillRect(f.x + 3, f.y + 3 + s, 1, 1); text('+1', f.x - 1, f.y - 6 - k, C('#ffd34d')); });
     }
     FONT['+'] = '000010111010000';
 

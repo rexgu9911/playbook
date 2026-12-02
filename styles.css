@@ -3792,3 +3792,68 @@ html[lang^="zh"] .gw-ours .gw-info b { font: 800 16px/1.1 var(--body); text-tran
   .iw-cart:hover, .iw-cart.on, .iw-cart:focus-visible { transform: translateY(18px); }
   .iw-cart.ins { animation: none; }
 }
+
+/* Studio: plan design card, "play while you wait", first-game rating (after Google Playground, research_notes/AI游戏工作室竞品/google-playground-实测.md) */
+.cr-card { display: grid; gap: 10px; padding: 16px 18px; border-radius: 16px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-2); text-align: left; min-width: 0; }
+.cr-card-title { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.cr-card-tags, .cr-card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-card-tags span, .cr-card-chips span { padding: 3px 9px; border-radius: 999px; font-size: 12px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
+.cr-card-sum { font-size: 14px; color: var(--ink-2); }
+.cr-card-row { display: grid; grid-template-columns: 56px 1fr; gap: 10px; font-size: 13px; }
+.cr-card-row > * { min-width: 0; }
+.cr-card-k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding-top: 1px; }
+.cr-card-sec { margin-top: 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.cr-card-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.cr-card-list em { font-style: normal; color: var(--muted); margin-right: 4px; }
+.cr-wait-play { justify-self: start; font-size: 13px; color: var(--accent-text, var(--accent)); text-decoration: none; }
+.cr-wait-play:hover { text-decoration: underline; }
+.cr-rate { display: grid; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.cr-rate small { color: var(--muted); font-size: 12px; }
+.cr-rate-bs { display: flex; gap: 6px; }
+.cr-rate-b { width: 36px; height: 32px; border-radius: 10px; border: 0; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.cr-rate-b:hover, .cr-rate-b:focus-visible { background: var(--accent-soft, rgba(255,255,255,.12)); }
+.cr-rate-done { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* ---------- Site pass (2026-12-02): pages brought in line with the arcade direction ---------- */
+/* Create hub: the home page's pixel stage behind the prompt (no sky photo, no orange glow, no dot grid) */
+.ch-arcade { isolation: isolate; margin: 6px 6px 0 0; border-radius: 16px; background: #0b0a10; min-height: 720px; }
+.ch-arcade::before, .ch-arcade::after { display: none; }
+.ch-arcade .cwall, .ch-arcade .cover-wall { display: none; }
+.ch-stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ch-stage canvas { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: block; image-rendering: pixelated; }
+.ch-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,12,.35), rgba(8,8,12,.15) 40%, rgba(8,8,12,.55) 78%, rgba(12,12,14,.92)); }
+.ch-arcade h1 { text-shadow: 0 4px 0 rgba(0,0,0,.55); }
+.ch-arcade > .wrap > p { color: rgba(236,234,244,.72); text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+.ch-arcade .ch-prompt { background: rgba(16,16,20,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 70px -30px rgba(0,0,0,.95); }
+.ch-arcade .ch-genres-k, .ch-arcade .ch-expect { color: rgba(236,234,244,.62); text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+/* genre tiles: pixel sprite on a tinted dark tile */
+.gs-px { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border: 0; border-radius: 12px; text-align: left; cursor: pointer; color: #fff;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 30%, #17171b), #141417 70%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, rgba(255,255,255,.08)); transition: transform .15s steps(2), box-shadow .15s; }
+.gs-px .gs-ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 8px; background: rgba(0,0,0,.28); }
+.gs-px .gs-name { flex: 1; min-width: 0; padding: 0; font: 600 14px/1.2 var(--body); background: none; color: #fff; }
+.gs-px .gs-go { font-size: 11px; color: #ffd34d; opacity: 0; transition: opacity .15s steps(2); }
+.gs-px:hover, .gs-px:focus-visible { transform: translateY(-2px); box-shadow: inset 0 0 0 2px #ffd34d; }
+.gs-px:hover .gs-go, .gs-px.on .gs-go { opacity: 1; }
+.gs-px:hover .gs-ic svg { animation: gsHop .3s steps(2); }
+.gs-px.on { box-shadow: inset 0 0 0 2px #ffd34d, 0 0 0 3px rgba(255,211,77,.18); }
+@keyframes gsHop { 50% { transform: translateY(-3px); } }
+@media (max-width: 700px) { .ch-arcade { margin: 0; border-radius: 0; min-height: 0; } .gs-px { min-width: 160px; scroll-snap-align: start; } }
+
+/* one heading style across pages: condensed Archivo, upper case (week and guide titles were still the old display face) */
+.wkp-head h1 { font-family: var(--headline); font-weight: 900; text-transform: uppercase; letter-spacing: -.005em; line-height: .92; }
+html[lang^="zh"] .wkp-head h1 { text-transform: none; letter-spacing: -.02em; }
+/* 404: an arcade GAME OVER */
+.nf h1 { white-space: nowrap; font: 400 clamp(30px, 3.9vw, 56px)/1 'Silkscreen', var(--mono); letter-spacing: .02em; text-transform: uppercase; color: #ff5a1f; text-shadow: 0 5px 0 #6b2209; }
+html[lang^="zh"] .nf h1 { font-family: 'Silkscreen', var(--body); }
+/* the light cream panels were the last light surfaces on a dark site: same charcoal panel as everything else */
+.std-picks, .remix, .hub-dev, .scard.c0 { background: #18181c; color: var(--ink, #f4f4f6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+.std-picks h2, .remix-l h2, .hub-dev h2, .scard.c0 h3 { color: #fff; }
+.std-picks p, .remix-l p, .hub-dev p, .scard.c0 p { color: rgba(236,234,244,.68); }
+.std-picks .btn:not(.btn-accent), .remix-l .btn, .hub-dev .btn:not(.btn-accent) { background: rgba(255,255,255,.06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.ch-arcade + .ch-how { margin-top: 28px; }
+@media (max-width: 700px) { .ch-arcade { padding-top: 72px; } }
+/* phones: a centred tab bar wider than the screen cut off its first tab; start it at the left and let it scroll */
+@media (max-width: 700px) { .subbar { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-inline: 12px; } .subbar::-webkit-scrollbar { display: none; } }
+/* phones: the play buttons sat on top of the game's name on its poster; put them at the top of the picture */
+@media (max-width: 700px) { .gd-media .gd-over { align-items: flex-start; justify-content: flex-start; padding: 12px; background: linear-gradient(to bottom, rgba(6,6,8,.55), transparent 55%); } }
+@media (max-width: 700px) { .gd-media .gd-over > :nth-child(2) { display: none; } }   /* the creator's-site button is repeated right below the picture */
