@@ -116,7 +116,7 @@
     'Start from a template': '从模板开始', 'Open games with their prompt, mechanics, look and sound. Remake one in your own way.': '开放的游戏，附带提示词、机制、画风和音效。挑一个，按你的想法重做。',
     'For coding agents': '给编程 agent', 'Use Gamie in your own agent': '在你自己的 agent 里用 Gamie', 'Templates, game feel and search inside Claude Code, Cursor or Codex. Free and open source.': '在 Claude Code、Cursor 或 Codex 里直接用模板、手感组件和搜索。免费开源。',
     'Make your own game': '做你自己的游戏', 'Free sound effects, pixel sprites and music loops, open templates and game feel, all in one place.': '免费的音效、像素精灵和音乐循环，还有开放模板和手感组件，都在这里。', 'Start creating': '开始创作',
-    'Templates': '模板', 'Developers (MCP)': '开发者（MCP）', 'All creation tools': '全部创作工具',
+    'Templates': '模板', 'Developers (MCP)': '开发者（MCP）', 'Toolkit': '工具箱', 'Community picks': '社区精选', 'Create a game': '创建游戏', 'Made by players, for players.': '一群玩家，一起做游戏。', 'Share what you made, get feedback, find people to build with, and see what everyone else is making this week.': '分享你做的游戏，听听大家的意见，找人一起做，看看这周别人都做了什么。', 'Join our Discord': '加入 Discord', '© 2026 Gamie · Listed games belong to their creators. We only link and credit.': '© 2026 Gamie · 收录的游戏归作者所有，我们只链接和署名。', 'Create': '创建', 'Developers': '开发者', 'Make a game from one sentence. Play it, change it, share it.': '一句话做出一个游戏。能玩、能改、能分享。', 'Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.': 'Gamie 收录的游戏属于它们的作者。我们只链接到作者自己的页面、显示作者发布的封面图，不复制也不托管任何内容。作者随时可以认领或要求下架。', 'All creation tools': '全部创作工具',
     // made on Gamie + studio publishing (2026-11-26)
     'Made on Gamie': '在 Gamie 制作', 'New games people made with the AI studio and published.': '大家用 AI 工作室做好并发布的新游戏。',
     'Your published games': '你发布的游戏', 'Games you made in the studio and published.': '你在工作室里做好并发布的游戏。',
@@ -320,7 +320,7 @@
     'Weekly pick, dark': '每周精选 · 深色',
     'Copy post': '复制推文',
     'Save': '收藏', 'Saved': '已收藏', 'Removed from saved': '已取消收藏',     'Nothing saved yet': '还没有收藏', 'Tap ♡ on any game to save it here.': '点任意游戏上的 ♡，就能收藏到这里。', 'Three at random': '随机三款', 'Shuffle ↻': '换一批 ↻',
-    'Not sure what to play? Let the arcade pick.': '不知道玩什么？让我们帮你挑。', 'Touch-friendly': '手机可玩', 'Touch': '触屏', 'Guides': '游戏指南', 'All guides': '全部指南',
+    'Not sure what to play? Let the arcade pick.': '不知道玩什么？让我们帮你挑。', 'Touch-friendly': '手机可玩', 'Touch': '触屏', 'Guides': '游戏指南', 'Learn': '学做游戏', 'Learn to make games': '学做游戏：教程和拆解', 'All guides': '全部指南',
     'Where to start': '从这里开始玩', 'Short lists of the vibe-coded games worth your time, picked by theme and kept up to date as new games arrive.': '按主题挑出值得一玩的 vibe 游戏，有新游戏时会自动更新。', 'Copy': '复制', 'Games': '游戏', 'Gamie original': 'Gamie 原创', 'Gamie remix': 'Gamie 改编',
     'Where it came from, where it went.': '它从哪来，又改编成了什么。', 'Open recipes to start from': '可以直接拿来改的开源配方', 'Ask your agent to remake one with get_recipe.': '让你的 agent 用 get_recipe 重做其中一款。', 'All recipes': '全部配方', 'Game feel to add by name': '报名字就能加的手感组件', 'Ask your agent to add one with get_mechanic.': '让你的 agent 用 get_mechanic 加上其中一个。', 'All mechanics': '全部手感组件',
     // jam / publish / 404

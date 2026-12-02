@@ -95,6 +95,8 @@
   // ---------- motion details: rolling labels and word-by-word heading reveals (off with reduced motion) ----------
   const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const I18N = window.PB_I18N, ZH = !!I18N?.zh;
+  // Learn is a set of static pages (playbook/learn/, Chinese under learn/zh/), not an app route
+  if (ZH) document.querySelectorAll('a[data-learn]').forEach(a => a.setAttribute('href', 'learn/zh/'));
   const rollify = root => {
     if (CALM) return;
     $$('.nav-links a, .btn:not(.copy), .link, .flinks a', root).forEach(el => {
@@ -389,7 +391,7 @@
     };
     $('#ihPill').addEventListener('submit', e => { e.preventDefault(); go(); });
     $('#iwStart').addEventListener('click', go);
-    import('./world.js?v=10').then(m => {
+    import('./world.js?v=12').then(m => {
       if (!hero.isConnected) return;
       world = m.mount(hero, {
         calm: CALM,
@@ -401,7 +403,7 @@
           return { x: x - h.left, y: r.top + r.height * 0.3 - h.top };
         },
         onCount: n => { countEl.textContent = String(n).padStart(3, '0'); },
-        onTheme: name => { worldEl.textContent = name; },
+        onTheme: (name, k) => { worldEl.textContent = name; const ink = m.SKY && m.SKY[k] && m.SKY[k].ink; if (ink) hero.style.setProperty('--iw-ink', ink); },
         onBuilt: () => cls('built', true), onLanded: () => cls('landed', true), onReset: () => { cls('built', false); cls('landed', false); },
       });
       heroStages.push(world); cls('live', true);
@@ -457,7 +459,7 @@
           </div>
           <button class="iw-start" id="iwStart" type="button" tabindex="-1"><span>▶ ${T('PRESS START', '按开始')}</span></button>
           <div class="iw-dock">
-            <form class="ih-pill" id="ihPill"><input id="ihIdea" maxlength="400" autocomplete="off" placeholder="${T('Start typing… every letter drops a block', '开始打字…每个字都会落下方块')}" aria-label="${T('Describe a game you want to play', '描述一个你想玩的游戏')}"><button class="h5-send" type="submit"><span>${T('MAKE IT', '开做')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></form>
+            <form class="ih-pill" id="ihPill"><input id="ihIdea" maxlength="400" autocomplete="off" placeholder="${T('Start typing… every letter drops a block', '开始打字…每个字都会落下方块')}" aria-label="${T('Describe a game you want to play', '描述一个你想玩的游戏')}"><button class="kh-go" type="submit"><span>${T('MAKE IT', '开做')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></form>
             <p class="ih-hint">${T('Type to build · or pick a cartridge', '打字就会搭起来 · 也可以挑一张卡带')}</p>
           </div>
           <div class="iw-hand">${INTRO_CARDS.map(introCart).join('')}</div>
@@ -512,7 +514,7 @@
             <li class="st3-i st3-say">
               <div class="st3-vis eng" aria-hidden="true">
                 <span class="eng-tag"><i>01</i>${T('PROMPT', '提示词')}</span>
-                <div class="m-gen">${[['racer', 282, T('Racing', '赛车')], ['ops', 282, T('Shooter', '射击')], ['hopper', 248, T('Platform', '平台跳跃')]].map(([c, h, n], i) => `<span class="m-ch${i === 1 ? ' on' : ''}"><img src="assets/crew/${c}.webp" alt="" style="--ch:${h}" loading="lazy"><i>${n}</i></span>`).join('')}</div>
+                <div class="m-gen">${[['racer', 282, T('Racing', '赛车')], ['ops', 282, T('Shooter', '射击')], ['hopper', 248, T('Platform', '平台跳跃')]].map(([c, h, n], i) => `<span class="m-ch${i === 1 ? ' on' : ''}"><img src="assets/crew/${c}.webp?v=3" alt="" style="--ch:${h}" loading="lazy"><i>${n}</i></span>`).join('')}</div>
                 <div class="m-box"><p class="m-type" data-type="${esc(T('A 3D shooter in a walled yard: hold it against waves of knights', '一个 3D 射击游戏：守住围墙里的院子，挡住一波波骑士'))}"></p><span class="m-send">↑</span></div>
               </div>
               <b>${T('Say it', '说出来')}</b><p>${T('Pick a genre with one tap, or write your own idea in a sentence. That is the whole setup.', '点一下选个类型，或者用一句话写下你的点子。准备工作就这些。')}</p>
@@ -520,7 +522,7 @@
             <li class="st3-i st3-build">
               <div class="st3-vis eng" aria-hidden="true">
                 <span class="eng-tag"><i>02</i>${T('BUILD', '构建')}</span>
-                <div class="m-bar"><img src="brand/gamie-mark.svg" alt=""><b>${T('Working', '正在做')} · <span class="m-sec">0</span>s</b></div>
+                <div class="m-bar"><img src="brand/gamie-mark.svg?v=5" alt=""><b>${T('Working', '正在做')} · <span class="m-sec">0</span>s</b></div>
                 <ul class="m-steps"><li>${T('Plan the game', '规划玩法')}</li><li>${T('Write the code', '写代码')}</li><li>${T('Play-test it', '试玩检查')}</li></ul>
                 <div class="m-win"><span class="m-dots"><i></i><i></i><i></i></span><div class="m-px">${Array.from({ length: 60 }, (_, i) => { const r = Math.floor(i / 10), c = i % 10; const col = r < 2 ? '#26305c' : r === 2 ? (c % 3 ? '#26305c' : '#3a4c8c') : r === 3 ? (c % 4 === 1 ? '#7ae68f' : '#2fb85c') : r === 4 ? (c === 4 || c === 5 ? '#ff5a1f' : '#4a4858') : (c % 2 ? '#d8d6e4' : '#3a3848'); return `<i style="--k:${(i * 37) % 60};--c:${col}"></i>`; }).join('')}</div></div>
               </div>
@@ -546,7 +548,7 @@
 
         <section class="h5-end in-end">
           <div class="h5-end-stage" aria-hidden="true"><canvas></canvas></div>
-          <div class="h5-end-in"><span class="hud-k">${T('YOUR TURN', '轮到你了')}</span><b>${T('What game would you make?', '你会做一个什么游戏？')}</b><a class="h5-send" href="#/"><span>${T('MAKE A GAME', '开做')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></a></div>
+          <div class="h5-end-in"><span class="hud-k">${T('YOUR TURN', '轮到你了')}</span><b>${T('What game would you make?', '你会做一个什么游戏？')}</b><a class="kh-go" href="#/"><span>${T('MAKE A GAME', '做一个游戏')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></a></div>
         </section>
       </section>`;
     if (window.GamieArcade) heroStages.push(GamieArcade.stage($('.in-end .h5-end-stage canvas'), { mode: 'strip', seed: 9 }));
@@ -593,150 +595,202 @@
     });
   }
 
-  // ---------- home (phase 2, 2026-12-02; prototype research_notes/设计学习/prototypes/p7-home, "Mood" look) ----------
-  // Home is the tool: everyone lands here, signed in or not. The top is the same for all: an arcade screen drawn in one night
-  // palette, the genre crew (DESIGN.md v6) and the prompt. Picking a genre re-grades the whole scene into that genre's light.
-  // What sits under it depends on who is visiting: first visit / been here before (plays or projects in this browser) / signed in.
-  const KH_GENRES = [['racing', 'racer'], ['driving', 'cabby'], ['shooter', 'ops'], ['platformer', 'hopper'], ['puzzle', 'blocks'], ['rhythm', 'beat']];
-  // 3D crew renders (assets/crew, cut from one Blender scene at one scale): natural heights keep them in proportion
-  const KH_CREW_H = { racer: 282, cabby: 230, ops: 282, hopper: 248, blocks: 284, beat: 238 };
-  const khLabel = g => ZH ? g.name[1].replace(/^3D /, '') : GENRE_CAP[g.id];
-  // the stage's original colours, mapped to one curated palette per mood (sky from the mood, city in neutral slate)
-  const KH_ORIG = { sky: ['#0a0820', '#0f0b2b', '#151036', '#1c1444', '#251953', '#321e62', '#45246f', '#5e2a79'], far: ['#4a3596', '#3b2a80', '#261b5e'],
-    city: ['#2a1a58', '#3a2672', '#19133f', '#1f174b', '#281f5c', '#120c30', '#3d1f6e'], grass: ['#5fe68a', '#2fb85c', '#1f8f4a'], brick: ['#a5592f', '#7a3b22', '#3a1c12'] };
-  const KH_SLATE = { far: ['#2a2c33', '#22252c', '#191b21'], city: ['#14181f', '#1d232c', '#10141a', '#12161d', '#181d25', '#0b0e13', '#1c222b'], grass: ['#59654f', '#424c3b', '#303829'], brick: ['#694934', '#4d3527', '#2a1d16'] };
-  const KH_MOODS = {
-    dusk:       { sky: ['#06080d', '#090c13', '#0c1119', '#10161f', '#151b25', '#1d1f28', '#2c2629', '#3d2d28'], win: '#ffc86b', win2: '#ff9a52', sign: '#ff7a45', ink: '#f0c48a' },
-    racing:     { sky: ['#08070a', '#0d0a0e', '#140d12', '#1d1116', '#2a151a', '#3d1b1d', '#5a2620', '#7a3522'], win: '#ffb15e', win2: '#ff8a4a', sign: '#ff6a3d', ink: '#ff9f6e' },
-    driving:    { sky: ['#07080b', '#0b0c10', '#111216', '#18181b', '#211f1f', '#2d2722', '#413124', '#5a3f25'], win: '#ffd27a', win2: '#ffb35a', sign: '#ffb347', ink: '#f5c86a' },
-    shooter:    { sky: ['#06080b', '#090c11', '#0d1218', '#121820', '#18202a', '#1f2834', '#283240', '#323d4c'], win: '#cfe3f0', win2: '#9fbfd8', sign: '#8fb3d9', ink: '#b8c8dd' },
-    platformer: { sky: ['#05080a', '#08100f', '#0c1714', '#101e19', '#15261f', '#1b2f25', '#25392b', '#2f4430'], win: '#d8f08a', win2: '#ffd27a', sign: '#a8d86a', ink: '#bfe08f' },
-    puzzle:     { sky: ['#05070d', '#070b16', '#0a1020', '#0d152b', '#111b37', '#162243', '#1c2b52', '#243663'], win: '#8fd3ff', win2: '#c6e6ff', sign: '#5fb0ff', ink: '#9cc8ff' },
-    rhythm:     { sky: ['#08060b', '#0e0812', '#150a1a', '#1d0c23', '#270e2d', '#331138', '#421544', '#541a50'], win: '#ff8fd0', win2: '#ffb0e0', sign: '#ff5fb0', ink: '#ff9fd6' },
-  };
-  const khRecolor = name => {
-    const m = KH_MOODS[name] || KH_MOODS.dusk, map = {};
-    KH_ORIG.sky.forEach((h, i) => { map[h] = m.sky[i]; });
-    ['far', 'city', 'grass', 'brick'].forEach(k => KH_ORIG[k].forEach((h, i) => { map[h] = KH_SLATE[k][i]; }));
-    Object.assign(map, { '#ffd34d': m.win, '#ff9e5e': m.win2, '#7fe8ff': m.win, '#ff3b5c': m.sign, '#ff5fae': m.sign, '#6b2a5a': '#2a2020', '#2f5a7a': '#2a2622', '#5a4f9e': '#3c4250', '#c9c1ff': '#a0a8b8', '#2e2370': '#151a22' });
-    return map;
-  };
-  const khCoins = () => { try { return +localStorage.getItem('pb-coins') || 0; } catch { return 0; } };
-  const khTag = t => `<span class="kh-tag">${esc(t)}</span>`;
-  const khMade = m => {
-    const raw = (window.PB_MADE || []).find(x => x.id === m.id), g = raw ? raw.genre[0] : m.genre;
-    return `<a class="kh-card" href="#/made/${m.id}"><span class="kh-m"><img src="made/covers/${m.id}-art.webp" alt="" loading="lazy" decoding="async"><span class="kh-tl">${khTag(m.kind)}${khTag(g)}</span><span class="kh-play">▶ PLAY</span><span class="kh-pr"><b>›</b> ${esc(m.prompt)}</span></span>
-      <span class="kh-meta"><h3>${esc(m.title)}</h3><span class="kh-by"><span class="kh-made"><i></i>${ZH ? '在 Gamie 上做的' : 'Made on Gamie'}</span></span></span></a>`;
-  };
-  const khPick = d0 => {
-    const weak = WEAK_COVER.has(d0.title) || !d0.cover, d = d0;
-    return `<a class="kh-card" href="${gLink(d)}"><span class="kh-m">${pixPoster(d)}${weak ? '' : `<img src="${esc(d.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`}<span class="kh-tl">${d.genre ? khTag(d.genre) : ''}</span><span class="kh-play">▶ PLAY</span></span>
-      <span class="kh-meta"><h3>${esc(d.title)}</h3>${d.creator ? `<span class="kh-by">${crAva(d.creator)}<span>${ZH ? '作者 ' : 'by '}${esc(d.creator)}</span></span>` : ''}</span></a>`;
-  };
-  const khShelf = (k, title, sub, href, more, items, cls = '') => `
-    <section class="kh-shelf"><div class="kh-shead"><div><span class="kh-k">${k}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a href="${href}">${more} ›</a>` : ''}</div><div class="kh-grid ${cls}">${items}</div></section>`;
-  const khProject = p => `<a class="kh-card kh-proj" href="#/create/studio/${esc(p.id)}" style="--h:${hueOf(p.id)}"><span class="kh-m"><b>${esc((p.title || '?')[0].toUpperCase())}</b><span class="kh-play">▶ ${ZH ? '继续' : 'CONTINUE'}</span></span>
-      <span class="kh-meta"><h3>${esc(p.title || (ZH ? '未命名游戏' : 'Untitled game'))}</h3><span class="kh-by">${ZH ? `v${p.versions?.length || 0} · ${ago(p.updated)}` : `v${p.versions?.length || 0} · changed ${ago(p.updated)}`}</span></span></a>`;
+  // ---------- home (phase 3, 2026-12-03; prototype research_notes/设计学习/prototypes/p26-play-mark) ----------
+  // Home is the tool. Top: the arcade city at dusk behind the logo you can play (playmark.js), then one box with a small
+  // toolbar (3D, type, phone first, send) and a tray (template, game feel, surprise). Under it, right away, the games:
+  // tabs with pixel marks; Featured = three stages (made on Gamie / templates / community picks). Cards keep the old hover:
+  // yellow corner brackets + PRESS START, a pixel kind tag, the prompt under the title. Returning and signed-in visitors
+  // also get "continue" + their games above the wall.
+  const HB_GENRES = ['racing', 'driving', 'shooter', 'platformer', 'puzzle', 'rhythm'];
+  const HB_ICON = { racing: 'racer', driving: 'taxi', shooter: 'blaster', platformer: 'platform', puzzle: 'puzzle', rhythm: 'note' };
+  const HB_CREW = { racing: 'racer', driving: 'cabby', shooter: 'ops', platformer: 'hopper', puzzle: 'blocks', rhythm: 'beat' };
+  const HB_3D = { racing: true, driving: true };
+  const hbLabel = g => ZH ? g.name[1].replace(/^3D /, '') : GENRE_CAP[g.id];
+  const HB_GKEY = { racing: 'racing', driving: 'driving', shooter: 'shooter', action: 'shooter', survivor: 'shooter', platformer: 'platformer', puzzle: 'puzzle', rhythm: 'rhythm' };
+  const hbGenreOf = list => { for (const x of [].concat(list || [])) { const k = HB_GKEY[String(x).toLowerCase()]; if (k) return k; } return ''; };
+  // the old home's arcade scene, recoloured to a warm dusk that sits on the page's charcoal
+  const HB_SCENE = (() => {
+    const O = { sky: ['#0a0820', '#0f0b2b', '#151036', '#1c1444', '#251953', '#321e62', '#45246f', '#5e2a79'], far: ['#4a3596', '#3b2a80', '#261b5e'], city: ['#2a1a58', '#3a2672', '#19133f', '#1f174b', '#281f5c', '#120c30', '#3d1f6e'], grass: ['#5fe68a', '#2fb85c', '#1f8f4a'], brick: ['#a5592f', '#7a3b22', '#3a1c12'] };
+    const S = { sky: ['#0c0c0e', '#0d0d0f', '#100f10', '#141211', '#191513', '#201914', '#2a1f17', '#36271b'], far: ['#2a2c33', '#22252c', '#191b21'], city: ['#14181f', '#1d232c', '#10141a', '#12161d', '#181d25', '#0b0e13', '#1c222b'], grass: ['#59654f', '#424c3b', '#303829'], brick: ['#694934', '#4d3527', '#2a1d16'] };
+    const m = {}; Object.keys(O).forEach(k => O[k].forEach((h, i) => { m[h] = S[k][i]; }));
+    return Object.assign(m, { '#ffd34d': '#ffc86b', '#ff9e5e': '#ff9a52', '#7fe8ff': '#ffc86b', '#ff3b5c': '#ff7a45', '#ff5fae': '#ff7a45', '#6b2a5a': '#2a2020', '#2f5a7a': '#2a2622', '#5a4f9e': '#3c4250', '#c9c1ff': '#a0a8b8', '#2e2370': '#151a22' });
+  })();
+  const hbCorners = '<i class="hc-cn tl"></i><i class="hc-cn tr"></i><i class="hc-cn bl"></i><i class="hc-cn br"></i>';
+  // one card for everything on the wall: c = { href, img, poster, title, tag, label, text, own, go }
+  const hbCard = (c, i = 0) => `<a class="hc" href="${c.href}" style="animation-delay:${Math.min(i, 8) * 35}ms"><span class="hc-f"><span class="hc-shot">${c.poster || ''}${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${c.tag ? `<span class="hc-tag">${esc(c.tag)}</span>` : ''}<span class="hc-press"><i>▶</i>${c.go || 'PRESS START'}</span></span>${hbCorners}</span><span class="hc-t">${esc(c.title)}</span>${c.text ? `<span class="hc-sub${c.own ? ' own' : ''}"><em>${c.label}</em><span>${esc(c.text)}</span></span>` : ''}</a>`;
+  const hbMade = m => { const raw = (window.PB_MADE || []).find(x => x.id === m.id); return { k: 'made', g: hbGenreOf(raw && raw.genre[0]), href: `#/made/${m.id}`, img: `made/covers/${m.id}-art.webp`, title: m.title, tag: m.kind, label: 'PROMPT', text: m.prompt, own: true }; };
+  const hbTpl = g => ({ k: 'tpl', g: hbGenreOf(g.genres), href: `#/game/${g.id}`, img: g.cover || `games/covers/${g.id}.jpg`, title: g.title, tag: g.is3d ? '3D' : '2D', label: 'RECIPE', text: g.prompt, go: 'REMIX' });
+  const hbPick = d => ({ k: 'comm', g: hbGenreOf(d.genre), href: gLink(d), img: WEAK_COVER.has(d.title) ? '' : d.cover, poster: pixPoster(d), title: d.title, tag: 'WEB', label: 'BY', text: d.creator || host(d.url) });
+  const hbProject = p => ({ href: `#/create/studio/${esc(p.id)}`, poster: `<span class="hc-proj" style="--h:${hueOf(p.id)}"><b>${esc((p.title || '?')[0].toUpperCase())}</b></span>`, title: p.title || (ZH ? '未命名游戏' : 'Untitled game'), tag: `V${p.versions?.length || 0}`, label: ZH ? '改过' : 'CHANGED', text: ago(p.updated), go: ZH ? '继续' : 'CONTINUE' });
+  const hbStage = (k, ic, title, href, more, cards, cls = '') => `<section class="hb-st ${cls}"><span class="hb-k">${k}</span><div class="hb-sh"><h2>${PIX(ic, 2)}${title}</h2>${href ? `<a href="${href}">${more} ›</a>` : ''}</div><div class="hb-grid">${cards.map(hbCard).join('')}</div></section>`;
+
+  // Make it = insert coin (2026-12-03). The button kicks, a square pixel ring flashes out of it, pixel coins spray up and
+  // fall with gravity, a few white sparks pop, and one big coin arcs into the logo's joystick ball, which flashes when it
+  // lands (the little Gamie on the logo jumps at the same moment). Only yellow and white, short, gone in about a second.
+  function hbLaunch(btn, markHost) {
+    if (!btn || CALM) return;
+    const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const fx = document.createElement('div'); fx.className = 'hb-fx'; fx.setAttribute('aria-hidden', 'true'); document.body.appendChild(fx);
+    const COIN = window.GamieArcade ? GamieArcade.url('coin', 3) : '';
+    const put = (cls, size, html = '') => { const el = document.createElement(COIN && cls === 'hb-fx-coin' ? 'img' : 'i'); el.className = cls; if (el.tagName === 'IMG') el.src = COIN; el.style.cssText = `left:${cx - size / 2}px;top:${cy - size / 2}px;width:${size}px;height:${size}px`; if (html) el.innerHTML = html; fx.appendChild(el); return el; };
+    btn.classList.remove('kick'); void btn.offsetWidth; btn.classList.add('kick');
+    // the ring
+    put('hb-fx-ring', 34).animate([{ transform: 'scale(.6)', opacity: 1 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 420, easing: 'steps(5)' });
+    // the spray: each coin flies on its own arc and falls
+    for (let i = 0; i < 14; i++) {
+      const a = (-160 + Math.random() * 140) * Math.PI / 180, v = 190 + Math.random() * 190, vx = Math.cos(a) * v, vy = Math.sin(a) * v, g = 900, T = .75 + Math.random() * .35;
+      const frames = []; for (let k = 0; k <= 8; k++) { const t = T * k / 8; frames.push({ transform: `translate(${vx * t}px, ${vy * t + g * t * t / 2}px) rotateY(${k * 90}deg)`, opacity: k > 6 ? 1 - (k - 6) / 2 : 1 }); }
+      put('hb-fx-coin', 14 + Math.random() * 6).animate(frames, { duration: T * 1000, easing: 'linear', delay: Math.random() * 60, fill: 'both' });
+    }
+    for (let i = 0; i < 10; i++) {
+      const a = Math.random() * Math.PI * 2, d = 26 + Math.random() * 30;
+      put('hb-fx-spark', 4).animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px)`, opacity: 0 }], { duration: 380, easing: 'steps(4)', fill: 'both' });
+    }
+    // one big coin into the joystick ball
+    const ball = markHost && markHost.querySelector('.ball');
+    const tr = ball ? ball.getBoundingClientRect() : null;
+    if (tr && tr.width) {
+      const tx = tr.left + tr.width / 2 - cx, ty = tr.top + tr.height / 2 - cy, hx = tx / 2, hy = Math.min(ty, 0) - 120, frames = [];
+      for (let k = 0; k <= 10; k++) { const t = k / 10, x = 2 * (1 - t) * t * hx + t * t * tx, y = 2 * (1 - t) * t * hy + t * t * ty; frames.push({ transform: `translate(${x}px, ${y}px) scale(${1 + Math.sin(t * Math.PI) * .5}) rotateY(${k * 72}deg)` }); }
+      const big = put('hb-fx-coin big', 26); big.animate(frames, { duration: 560, easing: 'cubic-bezier(.4,0,.6,1)', delay: 90, fill: 'both' }).onfinish = () => {
+        big.remove();
+        const fl = document.createElement('i'); fl.className = 'hb-fx-ring hit'; fl.style.cssText = `left:${cx + tx - 20}px;top:${cy + ty - 20}px;width:40px;height:40px`; fx.appendChild(fl);
+        fl.animate([{ transform: 'scale(.5)', opacity: 1 }, { transform: 'scale(2)', opacity: 0 }], { duration: 360, easing: 'steps(4)', fill: 'both' });
+      };
+    }
+    hud(ZH ? '开始做游戏！' : "LET'S BUILD!", 'coin');
+    setTimeout(() => fx.remove(), 1500);
+  }
 
   function home() {
     heroStages.forEach(x => x.destroy()); heroStages = [];
-    const tabs = KH_GENRES.map(([id, crew]) => ({ ...STARTER_GENRES.find(g => g.id === id), crew })).filter(g => g.id);
-    const issue = WEEKS[0];
-    const good = d => d && d.cover && !WEAK_COVER.has(d.title);
-    const picks = [...(issue ? issue.games.map(p => p.d) : []).filter(good), ...BEST.map(t => DISC.find(d => d.title === t)).filter(good)].filter((d, i, a) => a.indexOf(d) === i).slice(0, 4);
-    const madeOrder = ['sunset-coast-gp', 'neon-fare', 'yard-siege', 'neon-lanes', 'moss-hop', 'prism-garden'].map(id => MADE.find(m => m.id === id)).filter(Boolean);
-    const fineOut = CREATE_API
-      ? (ZH ? '<b>出方案免费</b>，不用账号。开做之前先看到价格。' : '<b>Planning is free</b> and needs no account. You see the price before anything is built.')
-      : (ZH ? '<b>免费</b>的素材工具、开源模板和手感组件。' : '<b>Free</b> asset makers, open templates and game feel.');
+    const genres = HB_GENRES.map(id => STARTER_GENRES.find(g => g.id === id)).filter(Boolean);
+    const issue = WEEKS[0], good = d => d && d.cover && !WEAK_COVER.has(d.title);
+    const picks = [...(issue ? issue.games.map(p => p.d) : []).filter(good), ...BEST.map(t => DISC.find(d => d.title === t)).filter(good)].filter((d, i, a) => a.indexOf(d) === i).slice(0, 12).map(hbPick);
+    const made = ['sunset-coast-gp', 'neon-fare', 'yard-siege', 'moss-hop', 'prism-garden', 'neon-lanes'].map(id => MADE.find(m => m.id === id)).filter(Boolean).map(hbMade);
+    const tpls = ['neon-drift', 'swarm-arena', 'sky-hop', 'tile-forge', 'pulse-lanes', 'bloom-guard'].map(id => byId[id]).filter(Boolean).map(hbTpl)
+      .concat(games.filter(g => !g.parent && !['neon-drift', 'swarm-arena', 'sky-hop', 'tile-forge', 'pulse-lanes', 'bloom-guard'].includes(g.id)).map(hbTpl));
+    const WALL = [...made, ...tpls, ...picks];
+    const T2 = (en, zh) => (ZH ? zh : en);
+    const TABS = [['all', T2('Featured', '精选'), 'star'], ['made', T2('Made on Gamie', 'Gamie 出品'), 'mascot'], ['tpl', T2('Templates', '模板'), 'gamepad'], ['comm', T2('Community picks', '社区精选'), 'heart'], ...genres.map(g => ['g:' + g.id, hbLabel(g), HB_ICON[g.id]])];
     app.innerHTML = `
-      <section class="kh" data-noi18n>
-        <div class="kh-hero" id="khHero">
-          <div class="kh-stage" aria-hidden="true"></div>
-          <div class="kh-hud"><span class="kh-hl"><span><i>1UP</i> <b id="khName">PLAYER</b></span><span class="kh-coins" id="khCoins" title="${ZH ? '点画面里的金币收集' : 'Click the coins in the scene to collect them'}">${PIX('coin', 2)} × <b>${String(khCoins()).padStart(3, '0')}</b></span></span><span id="khHudR"><span class="kh-insert">INSERT COIN</span></span></div>
-          <div class="kh-in">
-            <h1 class="kh-title"><span>${ZH ? '写下一个点子。' : 'Type an idea.'}</span><span>${ZH ? '几分钟后就能玩。' : 'Play it in minutes.'}</span></h1>
-            <p class="kh-sub">${ZH ? '用一句话描述一个游戏。Gamie 先和你一起规划，再把它做出来，你直接在这里玩。' : 'Describe a game in a sentence. Gamie plans it with you, builds it, and you play it right here.'}</p>
-            <a class="kh-cont" id="khCont" hidden></a>
-            <form class="kh-make" id="khMake" aria-label="${ZH ? '做一个游戏' : 'Make a game'}">
-              <div class="kh-tabs" role="tablist" aria-label="${ZH ? '从一个类型开始' : 'Start from a genre'}">${tabs.map(g => `<button type="button" role="tab" aria-selected="false" class="kh-tab" data-genre="${g.id}"><span class="kh-cw"><img src="assets/crew/${g.crew}.webp" alt="" style="--ch:${KH_CREW_H[g.crew]}" draggable="false"></span><span class="kh-tn">${esc(khLabel(g))}</span></button>`).join('')}</div>
-              <div class="kh-box">
-                <textarea class="kh-idea" rows="3" maxlength="4000" aria-label="${ZH ? '描述你的游戏' : 'Describe your game'}"></textarea>
-                <div class="kh-bar">
-                  <span class="kh-chip" id="khChip" hidden><img alt=""><b></b><button type="button" class="kh-chipx" aria-label="${ZH ? '去掉类型' : 'Remove genre'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
-                  <button type="button" class="kh-tool" data-surprise><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><span>${ZH ? '随便来一个' : 'Surprise me'}</span></button>
-                  <button type="button" class="kh-tool" data-plat aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span>${ZH ? '手机优先' : 'Phone first'}</span></button>
-                  <span class="kh-sp"></span>
-                  <button type="submit" class="kh-go"><span>MAKE IT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <section class="hb" data-noi18n>
+        <div class="hb-hero">
+          <div class="hb-scene" aria-hidden="true"><canvas></canvas></div>
+          <h1 class="hb-h1">${T2('Gamie — type an idea, play it in minutes', 'Gamie：写下一个点子，几分钟后就能玩')}</h1>
+          <div class="hb-mark" id="hbMark"><img src="brand/gamie-wordmark-on-dark.svg?v=5" alt="Gamie"></div>
+          <p class="hb-hint" id="hbHint"></p>
+          <a class="kh-cont" id="khCont" hidden></a>
+          <div class="hb-compose">
+            <form class="hb-box" id="khMake" aria-label="${T2('Make a game', '做一个游戏')}">
+              <textarea class="hb-idea kh-idea" rows="2" maxlength="4000" aria-label="${T2('Describe your game', '描述你的游戏')}"></textarea>
+              <div class="hb-ref" id="hbRef" hidden></div>
+              <div class="hb-tb">
+                ${CREATE_API ? `<button type="button" class="hb-tool hb-add" data-attach aria-label="${T2('Add a reference image', '加一张参考图')}" title="${T2('Add a reference image: a sketch, a screenshot, a character', '加一张参考图：草图、截图、角色图都行')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="hbFile" accept="image/png,image/jpeg,image/webp,image/gif,image/*" hidden>` : ''}
+                <button type="button" class="hb-tool hb-3d" data-3d aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>3D</span></button>
+                <button type="button" class="hb-tool" data-type aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><circle cx="16.75" cy="16.75" r="3.25"/></svg><span class="hb-lbl" id="hbType"></span></button>
+                <span class="hb-sp"></span>
+                <div class="hb-seg" role="radiogroup" aria-label="${T2('Plays on', '在哪玩')}">
+                  <button type="button" role="radio" aria-checked="false" data-plat="computer" title="${T2('Made for a computer: keyboard and mouse', '为电脑做：键盘和鼠标')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>${T2('Desktop', '电脑')}</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-plat="phone" title="${T2('Made for a phone: touch controls', '为手机做：触屏操作')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>${T2('Phone', '手机')}</span></button>
+                  <button type="button" role="radio" aria-checked="true" data-plat="both" title="${T2('Works on both', '两边都能玩')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13" height="9" rx="1.5"/><path d="M6 18h5"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg><span>${T2('Both', '都要')}</span></button>
                 </div>
+                <button type="submit" class="hb-send" aria-label="${T2('Make it', '开做')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
               </div>
-              <p class="kh-fine" id="khFine">${fineOut}</p>
+              <div class="hb-menu" id="hbMenu" role="menu">${genres.map(g => `<button type="button" role="menuitemradio" aria-checked="false" data-genre="${g.id}"><img src="assets/crew/${HB_CREW[g.id]}.webp?v=3" alt="">${esc(hbLabel(g))}</button>`).join('')}</div>
             </form>
+            <div class="hb-tray">
+              <a href="#/games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 8h6v5H9z"/><path d="M9 17h2M13 17h2"/></svg><span>${T2('Start from a template', '从模板开始')}</span></a>
+              <a href="#/mechanics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c2-6 4-6 6 0s4 6 6 0 3-4 4-4"/></svg><span>${T2('Add game feel', '加手感')}</span></a>
+              <button type="button" data-surprise><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="15" r=".8"/><circle cx="15" cy="9" r=".8"/><circle cx="9" cy="15" r=".8"/></svg><span>${T2('Surprise me', '随便来一个')}</span></button>
+            </div>
           </div>
         </div>
         <div id="khMine"></div>
-        ${madeOrder.length ? khShelf('STAGE 01 · MADE WITH GAMIE', ZH ? '每款都来自一句话。' : 'One sentence each.', ZH ? '这些都是在 Gamie 上做的。鼠标移上去，看看背后那句话。' : 'Every game here was made on Gamie. Hover one to see the sentence behind it.', '#/play', ZH ? '全部游戏' : 'All games', madeOrder.map(khMade).join('')) : ''}
-        ${picks.length ? khShelf("STAGE 02 · THIS WEEK'S PICKS", ZH ? '这周值得一玩。' : 'Worth playing this week.', ZH ? '创作者用 AI 工具做的，由人来挑选。每款都链接到作者。' : 'Made by creators with AI tools, picked by a person. Each links to the creator.', issue ? `#/week/${issue.id}` : '#/weeks', ZH ? '每周精选' : 'Weekly picks', picks.map(khPick).join(''), 'kh-g4') : ''}
-        <section class="kh-end"><div class="kh-endstage" aria-hidden="true"><canvas></canvas></div><div class="kh-endin"><span class="kh-k">YOUR TURN</span><b>${ZH ? '你会做一款什么游戏？' : 'What game would you make?'}</b><button type="button" class="kh-go" data-totop><span>MAKE A GAME</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div></section>
+        <section class="hb-wall">
+          <div class="hb-tabs"><div class="hb-tabrow" role="tablist" aria-label="${T2('Games', '游戏')}">${TABS.map(([id, n, ic], i) => `<button type="button" class="hb-tab" role="tab" data-tab="${id}" aria-selected="${!i}">${PIX(ic, 2)}${esc(n)}</button>`).join('')}</div></div>
+          <div id="hbWall"></div>
+        </section>
       </section>`;
 
-    const form = $('#khMake'), idea = $('.kh-idea', form), host = $('.kh-stage');
-    let orient = 'portrait', platform = 'both', hero = null, end = null;
-    // one stage per mood; a new mood fades in over the old one, then the old one is dropped
-    const setMood = name => {
-      if (!window.GamieArcade) return;
-      const old = hero, c = document.createElement('canvas');
-      if (old && !CALM) c.className = 'fade';
-      host.appendChild(c);
-      hero = { c, st: GamieArcade.stage(c, { typing: () => document.activeElement === idea, recolor: khRecolor(name) }) };
-      heroStages.push(hero.st);
-      if (old) { if (!CALM) requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('fade'))); setTimeout(() => { old.st.destroy(); old.c.remove(); heroStages = heroStages.filter(x => x !== old.st); }, CALM ? 0 : 650); }
-      $('#khHero')?.style.setProperty('--mood-ink', (KH_MOODS[name] || KH_MOODS.dusk).ink);
-      if (end) { end.destroy(); heroStages = heroStages.filter(x => x !== end); }
-      end = GamieArcade.stage($('.kh-endstage canvas'), { mode: 'strip', seed: 5, recolor: khRecolor(name) });
-      heroStages.push(end);
-    };
-    setMood('dusk');
-
-    // the placeholder types example ideas until the person starts
+    const form = $('#khMake'), idea = $('.hb-idea', form), send = $('.hb-send', form), menu = $('#hbMenu');
+    let orient = 'portrait', platform = 'both', genre = null, d3 = false, ref = null;
+    // the arcade scene and the playable logo (both optional: the page works without them)
+    if (window.GamieArcade) { const st = GamieArcade.stage($('.hb-scene canvas'), { typing: () => document.activeElement === idea, recolor: HB_SCENE }); heroStages.push(st); home.stage = st; }
+    let mark = null;
+    import('./playmark.js?v=2').then(m => { const host = $('#hbMark'); if (!host) return; mark = m.mount(host, $('#hbHint'), { zh: ZH, calm: CALM }); if (mark) heroStages.push(mark); }).catch(() => {});
+    // the box: grows with the text; the send button wakes up when there is something to send
+    const grow = () => { idea.style.height = 'auto'; idea.style.height = Math.min(idea.scrollHeight, 240) + 'px'; send.classList.toggle('on', !!idea.value.trim()); };
     typePlaceholder(idea);
-    const choose = g => {
-      $$('.kh-tab', form).forEach(b => { const on = b.dataset.genre === g?.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-      $('.kh-tabs', form).classList.toggle('picked', !!g);
-      const chip = $('#khChip'); chip.hidden = !g;
-      if (!g) { orient = 'portrait'; setMood('dusk'); return; }
-      $('img', chip).src = `assets/crew/${g.crew}.webp`; $('b', chip).textContent = khLabel(g);
-      orient = g.orient || 'portrait';
+    const set3d = on => { d3 = on; $('[data-3d]', form).setAttribute('aria-pressed', on); };
+    const setType = g => {
+      genre = g;
+      $('#hbType').innerHTML = g ? esc(hbLabel(g)) : `<span class="hb-ph">${T2('Select type', '选择类型')}</span>`;
+      $$('button', menu).forEach(b => b.setAttribute('aria-checked', b.dataset.genre === g?.id));
+      if (!g) { orient = 'portrait'; return; }
+      orient = g.orient || 'portrait'; set3d(!!HB_3D[g.id]);
       const text = ZH ? g.prompt[1] : g.prompt[0];
-      if (CALM) idea.value = text; else { const job = (choose.job = (choose.job || 0) + 1); idea.value = ''; let i = 0; const step = () => { if (job !== choose.job) return; idea.value = text.slice(0, i += 2); if (i < text.length) setTimeout(step, 14); }; step(); }
-      setMood(g.id);
+      if (CALM) { idea.value = text; grow(); } else { const job = (setType.job = (setType.job || 0) + 1); idea.value = ''; let i = 0; const step = () => { if (job !== setType.job) return; idea.value = text.slice(0, i += 2); grow(); if (i < text.length) setTimeout(step, 14); }; step(); }
       idea.focus({ preventScroll: true });
     };
-    form.addEventListener('click', e => {
-      if (e.target.closest('.kh-chipx')) { choose(null); idea.focus({ preventScroll: true }); return; }
-      const t = e.target.closest('.kh-tab'); if (t) { choose(t.classList.contains('on') ? null : tabs.find(g => g.id === t.dataset.genre)); return; }
-      if (e.target.closest('[data-surprise]')) { const cur = $('.kh-tab.on', form)?.dataset.genre, pool = tabs.filter(g => g.id !== cur); choose(pool[Math.floor(Math.random() * pool.length)]); return; }
-      const pl = e.target.closest('[data-plat]'); if (pl) { const on = pl.getAttribute('aria-pressed') !== 'true'; pl.setAttribute('aria-pressed', on); platform = on ? 'phone' : 'both'; }
+    setType(null);
+    // a reference image (sketch, screenshot, character) goes to the studio with the idea; your own sprites and sounds are
+    // added later in the studio's Assets panel
+    const drawRef = () => { const b = $('#hbRef'); if (!b) return; b.hidden = !ref; b.innerHTML = ref ? `<span class="hb-refc"><img src="${ref.thumb}" alt=""><span>${T2('Reference image', '参考图')}</span><button type="button" data-unref aria-label="${T2('Remove the image', '去掉这张图')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>` : ''; };
+    const shrink = file => new Promise((ok, bad) => {
+      if (!file || !/^image\//.test(file.type)) return bad(new Error(T2('Pick an image file (PNG, JPEG, WebP or GIF).', '请选择图片文件（PNG、JPEG、WebP 或 GIF）。')));
+      if (file.size > 25e6) return bad(new Error(T2('That image is too big. Pick one under 25 MB.', '这张图太大了，请选 25 MB 以内的。')));
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { const draw = (max, q) => { const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k)); const x = c.getContext('2d'); x.fillStyle = '#16151a'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); }; URL.revokeObjectURL(url); ok({ data: draw(1280, 0.85), thumb: draw(96, 0.6) }); };
+      img.onerror = () => { URL.revokeObjectURL(url); bad(new Error(T2('Could not read that image. Try a PNG or JPEG.', '读不了这张图，换成 PNG 或 JPEG 试试。'))); };
+      img.src = url;
     });
-    // typing stops the example from typing itself; the genre chip stays until it is removed
-    idea.addEventListener('input', e => { hero?.st.hop(); if (e.isTrusted) choose.job = (choose.job || 0) + 1; });
-    idea.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+    $('#hbFile')?.addEventListener('change', async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { ref = await shrink(f); drawRef(); idea.focus({ preventScroll: true }); } catch (err) { toast(err.message); } });
+    const openMenu = on => { menu.classList.toggle('open', on); $('[data-type]', form).setAttribute('aria-expanded', on); if (on) menu.style.left = $('[data-type]', form).offsetLeft + 'px'; };
+    form.addEventListener('click', e => {
+      if (e.target.closest('[data-type]')) { e.stopPropagation(); openMenu(!menu.classList.contains('open')); return; }
+      const m = e.target.closest('[data-genre]'); if (m) { setType(genres.find(g => g.id === m.dataset.genre)); openMenu(false); return; }
+      if (e.target.closest('[data-3d]')) { set3d(!d3); return; }
+      const pl = e.target.closest('[data-plat]'); if (pl) { platform = pl.dataset.plat; $$('[data-plat]', form).forEach(b => b.setAttribute('aria-checked', b === pl)); return; }
+      if (e.target.closest('[data-attach]')) { $('#hbFile').click(); return; }
+      if (e.target.closest('[data-unref]')) { ref = null; drawRef(); idea.focus({ preventScroll: true }); }
+    });
+    const closeMenu = e => { if (!$('#hbMenu')) return removeEventListener('click', closeMenu); if (!e.target.closest('#hbMenu, [data-type]')) openMenu(false); };
+    addEventListener('click', closeMenu);
+    $('[data-surprise]').addEventListener('click', () => { const pool = genres.filter(g => g !== genre); setType(pool[Math.floor(Math.random() * pool.length)]); });
+    idea.addEventListener('input', e => { if (e.isTrusted) setType.job = (setType.job || 0) + 1; grow(); home.stage?.hop?.(); });
+    idea.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } if (e.key === 'Escape') openMenu(false); });
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const v = idea.value.trim(); if (!v) { idea.focus(); form.classList.remove('kit-pulse'); void form.offsetWidth; form.classList.add('kit-pulse'); return; }
-      const go = () => { if (!CREATE_API) { location.hash = '#/create'; return; } try { sessionStorage.setItem('pb-create-seed', JSON.stringify({ platform, orientation: orient, mode: 'arcade', idea: v })); } catch {} track('create/home-start', platform, true); location.hash = '#/create/studio'; };
+      let v = idea.value.trim(); if (!v) { idea.focus(); form.classList.remove('kit-pulse'); void form.offsetWidth; form.classList.add('kit-pulse'); return; }
+      if (d3 && !/\b3d\b|3D/i.test(v)) v += ZH ? '（做成 3D）' : ' Make it 3D.';
+      const go = () => { if (!CREATE_API) { location.hash = '#/create'; return; } const seed = { platform, orientation: platform === 'computer' ? '' : orient, mode: 'arcade', idea: v }; try { sessionStorage.setItem('pb-create-seed', JSON.stringify(ref ? { ...seed, ref } : seed)); } catch { try { sessionStorage.setItem('pb-create-seed', JSON.stringify(seed)); } catch {} } track('create/home-start', platform, true); location.hash = '#/create/studio'; };
       if (CALM) return go();
-      burst($('.kh-go', form)); hero?.st.jump(); hud(ZH ? '开始做游戏！' : "LET'S BUILD!", 'star');
-      setTimeout(go, 700);
+      hbLaunch(send, $('#hbMark')); home.stage?.jump?.(); setTimeout(() => mark?.cheer?.(), 380);
+      setTimeout(go, 1050);
     });
-    $('[data-totop]').addEventListener('click', () => { scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); setTimeout(() => { idea.focus({ preventScroll: true }); form.classList.remove('kit-pulse'); void form.offsetWidth; form.classList.add('kit-pulse'); }, CALM ? 0 : 450); });
-    // the coins in the scene count up in the HUD
-    const onCoin = e => { const b = $('#khCoins b'), c = $('#khCoins'); if (!b) return removeEventListener('gamie:coin', onCoin); b.textContent = String(e.detail.total).padStart(3, '0'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); };
-    addEventListener('gamie:coin', onCoin);
     // a genre or idea handed over from the intro page
-    setTimeout(() => { let gid = null, iv = null; try { gid = sessionStorage.getItem('pb-home-genre'); iv = sessionStorage.getItem('pb-home-idea'); sessionStorage.removeItem('pb-home-genre'); sessionStorage.removeItem('pb-home-idea'); } catch {} const g = gid && tabs.find(x => x.id === gid); if (g) choose(g); if (iv) idea.value = iv; if (g || iv) idea.focus({ preventScroll: true }); }, 0);
+    setTimeout(() => { let gid = null, iv = null; try { gid = sessionStorage.getItem('pb-home-genre'); iv = sessionStorage.getItem('pb-home-idea'); sessionStorage.removeItem('pb-home-genre'); sessionStorage.removeItem('pb-home-idea'); } catch {} const g = gid && genres.find(x => x.id === gid); if (g) setType(g); if (iv) { idea.value = iv; grow(); } if (g || iv) idea.focus({ preventScroll: true }); }, 0);
+
+    // the wall
+    const drawWall = tab => {
+      const box = $('#hbWall'); if (!box) return;
+      if (tab === 'all') {
+        box.innerHTML = [
+          made.length ? hbStage('STAGE 01', 'mascot', T2('Made with Gamie', '用 Gamie 做的'), '#/play', T2('All games', '全部游戏'), made.slice(0, 6)) : '',
+          tpls.length ? hbStage('STAGE 02', 'gamepad', T2('Start from a template', '从模板开始'), '#/games', T2('All templates', '全部模板'), tpls.slice(0, 6)) : '',
+          picks.length ? hbStage('STAGE 03', 'heart', T2('Community picks', '社区精选'), issue ? `#/week/${issue.id}` : '#/weeks', T2('All picks', '全部精选'), picks.slice(0, 6)) : '',
+        ].join('');
+        return;
+      }
+      const list = WALL.filter(c => c.k === tab || tab === 'g:' + c.g);
+      box.innerHTML = list.length ? `<div class="hb-grid hb-flat">${list.map(hbCard).join('')}</div>` : `<p class="hb-none">${T2('Nothing here yet.', '这里还没有。')}</p>`;
+    };
+    drawWall('all');
+    $('.hb-tabrow').addEventListener('click', e => { const b = e.target.closest('.hb-tab'); if (!b) return; $$('.hb-tab').forEach(t => t.setAttribute('aria-selected', t === b)); drawWall(b.dataset.tab); });
 
     // who is visiting: projects and plays in this browser make a returning visitor; an account makes a signed-in one
-    const recent = recentGames().slice(0, 4);
+    const recent = recentGames().slice(0, 3);
     const drawMine = (projects, user) => {
       const mine = $('#khMine'), cont = $('#khCont'); if (!mine) return;
       const last = projects[0], lastPlay = recent[0];
@@ -745,12 +799,11 @@
         cont.innerHTML = `<span class="kh-ca" style="--h:${hueOf(last.id)}"><b>${esc((last.title || '?')[0].toUpperCase())}</b></span><span class="kh-ct"><i>CONTINUE</i><b>${esc(last.title || (ZH ? '未命名游戏' : 'Untitled game'))}</b><span>v${last.versions?.length || 0} · ${ZH ? `${ago(last.updated)}改过` : `changed ${ago(last.updated)}`}</span></span><span class="kh-cbtn">${ZH ? '继续 ▶' : 'Continue ▶'}</span>`;
       } else if (lastPlay) {
         cont.href = gLink(lastPlay); cont.hidden = false;
-        cont.innerHTML = `<span class="kh-ca">${lastPlay.cover && !WEAK_COVER.has(lastPlay.title) ? `<img src="${esc(lastPlay.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span class="kh-ct"><i>${ZH ? 'PLAY AGAIN' : 'PLAY AGAIN'}</i><b>${esc(lastPlay.title)}</b><span>${ZH ? '上次玩过' : 'You played this last'}${lastPlay.creator ? ` · ${esc(lastPlay.creator)}` : ''}</span></span><span class="kh-cbtn">${ZH ? '玩 ▶' : 'Play ▶'}</span>`;
+        cont.innerHTML = `<span class="kh-ca">${lastPlay.cover && !WEAK_COVER.has(lastPlay.title) ? `<img src="${esc(lastPlay.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span class="kh-ct"><i>PLAY AGAIN</i><b>${esc(lastPlay.title)}</b><span>${ZH ? '上次玩过' : 'You played this last'}${lastPlay.creator ? ` · ${esc(lastPlay.creator)}` : ''}</span></span><span class="kh-cbtn">${ZH ? '玩 ▶' : 'Play ▶'}</span>`;
       } else cont.hidden = true;
       let html = '';
-      if (user && (projects.length || CREATE_API)) html += khShelf('MY GAMES', ZH ? '你的游戏。' : 'Your games.', '', '#/create/studio', ZH ? '我的游戏' : 'My games',
-        projects.slice(0, 3).map(khProject).join('') + `<button type="button" class="kh-card kh-new" data-newgame><span class="kh-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="kh-meta"><h3>${ZH ? '新游戏' : 'New game'}</h3><span class="kh-by">${ZH ? '从一句话开始' : 'Start from one sentence'}</span></span></button>`, 'kh-g4');
-      if (recent.length) html += khShelf('CONTINUE PLAYING', ZH ? '接着玩。' : 'Jump back in.', '', '#/library', ZH ? '游戏库' : 'Your library', recent.map(khPick).join(''), 'kh-g4');
+      if (user && projects.length) html += hbStage('MY GAMES', 'mascot', T2('Your games', '你的游戏'), '#/create/studio', T2('My games', '我的游戏'), projects.slice(0, 3).map(hbProject), 'hb-mine');
+      if (recent.length) html += hbStage('CONTINUE PLAYING', 'play', T2('Jump back in', '接着玩'), '#/library', T2('Library', '游戏库'), recent.map(hbPick), 'hb-mine');
       mine.innerHTML = html;
     };
     drawMine([], null);
@@ -760,9 +813,6 @@
       if (!CREATE_API) return;
       loadCloud().then(async cloud => {
         if (!cloud) return; await cloud.ready; const u = cloud.user; if (!u || !$('#khMine')) return;
-        const n = acctName(u); if (n && $('#khName')) $('#khName').textContent = n.toUpperCase();
-        $('#khHudR').innerHTML = `<span class="kh-cr">${PIX('star', 1)}<b>${fmtN(u.balance ?? 0)}</b> CREDITS</span>`;
-        $('#khFine').innerHTML = ZH ? '<b>出方案免费。</b>新游戏 100 credits，做成才扣。' : '<b>Planning is free.</b> A new game is 100 credits, and you only pay if it builds.';
         drawMine(projects, u);
       });
     });
@@ -1612,10 +1662,12 @@
   const PROD_CREATE_API = '';
   const previewApi = () => { try { const v = localStorage.getItem('pb-create-api') || ''; return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? 'http://127.0.0.1:8787' : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 36, CLOUD_V = 8;
+  const CREATE_V = 37, CLOUD_V = 8;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
+    const nl = document.querySelector('#navLinks [data-nav="library"]'); if (nl) nl.hidden = true;
+    const pl = document.querySelector('#sidePop .sp-lib'); if (pl) pl.hidden = false;
     // phone tab bar: the fourth tab is My games where the studio is reachable (Library moves into More)
     const t4 = document.getElementById('tabFour');
     if (t4) { t4.href = '#/create/studio'; t4.dataset.tab = 'mine'; t4.innerHTML = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="6" rx="1"/><rect x="14" y="5" width="6" height="6" rx="1"/><rect x="4" y="15" width="6" height="6" rx="1"/><rect x="14" y="15" width="6" height="6" rx="1"/></svg><span>My games</span>'; }
@@ -1705,7 +1757,7 @@
     else { items = recentGames().slice(0, 8).map(d => ({ href: gLink(d), t: d.title, h: hashHue(d.title + d.url) })); label = ZH ? '最近玩过' : 'Recently played'; }
     box.innerHTML = `<div class="sr-k"><span>${label}</span></div>` + (items.length
       ? items.map(x => `<a href="${x.href}" style="--h:${x.h}" data-noi18n><i aria-hidden="true"></i>${esc(x.t)}</a>`).join('')
-      : `<div class="sr-empty"><img src="${STK('mascot')}" alt=""><b>${ZH ? '还没有游戏' : 'No games yet'}</b><span>${CREATE_API ? (ZH ? '做一款，它就会出现在这里' : 'Make one and it shows up here') : (ZH ? '玩过的游戏会出现在这里' : 'Games you play show up here')}</span></div>`);
+      : `<div class="sr-quiet">${CREATE_API ? (ZH ? '做一款，它就会出现在这里' : 'Games you make show up here') : (ZH ? '玩过的游戏会出现在这里' : 'Games you play show up here')}</div>`);
     const pr = document.getElementById('sidePromo'), issue = WEEKS[0];
     if (pr && issue) {
       const pics = issue.games.map(g => g.d).filter(d => d.cover).slice(0, 3);
@@ -1714,6 +1766,21 @@
     }
   }
   renderSide(); addEventListener('hashchange', () => setTimeout(renderSide, 50));
+  // ---------- footer (2026-12-03): a one-row community strip, link columns, one line of small print ----------
+  // Discord shows only once there is a real invite link (leave '' until the owner gives one).
+  const DISCORD_URL = '';
+  (() => {
+    document.querySelectorAll('[data-discord]').forEach(a => { if (DISCORD_URL) { a.href = DISCORD_URL; a.hidden = false; } });
+  })();
+  // the sidebar's More menu: community picks, guides, developers, submit, language, about
+  (() => {
+    const btn = document.getElementById('sideMore'), pop = document.getElementById('sidePop'); if (!btn || !pop) return;
+    const set = on => { pop.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!pop.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!e.target.closest('.side-more')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    addEventListener('hashchange', () => set(false));
+  })();
   // sidebar rail: the toggle in the sidebar header collapses it to icons; the choice is remembered in this browser
   (() => {
     const KEY = 'pb-side-mini', btn = document.getElementById('sideToggle');
@@ -1721,7 +1788,7 @@
     try { set(localStorage.getItem(KEY) === '1'); } catch { set(false); }
     btn?.addEventListener('click', () => { const on = !document.body.classList.contains('side-mini'); set(on); try { localStorage.setItem(KEY, on ? '1' : '0'); } catch {} dispatchEvent(new Event('resize')); });
     // a two-line tip for the collapsed rail (name + what it is for), like a game menu
-    const TIPS = { new: ['Describe it, we build it', '说出点子，我们来做'], home: ['Make a game, see what is new', '做游戏、看新鲜'], play: ['AI games worth playing', '值得玩的 AI 游戏'], mine: ['Games you made', '你做过的游戏'], library: ['Saved and recently played', '收藏和最近玩过'], weeks: ['The best of the week', '这周最好玩的'], creators: ['People making games', '做游戏的人'], search: ['Games, creators, genres', '找游戏、创作者、类型'], lang: ['English / 中文', '中文 / English'], submit: ['Add a game you love', '推荐一款你喜欢的游戏'] };
+    const TIPS = { learn: ['Tutorials and breakdowns', '教程和拆解'], templates: ['Open recipes to start from', '可以直接拿来改的开源配方'], toolkit: ['Game feel, asset makers, MCP', '手感组件、素材工具、MCP'], more: ['Picks, guides, developers', '精选、指南、开发者'], new: ['Describe it, we build it', '说出点子，我们来做'], home: ['Make a game, see what is new', '做游戏、看新鲜'], play: ['AI games worth playing', '值得玩的 AI 游戏'], mine: ['Games you made', '你做过的游戏'], library: ['Saved and recently played', '收藏和最近玩过'], weeks: ['The best of the week', '这周最好玩的'], creators: ['People making games', '做游戏的人'], search: ['Games, creators, genres', '找游戏、创作者、类型'], lang: ['English / 中文', '中文 / English'], submit: ['Add a game you love', '推荐一款你喜欢的游戏'] };
     document.querySelectorAll('[data-ic]').forEach(a => {
       const d = TIPS[a.dataset.ic]; if (!d || a.querySelector('.side-tip')) return;
       const t = a.querySelector('span')?.textContent.trim() || a.getAttribute('aria-label') || '';
@@ -2289,7 +2356,7 @@
 
   // ---------- search palette (⌘K or /) ----------
   const cmdk = $('#cmdk'), cmdkIn = $('#cmdkInput'), cmdkList = $('#cmdkList');
-  const PAGES = [['Weekly picks', '#/weeks'], ['Quality standards', '#/standards'], ['Guides', '#/guides'], ['Library', '#/library'], ['Play all games', '#/play'], ['Creators', '#/creators'], ['Create', '#/create'], ['Game feel (mechanics)', '#/mechanics'], ['Open recipes', '#/games'], ['Connect Playbook MCP', '#/mcp'], ['Open source', '#/open-source'], ['Terms of Service', '#/terms'], ['Privacy Policy', '#/privacy'], ['Studio: sound effects', '#/studio/sfx'], ['Studio: pixel sprites', '#/studio/sprites'], ['Studio: music loops', '#/studio/music']];
+  const PAGES = [['Weekly picks', '#/weeks'], ['Quality standards', '#/standards'], ['Guides', '#/guides'], ['Learn', 'learn/'], ['Library', '#/library'], ['Play all games', '#/play'], ['Creators', '#/creators'], ['Create', '#/create'], ['Game feel (mechanics)', '#/mechanics'], ['Open recipes', '#/games'], ['Connect Playbook MCP', '#/mcp'], ['Open source', '#/open-source'], ['Terms of Service', '#/terms'], ['Privacy Policy', '#/privacy'], ['Studio: sound effects', '#/studio/sfx'], ['Studio: pixel sprites', '#/studio/sprites'], ['Studio: music loops', '#/studio/music']];
   let cmdkItems = [], cmdkSel = 0;
   const lc = s => String(s || '').toLowerCase();
   function searchAll(q) {
@@ -2334,7 +2401,7 @@
     cmdk.classList.remove('open'); cmdk.setAttribute('aria-hidden', 'true'); setInert(false);
     if (searchOpener?.isConnected) searchOpener.focus({ preventScroll: true }); searchOpener = null;
   };
-  const goItem = it => { if (!it) return; closeSearch(); clickNav = Date.now(); location.hash = it.href; };
+  const goItem = it => { if (!it) return; closeSearch(); if (!it.href.startsWith('#')) { location.href = ZH && it.href === 'learn/' ? 'learn/zh/' : it.href; return; } clickNav = Date.now(); location.hash = it.href; };
   cmdkIn.addEventListener('input', () => { cmdkSel = 0; drawSearch(); });
   cmdkIn.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); cmdkSel = Math.min(cmdkSel + 1, cmdkItems.length - 1); drawSearch(); }
@@ -2361,7 +2428,7 @@
   // New game: Home is the one place to start a game; go there, put the cursor in the box and make it glow once
   let focusMakeNext = false;
   const focusMake = () => {
-    const t = $('.kh-idea, .h5-idea, .hk-idea'); if (!t) return;
+    const t = $('.hb-idea, .kh-idea, .h5-idea, .hk-idea'); if (!t) return;
     t.scrollIntoView({ block: 'center', behavior: CALM ? 'auto' : 'smooth' }); t.focus({ preventScroll: true });
     const f = t.closest('form') || t.parentElement; f.classList.remove('kit-pulse'); void f.offsetWidth; f.classList.add('kit-pulse');
     setTimeout(() => f.classList.remove('kit-pulse'), 1200);
@@ -2434,8 +2501,8 @@
     unhydrate(app);
     stopPreview(); closeSearch();
     closeModal();
-    const nav = { '': 'home', play: 'play', discover: 'play', g: 'play', week: 'weeks', weeks: 'weeks', guides: 'play', guide: 'play', standards: 'play', creators: 'creators', c: 'creators', review: 'play', m: 'play', made: 'play',
-      create: 'create', studio: 'create', game: 'create', games: 'create', mechanics: 'create', mechanic: 'create', mcp: 'create', library: 'library', saved: 'library' }[page];
+    const nav = { '': 'home', play: 'play', discover: 'play', g: 'play', week: 'play', weeks: 'play', guides: 'play', guide: 'play', standards: 'play', creators: 'play', c: 'play', review: 'play', m: 'play', made: 'play',
+      create: arg === 'studio' ? 'mine' : 'create', studio: 'create', game: 'games', games: 'games', mechanics: 'create', mechanic: 'create', mcp: 'create', library: 'library', saved: 'library' }[page];
     $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     const tab = page === 'create' && arg === 'studio' ? 'mine' : { home: 'home', play: 'play', weeks: 'play', creators: 'play', library: 'library' }[nav];
     setMore(false);

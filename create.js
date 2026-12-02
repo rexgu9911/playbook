@@ -1262,7 +1262,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       let seed = null; try { seed = JSON.parse(sessionStorage.getItem('pb-create-seed') || 'null'); sessionStorage.removeItem('pb-create-seed'); } catch {}
       if (seed?.idea && st.models.length) {
         st.project = null; st.cur = -1;
-        st.wiz = { ...newWiz(), platform: seed.platform || 'both', orientation: seed.platform === 'computer' ? '' : (seed.orientation || 'portrait'), mode: seed.mode || 'arcade', idea: String(seed.idea).slice(0, 4000), step: 'idea' };
+        st.wiz = { ...newWiz(), platform: seed.platform || 'both', orientation: seed.platform === 'computer' ? '' : (seed.orientation || 'portrait'), mode: seed.mode || 'arcade', idea: String(seed.idea).slice(0, 4000), step: 'idea', ...(seed.ref?.data && seed.ref?.thumb ? { ref: { data: String(seed.ref.data), thumb: String(seed.ref.thumb) } } : {}) };
         drawAll(); host.apply?.(root);
         if (!estimate('plan')) startPlanning();
         return;

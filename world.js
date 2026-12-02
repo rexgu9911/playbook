@@ -7,6 +7,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { skyLayer, SKY } from './sky.js?v=2';
 
 // ---------- pixel textures: 16 x 16, one texel = one screen pixel of the stage ----------
 const hash = s => [...s].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0, 7);
@@ -50,19 +51,6 @@ const THEMES = {
   ops:    { name: 'OPS', topPat: 'sand', top: ['#c9a46a', '#e6c88e', '#97773f'], underPat: 'dirt', under: ['#8a6a42', '#a5835a', '#5a4428'], edgePat: 'sand', edge: ['#b8925a', '#d6b47c', '#86683a'], water: ['#2a6aa0', '#4a9ad0', '#9fdcff'], leaf: ['#6b8a3a', '#8fae52', '#465e24'], trunk: C.trunk, extra: 'ops' },
   dj:     { name: 'STAGE', topPat: 'stone', top: ['#221e36', '#2f2a4a', '#14111f'], underPat: 'stone', under: ['#16131f', '#221d30', '#0c0a12'], edgePat: 'stone', edge: ['#2a2540', '#3a3456', '#18142a'], water: ['#2a1a4a', '#5a2a8a', '#ff5fae'], leaf: C.leaf, trunk: C.trunk, extra: 'dj' },
   beach:  { name: 'SHORE', topPat: 'grass', top: C.grass, underPat: 'dirt', under: ['#c9a05a', '#e3c27a', '#8a6a32'], edgePat: 'sand', edge: C.sand, water: ['#1aa0c8', '#4fd0f0', '#bff4ff'], leaf: C.leaf, trunk: C.trunk, extra: 'palms' },
-};
-// the sky of each world: gradient top / middle / bottom, the glow behind the island, two hill colours, clouds
-const SKY = {
-  meadow: { top: '#06060c', mid: '#110e22', bot: '#1f1a3c', glow: '#5a4fb4', hill: ['#120f28', '#1a1638'], cloud: '#2a2450', moon: true },
-  racer:  { top: '#080614', mid: '#24102f', bot: '#4e1c3c', glow: '#ff7a45', hill: ['#200c26', '#30122e'], cloud: '#5a2440' },
-  forest: { top: '#040a0a', mid: '#0b1d1a', bot: '#14322a', glow: '#3fae7a', hill: ['#081814', '#0e261f'], cloud: '#1a362e', moon: true },
-  snow:   { top: '#050914', mid: '#111d3c', bot: '#26395f', glow: '#a6d4ff', hill: ['#14213c', '#1c2d4e'], cloud: '#30496e', moon: true },
-  city:   { top: '#07050d', mid: '#1a0e2a', bot: '#341442', glow: '#ff5fae', hill: ['#170b24', '#221032'], cloud: '#361a48' },
-  quest:  { top: '#080614', mid: '#1f1430', bot: '#3c2444', glow: '#ffcf5a', hill: ['#1a1128', '#261a36'], cloud: '#44304c', moon: true },
-  blocks: { top: '#040a12', mid: '#0d1f32', bot: '#1a3854', glow: '#56b0ff', hill: ['#0c1a2a', '#122438'], cloud: '#223e58', moon: true },
-  ops:    { top: '#0b0805', mid: '#261a10', bot: '#432e1c', glow: '#e8a55c', hill: ['#1e160c', '#2a2016'], cloud: '#4a3624' },
-  dj:     { top: '#090311', mid: '#200932', bot: '#3e0e46', glow: '#ff45d4', hill: ['#1a0826', '#260c34'], cloud: '#44184f' },
-  beach:  { top: '#050e17', mid: '#102e3e', bot: '#20545e', glow: '#ffd08a', hill: ['#0e2a36', '#143846'], cloud: '#2a5866', moon: true },
 };
 // whole English words only ("explore" must not read as "ore", "scary" as "car"); Chinese words match anywhere
 const W = (en, zh) => new RegExp(`\\b(${en})\\b|${zh}`);
@@ -272,7 +260,7 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const isTerrain = p => p.kind === 'top' || p.kind === 'edge' || p.kind === 'side' || p.kind === 'water';
 // blocks per character: CJK characters carry more meaning, so they drop more blocks
 const weight = text => [...text].reduce((n, ch) => n + (/\s/.test(ch) ? 0 : /[　-鿿＀-￯]/.test(ch) ? 5 : 2), 0);
-export { themeOf };
+export { themeOf, SKY };
 
 export function mount(host, opt = {}) {
   const CALM = !!opt.calm, on = (k, ...a) => { try { opt[k] && opt[k](...a); } catch {} };
@@ -293,78 +281,14 @@ export function mount(host, opt = {}) {
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.25, 1.05));
   composer.addPass(new OutputPass());
 
-  // sky (2026-12-03): each world has its own palette. Pixel-dithered gradient, a soft glow behind the island, two hill
-  // silhouettes, fewer and dimmer stars, a few clouds drifting slowly; a world change cross-fades the old sky into the new.
-  const sky = document.createElement('canvas'), sctx = sky.getContext('2d');
-  let skyPrev = null, skyFadeAt = -9, skyKey = 'meadow';
+  // sky (2026-12-03; shared with the home hero, see sky.js): each world has its own pixel sky, cross-faded on a change
+  let PX = 3, RW = 1, RH = 1;
+  const skyL = skyLayer({ cy: () => frame.c1 || 0.42, calm: CALM }), sky = skyL.canvas;
   const skyTex = new THREE.CanvasTexture(sky); skyTex.magFilter = skyTex.minFilter = THREE.NearestFilter; skyTex.colorSpace = THREE.SRGBColorSpace; skyTex.generateMipmaps = false;
   scene.background = skyTex;
-  let stars = [], clouds = [], PX = 3, RW = 1, RH = 1, skyTick = -1;
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
-  function paintSky(key) {
-    const P = SKY[key] || SKY.meadow, cv = document.createElement('canvas'); cv.width = RW; cv.height = RH;
-    const o = cv.getContext('2d'), img = o.createImageData(RW, RH), d = img.data;
-    const top = hex(P.top), mid = hex(P.mid), bot = hex(P.bot), glow = hex(P.glow), horizon = Math.round(RH * 0.84);
-    const cx = RW / 2, cy = RH * (frame.c1 || 0.42), rx = Math.max(60, RW * 0.3), ry = Math.max(40, RH * 0.27), L = 9;
-    for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
-      const t = Math.min(1, y / horizon), th = BAYER[(y & 3) * 4 + (x & 3)] / 16;
-      const band = Math.floor(t * L + th) / L;                                    // dithered steps, not a smooth CSS gradient
-      let c = band < 0.62 ? mix(top, mid, band / 0.62) : mix(mid, bot, (band - 0.62) / 0.38);
-      const dx = (x - cx) / rx, dy = (y - cy) / ry, g = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy));
-      if (g > 0) c = mix(c, glow, Math.floor((g * g * 0.3) * 6 + th) / 6);       // the halo behind the island, in 6 dithered rings
-      const i = (y * RW + x) * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
-    }
-    o.putImageData(img, 0, 0);
-    // hills: a far layer with a lit rim, a near layer, solid ground under the horizon
-    const far = hex(P.hill[1]), near = hex(P.hill[0]), rim = mix(far, glow, 0.35), R = rng(hash(key) + RW);
-    const p1 = R() * 6, p2 = R() * 6;
-    for (let x = 0; x < RW; x++) {
-      const h1 = horizon - Math.round(18 + Math.sin(x * 0.021 + p1) * 9 + Math.sin(x * 0.067 + p2) * 4);
-      o.fillStyle = css(far); o.fillRect(x, h1, 1, RH - h1); o.fillStyle = css(rim); o.fillRect(x, h1, 1, 1);
-      const h2 = horizon - Math.round(6 + Math.sin(x * 0.034 + p2) * 5 + Math.sin(x * 0.11 + p1) * 2);
-      o.fillStyle = css(near); o.fillRect(x, h2, 1, RH - h2);
-    }
-    if (P.moon) {
-      const mr = RW < 300 ? 5 : 7, mx = Math.round(RW * (RW < 300 ? .84 : .14)), my = Math.round(RH * (RW < 300 ? .3 : .22));
-      for (let y = -mr - 1; y <= mr + 1; y++) for (let x = -mr - 1; x <= mr + 1; x++) { const q = Math.hypot(x, y); if (q <= mr) { o.fillStyle = (x + y) > mr * .5 ? '#d9c995' : '#efe3bd'; o.fillRect(mx + x, my + y, 1, 1); } }
-    }
-    // stars: few, dim, only high up and away from the glow
-    const st = []; for (let i = 0; i < RW * RH / 1500; i++) { const x = R() * RW | 0, y = R() * horizon * 0.55 | 0; const dx = (x - cx) / rx, dy = (y - cy) / ry; if (dx * dx + dy * dy < 0.8) continue; st.push([x, y, R() < .25 ? '#e9dcb4' : '#b9b4d8', R() * 90 | 0]); }
-    const cl = []; for (let i = 0; i < 6; i++) cl.push({ x0: R() * RW, y: Math.round(RH * (0.14 + R() * 0.34)), w: 16 + (R() * 26 | 0), v: 0.8 + R() * 2.2, far: i < 3 });
-    return { cv, st, cl, cloud: hex(P.cloud), glow };
-  }
-  let skyNow = null;
-  function drawSkyBase() {
-    if (sky.width !== RW || sky.height !== RH) { skyTex.dispose(); sky.width = RW; sky.height = RH; }
-    skyNow = paintSky(skyKey); skyPrev = null;
-  }
-  function setSky(key) {
-    if (key === skyKey || !skyNow) { skyKey = key; return; }
-    skyKey = key; const old = skyNow; skyNow = paintSky(key);
-    if (CALM) { skyPrev = null; return; }
-    skyPrev = old; skyFadeAt = clock.elapsedTime; skyTick = -1;
-  }
-  function paintLayer(L, now, alpha) {
-    sctx.globalAlpha = alpha; sctx.drawImage(L.cv, 0, 0);
-    const t = Math.floor(now * 20);
-    L.st.forEach(([x, y, c, ph]) => { const k = (t + ph) % 90; if (k < 6) return; sctx.fillStyle = c; sctx.globalAlpha = alpha * (k > 84 ? 1 : 0.55); sctx.fillRect(x, y, 1, 1); });
-    L.cl.forEach(c => {
-      const span = RW + c.w * 2, x = Math.round(((c.x0 + now * c.v * (c.far ? 0.6 : 1)) % span) - c.w), col = mix(L.cloud, L.glow, c.far ? 0.08 : 0.22);
-      sctx.globalAlpha = alpha * (c.far ? 0.45 : 0.7); sctx.fillStyle = css(col);
-      sctx.fillRect(x, c.y, c.w, 3); sctx.fillRect(x + 3, c.y - 2, c.w - 8, 2); sctx.fillRect(x + 7, c.y - 4, Math.max(4, c.w - 18), 2);
-      sctx.fillStyle = css(mix(col, L.glow, 0.35)); sctx.fillRect(x + 7, c.y - 4, Math.max(4, c.w - 18), 1);
-    });
-    sctx.globalAlpha = 1;
-  }
-  function drawSky(now) {
-    const t = Math.floor(now * 20); if (t === skyTick || !skyNow) return; skyTick = t;
-    const k = skyPrev ? Math.min(1, (now - skyFadeAt) / 1.2) : 1;
-    if (skyPrev && k < 1) { paintLayer(skyPrev, now, 1); paintLayer(skyNow, now, k * k * (3 - 2 * k)); } else { skyPrev = null; paintLayer(skyNow, now, 1); }
-    skyTex.needsUpdate = true;
-  }
+  function drawSkyBase() { if (skyL.size(RW, RH)) skyTex.dispose(); }
+  function setSky(key) { skyL.set(key, clock.elapsedTime); }
+  function drawSky(now) { if (skyL.draw(now)) skyTex.needsUpdate = true; }
 
   let resizeSparks = () => {};   // set once the sparks overlay exists (it is created after the first resize)
   // camera framing
@@ -393,7 +317,7 @@ export function mount(host, opt = {}) {
     frame.hw = RW / 2 / bp; frame.hh = RH / 2 / bp; frame.lift = -9;
     // built view: zoom in as far as the band below the start button allows (about 9.5 blocks tall, 12 wide)
     frame.zoom = Math.max(1, Math.min(1.45, (f1[1] - f1[0]) / px / bp / 9.5, rw / bp / 12));
-    drawSkyBase(); skyTick = -1;
+    drawSkyBase();
   }
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
 
