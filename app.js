@@ -343,17 +343,33 @@
     };
     const cls = (k, v) => hero.classList.toggle(k, v);
     const sync = () => world && world.setText(input.value);
-    const typeInto = (text, done) => {
-      const job = ++typingJob; input.value = ''; sync(); let i = 0; const chars = [...text];
-      const step = () => { if (job !== typingJob || !hero.isConnected) return; input.value = chars.slice(0, ++i).join(''); sync(); if (i < chars.length) setTimeout(step, CALM ? 0 : (ZH ? 120 : 45) + Math.random() * 40); else if (done) done(); };
-      setTimeout(step, 200);
+    const typeInto = (text, done, quiet = false) => {
+      const job = ++typingJob; input.value = ''; if (!quiet) sync(); let i = 0; const chars = [...text];
+      const step = () => { if (job !== typingJob || !hero.isConnected) return; input.value = chars.slice(0, ++i).join(''); if (!quiet) sync(); if (i < chars.length) setTimeout(step, CALM ? 0 : (ZH ? 120 : 45) + Math.random() * (quiet ? 20 : 40)); else if (done) done(); };
+      setTimeout(step, quiet ? 120 : 200);
     };
+    // a cartridge: the island ripples into that world while its sentence types itself, then the mascot lands
+    const WORLD_ZH = { '1-1': '草原', RACE: '赛道', WOODS: '森林', FROST: '雪原', CITY: '城市', QUEST: '冒险', BLOCKS: '方块', OPS: '战术', STAGE: '舞台', SHORE: '海岸' };
+    const card = $('#iwCard', hero); let worldNo = 1, cardT = 0;
+    const showCard = name => {
+      if (!card || CALM) return; worldNo++;
+      $('i', card).textContent = `${T('WORLD', '世界')} ${worldNo}`; $('b', card).textContent = ZH ? (WORLD_ZH[name] || name) : name;
+      card.classList.remove('show'); void card.offsetWidth; card.classList.add('show'); cls('carding', true);
+      clearTimeout(cardT); cardT = setTimeout(() => cls('carding', false), 1700);
+    };
+    // where the burst of sparks starts: the top middle of the cartridge
+    const fromCart = el => { if (!el) return null; const h = hero.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - h.left, y: Math.max(r.top + 30, h.top + 40) - h.top }; };
+    // a cartridge: sparks burst out of it, the island ripples into that world and the sky changes with it, the world's name
+    // shows for a moment, the mascot lands on its own; the sentence types itself in the prompt
+    const swapTo = (el, done) => { const idea = ideaOf(el); if (!world) return typeInto(idea, done); world.swap(idea, fromCart(el)); showCard(worldEl.textContent); typeInto(idea, () => { if (world) world.finish(); if (done) done(); }, true); };
     const cardOf = el => INTRO_CARDS.find(x => x.id === (el && el.dataset.cart));
     const ideaOf = el => { const c = cardOf(el); return c ? (ZH ? c.idea[1] : c.idea[0]) : ''; };
     const demo = () => {
       if (touched || !hero.isConnected || !world) return; demoOn = true;
-      const el = carts[demoIdx++ % carts.length]; mark(el);
-      typeInto(ideaOf(el), () => { if (!demoOn) return; world.finish(); demoTimer = setTimeout(() => { if (!demoOn) return; world.reset(); demo(); }, 5600); });
+      const first = demoIdx === 0, el = carts[demoIdx++ % carts.length]; mark(el);
+      const next = () => { demoTimer = setTimeout(() => { if (demoOn) demo(); }, 5600); };
+      if (first) typeInto(ideaOf(el), () => { if (!demoOn) return; world.finish(); next(); });
+      else swapTo(el, () => { if (demoOn) next(); });
     };
     const stopDemo = () => { demoOn = false; clearTimeout(demoTimer); typingJob++; };
     const take = () => { if (touched) return; touched = true; if (demoOn) { stopDemo(); input.value = ''; sync(); if (world) world.reset(); mark(null); } };
@@ -361,7 +377,7 @@
     input.addEventListener('input', () => { take(); stopDemo(); mark(null); sync(); });
     carts.forEach(el => el.addEventListener('click', () => {
       touched = true; stopDemo(); mark(el); el.classList.remove('ins'); void el.offsetWidth; el.classList.add('ins');
-      track('intro/cart', el.dataset.cart, true); if (world) world.reset(); typeInto(ideaOf(el), () => { if (world) world.finish(); });
+      track('intro/cart', el.dataset.cart, true); swapTo(el);
     }));
     const go = () => {
       // pressed while a cartridge is mid-demo or mid-typing: hand over its whole sentence, not the half-typed one
@@ -373,11 +389,17 @@
     };
     $('#ihPill').addEventListener('submit', e => { e.preventDefault(); go(); });
     $('#iwStart').addEventListener('click', go);
-    import('./world.js?v=4').then(m => {
+    import('./world.js?v=10').then(m => {
       if (!hero.isConnected) return;
       world = m.mount(hero, {
         calm: CALM,
         band: () => { const r = el => el.getBoundingClientRect(), h = r(hero), top = r($('.iw-top', hero)), dock = r($('.iw-dock', hero)), st = r($('#iwStart')); return { flat: [top.bottom - h.top + 8, dock.top - h.top - 8], built: [st.bottom - h.top + 8, dock.top - h.top - 8] }; },
+        sparkFrom: () => {
+          const h = hero.getBoundingClientRect(), r = input.getBoundingClientRect(), cs = getComputedStyle(input);
+          const m = introWorld.meas || (introWorld.meas = document.createElement('canvas').getContext('2d')); m.font = cs.font;
+          const x = Math.min(r.right - 16, r.left + parseFloat(cs.paddingLeft) + m.measureText(input.value).width - input.scrollLeft);
+          return { x: x - h.left, y: r.top + r.height * 0.3 - h.top };
+        },
         onCount: n => { countEl.textContent = String(n).padStart(3, '0'); },
         onTheme: name => { worldEl.textContent = name; },
         onBuilt: () => cls('built', true), onLanded: () => cls('landed', true), onReset: () => { cls('built', false); cls('landed', false); },
@@ -410,7 +432,7 @@
     const madeRow = made.length < 8 ? [...made, ...made] : made;
     return `
         <section class="in-sec gw" aria-labelledby="gwH">
-          <div class="in-head"><span class="in-k">STAGE 03 · ${T('GAME WALL', '作品墙')}</span><h2 id="gwH">${T('Get inspired.', '找找灵感。')}</h2><p>${T('The top row was made on Gamie. The bottom row was made by creators with other AI tools, credited to them. Tap one to play.', '上面一排是在 Gamie 上做的；下面一排是创作者用其他 AI 工具做的，署的是他们的名字。点一张就能玩。')}</p></div>
+          <div class="in-head in-head-c"><span class="in-k">STAGE 03 · ${T('GAME WALL', '作品墙')}</span><h2 id="gwH">${T('Get inspired.', '找找灵感。')}</h2><p>${T('The top row was made on Gamie. The bottom row was made by creators with other AI tools, credited to them. Tap one to play.', '上面一排是在 Gamie 上做的；下面一排是创作者用其他 AI 工具做的，署的是他们的名字。点一张就能玩。')}</p></div>
           ${row(madeRow, 'gw-a', T('MADE ON GAMIE', '在 GAMIE 上做的'))}
           ${row(comm, 'gw-b', T('FROM CREATORS · OTHER AI TOOLS', '来自创作者 · 其他 AI 工具'))}
           <div class="gw-more"><a class="in-ghost" href="#/discover">${T('See all games', '看全部游戏')}<span aria-hidden="true">›</span></a></div>
@@ -426,6 +448,7 @@
       <section class="intro" data-noi18n>
         <div class="iw" id="iw">
           <div class="iw-fx" aria-hidden="true"></div>
+          <div class="iw-stagecard" id="iwCard" aria-hidden="true"><i></i><b></b></div>
           <div class="iw-hud" aria-hidden="true"><span><i>1UP</i>${T('BLOCKS', '方块')} <b id="iwCount">000</b></span><span>${T('WORLD', '世界')} <b id="iwWorld">1-1</b></span></div>
           <div class="iw-top">
             <span class="in-k">GAMIE · ${T('AI GAME STUDIO', 'AI 游戏工作室')}</span>
@@ -442,7 +465,7 @@
         </div>
 
         <section class="in-sec" id="introPlay">
-          <div class="in-head"><span class="in-k">STAGE 01 · ${T('PLAY ONE NOW', '现在就玩')}</span><h2>${T('This came from one sentence.', '这只是一句话做出来的。')}</h2><p>${T('Each game here was made on Gamie from the prompt beside it. Press start and play it in this page.', '这里的每个游戏都是在 Gamie 上，用旁边那句提示词做出来的。按开始，就在这一页里玩。')}</p></div>
+          <div class="in-head in-head-c"><span class="in-k">STAGE 01 · ${T('PLAY ONE NOW', '现在就玩')}</span><h2>${T('This came from one sentence.', '这只是一句话做出来的。')}</h2><p>${T('Each game here was made on Gamie from the prompt beside it. Press start and play it in this page.', '这里的每个游戏都是在 Gamie 上，用旁边那句提示词做出来的。按开始，就在这一页里玩。')}</p></div>
           <div class="in-play">
             <div class="in-cab">
               <div class="in-cab-top"><span>${T('NOW PLAYING', '正在播放')}</span><b id="inNow"></b></div>
@@ -455,13 +478,14 @@
 
 
         <section class="in-sec in-caps">
-          <div class="in-head"><span class="in-k">STAGE 02 · ${T('WHAT YOU CAN MAKE', '能做出什么')}</span><h2>${T('What you can make.', '能做出什么。')}</h2></div>
+          <div class="in-head in-head-c"><span class="in-k">STAGE 02 · ${T('WHAT GAMIE CAN DO', 'GAMIE 能做什么')}</span><h2>${T('A game engine you talk to.', '一个能对话的游戏引擎。')}</h2><p>${T('Describe it, change it, play it anywhere. Gamie handles the scene, the camera, the rules and the feel.', '说出来、改一改、在哪都能玩。场景、镜头、规则和手感，Gamie 都帮你搞定。')}</p></div>
           ${(() => {
             const sc = MADE.find(x => x.id === 'sunset-coast-gp'), nl = MADE.find(x => x.id === 'neon-lanes'), mh = MADE.find(x => x.id === 'moss-hop');
             const art = (k, fb) => `<img class="cap-shot" src="assets/intro/cap-${k}.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fb}'">`;
             const edit = T('Make the road smooth asphalt with red and white kerbs, and add a beach along one side.', '把路面换成平整的柏油路，弯道加红白路肩，再在一侧加一片海滩。');
-            const row = (k, n, kick, h, p, tags, vis) => `<article class="cap cap-${k}"><div class="cap-copy"><span class="in-k">0${n} · ${kick}</span><h3>${h}</h3><p>${p}</p><div class="cap-tags">${tags.map(t => `<span>${t}</span>`).join('')}</div></div><div class="cap-vis" aria-hidden="true">${vis}</div></article>`;
-            return [
+            const TAG = { '3d': T('VIEWPORT · 3D', '视口 · 3D'), edit: T('VERSIONS · V1 → V2', '版本 · V1 → V2'), devices: T('BUILD · PHONE + DESKTOP', '构建 · 手机 + 电脑'), feel: T('FEEL · TUNING', '手感 · 调校') };
+            const row = (k, n, kick, h, p, tags, vis) => `<article class="cap cap-${k}"><div class="cap-vis eng" aria-hidden="true"><span class="eng-tag"><i>0${n}</i>${TAG[k]}</span>${vis}</div><div class="cap-copy"><h3>${h}</h3><p>${p}</p></div></article>`;
+            return '<div class="caps-grid">' + [
               sc ? row('3d', 1, T('3D WORLDS', '3D 世界'), T('From a sentence to a 3D world', '一句话，做出 3D 世界'),
                 T('2D or 3D, racing or puzzles. Describe the world and Gamie builds the scene, the camera and the rules, ready to play in the browser.', '2D 还是 3D、赛车还是解谜都行。把世界描述出来，Gamie 会搭好场景、镜头和规则，直接在浏览器里玩。'),
                 [T('Three.js 3D', 'Three.js 3D'), T('2D canvas', '2D 画布'), T('One file', '单文件')],
@@ -478,16 +502,40 @@
                 T('Coyote time, a double jump, hit flashes, layered parallax: name the feel you want and it goes into the game.', '土狼时间、二段跳、命中闪光、多层视差：点名要什么手感，它就做进游戏里。'),
                 [T('Coyote time', '土狼时间'), T('Double jump', '二段跳'), T('Parallax', '视差')],
                 `${art('feel', 'made/covers/moss-hop-art.webp')}<svg class="cap-arc" viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M6 74 Q 56 -6 100 40 Q 140 4 194 70" fill="none" stroke="#ffd34d" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/></svg><span class="cap-px p1">COYOTE TIME</span><span class="cap-px p2">DOUBLE JUMP</span><span class="cap-px p3">PARALLAX</span>`) : '',
-            ].join('');
+            ].join('') + '</div>';
           })()}
         </section>
         ${introWall(T)}
-        <section class="in-sec">
-          <div class="in-head"><span class="in-k">STAGE 04 · ${T('HOW IT WORKS', '怎么用')}</span><h2>${T('Three steps. No code.', '三步，不用写代码。')}</h2></div>
-          <ol class="in-steps">
-            ${step(1, 'dice', T('Describe it', '说出你的点子'), T('Pick a genre or write your own idea in a sentence or two.', '选一个类型，或者用一两句话写下你自己的点子。'))}
-            ${step(2, 'puzzle', T('Check the plan', '先看方案'), T('Gamie plans the game first. Planning is free, and you see the price before anything is made.', 'Gamie 会先出一个方案。出方案不花钱，做之前你就能看到价格。'))}
-            ${step(3, 'gamepad', T('Play, change, share', '玩、改、分享'), T('Play it in your browser, ask for changes in plain words, then share the link.', '直接在浏览器里玩，用大白话提修改，再把链接发给朋友。'))}
+        <section class="in-sec in-how">
+          <div class="in-head in-head-c"><span class="in-k">STAGE 04 · ${T('HOW IT WORKS', '怎么用')}</span><h2>${T('One sentence. Three steps.', '一句话，三步出游戏。')}</h2></div>
+          <ol class="st3">
+            <li class="st3-i st3-say">
+              <div class="st3-vis eng" aria-hidden="true">
+                <span class="eng-tag"><i>01</i>${T('PROMPT', '提示词')}</span>
+                <div class="m-gen">${[['racer', 282, T('Racing', '赛车')], ['ops', 282, T('Shooter', '射击')], ['hopper', 248, T('Platform', '平台跳跃')]].map(([c, h, n], i) => `<span class="m-ch${i === 1 ? ' on' : ''}"><img src="assets/crew/${c}.webp" alt="" style="--ch:${h}" loading="lazy"><i>${n}</i></span>`).join('')}</div>
+                <div class="m-box"><p class="m-type" data-type="${esc(T('A 3D shooter in a walled yard: hold it against waves of knights', '一个 3D 射击游戏：守住围墙里的院子，挡住一波波骑士'))}"></p><span class="m-send">↑</span></div>
+              </div>
+              <b>${T('Say it', '说出来')}</b><p>${T('Pick a genre with one tap, or write your own idea in a sentence. That is the whole setup.', '点一下选个类型，或者用一句话写下你的点子。准备工作就这些。')}</p>
+            </li>
+            <li class="st3-i st3-build">
+              <div class="st3-vis eng" aria-hidden="true">
+                <span class="eng-tag"><i>02</i>${T('BUILD', '构建')}</span>
+                <div class="m-bar"><img src="brand/gamie-mark.svg" alt=""><b>${T('Working', '正在做')} · <span class="m-sec">0</span>s</b></div>
+                <ul class="m-steps"><li>${T('Plan the game', '规划玩法')}</li><li>${T('Write the code', '写代码')}</li><li>${T('Play-test it', '试玩检查')}</li></ul>
+                <div class="m-win"><span class="m-dots"><i></i><i></i><i></i></span><div class="m-px">${Array.from({ length: 60 }, (_, i) => { const r = Math.floor(i / 10), c = i % 10; const col = r < 2 ? '#26305c' : r === 2 ? (c % 3 ? '#26305c' : '#3a4c8c') : r === 3 ? (c % 4 === 1 ? '#7ae68f' : '#2fb85c') : r === 4 ? (c === 4 || c === 5 ? '#ff5a1f' : '#4a4858') : (c % 2 ? '#d8d6e4' : '#3a3848'); return `<i style="--k:${(i * 37) % 60};--c:${col}"></i>`; }).join('')}</div></div>
+              </div>
+              <b>${T('Gamie builds it', 'Gamie 来做')}</b><p>${T('It plans the game with you first, then writes it, tests it and fixes what breaks. You see the price before it starts.', '先和你把玩法定下来，再写代码、试玩、修问题。开始做之前你就能看到价格。')}</p>
+            </li>
+            <li class="st3-i st3-share">
+              <div class="st3-vis eng" aria-hidden="true">
+                <span class="eng-tag"><i>03</i>${T('PLAY', '试玩')}</span>
+                <div class="m-game"><img src="made/covers/sunset-coast-gp-art.webp" alt="" loading="lazy">
+                  <div class="m-top"><span class="m-rf">↻</span><span class="m-open">${T('Open', '打开')}</span><span class="m-pub">${T('Publish', '发布')}</span></div>
+                  <span class="m-cur"></span><span class="m-toast">✓ ${T('Published · link copied', '已发布 · 链接已复制')}</span>
+                </div>
+              </div>
+              <b>${T('Play and share it', '玩，然后分享')}</b><p>${T('Play it right away, change anything by saying so, then publish and send the link.', '马上就能玩，想改哪里直接说，然后发布、把链接发出去。')}</p>
+            </li>
           </ol>
         </section>
 
@@ -508,7 +556,13 @@
     const gw = $('.gw'); if (gw && 'IntersectionObserver' in window) { gw.classList.add('gw-off'); new IntersectionObserver(es => gw.classList.toggle('gw-off', !es[0].isIntersecting)).observe(gw); }
     const typeIn = el => { const t = el.dataset.type || ''; if (CALM) { el.textContent = t; return; } let i = 0; el.classList.add('typing'); const step = () => { el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(step, 16); else el.classList.remove('typing'); }; step(); };
     const capIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { capIO.unobserve(e.target); e.target.closest('.cap')?.classList.add('in'); typeIn(e.target); } }), { threshold: .5 });
-    $$('.cap [data-type]').forEach(el => capIO.observe(el));
+    $$('.cap [data-type], .st3 [data-type]').forEach(el => capIO.observe(el));
+    const st3 = $('.st3');
+    if (st3) {
+      let t0 = 0, tick = 0;
+      const sec = $('.m-sec', st3), run = on => { st3.classList.toggle('on', on); clearInterval(tick); if (on && !CALM) { t0 = performance.now(); tick = setInterval(() => { if (!st3.isConnected) return clearInterval(tick); sec.textContent = Math.floor((performance.now() - t0) / 1000) % 24 + 1; }, 1000); } };
+      if (CALM) { st3.classList.add('on', 'calm'); sec.textContent = '23'; } else new IntersectionObserver(es => run(es[0].isIntersecting), { threshold: .3 }).observe(st3);
+    }
     $$('.cap-devices .cap-vis, .cap-feel .cap-vis').forEach(el => { const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io2.disconnect(); e.target.closest('.cap')?.classList.add('in'); } }), { threshold: .4 }); io2.observe(el); });
     // the demo cabinet: a poster until you press start, then the real game in an iframe
     const show = (id, play) => {
@@ -544,6 +598,9 @@
   // palette, the genre crew (DESIGN.md v6) and the prompt. Picking a genre re-grades the whole scene into that genre's light.
   // What sits under it depends on who is visiting: first visit / been here before (plays or projects in this browser) / signed in.
   const KH_GENRES = [['racing', 'racer'], ['driving', 'cabby'], ['shooter', 'ops'], ['platformer', 'hopper'], ['puzzle', 'blocks'], ['rhythm', 'beat']];
+  // 3D crew renders (assets/crew, cut from one Blender scene at one scale): natural heights keep them in proportion
+  const KH_CREW_H = { racer: 282, cabby: 230, ops: 282, hopper: 248, blocks: 284, beat: 238 };
+  const khLabel = g => ZH ? g.name[1].replace(/^3D /, '') : GENRE_CAP[g.id];
   // the stage's original colours, mapped to one curated palette per mood (sky from the mood, city in neutral slate)
   const KH_ORIG = { sky: ['#0a0820', '#0f0b2b', '#151036', '#1c1444', '#251953', '#321e62', '#45246f', '#5e2a79'], far: ['#4a3596', '#3b2a80', '#261b5e'],
     city: ['#2a1a58', '#3a2672', '#19133f', '#1f174b', '#281f5c', '#120c30', '#3d1f6e'], grass: ['#5fe68a', '#2fb85c', '#1f8f4a'], brick: ['#a5592f', '#7a3b22', '#3a1c12'] };
@@ -601,10 +658,11 @@
             <p class="kh-sub">${ZH ? '用一句话描述一个游戏。Gamie 先和你一起规划，再把它做出来，你直接在这里玩。' : 'Describe a game in a sentence. Gamie plans it with you, builds it, and you play it right here.'}</p>
             <a class="kh-cont" id="khCont" hidden></a>
             <form class="kh-make" id="khMake" aria-label="${ZH ? '做一个游戏' : 'Make a game'}">
-              <div class="kh-tabs" role="tablist" aria-label="${ZH ? '从一个类型开始' : 'Start from a genre'}">${tabs.map(g => `<button type="button" role="tab" aria-selected="false" class="kh-tab" data-genre="${g.id}"><span class="kh-gi" data-crew="${g.crew}">${window.GamieArcade?.crew ? GamieArcade.crew(g.crew, 'idle', 2) : ''}</span>${esc(ZH ? g.name[1].replace(/^3D /, '') : GENRE_CAP[g.id])}</button>`).join('')}</div>
+              <div class="kh-tabs" role="tablist" aria-label="${ZH ? '从一个类型开始' : 'Start from a genre'}">${tabs.map(g => `<button type="button" role="tab" aria-selected="false" class="kh-tab" data-genre="${g.id}"><span class="kh-cw"><img src="assets/crew/${g.crew}.webp" alt="" style="--ch:${KH_CREW_H[g.crew]}" draggable="false"></span><span class="kh-tn">${esc(khLabel(g))}</span></button>`).join('')}</div>
               <div class="kh-box">
                 <textarea class="kh-idea" rows="3" maxlength="4000" aria-label="${ZH ? '描述你的游戏' : 'Describe your game'}"></textarea>
                 <div class="kh-bar">
+                  <span class="kh-chip" id="khChip" hidden><img alt=""><b></b><button type="button" class="kh-chipx" aria-label="${ZH ? '去掉类型' : 'Remove genre'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
                   <button type="button" class="kh-tool" data-surprise><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><span>${ZH ? '随便来一个' : 'Surprise me'}</span></button>
                   <button type="button" class="kh-tool" data-plat aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span>${ZH ? '手机优先' : 'Phone first'}</span></button>
                   <span class="kh-sp"></span>
@@ -642,11 +700,11 @@
     // the placeholder types example ideas until the person starts
     typePlaceholder(idea);
     const choose = g => {
-      $$('.kh-tab', form).forEach(b => {
-        const on = b.dataset.genre === g?.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
-        const gi = $('.kh-gi', b); if (gi && window.GamieArcade?.crew) gi.innerHTML = GamieArcade.crew(gi.dataset.crew, on ? 'working' : 'idle', 2);
-      });
+      $$('.kh-tab', form).forEach(b => { const on = b.dataset.genre === g?.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      $('.kh-tabs', form).classList.toggle('picked', !!g);
+      const chip = $('#khChip'); chip.hidden = !g;
       if (!g) { orient = 'portrait'; setMood('dusk'); return; }
+      $('img', chip).src = `assets/crew/${g.crew}.webp`; $('b', chip).textContent = khLabel(g);
       orient = g.orient || 'portrait';
       const text = ZH ? g.prompt[1] : g.prompt[0];
       if (CALM) idea.value = text; else { const job = (choose.job = (choose.job || 0) + 1); idea.value = ''; let i = 0; const step = () => { if (job !== choose.job) return; idea.value = text.slice(0, i += 2); if (i < text.length) setTimeout(step, 14); }; step(); }
@@ -654,12 +712,13 @@
       idea.focus({ preventScroll: true });
     };
     form.addEventListener('click', e => {
+      if (e.target.closest('.kh-chipx')) { choose(null); idea.focus({ preventScroll: true }); return; }
       const t = e.target.closest('.kh-tab'); if (t) { choose(t.classList.contains('on') ? null : tabs.find(g => g.id === t.dataset.genre)); return; }
       if (e.target.closest('[data-surprise]')) { const cur = $('.kh-tab.on', form)?.dataset.genre, pool = tabs.filter(g => g.id !== cur); choose(pool[Math.floor(Math.random() * pool.length)]); return; }
       const pl = e.target.closest('[data-plat]'); if (pl) { const on = pl.getAttribute('aria-pressed') !== 'true'; pl.setAttribute('aria-pressed', on); platform = on ? 'phone' : 'both'; }
     });
-    // editing the text keeps the genre's light but clears the selection, like the prototype
-    idea.addEventListener('input', e => { hero?.st.hop(); if (e.isTrusted) { choose.job = (choose.job || 0) + 1; $$('.kh-tab.on', form).forEach(b => { b.classList.remove('on'); b.setAttribute('aria-selected', false); const gi = $('.kh-gi', b); if (gi && window.GamieArcade?.crew) gi.innerHTML = GamieArcade.crew(gi.dataset.crew, 'idle', 2); }); } });
+    // typing stops the example from typing itself; the genre chip stays until it is removed
+    idea.addEventListener('input', e => { hero?.st.hop(); if (e.isTrusted) choose.job = (choose.job || 0) + 1; });
     idea.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
     form.addEventListener('submit', e => {
       e.preventDefault();

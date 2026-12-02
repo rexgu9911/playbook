@@ -51,17 +51,35 @@ const THEMES = {
   dj:     { name: 'STAGE', topPat: 'stone', top: ['#221e36', '#2f2a4a', '#14111f'], underPat: 'stone', under: ['#16131f', '#221d30', '#0c0a12'], edgePat: 'stone', edge: ['#2a2540', '#3a3456', '#18142a'], water: ['#2a1a4a', '#5a2a8a', '#ff5fae'], leaf: C.leaf, trunk: C.trunk, extra: 'dj' },
   beach:  { name: 'SHORE', topPat: 'grass', top: C.grass, underPat: 'dirt', under: ['#c9a05a', '#e3c27a', '#8a6a32'], edgePat: 'sand', edge: C.sand, water: ['#1aa0c8', '#4fd0f0', '#bff4ff'], leaf: C.leaf, trunk: C.trunk, extra: 'palms' },
 };
+// the sky of each world: gradient top / middle / bottom, the glow behind the island, two hill colours, clouds
+const SKY = {
+  meadow: { top: '#06060c', mid: '#110e22', bot: '#1f1a3c', glow: '#5a4fb4', hill: ['#120f28', '#1a1638'], cloud: '#2a2450', moon: true },
+  racer:  { top: '#080614', mid: '#24102f', bot: '#4e1c3c', glow: '#ff7a45', hill: ['#200c26', '#30122e'], cloud: '#5a2440' },
+  forest: { top: '#040a0a', mid: '#0b1d1a', bot: '#14322a', glow: '#3fae7a', hill: ['#081814', '#0e261f'], cloud: '#1a362e', moon: true },
+  snow:   { top: '#050914', mid: '#111d3c', bot: '#26395f', glow: '#a6d4ff', hill: ['#14213c', '#1c2d4e'], cloud: '#30496e', moon: true },
+  city:   { top: '#07050d', mid: '#1a0e2a', bot: '#341442', glow: '#ff5fae', hill: ['#170b24', '#221032'], cloud: '#361a48' },
+  quest:  { top: '#080614', mid: '#1f1430', bot: '#3c2444', glow: '#ffcf5a', hill: ['#1a1128', '#261a36'], cloud: '#44304c', moon: true },
+  blocks: { top: '#040a12', mid: '#0d1f32', bot: '#1a3854', glow: '#56b0ff', hill: ['#0c1a2a', '#122438'], cloud: '#223e58', moon: true },
+  ops:    { top: '#0b0805', mid: '#261a10', bot: '#432e1c', glow: '#e8a55c', hill: ['#1e160c', '#2a2016'], cloud: '#4a3624' },
+  dj:     { top: '#090311', mid: '#200932', bot: '#3e0e46', glow: '#ff45d4', hill: ['#1a0826', '#260c34'], cloud: '#44184f' },
+  beach:  { top: '#050e17', mid: '#102e3e', bot: '#20545e', glow: '#ffd08a', hill: ['#0e2a36', '#143846'], cloud: '#2a5866', moon: true },
+};
+// whole English words only ("explore" must not read as "ore", "scary" as "car"); Chinese words match anywhere
+const W = (en, zh) => new RegExp(`\\b(${en})\\b|${zh}`);
+const THEME_RX = [
+  ['racer', W('race|racer|racing|cars?|drift|drifting|track|kart|speed', '赛车|漂移')],
+  ['dj', W('rhythm|music|dj|beats?|dance', '节奏|音乐')],
+  ['ops', W('tactical|squad|soldiers?|shooter|military|watchtower', '战术|射击')],
+  ['blocks', W('blocks?|sandbox|mine|mining|minecraft|craft|crafting|ores?', '方块|沙盒')],
+  ['quest', W('quest|adventure|fantasy|ruins?|treasure|crystals?', '冒险|奇幻')],
+  ['city', W('city|town|taxi|buildings?|downtown|streets?', '城市')],
+  ['snow', W('snow|snowy|ice|icy|frozen|winter|frost', '雪|冰')],
+  ['beach', W('beach|sea|ocean|palms?|shore|surf', '海|沙滩')],
+  ['forest', W('forest|woods?|trees?|cabin', '森林|树')],
+];
 function themeOf(text) {
   const t = text.toLowerCase();
-  if (/(race|racer|car|drift|track|kart|speed|赛车|漂移)/.test(t)) return 'racer';
-  if (/(rhythm|music|dj|beat|dance|节奏|音乐)/.test(t)) return 'dj';
-  if (/(tactical|squad|soldier|shooter|military|watchtower|战术|射击)/.test(t)) return 'ops';
-  if (/(block|sandbox|mine|craft|ore|方块|沙盒)/.test(t)) return 'blocks';
-  if (/(quest|adventure|fantasy|ruin|treasure|crystal|冒险|奇幻)/.test(t)) return 'quest';
-  if (/(city|town|taxi|building|downtown|城市)/.test(t)) return 'city';
-  if (/(snow|ice|frozen|winter|frost|雪|冰)/.test(t)) return 'snow';
-  if (/(beach|sea|ocean|palm|shore|surf|海|沙滩)/.test(t)) return 'beach';
-  if (/(forest|wood|tree|cabin|森林|树)/.test(t)) return 'forest';
+  for (const [k, rx] of THEME_RX) if (rx.test(t)) return k;
   return 'meadow';
 }
 const rnd = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -275,43 +293,89 @@ export function mount(host, opt = {}) {
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.25, 1.05));
   composer.addPass(new OutputPass());
 
-  // sky: the home stage's night, darker
-  const sky = document.createElement('canvas'), sctx = sky.getContext('2d'), skyBase = document.createElement('canvas'), bctx = skyBase.getContext('2d');
+  // sky (2026-12-03): each world has its own palette. Pixel-dithered gradient, a soft glow behind the island, two hill
+  // silhouettes, fewer and dimmer stars, a few clouds drifting slowly; a world change cross-fades the old sky into the new.
+  const sky = document.createElement('canvas'), sctx = sky.getContext('2d');
+  let skyPrev = null, skyFadeAt = -9, skyKey = 'meadow';
   const skyTex = new THREE.CanvasTexture(sky); skyTex.magFilter = skyTex.minFilter = THREE.NearestFilter; skyTex.colorSpace = THREE.SRGBColorSpace; skyTex.generateMipmaps = false;
   scene.background = skyTex;
-  let stars = [], PX = 3, RW = 1, RH = 1, skyTick = -1;
-  function drawSkyBase() {
-    if (sky.width !== RW || sky.height !== RH) skyTex.dispose();            // WebGL2 texture storage is fixed-size: re-upload at the new size
-    skyBase.width = sky.width = RW; skyBase.height = sky.height = RH;
-    const o = bctx, R = rng(11), put = (x, y, c) => { o.fillStyle = c; o.fillRect(x, y, 1, 1); };
-    const bands = ['#07060c', '#09080f', '#0b0a13', '#0e0c18', '#110e1d', '#141023', '#18132a', '#1c1631'], horizon = Math.round(RH * 0.86);
-    for (let y = 0; y < horizon; y++) {
-      const t = Math.pow(y / horizon, 1.4) * (bands.length - 1), i = Math.floor(t), fr = t - i, a = bands[i], b = bands[Math.min(i + 1, bands.length - 1)];
-      o.fillStyle = a; o.fillRect(0, y, RW, 1);
-      if (fr > .78) for (let x = 0; x < RW; x++) if (fr > .9 ? ((x + y) & 1) : (!(x & 1) && !(y & 1))) put(x, y, b);
+  let stars = [], clouds = [], PX = 3, RW = 1, RH = 1, skyTick = -1;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+  function paintSky(key) {
+    const P = SKY[key] || SKY.meadow, cv = document.createElement('canvas'); cv.width = RW; cv.height = RH;
+    const o = cv.getContext('2d'), img = o.createImageData(RW, RH), d = img.data;
+    const top = hex(P.top), mid = hex(P.mid), bot = hex(P.bot), glow = hex(P.glow), horizon = Math.round(RH * 0.84);
+    const cx = RW / 2, cy = RH * (frame.c1 || 0.42), rx = Math.max(60, RW * 0.3), ry = Math.max(40, RH * 0.27), L = 9;
+    for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+      const t = Math.min(1, y / horizon), th = BAYER[(y & 3) * 4 + (x & 3)] / 16;
+      const band = Math.floor(t * L + th) / L;                                    // dithered steps, not a smooth CSS gradient
+      let c = band < 0.62 ? mix(top, mid, band / 0.62) : mix(mid, bot, (band - 0.62) / 0.38);
+      const dx = (x - cx) / rx, dy = (y - cy) / ry, g = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy));
+      if (g > 0) c = mix(c, glow, Math.floor((g * g * 0.3) * 6 + th) / 6);       // the halo behind the island, in 6 dithered rings
+      const i = (y * RW + x) * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
     }
-    for (let x = 0; x < RW; x++) { const top = horizon - Math.round(6 + Math.sin(x * 0.045) * 4 + Math.sin(x * 0.13 + 1) * 2); o.fillStyle = '#120f22'; o.fillRect(x, top, 1, RH - top); put(x, top, '#211b3c'); }
-    stars = [];
-    for (let i = 0; i < RW * RH / 700; i++) { const x = R() * RW | 0, y = R() * horizon * 0.7 | 0; if (R() < .18) stars.push([x, y, R() < .3 ? '#ffe9a8' : '#ffffff', R() * 80 | 0]); else put(x, y, R() < .6 ? '#3a3360' : '#8f88b8'); }
-    const small = RW < 300, mr = small ? 6 : 9, mx = Math.round(RW * (small ? .84 : .1)), my = Math.round(RH * (small ? .34 : .3));
-    for (let y = -mr - 2; y <= mr + 2; y++) for (let x = -mr - 2; x <= mr + 2; x++) { const d = Math.hypot(x, y); if (d <= mr) put(mx + x, my + y, (x + y) > mr * .55 ? '#ecd38f' : '#fff3c8'); else if (d <= mr + 1.3) put(mx + x, my + y, '#1d1838'); }
-    [[-3, -2, 2], [2, 3, 3], [4, -4, 2], [-2, 4, 1]].forEach(([cx, cy, sz]) => { o.fillStyle = '#e3c67d'; o.fillRect(mx + Math.round(cx * mr / 8), my + Math.round(cy * mr / 8), sz, sz); });
+    o.putImageData(img, 0, 0);
+    // hills: a far layer with a lit rim, a near layer, solid ground under the horizon
+    const far = hex(P.hill[1]), near = hex(P.hill[0]), rim = mix(far, glow, 0.35), R = rng(hash(key) + RW);
+    const p1 = R() * 6, p2 = R() * 6;
+    for (let x = 0; x < RW; x++) {
+      const h1 = horizon - Math.round(18 + Math.sin(x * 0.021 + p1) * 9 + Math.sin(x * 0.067 + p2) * 4);
+      o.fillStyle = css(far); o.fillRect(x, h1, 1, RH - h1); o.fillStyle = css(rim); o.fillRect(x, h1, 1, 1);
+      const h2 = horizon - Math.round(6 + Math.sin(x * 0.034 + p2) * 5 + Math.sin(x * 0.11 + p1) * 2);
+      o.fillStyle = css(near); o.fillRect(x, h2, 1, RH - h2);
+    }
+    if (P.moon) {
+      const mr = RW < 300 ? 5 : 7, mx = Math.round(RW * (RW < 300 ? .84 : .14)), my = Math.round(RH * (RW < 300 ? .3 : .22));
+      for (let y = -mr - 1; y <= mr + 1; y++) for (let x = -mr - 1; x <= mr + 1; x++) { const q = Math.hypot(x, y); if (q <= mr) { o.fillStyle = (x + y) > mr * .5 ? '#d9c995' : '#efe3bd'; o.fillRect(mx + x, my + y, 1, 1); } }
+    }
+    // stars: few, dim, only high up and away from the glow
+    const st = []; for (let i = 0; i < RW * RH / 1500; i++) { const x = R() * RW | 0, y = R() * horizon * 0.55 | 0; const dx = (x - cx) / rx, dy = (y - cy) / ry; if (dx * dx + dy * dy < 0.8) continue; st.push([x, y, R() < .25 ? '#e9dcb4' : '#b9b4d8', R() * 90 | 0]); }
+    const cl = []; for (let i = 0; i < 6; i++) cl.push({ x0: R() * RW, y: Math.round(RH * (0.14 + R() * 0.34)), w: 16 + (R() * 26 | 0), v: 0.8 + R() * 2.2, far: i < 3 });
+    return { cv, st, cl, cloud: hex(P.cloud), glow };
+  }
+  let skyNow = null;
+  function drawSkyBase() {
+    if (sky.width !== RW || sky.height !== RH) { skyTex.dispose(); sky.width = RW; sky.height = RH; }
+    skyNow = paintSky(skyKey); skyPrev = null;
+  }
+  function setSky(key) {
+    if (key === skyKey || !skyNow) { skyKey = key; return; }
+    skyKey = key; const old = skyNow; skyNow = paintSky(key);
+    if (CALM) { skyPrev = null; return; }
+    skyPrev = old; skyFadeAt = clock.elapsedTime; skyTick = -1;
+  }
+  function paintLayer(L, now, alpha) {
+    sctx.globalAlpha = alpha; sctx.drawImage(L.cv, 0, 0);
+    const t = Math.floor(now * 20);
+    L.st.forEach(([x, y, c, ph]) => { const k = (t + ph) % 90; if (k < 6) return; sctx.fillStyle = c; sctx.globalAlpha = alpha * (k > 84 ? 1 : 0.55); sctx.fillRect(x, y, 1, 1); });
+    L.cl.forEach(c => {
+      const span = RW + c.w * 2, x = Math.round(((c.x0 + now * c.v * (c.far ? 0.6 : 1)) % span) - c.w), col = mix(L.cloud, L.glow, c.far ? 0.08 : 0.22);
+      sctx.globalAlpha = alpha * (c.far ? 0.45 : 0.7); sctx.fillStyle = css(col);
+      sctx.fillRect(x, c.y, c.w, 3); sctx.fillRect(x + 3, c.y - 2, c.w - 8, 2); sctx.fillRect(x + 7, c.y - 4, Math.max(4, c.w - 18), 2);
+      sctx.fillStyle = css(mix(col, L.glow, 0.35)); sctx.fillRect(x + 7, c.y - 4, Math.max(4, c.w - 18), 1);
+    });
+    sctx.globalAlpha = 1;
   }
   function drawSky(now) {
-    const t = Math.floor(now * 10); if (t === skyTick) return; skyTick = t;
-    sctx.drawImage(skyBase, 0, 0);
-    stars.forEach(([x, y, c, ph]) => { const k = (t + ph) % 80; if (k < 3) return; sctx.fillStyle = c; sctx.fillRect(x, y, 1, 1); if (k > 76) { sctx.fillRect(x - 1, y, 3, 1); sctx.fillRect(x, y - 1, 1, 3); } });
+    const t = Math.floor(now * 20); if (t === skyTick || !skyNow) return; skyTick = t;
+    const k = skyPrev ? Math.min(1, (now - skyFadeAt) / 1.2) : 1;
+    if (skyPrev && k < 1) { paintLayer(skyPrev, now, 1); paintLayer(skyNow, now, k * k * (3 - 2 * k)); } else { skyPrev = null; paintLayer(skyNow, now, 1); }
     skyTex.needsUpdate = true;
   }
 
+  let resizeSparks = () => {};   // set once the sparks overlay exists (it is created after the first resize)
   // camera framing
   // framing: the island sits in the free band between the headline and the prompt (opt.band gives both, in px from the
   // host's top: `flat` while typing, `built` once the headline has gone); block size is fitted to that band
   const frame = { hw: 1, hh: 1, lift: -9, c0: 0.45, c1: 0.4 };
   function frameCamera(e) {
-    const c = frame.c0 + (frame.c1 - frame.c0) * e, lift = (0.5 - c) * 2 * frame.hh;
-    if (Math.abs(lift - frame.lift) < 1e-4) return; frame.lift = lift;
-    Object.assign(camera, { left: -frame.hw, right: frame.hw, top: frame.hh - lift, bottom: -frame.hh - lift }); camera.updateProjectionMatrix();
+    const z = 1 + ((frame.zoom || 1) - 1) * e, hw = frame.hw / z, hh = frame.hh / z;
+    const c = frame.c0 + (frame.c1 - frame.c0) * e, lift = (0.5 - c) * 2 * hh;
+    if (Math.abs(lift - frame.lift) < 1e-4 && Math.abs(z - (frame.z || 0)) < 1e-4) return; frame.lift = lift; frame.z = z;
+    Object.assign(camera, { left: -hw, right: hw, top: hh - lift, bottom: -hh - lift }); camera.updateProjectionMatrix();
   }
   function resize() {
     const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
@@ -319,13 +383,16 @@ export function mount(host, opt = {}) {
     let b = null; try { b = opt.band && opt.band(); } catch {}
     const f0 = b ? b.flat : [h * 0.25, h * 0.68], f1 = b ? b.built : [h * 0.12, h * 0.68];
     const c0 = (f0[0] + f0[1]) / 2 / h, c1 = (f1[0] + f1[1]) / 2 / h;
-    const bp = Math.max(6, Math.min(16, Math.floor(Math.min(rw / 15, (f0[1] - f0[0]) / px / 8, (f1[1] - f1[0]) / px / 12))));
+    const bp = Math.max(6, Math.min(18, Math.floor(Math.min(rw / 13, (f0[1] - f0[0]) / px / 7.5, (f1[1] - f1[0]) / px / 10.5))));
     if (rw === RW && rh === RH && px === PX && frame.lift !== -9 && frame.bp === bp && Math.abs(frame.c0 - c0) < .005 && Math.abs(frame.c1 - c1) < .005) return;
     PX = px; RW = rw; RH = rh; Object.assign(frame, { c0, c1, bp });
     renderer.setSize(RW, RH, false); composer.setSize(RW, RH);
     canvas.style.width = RW * PX + 'px'; canvas.style.height = RH * PX + 'px';
+    resizeSparks();
     host.style.setProperty('--iw-px', PX + 'px');
     frame.hw = RW / 2 / bp; frame.hh = RH / 2 / bp; frame.lift = -9;
+    // built view: zoom in as far as the band below the start button allows (about 9.5 blocks tall, 12 wide)
+    frame.zoom = Math.max(1, Math.min(1.45, (f1[1] - f1[0]) / px / bp / 9.5, rw / bp / 12));
     drawSkyBase(); skyTick = -1;
   }
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
@@ -337,16 +404,55 @@ export function mount(host, opt = {}) {
   const pxGeo = new THREE.BoxGeometry(1 / 8, 1 / 8, 1 / 8);
   const live = () => placed.filter(x => !x.removing).length;
   const count = () => on('onCount', live());
-  function place(p, fast = false) {
-    const g = meshFor(p, themeKey), from = p.y + (fast ? 3 + (Math.random() * 6 | 0) * 0.5 : 4);
+  // motion (2026-12-03): words become world. Each typed letter sends a pixel spark from the caret in the prompt to the
+  // island, and the block drops where the spark lands. Blocks fall on a gravity curve, grow in as they fall and squash on
+  // landing; world changes ripple out from the middle (old blocks pop away, new ones drop in); the island bulges under the
+  // pointer and a click pops a coin. Reduced motion turns all of it off.
+  const sparkC = document.createElement('canvas'); sparkC.className = 'iw-sparks'; sparkC.setAttribute('aria-hidden', 'true'); canvas.after(sparkC);
+  const sx = sparkC.getContext('2d'), sparks = [], SPARK = 0.46, v3 = new THREE.Vector3();
+  resizeSparks = () => { sparkC.width = RW * PX; sparkC.height = RH * PX; sparkC.dirty = true; }; resizeSparks();
+  const toScreen = (x, y, z) => { v3.set(x, y, z).project(camera); return [(v3.x + 1) / 2 * RW * PX, (1 - v3.y) / 2 * RH * PX]; };
+  const colOf = p => { const th = THEMES[themeKey]; return (p.kind === 'water' ? th.water : p.kind === 'side' ? th.under : p.kind === 'edge' ? th.edge : p.kind === 'top' ? th.top : th.leaf || th.top)[1]; };
+  let nextDrop = 0;
+  function place(p, fast = false, delay = 0) {
+    const g = meshFor(p, themeKey), now = clock.elapsedTime, from = p.y + (fast ? 2.2 : 2.6);
     g.position.set(p.x, from, p.z); g.visible = false; rig.add(g);
-    placed.push({ p, g, t0: clock.elapsedTime + (fast ? Math.random() * 0.3 : 0), from, step: fast ? 0.016 : 0.03, landed: false, removing: 0, fast });
+    let t0;
+    if (fast) t0 = now + delay + Math.hypot(p.x, p.z) * 0.06 + Math.random() * 0.1;
+    else {
+      t0 = Math.max(now, Math.min(nextDrop, now + 0.9)); nextDrop = t0 + 0.055;
+      let from2 = null; if (!CALM) try { from2 = opt.sparkFrom && opt.sparkFrom(); } catch {}
+      if (from2) { sparks.push({ p, t0, t1: t0 + SPARK, x0: from2.x, y0: from2.y, arc: 60 + Math.random() * 90, col: colOf(p) }); t0 += SPARK; }
+    }
+    const b = { p, g, t0, from, dur: fast ? 0.5 : 0.62, landed: false, landT: 0, removing: 0, fast, lift: 0, poke: 0, amp: 0 };
+    g.userData.b = b; placed.push(b);
+  }
+  function drawSparks(now) {
+    if (!sparks.length && !sparkC.dirty) return;
+    sx.clearRect(0, 0, sparkC.width, sparkC.height); sparkC.dirty = sparks.length > 0;
+    const q = PX, ease2 = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i], k = (now - s.t0) / (s.t1 - s.t0);
+      if (k >= 1) { sparks.splice(i, 1); continue; } if (k < 0) continue;
+      const [tx, ty] = toScreen(s.p.x, s.p.y + 0.6, s.p.z), cx = (s.x0 + tx) / 2, cy = Math.min(s.y0, ty) - s.arc;
+      for (let j = 0; j < 4; j++) {
+        const t = ease2(Math.max(0, k - j * 0.07)), u = 1 - t;
+        const x = u * u * s.x0 + 2 * u * t * cx + t * t * tx, y = u * u * s.y0 + 2 * u * t * cy + t * t * ty, sz = j ? q * (j < 2 ? 2 : 1) : q * 3;
+        sx.globalAlpha = j ? 0.75 - j * 0.2 : 1; sx.fillStyle = j ? s.col : '#fff8e0';
+        sx.fillRect(Math.round(x / q) * q - sz / 2, Math.round(y / q) * q - sz / 2, sz, sz);
+        if (!j) { sx.fillStyle = s.col; sx.fillRect(Math.round(x / q) * q - q / 2, Math.round(y / q) * q - q / 2, q, q); }
+      }
+    }
+    sx.globalAlpha = 1;
   }
   function unplace() { const b = [...placed].reverse().find(x => !x.removing); if (b) b.removing = clock.elapsedTime; }
-  function rebuild(k) {
-    const n = live(); placed.forEach(b => rig.remove(b.g)); placed.length = 0;
-    themeKey = k; plan = makePlan(themeKey); on('onTheme', THEMES[k].name, k);
-    for (let i = 0; i < Math.min(n, plan.length); i++) place(plan[i], true);
+  // world change: old blocks pop away in a ring that spreads from the middle, the new world drops in right behind it
+  function retire(now) { placed.forEach(b => { if (b.removing) return; if (CALM) { rig.remove(b.g); b.gone = true; } else b.removing = now + Math.hypot(b.p.x, b.p.z) * 0.05; }); for (let i = placed.length - 1; i >= 0; i--) if (placed[i].gone) placed.splice(i, 1); }
+  function rebuild(k, n = live(), delay = 0.2) {
+    retire(clock.elapsedTime);
+    themeKey = k; plan = makePlan(themeKey); on('onTheme', THEMES[k].name, k); setSky(k); mBase = null; mJump = null;
+    for (let i = 0; i < Math.min(n, plan.length); i++) place(plan[i], true, CALM ? 0 : delay);
+    if (CALM) placed.forEach(b => { b.t0 = -9; });
   }
   function landFx(b) {
     if (CALM || b.fast) return;
@@ -359,11 +465,30 @@ export function mount(host, opt = {}) {
   function animateBlocks(now) {
     for (let i = placed.length - 1; i >= 0; i--) {
       const b = placed[i], g = b.g;
-      if (b.removing) { const k = now - b.removing; g.visible = Math.floor(k / 0.05) % 2 === 1; if (k > 0.3) { rig.remove(g); placed.splice(i, 1); } continue; }
+      if (b.removing && now >= b.removing) { const k = (now - b.removing) / 0.34; if (k >= 1) { rig.remove(g); placed.splice(i, 1); } else { g.scale.setScalar(Math.max(0.01, 1 - k * k)); g.position.y = b.p.y + b.lift + Math.sin(k * Math.PI * 0.6) * 0.7; } continue; }
       const t = now - b.t0; if (t < 0) continue;
-      g.visible = true; if (b.landed) continue;
-      const y = b.from - Math.floor(t / b.step) * 0.5;
-      if (y > b.p.y) g.position.y = y; else { g.position.y = b.p.y; b.landed = true; landFx(b); }
+      g.visible = true;
+      if (!b.landed) {
+        const k = Math.min(1, t / b.dur);
+        if (k < 1) { g.position.y = b.from - (b.from - b.p.y) * k * k; g.scale.setScalar(0.5 + 0.5 * Math.min(1, k * 1.5)); continue; }
+        g.position.y = b.p.y; g.scale.setScalar(1); b.landed = true; landFx(b);
+        if (!CALM && b.t0 > -1) b.landT = now;
+      }
+      if (b.landT) {
+        const q = (now - b.landT) / 0.26;
+        if (q < 1) { const sq = Math.sin(q * Math.PI) * 0.16 * (1 - q); g.scale.set(1 + sq, 1 - sq * 1.3, 1 + sq); }
+        else { g.scale.setScalar(1); b.landT = 0; }
+      }
+      // the island bulges a little under the pointer (water stays flat) and hops where it is clicked
+      const want = hov && b.p.kind !== 'water' ? 0.3 * Math.exp(-((b.p.x - hov.x) ** 2 + (b.p.z - hov.z) ** 2) / 2.4) : 0;
+      b.lift += (want - b.lift) * 0.14;
+      let hop = 0; if (b.poke && now >= b.poke) { const q = (now - b.poke) / 0.5; if (q < 1) hop = Math.sin(q * Math.PI) * b.amp * (1 - q * 0.35); else b.poke = 0; }
+      g.position.y = b.p.y + b.lift + hop;
+    }
+    for (let i = coins.length - 1; i >= 0; i--) {
+      const c = coins[i], q = (now - c.t0) / 0.8;
+      if (q >= 1) { rig.remove(c.m); coins.splice(i, 1); continue; }
+      c.m.position.y = c.y0 + (1 - (1 - Math.min(1, q * 1.4)) ** 3) * 1.7; c.m.rotation.y = q * Math.PI * 4; c.m.visible = q < 0.75 || Math.floor(q * 24) % 2 === 0;
     }
     for (let i = fx.length - 1; i >= 0; i--) {
       const f = fx[i]; f.t = now - f.t0;
@@ -371,6 +496,35 @@ export function mount(host, opt = {}) {
       if (f.frames !== undefined && --f.frames < 0) f.t = 9;
       if (f.t > f.life) { rig.remove(f.m); if (f.dx !== undefined) f.m.material.dispose(); fx.splice(i, 1); }
     }
+  }
+
+  const coins = [], coinGeo = new THREE.BoxGeometry(0.5, 0.5, 0.12), coinMat = new THREE.MeshBasicMaterial({ color: 0xffd34d, toneMapped: false });
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.5), hitP = new THREE.Vector3();
+  let hov = null, ptrDirty = false, ptrIn = false, mascotHop = -9, mascotLift = 0, mBase = null, mJump = null;
+  const isUi = t => t && t.closest && t.closest('button, input, a, form, .iw-hand, .iw-dock');
+  const toNdc = e => { const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); };
+  const onMove = e => { if (CALM) return; ptrIn = !isUi(e.target); if (!ptrIn) { hov = null; host.style.cursor = ''; return; } toNdc(e); ptrDirty = true; };
+  const onLeave = () => { ptrIn = false; hov = null; host.style.cursor = ''; };
+  const onPoke = e => {
+    if (CALM || isUi(e.target)) return; toNdc(e); ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(placed.filter(b => b.landed && !b.removing).map(b => b.g), true); if (!hits.length) return;
+    let o = hits[0].object; while (o && !o.userData.b) o = o.parent; const b0 = o && o.userData.b; if (!b0) return;
+    const now = clock.elapsedTime;
+    placed.forEach(b => { if (!b.landed || b.removing) return; const d = Math.hypot(b.p.x - b0.p.x, b.p.z - b0.p.z); if (d < 0.1) { b.poke = now; b.amp = 0.9; } else if (d < 3) { b.poke = now + d * 0.07; b.amp = 0.4 * (1 - d / 3); } });
+    let top = b0.p.y; placed.forEach(b => { if (b.p.x === b0.p.x && b.p.z === b0.p.z && !b.removing) top = Math.max(top, b.p.y); });
+    const m = new THREE.Mesh(coinGeo, coinMat); m.position.set(b0.p.x, top + 0.9, b0.p.z); rig.add(m); coins.push({ m, t0: now, y0: top + 0.9 });
+    // the mascot hops over to the clicked column (land only, not into the water), or just hops if it is already there
+    let ground2 = -9; placed.forEach(b => { if (b.p.x === b0.p.x && b.p.z === b0.p.z && !b.removing && isTerrain(b.p) && b.p.kind !== 'water') ground2 = Math.max(ground2, b.p.y); });
+    const cur = mBase || plan.spot;
+    if (mascot.visible && !mJump && ground2 > -9 && (cur.x !== b0.p.x || cur.z !== b0.p.z)) mJump = { t0: now, from: { ...mascot.position }, to: { x: b0.p.x, y: ground2 + 0.5, z: b0.p.z } };
+    else mascotHop = now;
+    on('onPoke');
+  };
+  if (!CALM) { host.addEventListener('pointermove', onMove, { passive: true }); host.addEventListener('pointerleave', onLeave); host.addEventListener('click', onPoke); }
+  function updateHover() {
+    if (!ptrDirty) return; ptrDirty = false; if (!ptrIn) return;
+    ray.setFromCamera(ndc, camera); const ok = ray.ray.intersectPlane(ground, hitP) && Math.hypot(hitP.x, hitP.z) < 5.4 && placed.some(b => b.landed);
+    hov = ok ? hitP.clone() : null; host.style.cursor = ok ? 'pointer' : '';
   }
 
   const mascot = mascotMesh(); mascot.visible = false; rig.add(mascot);
@@ -394,15 +548,24 @@ export function mount(host, opt = {}) {
     ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
     view = viewTo > view ? Math.min(viewTo, view + dtv / 1.4) : Math.max(viewTo, view - dtv / 0.6);
     const az = placeCamera(now);
-    animateBlocks(now);
+    updateHover(); animateBlocks(now);
     const beat = Math.floor(now / 0.4) & 1;
     if (beat !== waterBeat) { waterBeat = beat; for (const k in waterTex) if (MATS[k + 'w']) MATS[k + 'w'].map = waterTex[k][beat]; }
     if (mascotAt >= 0 && now >= mascotAt) {
-      const s = plan.spot, k = now - mascotAt, fall = s.y + 5 - Math.floor(k / 0.03) * 0.5; mascot.visible = true;
-      mascot.position.set(s.x, fall > s.y ? fall : s.y + (CALM ? 0 : HOP[Math.floor(k / 0.07) % HOP.length]), s.z);
+      const s = mBase || plan.spot, k = now - mascotAt, fall = s.y + 5 - 5 * Math.min(1, k / 0.55) ** 2; mascot.visible = true;
+      const bump = hov ? 0.3 * Math.exp(-((s.x - hov.x) ** 2 + (s.z - hov.z) ** 2) / 2.4) : 0;
+      mascotLift += (bump - mascotLift) * 0.14;
+      if (mJump) {
+        const q = Math.min(1, (now - mJump.t0) / 0.6), e = q * q * (3 - 2 * q), f = mJump.from, t = mJump.to;
+        mascot.position.set(f.x + (t.x - f.x) * e, f.y + (t.y - f.y) * e + Math.sin(q * Math.PI) * 1.5 + mascotLift, f.z + (t.z - f.z) * e);
+        if (q >= 1) { mBase = t; mJump = null; }
+      } else {
+        const ph = (now - mascotHop) / 0.55, extra = (ph >= 0 && ph < 1 ? Math.sin(ph * Math.PI) * 1.1 : 0) + mascotLift;
+        mascot.position.set(s.x, fall > s.y ? fall : s.y + (CALM ? 0 : HOP[Math.floor(k / 0.07) % HOP.length]) + extra, s.z);
+      }
       mascot.rotation.y = az * 0.85;
     }
-    drawSky(now); composer.render();
+    drawSky(now); composer.render(); drawSparks(now);
     raf = requestAnimationFrame(loop);
   }
   const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(loop); };
@@ -410,7 +573,7 @@ export function mount(host, opt = {}) {
   const onVis = () => { if (!document.hidden) kick(); }; document.addEventListener('visibilitychange', onVis);
   kick();
 
-  function unbuild() { if (built) { built = false; on('onReset'); } viewTo = 0; mascot.visible = false; mascotAt = -1; clearTimeout(landTimer); clearTimeout(goTimer); }
+  function unbuild() { if (built) { built = false; on('onReset'); } viewTo = 0; mascot.visible = false; mascotAt = -1; mBase = null; mJump = null; clearTimeout(landTimer); clearTimeout(goTimer); }
   const api = {
     get built() { return built; },
     setText(text) {
@@ -426,17 +589,29 @@ export function mount(host, opt = {}) {
       let have = live(); while (have < plan.length) { place(plan[have], true); have++; } count();
       const go = () => {
         built = true; viewTo = 1; on('onBuilt');
-        mascotAt = clock.elapsedTime + (instant ? 0 : 1.1);
+        if (mascotAt < 0 || !mascot.visible && mascotAt < clock.elapsedTime - 2) mascotAt = clock.elapsedTime + (instant ? 0 : 1.1);
         clearTimeout(landTimer); landTimer = setTimeout(() => on('onLanded'), instant ? 0 : 1500);
       };
       clearTimeout(goTimer);
       if (instant || CALM) { view = 1; placed.forEach(b => { b.t0 = -9; }); go(); } else goTimer = setTimeout(go, 650);
     },
     reset() { unbuild(); },
+    // a cartridge was picked: ripple straight into the new world (whole plan), the camera stays put; finish() lands the mascot
+    swap(text, from) {
+      const k = themeOf(text || ''), now = clock.elapsedTime; mascot.visible = false; clearTimeout(landTimer); clearTimeout(goTimer);
+      rebuild(k, Infinity, CALM || !from ? 0.2 : 0.42); count();
+      if (!CALM && from) {
+        const fresh = placed.filter(b => !b.removing && b.p.kind !== 'water');
+        for (let i = 0; i < 28 && fresh.length; i++) { const b = fresh[Math.random() * fresh.length | 0]; const t0 = now + i * 0.014; sparks.push({ p: b.p, t0, t1: t0 + 0.5, x0: from.x + (Math.random() - .5) * 40, y0: from.y, arc: 90 + Math.random() * 120, col: colOf(b.p) }); }
+      }
+      mascotAt = now + (CALM ? 0 : 1.25);
+    },
     refit() { resize(); },
     destroy() {
       dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(landTimer); clearTimeout(goTimer);
       removeEventListener('pointermove', onPtr); document.removeEventListener('visibilitychange', onVis);
+      host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); host.removeEventListener('click', onPoke); host.style.cursor = '';
+      sparkC.remove(); coinGeo.dispose(); coinMat.dispose();
       composer.dispose?.(); renderer.dispose(); renderer.forceContextLoss?.(); skyTex.dispose(); flashGeo.dispose(); pxGeo.dispose(); canvas.remove();
     },
   };
