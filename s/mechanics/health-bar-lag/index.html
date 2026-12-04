@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Bar Lag: game feel prompt and numbers · Gamie</title>
+<meta name="description" content="Hits snap the bar down while a light chunk lingers then drains; heals preview, then fill. Live demo, copy-paste prompt and exact numbers.">
+<link rel="canonical" href="https://gamie.io/s/mechanics/health-bar-lag/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="Health Bar Lag: game feel prompt and numbers · Gamie"><meta property="og:description" content="Hits snap the bar down while a light chunk lingers then drains; heals preview, then fill. Live demo, copy-paste prompt and exact numbers.">
+<meta property="og:image" content="https://gamie.io/share/card.png"><meta property="og:url" content="https://gamie.io/s/mechanics/health-bar-lag/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Health Bar Lag: game feel prompt and numbers · Gamie">
+<meta name="twitter:description" content="Hits snap the bar down while a light chunk lingers then drains; heals preview, then fill. Live demo, copy-paste prompt and exact numbers."><meta name="twitter:image" content="https://gamie.io/share/card.png">
+<link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../s/s.css?v=7a18ab80"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Health Bar Lag: game feel mechanic", "description": "Hits snap the bar down while a light chunk lingers then drains; heals preview, then fill.", "url": "https://gamie.io/s/mechanics/health-bar-lag/", "about": "Game feel", "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "license": "https://opensource.org/licenses/MIT"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Game feel", "item": "https://gamie.io/s/mechanics/"}, {"@type": "ListItem", "position": 2, "name": "Health Bar Lag", "item": "https://gamie.io/s/mechanics/health-bar-lag/"}]}</script><script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../../" aria-label="Gamie home"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="Main"><a href="../../../#/play">Play</a><a href="../../../#/weeks">Weekly picks</a><a href="../../../#/guides">Guides</a><a href="../../../learn/">Learn</a><a href="../../../s/mechanics/">Game feel</a><a href="../../../s/">Game index</a></nav>
+<a class="lang" href="../../../?lang=zh#/mechanic/health-bar-lag" lang="zh-CN" hreflang="zh-CN">中文</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Game feel</a><span>/</span><span>Feedback</span><span>/</span><span>Health Bar Lag</span></nav>
+<div class="kicker">Game feel mechanic · Feedback</div>
+<h1>Health Bar Lag</h1>
+<p class="lead">Hits snap the bar down while a light chunk lingers then drains; heals preview, then fill.</p>
+<div class="acts"><a class="btn hot" href="../../../mechanics/health-bar-lag.html" target="_blank" rel="noopener">Open the live demo ↗</a><a class="btn" href="../../../#/mechanic/health-bar-lag">Open in Gamie</a></div>
+<div class="prose wide">
+<figure class="fig frame"><iframe src="../../../mechanics/health-bar-lag.html" title="Health Bar Lag live demo" loading="lazy" style="aspect-ratio:16 / 10"></iframe><figcaption>Live demo, running in your browser. Single-file reference code you can read with View Source.</figcaption></figure>
+<h2 id="prompt">Add it to your game</h2>
+<p>Paste this into your coding agent (Claude Code, Cursor, Codex…). The numbers are tuned starting points; change them to taste.</p>
+<div class="code prompt"><div class="code-h"><span>Prompt</span><button type="button" data-copy>Copy</button></div><pre><code>Track hp, main and lag: on damage set main=hp instantly and keep lag at the old value, wait LAG_DELAY=0.45 s (re-armed per hit) then drain lag to main with exponential ease DRAIN_EASE=5/s (min DRAIN_MIN=12 hp/s); on heal show the gained hp as a yellow preview and fill main into it after HEAL_DELAY=0.18 s (FILL_EASE=6/s, min FILL_MIN=15 hp/s); below LOW_HP=0.3 pulse the bar at 1.4–3.2 Hz, and jolt it up to SHAKE=4 px for 0.25 s on hits.</code></pre></div>
+<h2 id="numbers">Key numbers</h2><div class="tbl"><table><thead><tr><th>Name</th><th>Value</th><th>What it does</th></tr></thead><tbody><tr><td><code>MAX_HP</code></td><td>100 hp</td><td>hit points in a full bar</td></tr><tr><td><code>LAG_DELAY</code></td><td>0.45 s</td><td>the light &quot;recent damage&quot; chunk hangs before draining (each hit re-arms it)</td></tr><tr><td><code>DRAIN_EASE</code></td><td>5 1/s</td><td>exponential drain rate of the chunk (higher = snappier)</td></tr><tr><td><code>DRAIN_MIN</code></td><td>12 hp/s</td><td>minimum drain speed so the tail never crawls</td></tr><tr><td><code>HEAL_DELAY</code></td><td>0.18 s</td><td>the heal preview shows before the main bar fills into it</td></tr><tr><td><code>FILL_EASE</code></td><td>6 1/s</td><td>exponential fill rate of a heal</td></tr><tr><td><code>FILL_MIN</code></td><td>15 hp/s</td><td>minimum fill speed</td></tr><tr><td><code>LOW_HP</code></td><td>0.3 0–1</td><td>fraction of max below which the bar pulses</td></tr><tr><td><code>PULSE_HZ_MIN</code></td><td>1.4 pulses/s</td><td>at the LOW_HP threshold</td></tr><tr><td><code>PULSE_HZ_MAX</code></td><td>3.2 pulses/s</td><td>near 0 hp</td></tr><tr><td><code>SHAKE</code></td><td>4 px</td><td>horizontal jolt of the bar on a full-strength hit</td></tr><tr><td><code>SHAKE_FULL_DMG</code></td><td>20 hp</td><td>of damage that gives the full SHAKE (smaller hits scale down)</td></tr><tr><td><code>SHAKE_TIME</code></td><td>0.25 s</td><td>for the jolt to settle</td></tr><tr><td><code>FLASH_TIME</code></td><td>0.12 s</td><td>the bar&#x27;s new edge flashes white on a hit</td></tr></tbody></table></div>
+<h2 id="agent">Let your agent fetch it</h2>
+<p>With Gamie's free MCP server, your agent can pull this mechanic, its numbers and a working reference implementation itself. Install once in Claude Code, then ask for "health bar lag" in plain words.</p>
+<div class="code"><div class="code-h"><span>Terminal</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<h2 id="used">Used in these Gamie recipes</h2><ul><li><a href="../../recipes/pulse-lanes/">Pulse Lanes</a> · Rhythm · Arcade</li><li><a href="../../recipes/ember-deck/">Ember Deck</a> · Cards · Strategy</li></ul>
+<h2 id="more">More feedback mechanics</h2><ul><li><a href="../damage-numbers/">Damage Numbers</a>: Pop, arc and fade, with crits that look like crits.</li><li><a href="../number-roll/">Number Roll</a>: A score counter that odometer-rolls to new values, pops on gain and floats a +N.</li><li><a href="../pickup-magnet/">Pickup Magnet</a>: Gems wake when you get close, hop back, then spiral in and chime higher in fast chains.</li></ul>
+</div>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (!b) return;
+  navigator.clipboard?.writeText(b.closest('.code').querySelector('code').innerText).then(() => {
+    const o = b.textContent; b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../../" aria-label="Gamie home"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>The home of vibe gaming. Play the best AI-made web games, meet the people making them, and make yours feel this good.</p></div>
+<div class="cols"><div><b>Play</b><a href="../../../#/play">All games</a><a href="../../../#/weeks">Weekly picks</a><a href="../../../#/guides">Guides</a><a href="../../../s/creators/">Creators</a><a href="../../../s/made/">Made with Gamie</a></div>
+<div><b>Create</b><a href="../../../learn/">Learn</a><a href="../../../#/studio/sfx">Sound effects</a><a href="../../../#/studio/sprites">Pixel sprites</a><a href="../../../s/recipes/">Open recipes</a><a href="../../../s/mechanics/">Game feel</a></div>
+<div><b>About</b><a href="../../../s/standards/">Quality standards</a><a href="../../../#/mcp">Developers (MCP)</a><a href="../../../s/">Game index</a><a href="../../../s/terms/">Terms</a><a href="../../../s/privacy/">Privacy</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.</p>
+</div></footer>
+</body></html>

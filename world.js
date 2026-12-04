@@ -240,20 +240,58 @@ function meshFor(p, themeKey) {
 
 
 // ---------- one mounted world ----------
-const BLOB = ['....KKKKK.....', '..KKOOOOOKK...', '.KOOWOOOOOOK..', 'KOOWOOOOOOOOKK', 'KOOOKWOOKWOOOK', 'KOOOKKOOKKOOOK', 'KOOOOOOOOOOOK.', 'KoOOOOOOOOOK..', '.KoOOOOOOoK...', '..KKooooKK....', '...KOK.KOK....', '...KKK.KKK....'];
-const MPAL = { K: '#170f38', O: '#ff7a2f', o: '#d4521a', W: '#ffffff' };
-let mascotGeo = null;
-function mascotMesh() {
-  mascotGeo ||= voxels(v => {
-    const at = (x, y) => (BLOB[y] || '')[x] || '.';
-    for (let y = 0; y < 12; y++) for (let x = 0; x < 14; x++) {
-      const c = at(x, y); if (c === '.') continue;
-      const outline = c === 'K' && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => at(x + dx, y + dy) === '.');
-      const feet = y >= 10, z0 = feet ? -2 : -3, z1 = feet ? 1 : 3;
-      for (let z = z0; z < z1; z++) { const front = z === z1 - 1; v.set(x - 7, 11 - y, z, MPAL[front ? c : outline ? 'K' : c === 'o' ? 'o' : 'O']); }
+// the mascot (2026-12-03): the brand kit V3 mark, extruded from the same 16x16 grid as the pixel sprite in arcade.js
+const BLOB = [
+  '..............MM',
+  '..............MM',
+  '...MMMMM...MM...',
+  '..MMMMMMM..MM...',
+  '..MMMMMMMMM...MM',
+  '.MMMMMMMMMMM..MM',
+  '.MMMMMMMMMMMM...',
+  '.MMMMWWWWWWWMM..',
+  '.MMMWWWXWWXWWMM.',
+  '.MMWWWWXWWXWWMMM',
+  'MMMWWWWXWWXWWMMM',
+  'MMMWWWWWWWWWWMM.',
+  'MMMMWWWMMMMMMM..',
+  'mMMMMMMMMMMMM...',
+  'mmMMMMMMMM......',
+  '.mmmmmm.........'];
+const MPAL = { M: '#FF5722', m: '#cc3f12', W: '#ffffff', X: '#111113' };
+const PIXEL = (x, y) => (x >= 11 && y <= 5);   // the three blocks top right: thinner, they float
+// a small hat so it isn't all orange; each island theme picks one (user, 2026-12-03)
+const HAT_OF = { meadow: 'cap', racer: 'cap', beach: 'cap', ops: 'cap', snow: 'beanie', forest: 'beanie', city: 'beanie', blocks: 'prop', dj: 'prop', quest: 'prop' };
+function hat(v, kind) {
+  const put = (x, y, z, c) => v.set(x - 8, 15 - y, z, c);
+  const dome = col => {                                  // sits on the rounded top of the triangle, columns 2-8
+    for (let x = 4; x <= 6; x++) for (let z = -2; z <= 1; z++) put(x, -1, z, col(x, -1));
+    for (let x = 3; x <= 7; x++) for (let z = -3; z <= 2; z++) put(x, 0, z, col(x, 0));
+    for (let x = 2; x <= 8; x++) for (let z = -3; z <= 2; z++) put(x, 1, z, col(x, 1));
+  };
+  if (kind === 'cap') {                                  // yellow cap, brim out over the face
+    dome(() => '#FFD34D'); for (let x = 2; x <= 8; x++) for (let z = 3; z <= 6; z++) put(x, 1, z, '#d99a1e');
+    put(5, -2, -1, '#d99a1e'); put(5, -2, 0, '#d99a1e');
+  } else if (kind === 'beanie') {                        // ribbed blue beanie, white pom-pom
+    dome((x, y) => y === 1 ? (x % 2 ? '#2266d6' : '#3DA5FF') : '#3DA5FF');
+    for (let x = 4; x <= 5; x++) for (let y = -3; y <= -2; y++) for (let z = -1; z <= 0; z++) put(x, y, z, '#ffffff');
+  } else if (kind === 'prop') {                          // propeller cap
+    dome(x => x < 5 ? '#3DA5FF' : x === 5 ? '#FF3D57' : '#FFD34D');
+    put(5, -2, -1, '#111113'); put(5, -2, 0, '#111113');
+    for (let x = 1; x <= 9; x++) { put(x, -3, -1, '#FF3D57'); put(x, -3, 0, '#FF3D57'); }
+  }
+}
+const mascotGeos = {}, mascotMat = new THREE.MeshBasicMaterial({ vertexColors: true });
+function mascotMesh(kind = '') {
+  mascotGeos[kind] ||= voxels(v => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const c = BLOB[y][x]; if (c === '.') continue;
+      const [z0, z1] = PIXEL(x, y) ? [-1, 1] : [-3, 3];
+      for (let z = z0; z < z1; z++) { const front = z === z1 - 1; v.set(x - 8, 15 - y, z, MPAL[front ? c : (c === 'W' || c === 'X') ? 'M' : c]); }
     }
-  }, 1 / 8, 1, true).lit;
-  const g = new THREE.Group(); g.add(new THREE.Mesh(mascotGeo, new THREE.MeshBasicMaterial({ vertexColors: true }))); return g;
+    hat(v, kind);
+  }, 1 / 10, 1, true).lit;
+  return new THREE.Mesh(mascotGeos[kind], mascotMat);
 }
 const HOP = [0, 0, 0.1, 0.2, 0.25, 0.2, 0.1, 0, 0, 0, 0, 0];
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -374,7 +412,7 @@ export function mount(host, opt = {}) {
   function retire(now) { placed.forEach(b => { if (b.removing) return; if (CALM) { rig.remove(b.g); b.gone = true; } else b.removing = now + Math.hypot(b.p.x, b.p.z) * 0.05; }); for (let i = placed.length - 1; i >= 0; i--) if (placed[i].gone) placed.splice(i, 1); }
   function rebuild(k, n = live(), delay = 0.2) {
     retire(clock.elapsedTime);
-    themeKey = k; plan = makePlan(themeKey); on('onTheme', THEMES[k].name, k); setSky(k); mBase = null; mJump = null;
+    themeKey = k; plan = makePlan(themeKey); on('onTheme', THEMES[k].name, k); setSky(k); mBase = null; mJump = null; dress(k);
     for (let i = 0; i < Math.min(n, plan.length); i++) place(plan[i], true, CALM ? 0 : delay);
     if (CALM) placed.forEach(b => { b.t0 = -9; });
   }
@@ -451,7 +489,10 @@ export function mount(host, opt = {}) {
     hov = ok ? hitP.clone() : null; host.style.cursor = ok ? 'pointer' : '';
   }
 
-  const mascot = mascotMesh(); mascot.visible = false; rig.add(mascot);
+  const mascot = new THREE.Group(); mascot.visible = false; rig.add(mascot);
+  let worn = null;                                       // the hat follows the island theme
+  function dress(k) { const h = HAT_OF[k] || 'cap'; if (h === worn) return; worn = h; mascot.clear(); mascot.add(mascotMesh(h)); }
+  dress(themeKey);
   let mascotAt = -1, view = 0, viewTo = 0, landTimer = 0, goTimer = 0;
   const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
   const onPtr = e => { ptr.tx = e.clientX / innerWidth - 0.5; ptr.ty = e.clientY / innerHeight - 0.5; };

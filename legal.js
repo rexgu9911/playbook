@@ -5,7 +5,7 @@
 // Inline: [text](url) link; {contact} how to reach us (CONTACT_EMAIL in app.js, else the report button);
 // {{text}} a placeholder the owner still has to fill in (shown highlighted).
 window.PB_LEGAL = {
-"updated": "2026-12-01",
+"updated": "2026-12-03",
 "terms": {
   "title": ["Terms of Service", "服务条款"],
   "lead": ["The rules for using Gamie: playing games, making them in the studio, publishing them and buying credits. Content rules and refunds are part of these terms.", "使用 Gamie 的规则：玩游戏、在工作室里做游戏、发布游戏、购买 credits。内容规范和退款说明也是条款的一部分。"],
@@ -95,7 +95,7 @@ window.PB_LEGAL = {
     ]},
     {"id": "processors", "h": ["5. Services that help us", "5. 帮我们运行服务的服务商"], "body": [
       ["li", "Cloudflare: runs the studio backend, database and file storage, and the visitor statistics.", "Cloudflare：运行工作室后端、数据库和文件存储，以及访问统计。"],
-      ["li", "Anthropic: the AI model provider. Your requests (idea, chat, plan, the current game code, the names and sizes of your assets, and any reference image) are sent to it to make your game. Under its commercial terms it does not train its models on this data.", "Anthropic：AI 模型服务商。你的请求（想法、对话、计划、当前游戏代码、素材的名字和尺寸，以及参考图）会发给它来生成游戏。按照它的商业条款，它不会用这些数据训练模型。"],
+      ["li", "OpenAI and Google (Gemini): the AI model providers. Your requests (idea, chat, plan, the current game code, the names and sizes of your assets, and any reference image) are sent to one of them to make your game, with an anonymous ID instead of your name or email. Under their API terms they don't train their models on this data. Before a request reaches the model, its text and any reference image are checked by OpenAI's content moderation service, and requests that break our content rules are turned away.", "OpenAI 和 Google（Gemini）：AI 模型服务商。你的请求（想法、对话、计划、当前游戏代码、素材的名字和尺寸，以及参考图）会发给其中一家来生成游戏，只带一个匿名编号，不带你的名字或邮箱。按照它们的 API 条款，它们不会用这些数据训练模型。请求在发给模型之前，里面的文字和参考图会先经过 OpenAI 的内容审核服务检查，违反我们内容规范的请求会被拒绝。"],
       ["li", "Resend: sends the sign-in code to your email address.", "Resend：把登录验证码发到你的邮箱。"],
       ["li", "Stripe: processes payments. It receives your email address and payment details.", "Stripe：处理付款，会收到你的邮箱和付款信息。"],
       ["li", "GitHub Pages: hosts this website. Google Fonts: serves the typefaces.", "GitHub Pages：托管本网站。Google Fonts：提供字体。"],

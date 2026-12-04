@@ -8,7 +8,7 @@
   const PAL = {
     K: '#170f38', W: '#ffffff', Y: '#ffd34d', y: '#d99a1e', O: '#ff7a2f', o: '#d4521a', R: '#ff3b5c', r: '#b8173a',
     P: '#ff5fae', p: '#c22f7c', B: '#4aa8ff', b: '#2266d6', C: '#7fe8ff', G: '#45d36f', g: '#1f8f4a', N: '#9a5232',
-    n: '#5e2e18', V: '#3b2e8c', v: '#2a2172', u: '#1f1858', L: '#b9a7ff', l: '#7a64e0', S: '#d6d1ee', s: '#8f88b8', D: '#2b2461', E: '#ffe9a8',
+    n: '#5e2e18', V: '#3b2e8c', v: '#2a2172', u: '#1f1858', L: '#b9a7ff', l: '#7a64e0', S: '#d6d1ee', s: '#8f88b8', D: '#2b2461', E: '#ffe9a8', M: '#FF5722', m: '#cc3f12', X: '#111113',
   };
   const SPR = {
     racer: [
@@ -216,31 +216,34 @@
       'KK....'],
   };
 
-  // ---------- the mascot: the orange character from the logo, with a few faces ----------
+  // ---------- the mascot (2026-12-03): the brand kit V3 mark (brand/gamie-mark.svg) on a 16x16 grid, rasterised from its own
+  // paths: body M (#FF5722), shade m, visor W, eyes X, the three pixel blocks top right. Faces: idle, blink, happy, up, look. ----------
   const BLOB = [
-    '....KKKKK.....',
-    '..KKOOOOOKK...',
-    '.KOOWOOOOOOK..',
-    'KOOWOOOOOOOOKK',
-    'KOOOOOOOOOOOOK',
-    'KOOOOOOOOOOOOK',
-    'KOOOOOOOOOOOK.',
-    'KoOOOOOOOOOK..',
-    '.KoOOOOOOoK...',
-    '..KKooooKK....',
-    '...KOK.KOK....',
-    '...KKK.KKK....'];
+    '..............MM',
+    '..............MM',
+    '...MMMMM...MM...',
+    '..MMMMMMM..MM...',
+    '..MMMMMMMMM...MM',
+    '.MMMMMMMMMMM..MM',
+    '.MMMMMMMMMMMM...',
+    '.MMMMWWWWWWWMM..',
+    '.MMMWWWXWWXWWMM.',
+    '.MMWWWWXWWXWWMMM',
+    'MMMWWWWXWWXWWMMM',
+    'MMMWWWWWWWWWWMM.',
+    'MMMMWWWMMMMMMM..',
+    'mMMMMMMMMMMMM...',
+    'mmMMMMMMMM......',
+    '.mmmmmm.........'];
+  const EYE = [[7, 8], [7, 9], [7, 10], [10, 8], [10, 9], [10, 10]];
   function cabinet(expr = 'idle', look = 0) {      // (name kept for the stage API) the mascot's sprite for a face
     const m = BLOB.map(r => r.split(''));
     const px = (x, y, c) => { m[y][x] = c; };
+    EYE.forEach(([x, y]) => px(x, y, 'W'));
     const L = look < 0 ? -1 : look > 0 ? 1 : 0;
-    if (expr === 'happy') { [[5, 4], [4, 5], [6, 5], [9, 4], [8, 5], [10, 5]].forEach(([x, y]) => px(x, y, 'K')); }
-    else if (expr === 'blink') { [4, 5, 8, 9].forEach(x => px(x, 5, 'K')); }
-    else {
-      const y0 = expr === 'up' ? 3 : 4;
-      [[4, y0], [5, y0], [4, y0 + 1], [5, y0 + 1], [8, y0], [9, y0], [8, y0 + 1], [9, y0 + 1]].forEach(([x, y]) => px(x + L, y, 'K'));
-      px(5 + L, y0, 'W'); px(9 + L, y0, 'W');
-    }
+    if (expr === 'happy') [[6, 9], [7, 8], [8, 9], [9, 9], [10, 8], [11, 9]].forEach(([x, y]) => px(x, y, 'X'));
+    else if (expr === 'blink') [6, 7, 10, 11].forEach(x => px(x, 9, 'X'));
+    else { const y0 = expr === 'up' ? 7 : 8; [0, 1, 2].forEach(k => { px(7 + L, y0 + k, 'X'); px(10 + L, y0 + k, 'X'); }); }
     return m.map(r => r.join(''));
   }
   SPR.mascot = cabinet('idle', 0);
@@ -361,10 +364,10 @@
         for (let i = 0; i < 4; i++) { floor.rect(px + i * 8, py, 8, 6, C('#7a3b22')); floor.rect(px + i * 8, py, 8, 1, C('#a5592f')); floor.rect(px + i * 8 + 7, py, 1, 6, C('#3a1c12')); floor.rect(px + i * 8, py + 5, 8, 1, C('#3a1c12')); }
         [[px + 4, py - 12], [px + 13, py - 15], [px + 22, py - 12], [Math.round(W * .32), ground - 20], [Math.round(W * .32) + 10, ground - 25], [Math.round(W * .32) + 20, ground - 20]].forEach(([cx, cy]) => coins.push({ x: cx, y: cy, at: -1 }));
         flag = [W - 16, ground - 10];
-        mascot = { x: Math.round(W * .17), y: ground - 12 };
+        mascot = { x: Math.round(W * .17), y: ground - BLOB.length };
       } else {
         for (let i = 0; i < Math.floor(W / 40); i++) coins.push({ x: 20 + i * 40, y: ground - 14 - (i % 2) * 4, at: -1 });
-        mascot = { x: 0, y: ground - 12, walk: true };
+        mascot = { x: 0, y: ground - BLOB.length, walk: true };
       }
       floor.done();
       L = { sky: sky.c, moon, far: far.c, city: city.c, floor: floor.c };

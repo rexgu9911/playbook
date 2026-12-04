@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN" data-look="night">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 游戏生成器：一句话做出一款游戏 — Gamie</title>
+<meta name="description" content="Gamie 把你的点子变成一个能玩、能改、能分享的网页小游戏。不用写代码，也不用安装。">
+<meta property="og:title" content="AI 游戏生成器：一句话做出一款游戏 — Gamie">
+<meta property="og:description" content="Gamie 把你的点子变成一个能玩、能改、能分享的网页小游戏。不用写代码，也不用安装。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gamie">
+<meta property="og:url" content="https://gamie.io/ai-game-generator/zh/">
+<meta property="og:image" content="https://gamie.io/brand/og-1200x630.png?v=6">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 游戏生成器：一句话做出一款游戏 — Gamie">
+<meta name="twitter:description" content="Gamie 把你的点子变成一个能玩、能改、能分享的网页小游戏。不用写代码，也不用安装。">
+<meta name="twitter:image" content="https://gamie.io/brand/og-1200x630.png?v=6">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="brand/favicon.ico?v=5" sizes="any">
+<link rel="icon" href="brand/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png?v=5" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=154">
+<link rel="stylesheet" href="kit.css?v=53">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<!--seo-head--><link rel="canonical" href="https://gamie.io/ai-game-generator/zh/"><link rel="alternate" hreflang="en" href="https://gamie.io/ai-game-generator/"><link rel="alternate" hreflang="zh" href="https://gamie.io/ai-game-generator/zh/"><link rel="alternate" hreflang="x-default" href="https://gamie.io/ai-game-generator/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI 游戏生成器：一句话做出一款游戏", "url": "https://gamie.io/ai-game-generator/zh/", "description": "Gamie 把你的点子变成一个能玩、能改、能分享的网页小游戏。不用写代码，也不用安装。", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Gamie", "url": "https://gamie.io/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "需要会写代码吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。用大白话描述游戏，改的时候也一样：路面再平整一点、加一片海滩、车再快一点。"}}, {"@type": "Question", "name": "要花多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "和你一起规划玩法是免费的。开始做之前你就能看到价格，小修改每天还有几次免费。"}}, {"@type": "Question", "name": "做出来的游戏有问题怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "Gamie 会先试玩，把坏掉的地方修好再给你。还有不对的地方，直接说你看到了什么。每次修改都是一个新版本，旧版本也会留着。"}}, {"@type": "Question", "name": "能在手机上玩吗？", "acceptedAnswer": {"@type": "Answer", "text": "能。游戏自带触屏操作和键盘操作，同一个链接在手机、平板和电脑上都能玩。"}}, {"@type": "Question", "name": "能在 Claude 或 Cursor 里做游戏吗？", "acceptedAnswer": {"@type": "Answer", "text": "能。用 Gamie MCP，在 Claude、Cursor 或任何支持 MCP 的工具里做游戏。免费、开源。"}}]}</script><!--/seo-head-->
+</head>
+<body>
+<a class="skip" href="ai-game-generator/zh/#app">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#/" aria-label="Gamie home"><img class="brand-logo" src="brand/gamie-lockup-on-dark.svg?v=6" alt="Gamie" width="111" height="33"></a>
+  <button class="side-toggle" id="sideToggle" type="button" aria-label="Collapse sidebar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <a class="side-new" href="#/" data-newgame data-ic="new"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-plus"><path d="M12 5v14M5 12h14"/></g></svg><span>Create</span></a>
+  <button class="side-search" type="button" data-search data-ic="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a class="side-only" href="#/" data-nav="home" data-ic="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/><path class="ic-chim" d="M16.5 7.9V4.5h2v5.2"/><g class="ic-smoke"><rect x="16.7" y="1.6" width="1.6" height="1.6"/><rect x="18.4" y="-0.6" width="1.4" height="1.4"/></g></svg><span>Home</span></a>
+    <a href="#/play" data-nav="play" data-ic="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-2a5 5 0 0 1 5-5z"/><path class="ic-dpad" d="M6 12h4M8 10v4"/><circle class="ic-b1" cx="15.5" cy="11" r=".9"/><circle class="ic-b2" cx="18" cy="13" r=".9"/></svg><span>Play</span></a>
+    <a class="side-only" href="#/games" data-nav="games" data-ic="templates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path class="ic-label" d="M9 8h6v5H9z"/><path d="M9 17h2M13 17h2"/></svg><span>Templates</span></a>
+    <a class="side-only" href="#/create" data-nav="create" data-ic="toolkit"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-wrench"><path d="M14.5 6.5a4 4 0 0 0 4.9 4.9L13 17.8a2.1 2.1 0 0 1-3-3l6.4-6.4a4 4 0 0 0-1.9-1.9z"/><path d="M5 19l3.5-3.5"/></g></svg><span>Toolkit</span></a>
+    <a class="side-only" href="#/mine" data-nav="mine" id="navMine" hidden data-ic="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="ic-t1" x="4" y="5" width="6" height="6" rx="1"/><rect class="ic-t2" x="14" y="5" width="6" height="6" rx="1"/><rect class="ic-t3" x="4" y="14" width="6" height="6" rx="1"/><rect class="ic-t4" x="14" y="14" width="6" height="6" rx="1"/></svg><span>My games</span></a>
+    <a href="#/library" data-nav="library" data-ic="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M9 4v16M3 20h18"/><path class="ic-book" d="M13 5l5 15"/></svg><span>Library</span></a>
+    <a class="side-only" href="learn/" data-learn data-nav="learn" data-ic="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.2 8.5 4.2 12 6c3.5-1.8 6.5-1.8 9-.5V19c-2.5-1.3-5.5-1.3-9 .5-3.5-1.8-6.5-1.8-9-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a>
+  </nav>
+  <div class="side-recent side-only" id="sideRecent"></div>
+  <div class="nav-right">
+    <button class="searchbtn" data-search aria-label="Search games" data-ic="search">
+      <svg viewBox="0 0 24 24"><g class="ic-lens"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g></svg>
+      <span>Search games, creators…</span><kbd>/</kbd>
+    </button>
+    <button class="ghost langbtn" data-lang aria-label="Switch language" data-ic="lang"><svg class="side-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lang-t">中文</span></button>
+    <button class="ghost" data-submit-game data-ic="submit"><svg class="side-ic" viewBox="0 0 24 24" aria-hidden="true"><g class="ic-arrow"><path d="M12 16V4M7 9l5-5 5 5"/></g><path d="M5 20h14"/></svg><span>Submit a game</span></button>
+    <div class="side-more side-only"><button type="button" class="side-morebtn" id="sideMore" aria-haspopup="menu" aria-expanded="false" data-ic="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ic-d1" cx="5" cy="12" r="1.3"/><circle class="ic-d2" cx="12" cy="12" r="1.3"/><circle class="ic-d3" cx="19" cy="12" r="1.3"/></svg><span>More</span></button>
+      <div class="side-pop" id="sidePop" role="menu"><a href="#/weeks">Community picks</a><a href="#/library" class="sp-lib" hidden>Library</a><a href="#/guides">Guides</a><a href="#/mcp">Developers (MCP)</a><button type="button" data-submit-game>Submit a game</button><i></i><button type="button" data-lang><span class="lang-t">中文</span></button><a href="ai-game-generator/" data-landing>What is Gamie</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a></div></div>
+    <div class="acct" id="acct"></div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="#/play">Play</a>
+  <a href="#/games">Templates</a>
+  <a href="#/create">Toolkit</a>
+  <a href="#/library">Library</a>
+  <a href="#/weeks">Community picks</a>
+  <a href="learn/" data-learn>Learn</a>
+  <a href="#/play" data-submit-game>Submit a game</a>
+  <button class="langbtn" data-lang>中文</button>
+</div>
+
+<main id="app" tabindex="-1"><!--seo-body--><div class="seo-static" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"><h1>AI 游戏生成器：一句话做出一款游戏</h1><p>写一句话，玩到一个游戏。Gamie 把你的点子变成一个能玩、能改、能分享的网页小游戏。不用写代码，也不用安装。</p><h2>Gamie 能做什么</h2><ul><li>一句话，做出 3D 世界：2D 还是 3D、赛车还是解谜都行。把世界描述出来，Gamie 会搭好场景、镜头和规则，直接在浏览器里玩。</li><li>想改哪里，直接说：用大白话说就行，路面再平整一点、加一片海滩、车再快一点。改完就是一个新版本，旧版本也会留着。</li><li>手机电脑都能玩：游戏自带触屏操作和键盘操作，同一个链接在手机、平板和电脑上都能玩。</li><li>想要的手感，点名就有：土狼时间、二段跳、命中闪光、多层视差，点名要什么手感，它就做进游戏里。</li></ul><h2>一句话，三步出游戏。</h2><ol><li>说出来：点一下选个类型，或者用一句话写下你的点子。准备工作就这些。</li><li>Gamie 来做：先和你把玩法定下来，再写代码、试玩、修问题。开始做之前你就能看到价格。</li><li>玩，然后分享：马上就能玩，想改哪里直接说，然后发布、把链接发出去。</li></ol><h2>开始之前</h2><h3>需要会写代码吗？</h3><p>不需要。用大白话描述游戏，改的时候也一样：路面再平整一点、加一片海滩、车再快一点。</p><h3>要花多少钱？</h3><p>和你一起规划玩法是免费的。开始做之前你就能看到价格，小修改每天还有几次免费。</p><h3>做出来的游戏有问题怎么办？</h3><p>Gamie 会先试玩，把坏掉的地方修好再给你。还有不对的地方，直接说你看到了什么。每次修改都是一个新版本，旧版本也会留着。</p><h3>能在手机上玩吗？</h3><p>能。游戏自带触屏操作和键盘操作，同一个链接在手机、平板和电脑上都能玩。</p><h3>能在 Claude 或 Cursor 里做游戏吗？</h3><p>能。用 Gamie MCP，在 Claude、Cursor 或任何支持 MCP 的工具里做游戏。免费、开源。</p><ul><li><a href="?lang=zh#/play">玩 AI 做的网页游戏</a></li><li><a href="?lang=zh#/mcp">Gamie MCP：在 Claude、Cursor 等工具里做游戏</a></li><li><a href="learn/zh/">Learn：用 AI 做游戏的教程</a></li></ul></div><!--/seo-body--></main>
+
+<footer class="footer ft4">
+  <section class="ft4-cm">
+    <div class="ft4-in ft4-cmrow">
+      <div><span class="ft4-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg><span>Community</span></span><h2>Made by players, for players.</h2></div>
+      <div class="ft4-btns"><a class="ft4-btn dc" data-discord hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 .1 13.5.4 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.4-5.2-.6-9.7-3.5-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>Join our Discord</span></a><button type="button" class="ft4-btn" data-submit-game><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span>Submit a game</span></button></div>
+    </div>
+  </section>
+  <div class="ft4-in ft4-top">
+    <div class="ft4-brand"><img class="brand-logo" src="brand/gamie-lockup-on-dark.svg?v=6" alt="Gamie" width="124" height="37"><button type="button" class="ft4-lang" data-lang><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lang-t">中文</span></button></div>
+    <nav class="ft4-cols" aria-label="Footer">
+      <div><b>Create</b><a href="#/" data-newgame>Create a game</a><a href="#/games">Templates</a><a href="#/create">Toolkit</a><a href="learn/" data-learn>Learn</a></div>
+      <div><b>Play</b><a href="#/play">All games</a><a href="#/weeks">Community picks</a><a href="#/guides">Guides</a><a href="#/library">Library</a></div>
+      <div><b>Community</b><a data-discord hidden target="_blank" rel="noopener">Discord</a><a href="#/play" data-submit-game>Submit a game</a><a href="#/creators">Claim your profile</a><a href="https://github.com/rexgu9911/playbook" target="_blank" rel="noopener">GitHub</a></div>
+      <div><b>About</b><a href="ai-game-generator/" data-landing>What is Gamie</a><a href="#/mcp">Developers (MCP)</a><a href="#/open-source">Open source</a><a href="#/standards">Quality standards</a><a href="s/">Game index</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a></div>
+    </nav>
+  </div>
+  <div class="ft4-in">
+    <div class="ft4-bot"><p class="fnote">© 2026 Gamie · Listed games belong to their creators. We only link and credit.</p><button class="ft4-topbtn" data-top>Back to top ↑</button></div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+  <a href="#/play" data-tab="play"><svg viewBox="0 0 24 24"><path d="M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-2a5 5 0 0 1 5-5z"/></svg><span>Play</span></a>
+  <a href="#/" class="tab-new" data-newgame aria-label="Create a game"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></a>
+  <a href="#/library" data-tab="library" id="tabFour"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg><span>Library</span></a>
+  <button type="button" data-more data-tab="more" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
+</nav>
+<div class="more" id="more" aria-hidden="true">
+  <div class="more-scrim" data-more-close></div>
+  <div class="more-sheet" role="dialog" aria-modal="true" aria-label="More">
+    <div class="more-grid">
+      <a href="#/library"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg><span>Library</span></a>
+      <a href="#/weeks"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Community picks</span></a>
+      <a href="#/games"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 8h6v5H9z"/></svg><span>Templates</span></a>
+      <a href="#/guides"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2z"/><path d="M5 19V5"/></svg><span>Guides</span></a>
+    </div>
+    <div class="more-list">
+      <a href="learn/" data-learn><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.2 8.5 4.2 12 6c3.5-1.8 6.5-1.8 9-.5V19c-2.5-1.3-5.5-1.3-9 .5-3.5-1.8-6.5-1.8-9-.5z"/><path d="M12 6v13.5"/></svg><span>Learn to make games</span></a>
+      <a href="#/create"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.9 4.9L13 17.8a2.1 2.1 0 0 1-3-3l6.4-6.4a4 4 0 0 0-1.9-1.9z"/><path d="M5 19l3.5-3.5"/></svg><span>Toolkit</span></a>
+      <a href="#/mcp"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></svg><span>MCP for coding agents</span></a>
+      <button type="button" data-submit-game><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span>Submit a game</span></button>
+    </div>
+    <div class="more-foot"><a href="ai-game-generator/" data-landing>What is Gamie</a><a href="#/standards">Quality standards</a><a href="#/open-source">Open source</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><button type="button" data-lang><span class="lang-t">中文</span></button></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-card bezel" role="dialog" aria-modal="true"><div class="core" id="modalBody"></div></div>
+</div>
+
+<div class="cmdk" id="cmdk" aria-hidden="true">
+  <div class="modal-scrim" data-cmdk-close></div>
+  <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="cmdk-in">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="cmdkInput" type="search" aria-label="Search games, creators, mechanics" placeholder="Search games and creators" autocomplete="off" spellcheck="false" aria-controls="cmdkList">
+      <kbd>esc</kbd><button type="button" class="cmdk-x" data-cmdk-close>Cancel</button>
+    </div>
+    <div class="cmdk-list" id="cmdkList" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js?v=9"></script>
+<script src="data-zh.js?v=3"></script>
+<script src="curation.js?v=2"></script>
+<script src="discover.js?v=15"></script>
+<script src="i18n.js?v=64"></script>
+<script src="weeks.js?v=5"></script>
+<script src="guides.js?v=2"></script>
+<script src="made.js?v=3"></script>
+<script src="arcade.js?v=11"></script>
+<script src="app.js?v=197"></script>
+</body>
+</html>

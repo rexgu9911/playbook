@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Motion: game feel prompt and numbers · Gamie</title>
+<meta name="description" content="Bullet time on the final hit: the world brakes to 10% speed, holds, then snaps back. Live demo, copy-paste prompt and exact numbers.">
+<link rel="canonical" href="https://gamie.io/s/mechanics/slow-motion/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="Slow Motion: game feel prompt and numbers · Gamie"><meta property="og:description" content="Bullet time on the final hit: the world brakes to 10% speed, holds, then snaps back. Live demo, copy-paste prompt and exact numbers.">
+<meta property="og:image" content="https://gamie.io/share/card.png"><meta property="og:url" content="https://gamie.io/s/mechanics/slow-motion/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Slow Motion: game feel prompt and numbers · Gamie">
+<meta name="twitter:description" content="Bullet time on the final hit: the world brakes to 10% speed, holds, then snaps back. Live demo, copy-paste prompt and exact numbers."><meta name="twitter:image" content="https://gamie.io/share/card.png">
+<link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../s/s.css?v=7a18ab80"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Slow Motion: game feel mechanic", "description": "Bullet time on the final hit: the world brakes to 10% speed, holds, then snaps back.", "url": "https://gamie.io/s/mechanics/slow-motion/", "about": "Game feel", "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "license": "https://opensource.org/licenses/MIT"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Game feel", "item": "https://gamie.io/s/mechanics/"}, {"@type": "ListItem", "position": 2, "name": "Slow Motion", "item": "https://gamie.io/s/mechanics/slow-motion/"}]}</script><script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../../" aria-label="Gamie home"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="Main"><a href="../../../#/play">Play</a><a href="../../../#/weeks">Weekly picks</a><a href="../../../#/guides">Guides</a><a href="../../../learn/">Learn</a><a href="../../../s/mechanics/">Game feel</a><a href="../../../s/">Game index</a></nav>
+<a class="lang" href="../../../?lang=zh#/mechanic/slow-motion" lang="zh-CN" hreflang="zh-CN">中文</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Game feel</a><span>/</span><span>Camera</span><span>/</span><span>Slow Motion</span></nav>
+<div class="kicker">Game feel mechanic · Camera</div>
+<h1>Slow Motion</h1>
+<p class="lead">Bullet time on the final hit: the world brakes to 10% speed, holds, then snaps back.</p>
+<div class="acts"><a class="btn hot" href="../../../mechanics/slow-motion.html" target="_blank" rel="noopener">Open the live demo ↗</a><a class="btn" href="../../../#/mechanic/slow-motion">Open in Gamie</a></div>
+<div class="prose wide">
+<figure class="fig frame"><iframe src="../../../mechanics/slow-motion.html" title="Slow Motion live demo" loading="lazy" style="aspect-ratio:16 / 10"></iframe><figcaption>Live demo, running in your browser. Single-file reference code you can read with View Source.</figcaption></figure>
+<h2 id="prompt">Add it to your game</h2>
+<p>Paste this into your coding agent (Claude Code, Cursor, Codex…). The numbers are tuned starting points; change them to taste.</p>
+<div class="code prompt"><div class="code-h"><span>Prompt</span><button type="button" data-copy>Copy</button></div><pre><code>On the trigger event, ease a global time scale from its current value to MIN_SCALE=0.1 over EASE_IN=0.15 s, hold for HOLD=1.1 s, then ease-in back to 1 over EASE_OUT=0.7 s (all real time); feed realDt*scale to gameplay, physics and world particles while UI, HUD and juice particles keep realDt, and fade in BARS=14 px letterbox bars plus a WASH=0.35 dark wash with the slow-mo amount.</code></pre></div>
+<h2 id="numbers">Key numbers</h2><div class="tbl"><table><thead><tr><th>Name</th><th>Value</th><th>What it does</th></tr></thead><tbody><tr><td><code>MIN_SCALE</code></td><td>0.1 0–1</td><td>world time scale at the bottom of the slow-mo</td></tr><tr><td><code>EASE_IN</code></td><td>0.15 s (real time)</td><td>to brake from the current speed down to MIN_SCALE</td></tr><tr><td><code>HOLD</code></td><td>1.1 s (real time)</td><td>held at MIN_SCALE</td></tr><tr><td><code>EASE_OUT</code></td><td>0.7 s (real time)</td><td>to ramp back up to 1</td></tr><tr><td><code>BARS</code></td><td>14 px</td><td>letterbox bar height at full slow-mo (0 = off)</td></tr><tr><td><code>WASH</code></td><td>0.35 0–1</td><td>opacity of the dark wash over the world at full slow-mo</td></tr></tbody></table></div>
+<h2 id="agent">Let your agent fetch it</h2>
+<p>With Gamie's free MCP server, your agent can pull this mechanic, its numbers and a working reference implementation itself. Install once in Claude Code, then ask for "slow motion" in plain words.</p>
+<div class="code"><div class="code-h"><span>Terminal</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+
+<h2 id="more">More camera mechanics</h2><ul><li><a href="../camera-follow/">Smooth Camera</a>: Smooth-damped follow with look-ahead and a dead zone.</li><li><a href="../impact-zoom/">Impact Zoom</a>: A quick camera punch toward big hits, with a touch of roll, that stacks without popping.</li></ul>
+</div>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (!b) return;
+  navigator.clipboard?.writeText(b.closest('.code').querySelector('code').innerText).then(() => {
+    const o = b.textContent; b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../../" aria-label="Gamie home"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>The home of vibe gaming. Play the best AI-made web games, meet the people making them, and make yours feel this good.</p></div>
+<div class="cols"><div><b>Play</b><a href="../../../#/play">All games</a><a href="../../../#/weeks">Weekly picks</a><a href="../../../#/guides">Guides</a><a href="../../../s/creators/">Creators</a><a href="../../../s/made/">Made with Gamie</a></div>
+<div><b>Create</b><a href="../../../learn/">Learn</a><a href="../../../#/studio/sfx">Sound effects</a><a href="../../../#/studio/sprites">Pixel sprites</a><a href="../../../s/recipes/">Open recipes</a><a href="../../../s/mechanics/">Game feel</a></div>
+<div><b>About</b><a href="../../../s/standards/">Quality standards</a><a href="../../../#/mcp">Developers (MCP)</a><a href="../../../s/">Game index</a><a href="../../../s/terms/">Terms</a><a href="../../../s/privacy/">Privacy</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.</p>
+</div></footer>
+</body></html>

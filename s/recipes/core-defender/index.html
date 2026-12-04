@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Defender: open web game recipe · Gamie</title>
+<meta name="description" content="Core Defender, an open-source single-file web game (Shooter, 3D): its prompt, mechanics, art direction and sound, ready to remake.">
+<link rel="canonical" href="https://gamie.io/s/recipes/core-defender/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gamie">
+<meta property="og:title" content="Core Defender: open web game recipe · Gamie"><meta property="og:description" content="Core Defender, an open-source single-file web game (Shooter, 3D): its prompt, mechanics, art direction and sound, ready to remake.">
+<meta property="og:image" content="https://gamie.io/share/card.png"><meta property="og:url" content="https://gamie.io/s/recipes/core-defender/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Core Defender: open web game recipe · Gamie">
+<meta name="twitter:description" content="Core Defender, an open-source single-file web game (Shooter, 3D): its prompt, mechanics, art direction and sound, ready to remake."><meta name="twitter:image" content="https://gamie.io/share/card.png">
+<link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../s/s.css?v=7a18ab80"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Core Defender", "url": "https://gamie.io/s/recipes/core-defender/", "gamePlatform": "Web browser", "genre": ["Shooter", "3D"], "author": {"@type": "Organization", "name": "Gamie", "url": "https://gamie.io/"}, "isAccessibleForFree": true, "license": "MIT"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Open recipes", "item": "https://gamie.io/s/recipes/"}, {"@type": "ListItem", "position": 2, "name": "Core Defender", "item": "https://gamie.io/s/recipes/core-defender/"}]}</script><script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../../" aria-label="Gamie home"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
+<nav aria-label="Main"><a href="../../../#/play">Play</a><a href="../../../#/weeks">Weekly picks</a><a href="../../../#/guides">Guides</a><a href="../../../learn/">Learn</a><a href="../../../s/mechanics/">Game feel</a><a href="../../../s/">Game index</a></nav>
+<a class="lang" href="../../../?lang=zh#/game/core-defender" lang="zh-CN" hreflang="zh-CN">中文</a></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Open recipes</a><span>/</span><span>Core Defender</span></nav>
+<div class="kicker">Open game recipe · Shooter · 3D</div>
+<h1>Core Defender</h1>
+<p class="lead">A complete single-file web game you can play, read and remake: the prompt, the mechanics, the art direction and the sound, all open source.</p>
+<div class="acts"><a class="btn hot" href="../../../games/core-defender.html?theme=0" target="_blank" rel="noopener">Play it ↗</a><a class="btn" href="../../../#/game/core-defender">Open in Gamie</a><a class="btn" href="https://gamie.io/games/core-defender.html" rel="noopener">Source ↗</a></div>
+<div class="prose wide">
+<dl><dt>Genres</dt><dd>Shooter · 3D</dd><dt>Engine</dt><dd>Three.js</dd><dt>Controls</dt><dd>A / D or ← / → to orbit · auto-fire · drag on touch</dd><dt>Art direction</dt><dd>Deep space teal · rocky meteors</dd><dt>Sound</dt><dd>Laser ticks, core alarm, shield pulse (WebAudio)</dd><dt>Files</dt><dd>1</dd><dt>License</dt><dd>MIT</dd><dt>Palette</dt><dd><span class="sw" style="background:#0a2a33" title="#0a2a33"></span><span class="sw" style="background:#5ff0d0" title="#5ff0d0"></span></dd></dl>
+<h2 id="prompt">The prompt</h2>
+<div class="code prompt"><div class="code-h"><span>Prompt</span><button type="button" data-copy>Copy</button></div><pre><code>Make a 3D orbital defence game in one HTML file with Three.js. A ship orbits a glowing core and auto-fires outward at things falling in from every direction. Waves escalate, power-ups drop, the core has health. Fake bloom with additive sprites.</code></pre></div>
+<h2 id="mechanics">Mechanics it uses</h2><ul><li><a href="../../mechanics/screen-shake/">Trauma Screen Shake</a>: Trauma-based camera shake that stacks and decays, instead of random jitter.</li><li><a href="../../mechanics/particle-burst/">Layered Particle Burst</a>: Sparks, smoke, shockwave ring and debris in one call.</li><li><a href="../../mechanics/hit-stop/">Hit Stop</a>: Freeze frames, white flash and knockback so every hit lands.</li><li><a href="../../mechanics/damage-numbers/">Damage Numbers</a>: Pop, arc and fade, with crits that look like crits.</li></ul>
+<h2 id="remake">Remake it with your agent</h2>
+<p>With Gamie's MCP server installed, ask your agent: "Remake the Core Defender recipe, but [your twist]". It fetches the prompt, mechanics and full source.</p>
+<div class="code"><div class="code-h"><span>Terminal</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+</div>
+<script>
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-copy]'); if (!b) return;
+  navigator.clipboard?.writeText(b.closest('.code').querySelector('code').innerText).then(() => {
+    const o = b.textContent; b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400); });
+});
+</script></main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="../../../" aria-label="Gamie home"><img class="brand-logo" src="../../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>The home of vibe gaming. Play the best AI-made web games, meet the people making them, and make yours feel this good.</p></div>
+<div class="cols"><div><b>Play</b><a href="../../../#/play">All games</a><a href="../../../#/weeks">Weekly picks</a><a href="../../../#/guides">Guides</a><a href="../../../s/creators/">Creators</a><a href="../../../s/made/">Made with Gamie</a></div>
+<div><b>Create</b><a href="../../../learn/">Learn</a><a href="../../../#/studio/sfx">Sound effects</a><a href="../../../#/studio/sprites">Pixel sprites</a><a href="../../../s/recipes/">Open recipes</a><a href="../../../s/mechanics/">Game feel</a></div>
+<div><b>About</b><a href="../../../s/standards/">Quality standards</a><a href="../../../#/mcp">Developers (MCP)</a><a href="../../../s/">Game index</a><a href="../../../s/terms/">Terms</a><a href="../../../s/privacy/">Privacy</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
+<p class="fine">Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.</p>
+</div></footer>
+</body></html>

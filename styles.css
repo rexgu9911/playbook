@@ -2933,17 +2933,12 @@ html[lang^="zh"] .h5-title { font: 700 clamp(24px, 2.2vw, 30px)/1.2 var(--body);
 
 /* ======================================================================================
    v6 (2026-12-02): the game layer on top of the v5 studio layout.
-   3D stickers only where they do a job (coin = credits, hearts = free fixes, dice = surprise, trophy = top pick),
+   3D stickers only where they do a job (coin = credits, dice = surprise, trophy = top pick),
    pixel type only for HUD numbers, tags and reward toasts, motion only as a reward for an action.
    ====================================================================================== */
 :root { --px: 'Pixelify Sans', 'Silkscreen', var(--mono); --reward: #ffd34d; }
 .hud-k { font: 500 12px/1 var(--px); letter-spacing: .06em; text-transform: uppercase; color: var(--reward); }
 /* sidebar HUD */
-.hud-hp { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 10px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line); }
-.hud-hp .hud-k { color: var(--dim); font-size: 10.5px; margin-right: auto; }
-.hud-hearts { display: flex; gap: 1px; }
-.hud-hearts img { width: 19px; height: 19px; }
-.hud-hp b { font: 600 14px var(--px); color: #ff8fbd; min-width: 30px; text-align: right; }
 .bal .coin3d { width: 28px; height: 28px; margin-left: -2px; transition: transform .6s cubic-bezier(.3,1.6,.5,1); }
 .bal b { font: 600 16px var(--px); letter-spacing: .02em; color: #ffd76a; }
 .bal.spin .coin3d { animation: coinSpin .8s cubic-bezier(.3,1.4,.5,1); }
@@ -3214,7 +3209,7 @@ html[lang^="zh"] { --headline: var(--body); }
   body.side-mini .side-toggle { position: static; margin: 0 auto 10px; transform: scaleX(-1); }
   body.side-mini .side-new, body.side-mini .nav-links a, body.side-mini .nav-right .ghost, body.side-mini .nav-right .searchbtn { justify-content: center; padding: 0; }
   body.side-mini .side-new span, body.side-mini .nav-links a span, body.side-mini .nav-right .ghost span, body.side-mini .nav-right .searchbtn span, body.side-mini .nav-right .searchbtn kbd { display: none; }
-  body.side-mini .side-recent, body.side-mini .side-promo, body.side-mini .hud-hp { display: none; }
+  body.side-mini .side-recent, body.side-mini .side-promo { display: none; }
   body.side-mini .nav-links { flex: 1; }
   body.side-mini .acct .bal b, body.side-mini .acct .bal .plus { display: none; }
   body.side-mini .acct .bal { justify-content: center; padding: 0; }

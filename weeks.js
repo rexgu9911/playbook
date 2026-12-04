@@ -80,8 +80,8 @@ window.PB_WEEKS = [
    },
    {
     "url": "https://patch.gg/blendi/oil-paint",
-    "why": "A walkable scene drawn as thick oil paint, about 1.5 million brush strokes a frame at 200 fps. It looks like nothing else made this week, and it is open source.",
-    "why_zh": "一个可以走进去的厚涂油画场景，每帧约 150 万笔刷、200 帧每秒，这周没有第二个长这样的，而且代码开源。"
+    "why": "A walkable scene drawn as thick oil paint, about 1.5 million brush strokes a frame at 200 fps. It looks like nothing else here, and it is open source.",
+    "why_zh": "一个可以走进去的厚涂油画场景，每帧约 150 万笔刷、200 帧每秒，这里没有第二个长这样的，而且代码开源。"
    },
    {
     "url": "https://evensong-phi.vercel.app/",
@@ -91,7 +91,7 @@ window.PB_WEEKS = [
    {
     "url": "https://what-the-water-keeps.vercel.app/",
     "why": "A slow, lantern-lit boat ride through eight dreamlike realms, and the calmest thing on this list. Same creator as Evensong, opposite mood.",
-    "why_zh": "提着灯笼慢慢划船，穿过八个梦境般的世界，是这期最安静的一款。和 Evensong 同一位作者，气质完全相反。"
+    "why_zh": "提着灯笼慢慢划船，穿过八个梦境般的世界，是这一批里最安静的一款。和 Evensong 同一位作者，气质完全相反。"
    },
    {
     "url": "https://wavedash.com/games/rooftop-rally",

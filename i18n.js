@@ -4,8 +4,13 @@
   // ?lang=zh or ?lang=en (used by the 中文 link on static pages) picks the language and remembers it
   const asked = (location.search.match(/[?&]lang=(zh|en)\b/) || [])[1];
   if (asked) try { localStorage.setItem('pb-lang', asked); } catch {}
-  const saved = asked || (() => { try { return localStorage.getItem('pb-lang'); } catch { return null; } })();
-  const lang = saved || ((navigator.languages || [navigator.language || '']).some(l => /^zh/i.test(l)) ? 'zh' : 'en');
+  const stored = (() => { try { return localStorage.getItem('pb-lang'); } catch { return null; } })();
+  // what the rest of the site would pick: the asked or remembered language, else the browser's
+  const rootLang = asked || stored || ((navigator.languages || [navigator.language || '']).some(l => /^zh/i.test(l)) ? 'zh' : 'en');
+  // the landing page has a URL per language (/ai-game-generator/ and /ai-game-generator/zh/): the address decides, and it is
+  // not remembered, so someone who reads the site in Chinese is not switched over by an English ad link
+  const landing = location.pathname.match(/\/ai-game-generator\/(zh\/)?/);
+  const lang = landing ? (landing[1] ? 'zh' : 'en') : rootLang;
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 
   const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
@@ -74,6 +79,7 @@
     "This chat is too long to save.": "对话太长了，存不下。",
     "This game file is too big.": "游戏文件太大了。",
     "This model isn't available here yet.": "这里还不能用这个模型。",
+    "This model isn't offered in your region.": "你所在的地区用不了这个模型。", "Making games is paused on our side for a moment. Try again later.": "我们这边暂停了生成，请稍后再试。",
     "This needs a Gamie access token (pbk_…). Make one in the studio: account menu → Access tokens.": "需要 Gamie 访问令牌（pbk_…）。在工作室的账号菜单 → 访问令牌里创建。",
     "This project has too many versions. Start a new one.": "这个项目的版本太多了，新开一个吧。",
     "Token not found.": "找不到这个令牌。",
@@ -101,8 +107,6 @@
     'Games our AI studio made. Open one to play it and see the prompt behind it.': '我们的 AI 工作室做的游戏。点开就能玩，还能看到做它用的提示词。',
     'Built on open source': '建立在<em>开源</em>之上',
     'The projects Gamie uses, what each one does here, and its license. Thank you to everyone who made them.': 'Gamie 用到的开源项目、在这里的用途和许可证。感谢做出它们的每一个人。',
-    'Game-making handbooks (genres, controls, game feel, audio, quality checks). Condensed and rewritten as the knowledge the AI studio uses when it writes a game.': '游戏制作手册（玩法类型、操作、手感、音频、质量检查）。经过压缩和改写，成为 AI 工作室写游戏时用的知识。',
-    'Part of those handbooks was ported from here by OpenGame. Its license and copyright travel with them.': '其中一部分手册是 OpenGame 从这里移植的，它的许可证和版权声明随手册一起保留。',
     'The 3D templates and game-feel demos.': '3D 模板和手感组件的演示。',
     'The Playbook MCP server for coding agents.': '给编程 agent 用的 Playbook MCP 服务器。',
     'Checks the inputs of the Playbook MCP tools.': '校验 Playbook MCP 工具的输入。',
@@ -116,7 +120,7 @@
     'Start from a template': '从模板开始', 'Open games with their prompt, mechanics, look and sound. Remake one in your own way.': '开放的游戏，附带提示词、机制、画风和音效。挑一个，按你的想法重做。',
     'For coding agents': '给编程 agent', 'Use Gamie in your own agent': '在你自己的 agent 里用 Gamie', 'Templates, game feel and search inside Claude Code, Cursor or Codex. Free and open source.': '在 Claude Code、Cursor 或 Codex 里直接用模板、手感组件和搜索。免费开源。',
     'Make your own game': '做你自己的游戏', 'Free sound effects, pixel sprites and music loops, open templates and game feel, all in one place.': '免费的音效、像素精灵和音乐循环，还有开放模板和手感组件，都在这里。', 'Start creating': '开始创作',
-    'Templates': '模板', 'Developers (MCP)': '开发者（MCP）', 'Toolkit': '工具箱', 'Community picks': '社区精选', 'Create a game': '创建游戏', 'Made by players, for players.': '一群玩家，一起做游戏。', 'Share what you made, get feedback, find people to build with, and see what everyone else is making this week.': '分享你做的游戏，听听大家的意见，找人一起做，看看这周别人都做了什么。', 'Join our Discord': '加入 Discord', '© 2026 Gamie · Listed games belong to their creators. We only link and credit.': '© 2026 Gamie · 收录的游戏归作者所有，我们只链接和署名。', 'Create': '创建', 'Developers': '开发者', 'Make a game from one sentence. Play it, change it, share it.': '一句话做出一个游戏。能玩、能改、能分享。', 'Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.': 'Gamie 收录的游戏属于它们的作者。我们只链接到作者自己的页面、显示作者发布的封面图，不复制也不托管任何内容。作者随时可以认领或要求下架。', 'All creation tools': '全部创作工具',
+    'Templates': '模板', 'Developers (MCP)': '开发者（MCP）', 'Toolkit': '工具箱', 'Community picks': '社区精选', 'Community pick': '社区精选', 'Game-making toolkit': '做游戏的<em>工具箱</em>', 'Connect Gamie MCP': '接入 Gamie MCP', 'AI-made web games we think are worth your time, picked by hand and credited to the people who made them.': '我们觉得值得一玩的 AI 网页游戏，由真人挑选，并署上作者的名字。', 'The first picks are on their way.': '第一批精选马上就来。', 'Gamie is picky on purpose. Every game here passes the same bar, and every community pick is chosen by a person.': 'Gamie 是故意挑剔的。这里的每款游戏都过了同一条门槛，每一款社区精选都由真人挑选。', 'How community picks are chosen': '社区精选怎么选', 'A person picks games that stand out for how they look, how they feel to play, or what they try. Every pick says why.': '由真人挑出在画面、手感或创意上出彩的游戏，每一款都会写明为什么。', 'Made something good? Submit it. The best ones go into the community picks, credited to you.': '做出好东西了？提交给我们。最好的会进入社区精选，并署上你的名字。', 'Create a game': '创建游戏', 'Made by players, for players.': '一群玩家，一起做游戏。', 'Share what you made, get feedback, find people to build with, and see what everyone else is making this week.': '分享你做的游戏，听听大家的意见，找人一起做，看看这周别人都做了什么。', 'Join our Discord': '加入 Discord', '© 2026 Gamie · Listed games belong to their creators. We only link and credit.': '© 2026 Gamie · 收录的游戏归作者所有，我们只链接和署名。', 'Create': '创建', 'Developers': '开发者', 'Make a game from one sentence. Play it, change it, share it.': '一句话做出一个游戏。能玩、能改、能分享。', 'Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time.': 'Gamie 收录的游戏属于它们的作者。我们只链接到作者自己的页面、显示作者发布的封面图，不复制也不托管任何内容。作者随时可以认领或要求下架。', 'All creation tools': '全部创作工具',
     // made on Gamie + studio publishing (2026-11-26)
     'Made on Gamie': '在 Gamie 制作', 'New games people made with the AI studio and published.': '大家用 AI 工作室做好并发布的新游戏。',
     'Your published games': '你发布的游戏', 'Games you made in the studio and published.': '你在工作室里做好并发布的游戏。',
@@ -203,6 +207,7 @@
     'Any MCP client that runs stdio servers. Needs Node 18+.': '任何支持 stdio 服务器的 MCP 客户端都可以，需要 Node 18+。', 'Source on GitHub': 'GitHub 源码', 'Browse mechanics': '浏览手感组件',
     'Find recipes, mechanics and AI games from the web': '搜索配方、手感组件和网上的 AI 游戏', 'Prompt, mechanics, look, sound and source of a game': '一款游戏的提示词、机制、画风、音效和源码',
     'A game-feel part with a working reference implementation': '一个手感组件，附可运行的参考实现', 'Every recipe or mechanic, by genre or category': '全部配方或组件，按类型或分类',
+    'Publish a game you made to your Gamie account': '把你做的游戏发布到你的 Gamie 账号', 'publish_game needs an access token from your account.': 'publish_game 需要你账号里的访问令牌。', 'Make an access token': '生成访问令牌',
     'Then just ask: “Add hit-stop to my game” · “Remake Neon Drift, but underwater” · “Find AI-made racing games for inspiration”.': '然后直接说：“给我的游戏加上打击停顿” · “把 Neon Drift 重做成水下版” · “找一些 AI 做的赛车游戏找灵感”。',
     'Popular': '热门', 'Playbook MCP': 'Playbook MCP',
     'Gamie Studio · early access': 'Gamie Studio · 抢先体验',
@@ -265,7 +270,7 @@
     'Free asset makers, open templates and game feel.': '免费的素材工具、开源模板和手感组件。',
     'Each one started as a single sentence. Open it to play and read the prompt.': '每一款都从一句话开始。点开就能玩，还能看到那句提示词。',
     'My games': '我的游戏', 'Pick up where you left off': '接着做', 'Start from one sentence': '从一句话开始',
-    'Make a game from one sentence': '一句话，做出一款游戏', 'Pick a genre or describe your own. The first playable version takes about 3 minutes.': '选个类型，或者直接写你的想法。大约 3 分钟就能玩到第一版。',
+    'Make a game from one sentence': '一句话，做出一款游戏', 'AI Game Generator: make a game from one sentence': 'AI 游戏生成器：一句话做出一款游戏', 'Pick a genre or describe your own. The first playable version takes about 3 minutes.': '选个类型，或者直接写你的想法。大约 3 分钟就能玩到第一版。',
     'What game should we make?': '想做一款什么游戏？', 'Create game': '做游戏', 'Start from a genre': '从一个类型开始', 'Pick a genre': '选一个类型',
     'Each card fills in a written idea you can change before you start.': '每张卡会填入一句写好的想法，开始前你还能改。',
     'Make your own': '做你自己的游戏', 'One sentence is enough. About 3 minutes to the first version.': '一句话就够，大约 3 分钟出第一版。',
@@ -319,7 +324,7 @@
     'Weekly pick': '每周精选',
     'Weekly pick, dark': '每周精选 · 深色',
     'Copy post': '复制推文',
-    'Save': '收藏', 'Saved': '已收藏', 'Removed from saved': '已取消收藏',     'Nothing saved yet': '还没有收藏', 'Tap ♡ on any game to save it here.': '点任意游戏上的 ♡，就能收藏到这里。', 'Three at random': '随机三款', 'Shuffle ↻': '换一批 ↻',
+    'Save': '收藏', 'Saved': '已收藏', 'Removed from saved': '已取消收藏', 'Removed from Library': '已从游戏库移除', 'History cleared': '已清除记录',     'Nothing saved yet': '还没有收藏', 'Tap ♡ on any game to save it here.': '点任意游戏上的 ♡，就能收藏到这里。', 'Three at random': '随机三款', 'Shuffle ↻': '换一批 ↻',
     'Not sure what to play? Let the arcade pick.': '不知道玩什么？让我们帮你挑。', 'Touch-friendly': '手机可玩', 'Touch': '触屏', 'Guides': '游戏指南', 'Learn': '学做游戏', 'Learn to make games': '学做游戏：教程和拆解', 'All guides': '全部指南',
     'Where to start': '从这里开始玩', 'Short lists of the vibe-coded games worth your time, picked by theme and kept up to date as new games arrive.': '按主题挑出值得一玩的 vibe 游戏，有新游戏时会自动更新。', 'Copy': '复制', 'Games': '游戏', 'Gamie original': 'Gamie 原创', 'Gamie remix': 'Gamie 改编',
     'Where it came from, where it went.': '它从哪来，又改编成了什么。', 'Open recipes to start from': '可以直接拿来改的开源配方', 'Ask your agent to remake one with get_recipe.': '让你的 agent 用 get_recipe 重做其中一款。', 'All recipes': '全部配方', 'Game feel to add by name': '报名字就能加的手感组件', 'Ask your agent to add one with get_mechanic.': '让你的 agent 用 get_mechanic 加上其中一个。', 'All mechanics': '全部手感组件',
@@ -445,5 +450,5 @@
     });
   }
 
-  window.PB_I18N = { lang, tr, apply, zh: lang === 'zh' };
+  window.PB_I18N = { lang, rootLang, landing: !!landing, tr, apply, zh: lang === 'zh' };
 })();
