@@ -52,8 +52,8 @@
   .tabbar .on svg { stroke: var(--ink); }
   .tabbar .on::before { content: ''; position: absolute; top: 0; left: 50%; width: 22px; height: 2px; margin-left: -11px; border-radius: 0 0 2px 2px; background: var(--k-hud); }
   /* New game: white, not orange (Home already has the one orange MAKE IT) */
-  .tabbar .tab-new i { display: grid; place-items: center; width: 46px; height: 36px; border-radius: 12px; background: #f2f2f4; box-shadow: 0 3px 0 #9a9aa2; transition: transform .1s; }
-  .tabbar .tab-new:active i { transform: translateY(2px); box-shadow: 0 1px 0 #9a9aa2; }
+  .tabbar .tab-new i { display: grid; place-items: center; width: 46px; height: 36px; border-radius: 12px; background: #f2f2f4; box-shadow: 0 3px 0 #707078; transition: transform .1s; }
+  .tabbar .tab-new:active i { transform: translateY(2px); box-shadow: 0 1px 0 #707078; }
   .tabbar .tab-new svg { stroke: #111; stroke-width: 2.4; width: 20px; height: 20px; }
 }
 .more { position: fixed; inset: 0; z-index: calc(var(--z-nav, 50) + 5); pointer-events: none; }
@@ -1789,3 +1789,15 @@ body .wkx-meta h3 { white-space: normal; display: -webkit-box; -webkit-line-clam
   .bal .plus { width: 24px; height: 24px; font-size: 15px; }
   .acct .ava-btn { width: 34px; height: 34px; }
 }
+/* type glow system (design review P1, after Discord's "glow of a screen"): one hue, two tones, dark on top, light at the bottom.
+   Set --c to a crew colour (DESIGN.md); radial for cards and tiles, .crop (near-linear) for banners and share cards.
+   Placeholders without a known genre stay neutral grey, never a random hue. */
+.glow, .hc-proj.glow, .kh-ca.glow, .made-poster.glow { background: radial-gradient(130% 110% at 50% 120%, var(--c, #707078) 0%, color-mix(in srgb, var(--c, #707078) 16%, #0c0c0e) 72%); }
+.glow.crop { background: linear-gradient(180deg, color-mix(in srgb, var(--c, #707078) 16%, #0c0c0e) 15%, var(--c, #707078) 160%); }
+.hc-proj.glow b, .kh-ca.glow b { color: #fff; text-shadow: 0 2px 14px color-mix(in srgb, var(--c, #707078) 45%, #000); }
+.side-recent a i.cr { background: radial-gradient(130% 110% at 50% 120%, var(--c) 0%, color-mix(in srgb, var(--c) 16%, #0c0c0e) 72%); }
+.hb-menu button { --c: #707078; height: 40px; }
+.hb-menu [data-genre="racing"] { --c: #ff3d57; } .hb-menu [data-genre="driving"] { --c: #ffc43d; } .hb-menu [data-genre="shooter"] { --c: #8ea4be; }
+.hb-menu [data-genre="platformer"] { --c: #7bd23c; } .hb-menu [data-genre="puzzle"] { --c: #3da5ff; } .hb-menu [data-genre="rhythm"] { --c: #f052c8; }
+.hb-menu button .crew { width: 30px; height: 30px; padding: 4px; border-radius: 8px; background: radial-gradient(130% 110% at 50% 120%, color-mix(in srgb, var(--c) 70%, #0c0c0e) 0%, color-mix(in srgb, var(--c) 14%, #0c0c0e) 75%); transition: transform .2s var(--k-bounce, ease); }
+.hb-menu button:hover .crew, .hb-menu button:focus-visible .crew { transform: translateY(-2px); }

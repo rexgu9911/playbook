@@ -692,7 +692,7 @@
   const hbMade = m => { const raw = (window.PB_MADE || []).find(x => x.id === m.id); return { k: 'made', g: hbGenreOf(raw && raw.genre[0]), href: `#/made/${m.id}`, img: `made/covers/${m.id}-art.webp`, title: m.title, tag: m.kind, label: 'PROMPT', text: m.prompt, own: true }; };
   const hbTpl = g => ({ k: 'tpl', g: hbGenreOf(g.genres), href: `#/game/${g.id}`, img: g.cover || `games/covers/${g.id}.jpg`, title: g.title, tag: g.is3d ? '3D' : '2D', label: 'RECIPE', text: g.prompt, go: 'REMIX' });
   const hbPick = d => ({ k: 'comm', g: hbGenreOf(d.genre), href: gLink(d), img: WEAK_COVER.has(d.title) ? '' : d.cover, poster: pixPoster(d), title: d.title, tag: 'WEB', label: 'BY', text: d.creator || host(d.url) });
-  const hbProject = p => ({ href: `#/create/studio/${esc(p.id)}`, poster: `<span class="hc-proj" style="--h:${hueOf(p.id)}"><b>${esc((p.title || '?')[0].toUpperCase())}</b></span>`, title: p.title || (ZH ? '未命名游戏' : 'Untitled game'), tag: `V${p.versions?.length || 0}`, label: ZH ? '改过' : 'CHANGED', text: ago(p.updated), go: ZH ? '继续' : 'CONTINUE' });
+  const hbProject = p => ({ href: `#/create/studio/${esc(p.id)}`, poster: `<span class="hc-proj glow" style="--c:${glowC(projGenre(p), p.title)}"><b>${esc((p.title || '?')[0].toUpperCase())}</b></span>`, title: p.title || (ZH ? '未命名游戏' : 'Untitled game'), tag: `V${p.versions?.length || 0}`, label: ZH ? '改过' : 'CHANGED', text: ago(p.updated), go: ZH ? '继续' : 'CONTINUE' });
   const hbStage = (k, ic, title, href, more, cards, cls = '') => `<section class="hb-st ${cls}"><span class="hb-k">${k}</span><div class="hb-sh"><h2>${PIX(ic, 2)}${title}</h2>${href ? `<a href="${href}">${more} ›</a>` : ''}</div><div class="hb-grid">${cards.map(hbCard).join('')}</div></section>`;
 
   // Make it = insert coin (2026-12-03). The button kicks, a square pixel ring flashes out of it, pixel coins spray up and
@@ -867,10 +867,10 @@
       const last = projects[0], lastPlay = recent[0];
       if (last) {
         cont.href = `#/create/studio/${last.id}`; cont.hidden = false;
-        cont.innerHTML = `<span class="kh-ca" style="--h:${hueOf(last.id)}"><b>${esc((last.title || '?')[0].toUpperCase())}</b></span><span class="kh-ct"><i>CONTINUE</i><b>${esc(last.title || (ZH ? '未命名游戏' : 'Untitled game'))}</b><span>v${last.versions?.length || 0} · ${ZH ? `${ago(last.updated)}改过` : `changed ${ago(last.updated)}`}</span></span><span class="kh-cbtn">${ZH ? '继续 ▶' : 'Continue ▶'}</span>`;
+        cont.innerHTML = `<span class="kh-ca glow" style="--c:${glowC(projGenre(last), last.title)}"><b>${esc((last.title || '?')[0].toUpperCase())}</b></span><span class="kh-ct"><i>CONTINUE</i><b>${esc(last.title || (ZH ? '未命名游戏' : 'Untitled game'))}</b><span>v${last.versions?.length || 0} · ${ZH ? `${ago(last.updated)}改过` : `changed ${ago(last.updated)}`}</span></span><span class="kh-cbtn">${ZH ? '继续 ▶' : 'Continue ▶'}</span>`;
       } else if (lastPlay) {
         cont.href = gLink(lastPlay); cont.hidden = false;
-        cont.innerHTML = `<span class="kh-ca">${lastPlay.cover && !WEAK_COVER.has(lastPlay.title) ? `<img src="${esc(lastPlay.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span class="kh-ct"><i>PLAY AGAIN</i><b>${esc(lastPlay.title)}</b><span>${ZH ? '上次玩过' : 'You played this last'}${lastPlay.creator ? ` · ${esc(lastPlay.creator)}` : ''}</span></span><span class="kh-cbtn">${ZH ? '玩 ▶' : 'Play ▶'}</span>`;
+        cont.innerHTML = `<span class="kh-ca glow" style="--c:${glowC(lastPlay.genre, lastPlay.title)}">${lastPlay.cover && !WEAK_COVER.has(lastPlay.title) ? `<img src="${esc(lastPlay.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span class="kh-ct"><i>PLAY AGAIN</i><b>${esc(lastPlay.title)}</b><span>${ZH ? '上次玩过' : 'You played this last'}${lastPlay.creator ? ` · ${esc(lastPlay.creator)}` : ''}</span></span><span class="kh-cbtn">${ZH ? '玩 ▶' : 'Play ▶'}</span>`;
       } else cont.hidden = true;
       let html = '';
       if (user && projects.length) html += hbStage('MY GAMES', 'mascot', T2('Your games', '你的游戏'), '#/create/studio', T2('My games', '我的游戏'), projects.slice(0, 3).map(hbProject), 'hb-mine');
@@ -1754,6 +1754,9 @@
   }
   // a project's genre (free text from its plan) to its crew colour (DESIGN.md v6), for the sidebar thumbnail
   const crewHex = g => ([[/city|taxi|driv|出租|城市/i, '#ffc43d'], [/rac|kart|drift|赛车/i, '#ff3d57'], [/shoot|blast|arena|射击/i, '#8ea4be'], [/platform|jump|hop|平台|跳/i, '#7bd23c'], [/puzzl|match|block|解谜|消除/i, '#3da5ff'], [/rhythm|music|beat|节奏|音乐/i, '#f052c8']].find(([r]) => r.test(g)) || [])[1] || '';
+  // type glow (design review P1): placeholders take their crew colour from the genre (or the title), else a neutral grey
+  const projGenre = p => String(p?.plan || '').match(/^Genre: (.*)$/m)?.[1] || p?.genre || '';
+  const glowC = (...hints) => hints.map(h => crewHex(String(h || ''))).find(Boolean) || '#707078';
   // sidebar: recent games (the studio's projects, or recently played) and this week's issue
   async function renderSide() {
     const box = document.getElementById('sideRecent'); if (!box) return;
@@ -1765,10 +1768,10 @@
       if (cloud?.user) { try { remote = ((await cloud.getJSON('/api/projects')).projects || []).filter(p => !seen.has(p.id)); } catch {} }
       let jobs = {}; try { jobs = JSON.parse(localStorage.getItem('pb-jobs') || '{}'); } catch {}
       items = [...local, ...remote].filter(p => p.title || p.versions?.length || p.versions > 0 || jobs[p.id]).sort((a, b) => b.updated - a.updated).slice(0, 8)
-        .map(p => ({ href: `#/create/studio/${p.id}`, t: p.title || (ZH ? '未命名游戏' : 'Untitled game'), h: hueOf(p.id), c: crewHex(String(p.plan || '').match(/^Genre: (.*)$/m)?.[1] || p.genre || ''), at: p.updated, run: !!(jobs[p.id] && Date.now() - jobs[p.id].at < 20 * 60_000) }));
+        .map(p => ({ href: `#/create/studio/${p.id}`, t: p.title || (ZH ? '未命名游戏' : 'Untitled game'), h: hueOf(p.id), c: glowC(projGenre(p), p.title), at: p.updated, run: !!(jobs[p.id] && Date.now() - jobs[p.id].at < 20 * 60_000) }));
       label = ZH ? '最近的游戏' : 'Recent';
     }
-    else { items = recentGames().slice(0, 8).map(d => ({ href: gLink(d), t: d.title, h: hashHue(d.title + d.url) })); label = ZH ? '最近玩过' : 'Recently played'; }
+    else { items = recentGames().slice(0, 8).map(d => ({ href: gLink(d), t: d.title, h: hashHue(d.title + d.url), c: glowC([].concat(d.genres || d.genre || []).join(' '), d.title) })); label = ZH ? '最近玩过' : 'Recently played'; }
     // games that share a name get "when" after it, so five "Orb Catcher" rows can be told apart
     const twins = {}; items.forEach(x => { twins[x.t] = (twins[x.t] || 0) + 1; });
     box.innerHTML = `<div class="sr-k"><span>${label}</span></div>` + (items.length
@@ -1847,7 +1850,7 @@
 
   // ---------- made on Gamie: games people published from the studio (served sandboxed by the Worker) ----------
   const hueOf = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
-  const madeCard = g => `<a class="made-card rv" href="#/m/${esc(g.id)}" style="--h:${hueOf(g.id)}"><div class="made-poster ${g.coverUrl ? 'has-cover' : ''}"${g.clipUrl && canHover ? ` data-clip="${esc(g.clipUrl)}"` : ''}>${g.coverUrl ? `<img src="${esc(g.coverUrl)}" alt="" loading="lazy">` : `<b data-noi18n>${esc(g.title)}</b>`}<span class="chip">Made on Gamie</span><span class="made-plays">${playIco}${g.plays}</span><span class="playbtn" aria-hidden="true">${playIco}</span></div><div class="made-meta"><h3 data-noi18n>${esc(g.title)}</h3><span class="gby">${g.author ? `${crAva(g.author)}<span data-noi18n>${esc(g.author)}</span>` : ''}<span class="gsub">♥ ${g.likes}</span></span></div></a>`;
+  const madeCard = g => `<a class="made-card rv" href="#/m/${esc(g.id)}" style="--c:${glowC(g.genre, g.title)}"><div class="made-poster ${g.coverUrl ? 'has-cover' : 'glow'}"${g.clipUrl && canHover ? ` data-clip="${esc(g.clipUrl)}"` : ''}>${g.coverUrl ? `<img src="${esc(g.coverUrl)}" alt="" loading="lazy">` : `<b data-noi18n>${esc(g.title)}</b>`}<span class="chip">Made on Gamie</span><span class="made-plays">${playIco}${g.plays}</span><span class="playbtn" aria-hidden="true">${playIco}</span></div><div class="made-meta"><h3 data-noi18n>${esc(g.title)}</h3><span class="gby">${g.author ? `${crAva(g.author)}<span data-noi18n>${esc(g.author)}</span>` : ''}<span class="gsub">♥ ${g.likes}</span></span></div></a>`;
   async function fillMade(el, path, title, sub, empty) {
     if (!el || !CREATE_API) return;
     try {
@@ -1857,7 +1860,7 @@
       if (!el.isConnected || (!list.length && !empty)) return;
       el.hidden = false;
       // Play shows them as a row of home cards (stage 3); other pages keep the wall
-      if (el.dataset.rail != null) { el.innerHTML = `<div class="hb-sh"><h2>${esc(el.dataset.title || title)}</h2></div><div class="pl-rail">${list.map(g => hbCard({ href: `#/m/${esc(g.id)}`, img: g.coverUrl || '', poster: `<span class="hc-proj" style="--h:${hueOf(g.id)}"><b>${esc((g.title || '?')[0].toUpperCase())}</b></span>`, title: g.title, tag: ZH ? '玩家' : 'PLAYER', label: ZH ? '作者' : 'BY', text: g.author || '', go: ZH ? '开始' : 'PLAY' })).join('')}</div>`; if (I18N) I18N.apply(el); return; }
+      if (el.dataset.rail != null) { el.innerHTML = `<div class="hb-sh"><h2>${esc(el.dataset.title || title)}</h2></div><div class="pl-rail">${list.map(g => hbCard({ href: `#/m/${esc(g.id)}`, img: g.coverUrl || '', poster: `<span class="hc-proj glow" style="--c:${glowC(g.genre, g.title)}"><b>${esc((g.title || '?')[0].toUpperCase())}</b></span>`, title: g.title, tag: ZH ? '玩家' : 'PLAYER', label: ZH ? '作者' : 'BY', text: g.author || '', go: ZH ? '开始' : 'PLAY' })).join('')}</div>`; if (I18N) I18N.apply(el); return; }
       el.innerHTML = `<div class="sec-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><a class="link" href="#/create/studio">Make one</a></div>${list.length ? `<div class="made-wall">${list.map(madeCard).join('')}</div>` : `<div class="empty"><b>Nothing published yet</b>Publish a game from the studio and it shows up here.</div>`}`;
       hydrate(el);
     } catch {}
@@ -2133,11 +2136,11 @@
     let remote = [];
     if (cloud?.user) { try { remote = (await cloud.getJSON('/api/projects')).projects || []; } catch {} }
     if (!$('#mgBody')) return;
-    const all = [...remote.map(p => ({ id: p.id, title: p.title, updated: p.updated, n: p.versions || 0, gameId: p.game_id || p.gameId || null, remote: true })),
-      ...local.map(p => ({ id: p.id, title: p.title, updated: p.updated, n: p.versions?.length || 0, gameId: p.gameId || null, cover: '' }))].sort((a, b) => b.updated - a.updated);
+    const all = [...remote.map(p => ({ id: p.id, title: p.title, updated: p.updated, n: p.versions || 0, gameId: p.game_id || p.gameId || null, g: projGenre(p), remote: true })),
+      ...local.map(p => ({ id: p.id, title: p.title, updated: p.updated, n: p.versions?.length || 0, gameId: p.gameId || null, g: projGenre(p), cover: '' }))].sort((a, b) => b.updated - a.updated);
     const live = () => all.filter(p => !mgGone.has(p.id));
     const of = tab => live().filter(p => tab === 'all' || (tab === 'pub' ? p.gameId : !p.gameId));
-    const card = p => `<div class="lb-item mg-item" data-id="${esc(p.id)}">${hbCard({ href: `#/create/studio/${esc(p.id)}`, poster: `<span class="hc-proj" style="--h:${hueOf(p.id)}"><b>${esc((p.title || '?')[0].toUpperCase())}</b></span>`, title: p.title || T('Untitled game', '未命名游戏'), tag: p.gameId ? T('PUBLISHED', '已发布') : T('DRAFT', '草稿'), label: `V${p.n}`, text: p.updated ? ago(p.updated) : '', go: T('CONTINUE', '继续') })}<button type="button" class="lb-x mg-dots" data-menu aria-label="${T('More actions', '更多操作')}" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></div>`;
+    const card = p => `<div class="lb-item mg-item" data-id="${esc(p.id)}">${hbCard({ href: `#/create/studio/${esc(p.id)}`, poster: `<span class="hc-proj glow" style="--c:${glowC(p.g, p.title)}"><b>${esc((p.title || '?')[0].toUpperCase())}</b></span>`, title: p.title || T('Untitled game', '未命名游戏'), tag: p.gameId ? T('PUBLISHED', '已发布') : T('DRAFT', '草稿'), label: `V${p.n}`, text: p.updated ? ago(p.updated) : '', go: T('CONTINUE', '继续') })}<button type="button" class="lb-x mg-dots" data-menu aria-label="${T('More actions', '更多操作')}" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></div>`;
     const draw = () => {
       const body = $('#mgBody'); if (!body) return;
       $('.mg-new').hidden = !live().length;   // one New game button per screen
