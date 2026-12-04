@@ -1600,7 +1600,7 @@
   const legalInline = t => esc(t).replace(/\{contact\}/g, legalContact).replace(/\{\{(.+?)\}\}/g, '<span class="lg-ph">$1</span>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, x, u) => `<a class="link" href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${x}</a>`);
   function legalPage(kind, jump) {
-    app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty"><b>Loading…</b></div></div></section>`;
+    app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty is-loading"><b>Loading…</b><span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></div></section>`;
     loadLib('legal.js', LEGAL_V, 'PB_LEGAL').then(doc => {
       if (!app.isConnected || !location.hash.startsWith(`#/${kind}`)) return;
       if (!doc) { app.innerHTML = '<section class="wrap"><div class="empty"><b>Could not load this page</b>Check your connection and reload the page.</div></section>'; I18N?.apply(app); return; }
@@ -1828,7 +1828,7 @@
   renderAcct();
 
   function createPage(open) {
-    app.innerHTML = `<section class="cr-wrap"><div id="crRoot"><div class="empty"><b>Loading the studio…</b>It takes a moment the first time.</div></div></section>`;
+    app.innerHTML = `<section class="cr-wrap"><div id="crRoot"><div class="empty is-loading"><b>Loading the studio…</b>It takes a moment the first time.<span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></div></section>`;
     Promise.all([loadLib('create.js', CREATE_V, 'PB_CREATE'), loadCloud()]).then(([lib, cloud]) => {
       const box = $('#crRoot'); if (!box?.isConnected) return;
       if (!lib) { box.innerHTML = '<div class="empty"><b>Could not load the studio</b>Check your connection and reload the page.</div>'; I18N?.apply(box); return; }
@@ -1840,7 +1840,7 @@
   // ---------- moderation (#/create/admin): the report queue, for moderators only (admin.js, loaded on demand) ----------
   const ADMIN_V = 6;
   function adminPage() {
-    app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty"><b>Loading…</b></div></div></section>`;
+    app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty is-loading"><b>Loading…</b><span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></div></section>`;
     Promise.all([loadLib('admin.js', ADMIN_V, 'PB_ADMIN'), loadCloud()]).then(([lib, cloud]) => {
       if (!app.isConnected) return;
       if (!lib || !cloud) { app.innerHTML = '<section class="wrap"><div class="empty"><b>Could not load this page</b>Check your connection and reload the page.</div></section>'; I18N?.apply(app); return; }
@@ -1866,7 +1866,7 @@
     } catch {}
   }
   async function madePage(gid) {
-    app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty"><b>Loading the game…</b></div></div></section>`;
+    app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty is-loading"><b>Loading the game…</b><span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></div></section>`;
     const cloud = await loadCloud();
     let g;
     try { g = (await cloud.getJSON(`/api/games/${encodeURIComponent(gid)}`)).game; } catch { if (app.isConnected) notFound(); return; }
@@ -2026,7 +2026,7 @@
         <div class="st-tabs" role="tablist" aria-label="Studio tools">${STUDIO_TOOLS.map(([k, n, d]) => `<a class="st-tab ${k === t[0] ? 'on' : ''}" href="#/studio/${k}" role="tab" aria-selected="${k === t[0]}"><b>${n}</b><span>${d}</span></a>`).join('')}</div>
       </div></section>
       <div class="wrap">
-        <section class="st-tool" id="stTool" aria-live="polite"><div class="empty"><b>Loading the studio…</b>It takes a moment the first time.</div></section>
+        <section class="st-tool" id="stTool" aria-live="polite"><div class="empty is-loading"><b>Loading the studio…</b>It takes a moment the first time.<span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></section>
         <section class="st-pack" id="stPack"></section>
         <section class="section tight">
           <div class="sec-head"><div><h2>Use it in your game</h2></div><a class="link" href="#/create">All creation tools</a></div>
@@ -2128,7 +2128,7 @@
     app.innerHTML = `
       <div class="mg">
         <header class="mg-head"><div><h1>${T('My games', '我的游戏')}</h1><p>${T('Everything you’ve made. Pick one up where you left off.', '你做过的所有游戏，从上次停下的地方继续。')}</p></div><button type="button" class="pl-go mg-new" data-newgame>${T('New game', '新游戏')}</button></header>
-        <div id="mgBody"><div class="mg-loading">${T('Loading your games…', '正在读取你的游戏…')}</div></div>
+        <div id="mgBody"><div class="mg-loading"><span class="px3" aria-hidden="true"><i></i><i></i><i></i></span>${T('Loading your games…', '正在读取你的游戏…')}</div></div>
       </div>`;
     const cloud = await loadCloud().catch(() => null);
     try { await cloud?.ready; } catch {}

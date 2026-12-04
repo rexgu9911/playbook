@@ -1801,3 +1801,15 @@ body .wkx-meta h3 { white-space: normal; display: -webkit-box; -webkit-line-clam
 .hb-menu [data-genre="platformer"] { --c: #7bd23c; } .hb-menu [data-genre="puzzle"] { --c: #3da5ff; } .hb-menu [data-genre="rhythm"] { --c: #f052c8; }
 .hb-menu button .crew { width: 30px; height: 30px; padding: 4px; border-radius: var(--rad-btn); background: radial-gradient(130% 110% at 50% 120%, color-mix(in srgb, var(--c) 70%, #0c0c0e) 0%, color-mix(in srgb, var(--c) 14%, #0c0c0e) 75%); transition: transform .2s var(--k-bounce, ease); }
 .hb-menu button:hover .crew, .hb-menu button:focus-visible .crew { transform: translateY(-2px); }
+/* pixel trio (design review P2): one motif for "working" across the site, the three pixel blocks of the V3 mark.
+   Loading boxes, the My games loader and the sidebar "making" badge all use it; it hops in whole steps, never eases. */
+.px3 { display: inline-flex; align-items: flex-end; gap: 4px; height: 14px; }
+.px3 i { width: 6px; height: 6px; background: var(--accent, #ff5a1f); animation: px3Hop .9s steps(1, end) infinite; }
+.px3 i:nth-child(2) { animation-delay: .15s; } .px3 i:nth-child(3) { animation-delay: .3s; }
+@keyframes px3Hop { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-6px); } 40% { transform: translateY(-3px); } }
+body .empty.is-loading .px3 { margin-top: 14px; }
+body .empty.is-loading::before { animation-duration: 1.2s; }
+.mg-loading { display: flex; align-items: center; gap: 12px; }
+.side-recent a.run em::before { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 4px 1px 0; background: currentColor; vertical-align: middle; animation: px3Blink 1s steps(1, end) infinite; }
+@keyframes px3Blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .px3 i, .side-recent a.run em::before { animation: none; } }
