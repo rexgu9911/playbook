@@ -38,13 +38,13 @@
     'Describe a game. Play it right away.': '描述一款游戏，马上就能玩。', 'The AI plans it with you, writes it and tests it. Keep changing it by chatting, then publish it here.': 'AI 和你一起规划、写好并试玩。在对话里接着改，做好了发布到这里。',
     // open source credits (2026-11-26 rebuild)
     // server messages: display name, leaderboard, saves (2026-11-27)
-    'Use 2 to 30 characters.': '请用 2 到 30 个字符。', "Use letters, numbers, spaces and . _ ' - only.": "只能用字母、数字、空格和 . _ ' -。", 'That name is reserved. Pick another one.': '这个名字被保留了，换一个吧。',
+    'Use 2 to 30 characters.': '用 2 到 30 个字符。', "Use letters, numbers, spaces and . _ ' - only.": "只能用字母、数字、空格和 . _ ' -。", 'That name is reserved. Pick another one.': '这个名字被保留了，换一个吧。',
     "That isn't a valid score.": '这不是有效的分数。', 'Saves must be 16 KB or less.': '存档不能超过 16 KB。', 'A save must be JSON.': '存档必须是 JSON。',
     // server messages and page strings: moderation (2026-11-27)
     'Only moderators can do this.': '只有审核员能这样做。', 'This game is already hidden.': '这款游戏已经下架了。', 'Only a hidden game can be restored.': '只有已下架的游戏能恢复。',
     'Unknown action.': '未知操作。', 'No game with that id.': '没有这个 id 的游戏。', 'No account with that id.': '没有这个 id 的账号。', "A moderator account can't be blocked.": '审核员账号不能被封禁。',
     "Your account can't publish games right now.": '你的账号暂时不能发布游戏。', "A moderator took this game down, so it can't be published again.": '审核员下架了这款游戏，它不能再发布。',
-    'That generation has finished and its result is no longer kept. Try again.': '这次生成早已结束，结果没有保留。请再试一次。', 'The generation was interrupted on our side. Try again.': '生成在我们这边中断了，请再试一次。', 'This took too long and was stopped. Try a smaller change.': '生成时间太长，已经停止。试试改小一点。',
+    'That generation has finished and its result is no longer kept. Try again.': '这次生成早已结束，结果没有保留。再试一次吧。', 'The generation was interrupted on our side. Try again.': '生成在我们这边中断了，再试一次吧。', 'This took too long and was stopped. Try a smaller change.': '生成时间太长，已经停止。试试改小一点。',
     'Looking at your reference image': '正在看你的参考图',
     "A code was just sent. Wait a moment before asking again.": "验证码刚发过，稍等一会儿再要。",
     "Bad request.": "请求有误。",
@@ -93,8 +93,8 @@
     "Versions are out of sync. Reload the project.": "版本不同步，请重新打开项目。",
     "You have too many projects. Delete some first.": "项目太多了，先删掉一些。",
     "Wait for the current generation to finish, or stop it first.": "先等这次生成结束，或者先停止它。",
-    'Could not start the generation. Try again.': '生成没能启动，请再试一次。',
-    'Upload an image (PNG, JPEG, WebP, GIF) or a sound (MP3, OGG, WAV, M4A).': '请上传图片（PNG、JPEG、WebP、GIF）或音效（MP3、OGG、WAV、M4A）。',
+    'Could not start the generation. Try again.': '生成没能启动，再试一次吧。',
+    'Upload an image (PNG, JPEG, WebP, GIF) or a sound (MP3, OGG, WAV, M4A).': '传一张图片（PNG、JPEG、WebP、GIF）或一段音效（MP3、OGG、WAV、M4A）。',
     'Each asset can be at most 1 MB.': '每个素材最大 1 MB。', 'That file is damaged. Try another one.': '这个文件损坏了，换一个试试。',
     'Asset names use a–z, 0–9 and _, start with a letter and are at most 24 characters.': '素材名字只能用 a–z、0–9 和 _，以字母开头，最多 24 个字符。',
     'A project can have at most 30 assets.': '每个项目最多 30 个素材。', "This project's assets would go over 4 MB. Delete some first.": '这个项目的素材会超过 4 MB，先删掉一些。',
@@ -143,7 +143,7 @@
     'The home of vibe gaming. Play the best AI-made web games, meet the people making them, and make yours feel this good.': 'AI 游戏的主场。玩最好的 AI 网页游戏，认识做出它们的人，也让你的游戏手感更好。',
     'Games listed on Gamie belong to their creators. We link to their own pages and show the cover image they publish; nothing is copied or hosted here. Creators can claim or remove a listing at any time. Playbook MCP is free and open source.':
       'Gamie 收录的游戏属于它们的作者。我们只链接作者自己的页面，展示作者公开发布的封面图，不复制、不托管任何内容。作者可以随时认领或下架。Playbook MCP 免费开源。',
-    'Copied': '已复制', 'Opened GitHub in a new tab': '已在新标签页打开 GitHub', 'Please choose an .html file': '请选择一个 .html 文件',
+    'Copied': '已复制', 'Opened GitHub in a new tab': '已在新标签页打开 GitHub', 'Please choose an .html file': '选一个 .html 文件',
     // home
     'This week in vibe gaming': '本周精选', 'Read the issue': '阅读本期', 'Past issues': '往期', 'Pick of the week': '本周最佳', 'Showreel': '展示片', 'Gamie at a glance': 'Gamie 概览',
     'Cursor Vibe Jam winners inside': '收录 Cursor Vibe Jam 获奖作品', 'Free and open-source MCP': '免费开源的 MCP',
@@ -248,7 +248,7 @@
     "You're on the list": '已加入名单',
     "We'll email you when Studio opens.": 'Studio 上线时我们会发邮件通知你。',
     'Early access is not open yet': '抢先体验还没开放',
-    'Could not save. Please try again.': '保存失败，请再试一次。',
+    'Could not save. Please try again.': '没保存上，再试一次吧。',
     'Need the art and sound too? Studio early access →': '还需要美术和音效？申请 Studio 抢先体验 →',
     'Studio': '素材工坊',
     'Library': '游戏库',

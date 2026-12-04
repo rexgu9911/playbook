@@ -809,8 +809,8 @@
     // added later in the studio's Assets panel
     const drawRef = () => { const b = $('#hbRef'); if (!b) return; b.hidden = !ref; b.innerHTML = ref ? `<span class="hb-refc"><img src="${ref.thumb}" alt=""><span>${T2('Reference image', '参考图')}</span><button type="button" data-unref aria-label="${T2('Remove the image', '去掉这张图')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>` : ''; };
     const shrink = file => new Promise((ok, bad) => {
-      if (!file || !/^image\//.test(file.type)) return bad(new Error(T2('Pick an image file (PNG, JPEG, WebP or GIF).', '请选择图片文件（PNG、JPEG、WebP 或 GIF）。')));
-      if (file.size > 25e6) return bad(new Error(T2('That image is too big. Pick one under 25 MB.', '这张图太大了，请选 25 MB 以内的。')));
+      if (!file || !/^image\//.test(file.type)) return bad(new Error(T2('Pick an image file (PNG, JPEG, WebP or GIF).', '选一张图片（PNG、JPEG、WebP 或 GIF）。')));
+      if (file.size > 25e6) return bad(new Error(T2('That image is too big. Pick one under 25 MB.', '这张图太大了，换一张 25 MB 以内的。')));
       const url = URL.createObjectURL(file), img = new Image();
       img.onload = () => { const draw = (max, q) => { const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k)); const x = c.getContext('2d'); x.fillStyle = '#16151a'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); }; URL.revokeObjectURL(url); ok({ data: draw(1280, 0.85), thumb: draw(96, 0.6) }); };
       img.onerror = () => { URL.revokeObjectURL(url); bad(new Error(T2('Could not read that image. Try a PNG or JPEG.', '读不了这张图，换成 PNG 或 JPEG 试试。'))); };
@@ -1640,7 +1640,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 50, CLOUD_V = 11;
+  const CREATE_V = 50, CLOUD_V = 12;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
@@ -1776,7 +1776,7 @@
     const twins = {}; items.forEach(x => { twins[x.t] = (twins[x.t] || 0) + 1; });
     box.innerHTML = `<div class="sr-k"><span>${label}</span></div>` + (items.length
       ? items.map(x => `<a href="${x.href}" style="--h:${x.h}${x.c ? `;--c:${x.c}` : ''}" class="${x.run ? 'run' : ''}" data-noi18n><i aria-hidden="true"${x.c ? ' class="cr"' : ''}></i><span class="sr-n">${esc(x.t)}</span>${x.run ? `<em title="${ZH ? '正在制作' : 'Being made'}">${ZH ? '制作中' : 'making'}</em>` : twins[x.t] > 1 && x.at ? `<small class="sr-t">${ago(x.at).replace(/ ago$/, '')}</small>` : ''}</a>`).join('')
-      : `<div class="sr-quiet">${CREATE_API ? (ZH ? '做一款，它就会出现在这里' : 'Games you make show up here') : (ZH ? '玩过的游戏会出现在这里' : 'Games you play show up here')}</div>`);
+      : `<div class="sr-quiet">${CREATE_API ? (ZH ? '你做的游戏会住在这里。<br>先做第一款 ↑' : 'Your games live here.<br>Make your first one ↑') : (ZH ? '玩过的游戏会出现在这里' : 'Games you play show up here')}</div>`);
     const pr = document.getElementById('sidePromo'), issue = WEEKS[0];
     if (pr && issue) {
       const pics = issue.games.map(g => g.d).filter(d => d.cover).slice(0, 3);

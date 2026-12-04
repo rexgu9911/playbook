@@ -19,7 +19,7 @@
       let r;
       try {
         r = await fetch(api + path, { method, signal, headers: { ...(body ? { 'Content-Type': 'application/json' } : raw ? { 'Content-Type': raw.type || 'application/octet-stream' } : {}), ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: body ? JSON.stringify(body) : raw || undefined });
-      } catch (e) { const err = new Error(e.name === 'AbortError' ? 'Stopped.' : T('Could not reach Gamie. Check your connection.', '连不上 Gamie，请检查网络。')); err.status = 0; err.abort = e.name === 'AbortError'; throw err; }
+      } catch (e) { const err = new Error(e.name === 'AbortError' ? 'Stopped.' : T('Can’t reach Gamie. Check your connection.', '连不上 Gamie，检查一下网络。')); err.status = 0; err.abort = e.name === 'AbortError'; throw err; }
       if (r.status === 401 && tok && path !== '/api/me') { setToken(null); st.user = null; emit(); }
       if (!r.ok) { const j = await r.json().catch(() => ({})); const err = new Error(tr ? tr(j.error || `Request failed (${r.status})`) : (j.error || `Request failed (${r.status})`)); err.status = r.status; err.data = j; throw err; }
       return r;
@@ -55,7 +55,7 @@
             try { got = ((await getJSON('/api/me/ledger')).entries || []).find(e => e.kind === 'topup' && e.ref === id); } catch {}
           }
           if (got) { await refresh(); paid(+got.delta || 0); }
-          else toast?.(T('Your credits are still on their way and should arrive within a few minutes. If they don\'t, contact us.', 'credits 还在路上，几分钟内会到账。没到的话请联系我们。'));
+          else toast?.(T('Your credits are still on their way and should arrive within a few minutes. If they don\'t, contact us.', 'credits 还在路上，几分钟内会到账。没到就联系我们。'));
         })();
       }
       return st.health;
@@ -109,7 +109,7 @@
     async function signIn(reason, ctx) {
       await st.ready;
       const a = st.health?.auth || {};
-      if (!st.health) { toast?.(T('Could not reach Gamie. Check your connection.', '连不上 Gamie，请检查网络。')); return null; }
+      if (!st.health) { toast?.(T('Can’t reach Gamie. Check your connection.', '连不上 Gamie，检查一下网络。')); return null; }
       const trial = +credit().trial || 0, ng = newGamePrice();
       const free = trial ? (ng && trial >= ng ? T(`New accounts get ${num(trial)} free credits, enough for ${Math.floor(trial / ng)} new game${Math.floor(trial / ng) === 1 ? '' : 's'}.`, `新账号送 ${num(trial)} credits，够做 ${Math.floor(trial / ng)} 款新游戏。`) : T(`New accounts get ${num(trial)} free credits.`, `新账号送 ${num(trial)} credits。`)) : '';
       const legalLine = T(`By continuing you agree to the ${legal('terms', 'Terms')} and ${legal('privacy', 'Privacy Policy')}. 13 or older.`, `继续即表示你同意${legal('terms', '服务条款')}和${legal('privacy', '隐私政策')}。需年满 13 岁。`);
@@ -131,7 +131,7 @@
         return got > 0 ? `<div class="pbd-reward"><img class="pbd-coin" src="${coin(8)}" alt="" width="64" height="64">${K('PLAYER 1 JOINED', '玩家 1 加入')}<h2>+${num(got)} credits</h2>
             <p class="pbd-p">${ng && got >= ng ? T(`Enough for ${Math.floor(got / ng)} new game${Math.floor(got / ng) === 1 ? '' : 's'}. Credits never expire.`, `够做 ${Math.floor(got / ng)} 款新游戏。credits 不会过期。`) : T('Credits never expire.', 'credits 不会过期。')}</p></div>
             <button class="pbd-go" type="button" data-ok data-autofocus>${go}</button>`
-          : `<div class="pbd-reward">${K('PLAYER 1 JOINED', '玩家 1 加入')}<h2>${T('Welcome!', '欢迎！')}</h2><p class="pbd-p">${T('Free trial credits were already claimed from this inbox or network today. You can top up any time.', '这个邮箱或网络今天已经领过试用 credits，随时可以充值。')}</p></div>
+          : `<div class="pbd-reward">${K('PLAYER 1 JOINED', '玩家 1 加入')}<h2>${T('Welcome!', '欢迎！')}</h2><p class="pbd-p">${T('This inbox or network already got today’s free credits. You can top up any time.', '这个邮箱或网络今天已经领过免费 credits，随时可以充值。')}</p></div>
             <button class="pbd-go" type="button" data-ok data-autofocus>${go}</button>`;
       };
       let user = null;
@@ -159,7 +159,7 @@
             try { done(await getJSON('/api/auth/email/verify', { method: 'POST', body: { email, code: v } })); }
             catch (x) {
               ins.forEach(i => { i.disabled = false; i.value = ''; }); otp.classList.remove('bad'); void otp.offsetWidth; otp.classList.add('bad');
-              say(x.message || T("That code didn't match. Check the newest email.", '验证码不对，请看最新的那封邮件。'), true); ins[0].focus();
+              say(x.message || T("That code didn't match. Check the newest email.", '验证码不对，看一下最新的那封邮件。'), true); ins[0].focus();
             }
           };
           ins.forEach((el, i) => {
@@ -210,7 +210,7 @@
       return dialog(`${head}${packsHTML(packs, on)}
         ${payable ? `<button class="pbd-go" type="button" data-pay>${T(`Pay ${money(packs[on].cents, packs[on].currency)}`, `支付 ${money(packs[on].cents, packs[on].currency)}`)}</button><div class="pbd-secure">${ic.lock}${b.test ? T('Test mode: no payment is taken', '测试模式：不会扣款') : T('Secure checkout by Stripe', '由 Stripe 安全支付')}</div>` : `<p class="pbd-note">${T('Payments are not set up on this server yet.', '这个服务器还没有开通付款。')}</p>`}
         <p class="pbd-err" id="pbdErr" role="alert"></p>
-        <p class="pbd-fine">${T('Credits never expire. Failed builds are refunded.', 'credits 不会过期，生成失败会退还。')}${short && ot ? ' ' + T(`Small changes to saved games stay free, ${ot} a day, even at 0.`, `余额为 0 时，已保存的游戏每天仍有 ${ot} 次免费小修改。`) : ''} ${T(`Credits have no cash value; see the ${legal('terms', 'Terms')} and ${legal('terms/credits', 'refunds')}.`, `credits 没有现金价值，见${legal('terms', '服务条款')}和${legal('terms/credits', '退款说明')}。`)}</p>`,
+        <p class="pbd-fine">${T('Credits never expire. If a build fails, you don’t pay.', 'credits 不会过期。做不出来不扣钱。')}${short && ot ? ' ' + T(`Small changes to saved games stay free, ${ot} a day, even at 0.`, `余额为 0 时，已保存的游戏每天仍有 ${ot} 次免费小修改。`) : ''} ${T(`Credits have no cash value; see the ${legal('terms', 'Terms')} and ${legal('terms/credits', 'refunds')}.`, `credits 没有现金价值，见${legal('terms', '服务条款')}和${legal('terms/credits', '退款说明')}。`)}</p>`,
       (box, close) => {
         const pay = box.querySelector('[data-pay]');
         box.querySelector('.pbd-packs').addEventListener('click', e => {
