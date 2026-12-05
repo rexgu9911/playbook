@@ -1813,3 +1813,9 @@ body .empty.is-loading::before { animation-duration: 1.2s; }
 .side-recent a.run em::before { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 4px 1px 0; background: currentColor; vertical-align: middle; animation: px3Blink 1s steps(1, end) infinite; }
 @keyframes px3Blink { 0% { opacity: 1; } 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .px3 i, .side-recent a.run em::before { animation: none; } }
+/* primary buttons take black text (user decision 2026-12-04): Night on orange is 6.3:1 and passes WCAG AA,
+   white on orange was 3.1:1. Covers every orange-filled action, including icons drawn in currentColor. */
+body :is(.pl-go, .kh-go, .pbd-go, .pbd-card .btn-accent, .pbd-card #pbdPub button[type=submit], .pbd-done .cmd .copy, .s3-go, .s3-send.ready, .hb-send.on, .m-send, .cap-go, .eng-tag i, .btn-accent),
+body :is(.pl-go, .kh-go, .pbd-go, .pbd-card .btn-accent, .s3-go, .s3-send.ready, .hb-send.on, .cap-go, .btn-accent):is(:hover, :focus-visible) { color: var(--k-act-ink, #0c0c0e); text-shadow: none; }
+html[data-look=night] body .h5-send { color: var(--k-act-ink, #0c0c0e); }
+body .side-new svg { color: var(--k-act-ink, #0c0c0e); stroke: var(--k-act-ink, #0c0c0e); }
