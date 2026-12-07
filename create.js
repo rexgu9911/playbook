@@ -1363,6 +1363,11 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const row = e.target.closest?.('[data-row]'); if (row && (e.key === 'Enter' || e.key === ' ') && e.target === row) { e.preventDefault(); row.click(); return; }
       if (e.key === 'Escape') { if (st.point) setPoint(false); else if (st.hist || st.tune) { st.hist = st.tune = false; drawDrawers(); } closeAdd(); }
     });
+    // A Gamie template becomes version 1 of a new project (0 credits): from the start screen's cards or the templates page
+    async function fromRecipe(id) {
+      const r = (host.recipes || []).find(x => x.id === id); if (!r) return false;
+      try { const html = await (await fetch(r.src)).text(); st.project = newProject(); st.project.title = r.title; st.project.versions.push({ html, summary: `Started from the Gamie template ${r.title}.`, prompt: `Template: ${r.title}`, at: Date.now(), model: 'recipe', credits: 0 }); st.project.messages.push({ role: 'ai', text: `${T('Started from the Gamie template ', '从 Gamie 模板开始：')}${r.title}`, v: 0 }); st.cur = 0; st.ready = null; drawAll(); save(); return true; } catch { host.toast(T('Could not load that template', '无法加载这个模板')); return false; }
+    }
     root.addEventListener('click', async e => {
       if (!e.target.closest('.s3-add')) closeAdd();
       const at = e.target.closest('[data-attach]'); if (at) { closeAdd(); st.attachSlot = $('#crIdea', root) || isWiz() ? 'wiz' : at.dataset.attach; fileIn.click(); return; }   // before a game exists every image button attaches to the idea
@@ -1397,7 +1402,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (e.target.closest('[data-wiz-start]')) { startPlanning(); return; }
       if (e.target.closest('[data-wiz-edit]')) { st.wiz.step = 'idea'; st.wiz.err = ''; drawMsgs(); return; }
       if (e.target.closest('[data-wiz-build]')) { buildFromWizard(); return; }
-      const rc = e.target.closest('[data-recipe]'); if (rc) { if (st.busy) { host.toast(T('Wait for the current generation to finish, or stop it first.', '先等这次生成结束，或者先停止它。')); return; } const r = host.recipes.find(x => x.id === rc.dataset.recipe); try { const html = await (await fetch(r.src)).text(); st.project = newProject(); st.project.title = r.title; st.project.versions.push({ html, summary: `Started from the Gamie template ${r.title}.`, prompt: `Template: ${r.title}`, at: Date.now(), model: 'recipe', credits: 0 }); st.project.messages.push({ role: 'ai', text: `${T('Started from the Gamie template ', '从 Gamie 模板开始：')}${r.title}`, v: 0 }); st.cur = 0; st.ready = null; drawAll(); save(); } catch { host.toast(T('Could not load that template', '无法加载这个模板')); } return; }
+      const rc = e.target.closest('[data-recipe]'); if (rc) { if (st.busy) { host.toast(T('Wait for the current generation to finish, or stop it first.', '先等这次生成结束，或者先停止它。')); return; } await fromRecipe(rc.dataset.recipe); return; }
       const g = e.target.closest('[data-goto]'); if (g) { st.cur = +g.dataset.goto; st.fixStreak = 0; st.fresh = -1; st.fixCheck = -1; st.ready = null; ensureHtml().then(() => { drawMsgs(); drawVersions(); drawFrame(); drawPrice(); drawTune(); }); return; }
       const op = e.target.closest('[data-open]'); if (op) {
         if (st.busy) { host.toast(T('Wait for the current generation to finish, or stop it first.', '先等这次生成结束，或者先停止它。')); return; }   // the running generation belongs to this project; switching would lose its result
@@ -1495,6 +1500,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       drawAcct();
       // a game started from a prompt box (home, #/create): straight to planning when it is free, so the next screen is the card
       let seed = null; try { seed = JSON.parse(sessionStorage.getItem('pb-create-seed') || 'null'); sessionStorage.removeItem('pb-create-seed'); } catch {}
+      // "Start with this template" on the templates page (#/game/<id>)
+      if (seed?.recipe && await fromRecipe(String(seed.recipe))) { host.apply?.(root); return; }
       if (seed?.idea && st.models.length) {
         st.project = null; st.cur = -1;
         st.wiz = { ...newWiz(), platform: seed.platform || 'both', orientation: seed.platform === 'computer' ? '' : (seed.orientation || 'landscape'), mode: seed.mode || 'arcade', genre: GENRE_CREW[seed.genre] ? seed.genre : '', idea: String(seed.idea).slice(0, 4000), step: 'idea', ...(seed.ref?.data && seed.ref?.thumb ? { ref: { data: String(seed.ref.data), thumb: String(seed.ref.thumb) } } : {}) };

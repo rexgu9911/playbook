@@ -1,7 +1,7 @@
 {
  "name": "Gamie API",
  "version": 1,
- "updated": "2026-12-05T06:22:39+00:00",
+ "updated": "2026-12-07T16:57:20+00:00",
  "base": "https://gamie.io/api",
  "endpoints": {
   "recipes": "recipes.json",
@@ -12,7 +12,7 @@
   "recipes": 12,
   "originals": 12,
   "mechanics": 30,
-  "discover": 271
+  "discover": 269
  },
  "notes": "Recipes and mechanics are Gamie's own work (MIT). Discover entries belong to their creators: link and credit only."
 }
