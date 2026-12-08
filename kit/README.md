@@ -23,6 +23,8 @@ Everything here is CC0 (public domain): free for any use, including commercial, 
 | `kaykit-halloween/` | Halloween Bits: graves, coffins, fences, pumpkins, dead trees, lanterns | Kay Lousberg, https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0 | CC0 (`LICENSE-kaykit-halloween-bits.txt`) |
 | `kaykit-furniture/` | Furniture Bits: beds, couches, chairs, tables, cabinets, lamps, rugs | Kay Lousberg, https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0 | CC0 (`LICENSE-kaykit-furniture-bits.txt`) |
 | `kaykit-space/` | Space Base Bits: base modules, landing pads, landers, cargo, space trucks | Kay Lousberg, https://github.com/KayKit-Game-Assets/KayKit-Space-Base-Bits-1.0 | CC0 (`LICENSE-kaykit-space-base-bits.txt`) |
+| `kaykit-restaurant/` | Restaurant Bits: kitchen counters, stoves, fridges, tables, food and ingredients | Kay Lousberg, https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0 | CC0 (`LICENSE-kaykit-restaurant-bits.txt`) |
+| `kaykit-hexagon/` | Medieval Hexagon: hex terrain tiles, castles, towers, houses, mills, walls in four team colours, trees, hills | Kay Lousberg, https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0 | CC0 (`LICENSE-kaykit-medieval-hexagon-pack.txt`) |
 | `polyhaven/hdri/` | Sky images for lighting (1k HDR) | Poly Haven, https://polyhaven.com | CC0 (https://polyhaven.com/license) |
 | `polyhaven/tex/` | PBR textures, 1k: asphalt, concrete, grass and rock | Poly Haven, https://polyhaven.com | CC0 |
 

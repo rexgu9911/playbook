@@ -87,9 +87,19 @@
    "title": "KayKit Space Base: base modules, landing pads, landers, cargo, space trucks, solar panels, rocks",
    "scale": 4.8,
    "source": "Kay Lousberg"
+  },
+  "kaykit-restaurant": {
+   "title": "KayKit Restaurant: kitchen counters, stoves, fridges, sinks, dining tables, plates, pots, food and ingredients (raw, chopped, cooked)",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-hexagon": {
+   "title": "KayKit Medieval Hexagon: hex terrain tiles (grass, water, coast, river, road), castles, towers, houses, mills and walls in four team colours, trees, hills, mountains",
+   "scale": 4.8,
+   "source": "Kay Lousberg"
   }
  },
- "count": 904,
+ "count": 1249,
  "items": [
   {
    "id": "kaykit-city/base",
@@ -6195,6 +6205,7 @@
    "url": "kit/kenney-racing/roadCornerLargeSandInner.glb",
    "type": "model",
    "tags": [
+    "food",
     "road"
    ],
    "scale": 4,
@@ -6295,6 +6306,7 @@
    "url": "kit/kenney-racing/roadCornerLargerSandInner.glb",
    "type": "model",
    "tags": [
+    "food",
     "road"
    ],
    "scale": 4,
@@ -12975,7 +12987,7 @@
    "url": "kit/kaykit-space/cargodepot_A.gltf",
    "type": "model",
    "tags": [
-    "prop"
+    "kitchen"
    ],
    "scale": 4.8,
    "size_m": [
@@ -12989,7 +13001,7 @@
    "url": "kit/kaykit-space/cargodepot_B.gltf",
    "type": "model",
    "tags": [
-    "prop"
+    "kitchen"
    ],
    "scale": 4.8,
    "size_m": [
@@ -13003,7 +13015,7 @@
    "url": "kit/kaykit-space/cargodepot_C.gltf",
    "type": "model",
    "tags": [
-    "prop"
+    "kitchen"
    ],
    "scale": 4.8,
    "size_m": [
@@ -13599,6 +13611,4877 @@
     7.99,
     14.4,
     4.8
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/bowl",
+   "url": "kit/kaykit-restaurant/bowl.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.3,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/bowl_dirty",
+   "url": "kit/kaykit-restaurant/bowl_dirty.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.3,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/bowl_small",
+   "url": "kit/kaykit-restaurant/bowl_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.3,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/chair_A",
+   "url": "kit/kaykit-restaurant/chair_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.21,
+    0.8
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/chair_B",
+   "url": "kit/kaykit-restaurant/chair_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.21,
+    0.8
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/chair_stool",
+   "url": "kit/kaykit-restaurant/chair_stool.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate",
+   "url": "kit/kaykit-restaurant/crate.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.8,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_buns",
+   "url": "kit/kaykit-restaurant/crate_buns.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.8,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_carrots",
+   "url": "kit/kaykit-restaurant/crate_carrots.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.94,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_cheese",
+   "url": "kit/kaykit-restaurant/crate_cheese.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.95,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_ham",
+   "url": "kit/kaykit-restaurant/crate_ham.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.89,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_lettuce",
+   "url": "kit/kaykit-restaurant/crate_lettuce.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.0,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_lid",
+   "url": "kit/kaykit-restaurant/crate_lid.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.2,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_onions",
+   "url": "kit/kaykit-restaurant/crate_onions.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.92,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_potatoes",
+   "url": "kit/kaykit-restaurant/crate_potatoes.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.97,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_steak",
+   "url": "kit/kaykit-restaurant/crate_steak.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.88,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/crate_tomatoes",
+   "url": "kit/kaykit-restaurant/crate_tomatoes.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.92,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/cuttingboard",
+   "url": "kit/kaykit-restaurant/cuttingboard.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    0.15,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/dishrack",
+   "url": "kit/kaykit-restaurant/dishrack.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.2,
+    0.6,
+    1.2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/dishrack_plates",
+   "url": "kit/kaykit-restaurant/dishrack_plates.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.2,
+    1.09,
+    1.2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/door_A",
+   "url": "kit/kaykit-restaurant/door_A.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    2.8,
+    0.77
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/door_B",
+   "url": "kit/kaykit-restaurant/door_B.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    2.8,
+    0.77
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/extractorhood",
+   "url": "kit/kaykit-restaurant/extractorhood.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "vehicle"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    1.61
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/floor_kitchen",
+   "url": "kit/kaykit-restaurant/floor_kitchen.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.5,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/floor_kitchen_small",
+   "url": "kit/kaykit-restaurant/floor_kitchen_small.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.5,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_burger",
+   "url": "kit/kaykit-restaurant/food_burger.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.86,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_dinner",
+   "url": "kit/kaykit-restaurant/food_dinner.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.04,
+    0.91,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_bun",
+   "url": "kit/kaykit-restaurant/food_ingredient_bun.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.51,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_bun_bottom",
+   "url": "kit/kaykit-restaurant/food_ingredient_bun_bottom.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.69,
+    0.2,
+    0.69
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_bun_top",
+   "url": "kit/kaykit-restaurant/food_ingredient_bun_top.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.31,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_burger_cooked",
+   "url": "kit/kaykit-restaurant/food_ingredient_burger_cooked.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.2,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_burger_trash",
+   "url": "kit/kaykit-restaurant/food_ingredient_burger_trash.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.2,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_burger_uncooked",
+   "url": "kit/kaykit-restaurant/food_ingredient_burger_uncooked.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.2,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_carrot",
+   "url": "kit/kaykit-restaurant/food_ingredient_carrot.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.56,
+    1.27,
+    0.55
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_carrot_chopped",
+   "url": "kit/kaykit-restaurant/food_ingredient_carrot_chopped.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.33,
+    0.56,
+    0.57
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_carrot_pieces",
+   "url": "kit/kaykit-restaurant/food_ingredient_carrot_pieces.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.54,
+    0.32,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_cheese",
+   "url": "kit/kaykit-restaurant/food_ingredient_cheese.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.98,
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_cheese_chopped",
+   "url": "kit/kaykit-restaurant/food_ingredient_cheese_chopped.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.02,
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_cheese_slice",
+   "url": "kit/kaykit-restaurant/food_ingredient_cheese_slice.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.82,
+    0.1,
+    0.82
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_ham",
+   "url": "kit/kaykit-restaurant/food_ingredient_ham.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.39,
+    0.83,
+    0.83
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_ham_cooked",
+   "url": "kit/kaykit-restaurant/food_ingredient_ham_cooked.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.39,
+    0.83,
+    0.83
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_ham_trash",
+   "url": "kit/kaykit-restaurant/food_ingredient_ham_trash.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.39,
+    0.83,
+    0.83
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_lettuce",
+   "url": "kit/kaykit-restaurant/food_ingredient_lettuce.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    0.82,
+    1.13
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_lettuce_chopped",
+   "url": "kit/kaykit-restaurant/food_ingredient_lettuce_chopped.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.8,
+    0.81,
+    1.21
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_lettuce_slice",
+   "url": "kit/kaykit-restaurant/food_ingredient_lettuce_slice.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.81,
+    0.09,
+    0.81
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_onion",
+   "url": "kit/kaykit-restaurant/food_ingredient_onion.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.86,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_onion_chopped",
+   "url": "kit/kaykit-restaurant/food_ingredient_onion_chopped.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.23,
+    0.75,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_onion_rings",
+   "url": "kit/kaykit-restaurant/food_ingredient_onion_rings.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.78,
+    0.11,
+    0.73
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_potato",
+   "url": "kit/kaykit-restaurant/food_ingredient_potato.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    0.78,
+    0.68
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_potato_chopped",
+   "url": "kit/kaykit-restaurant/food_ingredient_potato_chopped.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.05,
+    0.6,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_potato_mashed",
+   "url": "kit/kaykit-restaurant/food_ingredient_potato_mashed.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    0.21,
+    0.64
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_steak",
+   "url": "kit/kaykit-restaurant/food_ingredient_steak.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.05,
+    0.28,
+    0.9
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_steak_pieces",
+   "url": "kit/kaykit-restaurant/food_ingredient_steak_pieces.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.65,
+    0.43,
+    0.62
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_tomato",
+   "url": "kit/kaykit-restaurant/food_ingredient_tomato.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.7,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_tomato_slice",
+   "url": "kit/kaykit-restaurant/food_ingredient_tomato_slice.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.65,
+    0.1,
+    0.65
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_tomato_slices",
+   "url": "kit/kaykit-restaurant/food_ingredient_tomato_slices.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.76,
+    0.3,
+    0.65
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_vegetableburger_cooked",
+   "url": "kit/kaykit-restaurant/food_ingredient_vegetableburger_cooked.gltf",
+   "type": "model",
+   "tags": [
+    "food",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.73,
+    0.22,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_ingredient_vegetableburger_uncooked",
+   "url": "kit/kaykit-restaurant/food_ingredient_vegetableburger_uncooked.gltf",
+   "type": "model",
+   "tags": [
+    "food",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.73,
+    0.22,
+    0.72
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_stew",
+   "url": "kit/kaykit-restaurant/food_stew.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.37,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/food_vegetableburger",
+   "url": "kit/kaykit-restaurant/food_vegetableburger.gltf",
+   "type": "model",
+   "tags": [
+    "food",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.86,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/fridge_A",
+   "url": "kit/kaykit-restaurant/fridge_A.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2.5,
+    2.24
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/fridge_A_decorated",
+   "url": "kit/kaykit-restaurant/fridge_A_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2.5,
+    2.24
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/fridge_B",
+   "url": "kit/kaykit-restaurant/fridge_B.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2.5,
+    2.24
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_A_large",
+   "url": "kit/kaykit-restaurant/jar_A_large.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.75,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_A_medium",
+   "url": "kit/kaykit-restaurant/jar_A_medium.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.65,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_A_small",
+   "url": "kit/kaykit-restaurant/jar_A_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.57,
+    0.55,
+    0.57
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_B_large",
+   "url": "kit/kaykit-restaurant/jar_B_large.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.75,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_B_medium",
+   "url": "kit/kaykit-restaurant/jar_B_medium.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.65,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_B_small",
+   "url": "kit/kaykit-restaurant/jar_B_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.57,
+    0.55,
+    0.57
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_C_large",
+   "url": "kit/kaykit-restaurant/jar_C_large.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.75,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_C_medium",
+   "url": "kit/kaykit-restaurant/jar_C_medium.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.65,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_C_small",
+   "url": "kit/kaykit-restaurant/jar_C_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.57,
+    0.55,
+    0.57
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_D_large",
+   "url": "kit/kaykit-restaurant/jar_D_large.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.75,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_D_medium",
+   "url": "kit/kaykit-restaurant/jar_D_medium.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.65,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/jar_D_small",
+   "url": "kit/kaykit-restaurant/jar_D_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.57,
+    0.55,
+    0.57
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/ketchup",
+   "url": "kit/kaykit-restaurant/ketchup.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.78,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencabinet",
+   "url": "kit/kaykit-restaurant/kitchencabinet.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    1.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencabinet_corner",
+   "url": "kit/kaykit-restaurant/kitchencabinet_corner.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencabinet_corner_half",
+   "url": "kit/kaykit-restaurant/kitchencabinet_corner_half.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencabinet_half",
+   "url": "kit/kaykit-restaurant/kitchencabinet_half.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    1.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_innercorner",
+   "url": "kit/kaykit-restaurant/kitchencounter_innercorner.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_innercorner_backsplash",
+   "url": "kit/kaykit-restaurant/kitchencounter_innercorner_backsplash.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.2,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_outercorner",
+   "url": "kit/kaykit-restaurant/kitchencounter_outercorner.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_outercorner_backsplash",
+   "url": "kit/kaykit-restaurant/kitchencounter_outercorner_backsplash.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.2,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_sink",
+   "url": "kit/kaykit-restaurant/kitchencounter_sink.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.8,
+    2.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_sink_backsplash",
+   "url": "kit/kaykit-restaurant/kitchencounter_sink_backsplash.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.8,
+    2.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_straight_A",
+   "url": "kit/kaykit-restaurant/kitchencounter_straight_A.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_straight_A_backsplash",
+   "url": "kit/kaykit-restaurant/kitchencounter_straight_A_backsplash.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.2,
+    2.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_straight_A_decorated",
+   "url": "kit/kaykit-restaurant/kitchencounter_straight_A_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.01,
+    2.1,
+    2.26
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_straight_B",
+   "url": "kit/kaykit-restaurant/kitchencounter_straight_B.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_straight_B_backsplash",
+   "url": "kit/kaykit-restaurant/kitchencounter_straight_B_backsplash.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.2,
+    2.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchencounter_straight_decorated",
+   "url": "kit/kaykit-restaurant/kitchencounter_straight_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.91,
+    2.04
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_A",
+   "url": "kit/kaykit-restaurant/kitchentable_A.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.0,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_A_large",
+   "url": "kit/kaykit-restaurant/kitchentable_A_large.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.0,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_A_large_decorated",
+   "url": "kit/kaykit-restaurant/kitchentable_A_large_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.93,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_B",
+   "url": "kit/kaykit-restaurant/kitchentable_B.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.0,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_B_large",
+   "url": "kit/kaykit-restaurant/kitchentable_B_large.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.0,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_sink",
+   "url": "kit/kaykit-restaurant/kitchentable_sink.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.8,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_sink_large",
+   "url": "kit/kaykit-restaurant/kitchentable_sink_large.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.8,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/kitchentable_sink_large_decorated",
+   "url": "kit/kaykit-restaurant/kitchentable_sink_large_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.95,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/knife",
+   "url": "kit/kaykit-restaurant/knife.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.25,
+    1.15,
+    0.1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/lid_A",
+   "url": "kit/kaykit-restaurant/lid_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.2,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/lid_B",
+   "url": "kit/kaykit-restaurant/lid_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.2,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/lid_large",
+   "url": "kit/kaykit-restaurant/lid_large.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    0.3,
+    1.2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/menu",
+   "url": "kit/kaykit-restaurant/menu.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.8,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/mustard",
+   "url": "kit/kaykit-restaurant/mustard.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.78,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/oven",
+   "url": "kit/kaykit-restaurant/oven.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2.02,
+    2.35
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pan_006",
+   "url": "kit/kaykit-restaurant/pan_006.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.35,
+    1.27
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pan_A",
+   "url": "kit/kaykit-restaurant/pan_A.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pan_B",
+   "url": "kit/kaykit-restaurant/pan_B.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/papertowel",
+   "url": "kit/kaykit-restaurant/papertowel.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.91,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pillar_A",
+   "url": "kit/kaykit-restaurant/pillar_A.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    4.1,
+    0.6
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pillar_B",
+   "url": "kit/kaykit-restaurant/pillar_B.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    4.1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/plate",
+   "url": "kit/kaykit-restaurant/plate.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.1,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/plate_dirty",
+   "url": "kit/kaykit-restaurant/plate_dirty.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.1,
+    0.95
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/plate_small",
+   "url": "kit/kaykit-restaurant/plate_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.1,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pot_A",
+   "url": "kit/kaykit-restaurant/pot_A.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.4,
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pot_A_stew",
+   "url": "kit/kaykit-restaurant/pot_A_stew.gltf",
+   "type": "model",
+   "tags": [
+    "food",
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.4,
+    0.52,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pot_B",
+   "url": "kit/kaykit-restaurant/pot_B.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.4,
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pot_B_stew",
+   "url": "kit/kaykit-restaurant/pot_B_stew.gltf",
+   "type": "model",
+   "tags": [
+    "food",
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.4,
+    0.52,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/pot_large",
+   "url": "kit/kaykit-restaurant/pot_large.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.75,
+    1.2
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/shelf_papertowel",
+   "url": "kit/kaykit-restaurant/shelf_papertowel.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.06,
+    0.6
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/shelf_papertowel_decorated",
+   "url": "kit/kaykit-restaurant/shelf_papertowel_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.71,
+    0.63
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/stew_bowl",
+   "url": "kit/kaykit-restaurant/stew_bowl.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.79,
+    0.25,
+    0.79
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/stew_pot",
+   "url": "kit/kaykit-restaurant/stew_pot.gltf",
+   "type": "model",
+   "tags": [
+    "food"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.74,
+    0.25,
+    0.74
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/stove_multi",
+   "url": "kit/kaykit-restaurant/stove_multi.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.2,
+    2.29
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/stove_multi_countertop",
+   "url": "kit/kaykit-restaurant/stove_multi_countertop.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.75,
+    0.27,
+    1.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/stove_multi_decorated",
+   "url": "kit/kaykit-restaurant/stove_multi_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.2,
+    1.72,
+    2.29
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/stove_single",
+   "url": "kit/kaykit-restaurant/stove_single.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.21,
+    2.29
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/stove_single_countertop",
+   "url": "kit/kaykit-restaurant/stove_single_countertop.gltf",
+   "type": "model",
+   "tags": [
+    "kitchen"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.75,
+    0.28,
+    1.75
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/table_round_A",
+   "url": "kit/kaykit-restaurant/table_round_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/table_round_A_decorated",
+   "url": "kit/kaykit-restaurant/table_round_A_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.86,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/table_round_A_small",
+   "url": "kit/kaykit-restaurant/table_round_A_small.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/table_round_A_small_decorated",
+   "url": "kit/kaykit-restaurant/table_round_A_small_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1.8,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/table_round_B",
+   "url": "kit/kaykit-restaurant/table_round_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/towelrail",
+   "url": "kit/kaykit-restaurant/towelrail.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    0.58,
+    0.46
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall",
+   "url": "kit/kaykit-restaurant/wall.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall_decorated",
+   "url": "kit/kaykit-restaurant/wall_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4.0,
+    4,
+    2.91
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall_doorway",
+   "url": "kit/kaykit-restaurant/wall_doorway.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall_half",
+   "url": "kit/kaykit-restaurant/wall_half.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall_orderwindow",
+   "url": "kit/kaykit-restaurant/wall_orderwindow.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.9
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall_orderwindow_decorated",
+   "url": "kit/kaykit-restaurant/wall_orderwindow_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.9
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall_window_closed",
+   "url": "kit/kaykit-restaurant/wall_window_closed.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-restaurant/wall_window_open",
+   "url": "kit/kaykit-restaurant/wall_window_open.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/barrel",
+   "url": "kit/kaykit-hexagon/barrel.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.96,
+    1.02,
+    0.96
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/bucket_arrows",
+   "url": "kit/kaykit-hexagon/bucket_arrows.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.67,
+    1.11,
+    0.68
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/bucket_empty",
+   "url": "kit/kaykit-hexagon/bucket_empty.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.67,
+    0.6,
+    0.67
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/bucket_water",
+   "url": "kit/kaykit-hexagon/bucket_water.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.67,
+    0.5,
+    0.67
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_archeryrange_blue",
+   "url": "kit/kaykit-hexagon/building_archeryrange_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.02,
+    8.6,
+    7.44
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_archeryrange_green",
+   "url": "kit/kaykit-hexagon/building_archeryrange_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.02,
+    8.6,
+    7.44
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_archeryrange_red",
+   "url": "kit/kaykit-hexagon/building_archeryrange_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.02,
+    8.6,
+    7.44
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_archeryrange_yellow",
+   "url": "kit/kaykit-hexagon/building_archeryrange_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.02,
+    8.6,
+    7.44
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_barracks_blue",
+   "url": "kit/kaykit-hexagon/building_barracks_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.91,
+    7.87,
+    7.52
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_barracks_green",
+   "url": "kit/kaykit-hexagon/building_barracks_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.91,
+    7.87,
+    7.52
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_barracks_red",
+   "url": "kit/kaykit-hexagon/building_barracks_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.91,
+    7.87,
+    7.52
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_barracks_yellow",
+   "url": "kit/kaykit-hexagon/building_barracks_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.91,
+    7.87,
+    7.52
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_blacksmith_blue",
+   "url": "kit/kaykit-hexagon/building_blacksmith_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.18,
+    4.73,
+    5.98
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_blacksmith_green",
+   "url": "kit/kaykit-hexagon/building_blacksmith_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.18,
+    4.73,
+    5.98
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_blacksmith_red",
+   "url": "kit/kaykit-hexagon/building_blacksmith_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.18,
+    4.73,
+    5.98
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_blacksmith_yellow",
+   "url": "kit/kaykit-hexagon/building_blacksmith_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.18,
+    4.73,
+    5.98
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_bridge_A",
+   "url": "kit/kaykit-hexagon/building_bridge_A.gltf",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.4,
+    6.0,
+    9.24
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_bridge_B",
+   "url": "kit/kaykit-hexagon/building_bridge_B.gltf",
+   "type": "model",
+   "tags": [
+    "road",
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.4,
+    6.0,
+    9.24
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_castle_blue",
+   "url": "kit/kaykit-hexagon/building_castle_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.48,
+    19.1,
+    10.83
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_castle_green",
+   "url": "kit/kaykit-hexagon/building_castle_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.48,
+    19.1,
+    10.83
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_castle_red",
+   "url": "kit/kaykit-hexagon/building_castle_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.48,
+    19.1,
+    10.83
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_castle_yellow",
+   "url": "kit/kaykit-hexagon/building_castle_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.48,
+    19.1,
+    10.83
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_church_blue",
+   "url": "kit/kaykit-hexagon/building_church_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.94,
+    7.9,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_church_green",
+   "url": "kit/kaykit-hexagon/building_church_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.94,
+    7.9,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_church_red",
+   "url": "kit/kaykit-hexagon/building_church_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.94,
+    7.9,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_church_yellow",
+   "url": "kit/kaykit-hexagon/building_church_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.94,
+    7.9,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_destroyed",
+   "url": "kit/kaykit-hexagon/building_destroyed.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.39,
+    4.77,
+    6.27
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_dirt",
+   "url": "kit/kaykit-hexagon/building_dirt.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.62,
+    0.42,
+    9.63
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_grain",
+   "url": "kit/kaykit-hexagon/building_grain.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.0,
+    1.89,
+    10.05
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_A_blue",
+   "url": "kit/kaykit-hexagon/building_home_A_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.8,
+    4.46,
+    4.1
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_A_green",
+   "url": "kit/kaykit-hexagon/building_home_A_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.8,
+    4.46,
+    4.1
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_A_red",
+   "url": "kit/kaykit-hexagon/building_home_A_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.8,
+    4.46,
+    4.1
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_A_yellow",
+   "url": "kit/kaykit-hexagon/building_home_A_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.8,
+    4.46,
+    4.1
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_B_blue",
+   "url": "kit/kaykit-hexagon/building_home_B_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.2,
+    6.14,
+    5.28
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_B_green",
+   "url": "kit/kaykit-hexagon/building_home_B_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.2,
+    6.14,
+    5.28
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_B_red",
+   "url": "kit/kaykit-hexagon/building_home_B_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.2,
+    6.14,
+    5.28
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_home_B_yellow",
+   "url": "kit/kaykit-hexagon/building_home_B_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.2,
+    6.14,
+    5.28
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_lumbermill_blue",
+   "url": "kit/kaykit-hexagon/building_lumbermill_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.56,
+    8.2,
+    5.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_lumbermill_green",
+   "url": "kit/kaykit-hexagon/building_lumbermill_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.56,
+    8.2,
+    5.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_lumbermill_red",
+   "url": "kit/kaykit-hexagon/building_lumbermill_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.56,
+    8.2,
+    5.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_lumbermill_yellow",
+   "url": "kit/kaykit-hexagon/building_lumbermill_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.56,
+    8.2,
+    5.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_market_blue",
+   "url": "kit/kaykit-hexagon/building_market_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    4.71,
+    6.32
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_market_green",
+   "url": "kit/kaykit-hexagon/building_market_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    4.71,
+    6.32
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_market_red",
+   "url": "kit/kaykit-hexagon/building_market_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    4.71,
+    6.32
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_market_yellow",
+   "url": "kit/kaykit-hexagon/building_market_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    4.71,
+    6.32
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_mine_blue",
+   "url": "kit/kaykit-hexagon/building_mine_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.71,
+    5.46,
+    9.22
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_mine_green",
+   "url": "kit/kaykit-hexagon/building_mine_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.71,
+    5.46,
+    9.22
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_mine_red",
+   "url": "kit/kaykit-hexagon/building_mine_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.71,
+    5.46,
+    9.22
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_mine_yellow",
+   "url": "kit/kaykit-hexagon/building_mine_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.71,
+    5.46,
+    9.22
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_scaffolding",
+   "url": "kit/kaykit-hexagon/building_scaffolding.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.12,
+    6.24,
+    10.12
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_stage_A",
+   "url": "kit/kaykit-hexagon/building_stage_A.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.03,
+    1.37,
+    4.2
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_stage_B",
+   "url": "kit/kaykit-hexagon/building_stage_B.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.9,
+    3.05,
+    5.43
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_stage_C",
+   "url": "kit/kaykit-hexagon/building_stage_C.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.57,
+    4.73,
+    5.41
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tavern_blue",
+   "url": "kit/kaykit-hexagon/building_tavern_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.63,
+    6.71,
+    6.39
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tavern_green",
+   "url": "kit/kaykit-hexagon/building_tavern_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.63,
+    6.71,
+    6.39
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tavern_red",
+   "url": "kit/kaykit-hexagon/building_tavern_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.63,
+    6.71,
+    6.39
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tavern_yellow",
+   "url": "kit/kaykit-hexagon/building_tavern_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.63,
+    6.71,
+    6.39
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_A_blue",
+   "url": "kit/kaykit-hexagon/building_tower_A_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.77,
+    10.52,
+    5.53
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_A_green",
+   "url": "kit/kaykit-hexagon/building_tower_A_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.77,
+    10.52,
+    5.53
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_A_red",
+   "url": "kit/kaykit-hexagon/building_tower_A_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.77,
+    10.52,
+    5.53
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_A_yellow",
+   "url": "kit/kaykit-hexagon/building_tower_A_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.77,
+    10.52,
+    5.53
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_B_blue",
+   "url": "kit/kaykit-hexagon/building_tower_B_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.75,
+    11.93,
+    6.64
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_B_green",
+   "url": "kit/kaykit-hexagon/building_tower_B_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.75,
+    11.93,
+    6.64
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_B_red",
+   "url": "kit/kaykit-hexagon/building_tower_B_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.75,
+    11.93,
+    6.64
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_B_yellow",
+   "url": "kit/kaykit-hexagon/building_tower_B_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.75,
+    11.93,
+    6.64
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_base_blue",
+   "url": "kit/kaykit-hexagon/building_tower_base_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    7.2,
+    5.33
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_base_green",
+   "url": "kit/kaykit-hexagon/building_tower_base_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    7.2,
+    5.33
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_base_red",
+   "url": "kit/kaykit-hexagon/building_tower_base_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    7.2,
+    5.33
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_base_yellow",
+   "url": "kit/kaykit-hexagon/building_tower_base_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    7.2,
+    5.33
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_catapult_blue",
+   "url": "kit/kaykit-hexagon/building_tower_catapult_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    9.43,
+    6.25
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_catapult_green",
+   "url": "kit/kaykit-hexagon/building_tower_catapult_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    9.43,
+    6.25
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_catapult_red",
+   "url": "kit/kaykit-hexagon/building_tower_catapult_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    9.43,
+    6.25
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_tower_catapult_yellow",
+   "url": "kit/kaykit-hexagon/building_tower_catapult_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.46,
+    9.43,
+    6.25
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_watermill_blue",
+   "url": "kit/kaykit-hexagon/building_watermill_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.04,
+    7.53,
+    5.93
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_watermill_green",
+   "url": "kit/kaykit-hexagon/building_watermill_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.04,
+    7.53,
+    5.93
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_watermill_red",
+   "url": "kit/kaykit-hexagon/building_watermill_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.04,
+    7.53,
+    5.93
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_watermill_yellow",
+   "url": "kit/kaykit-hexagon/building_watermill_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.04,
+    7.53,
+    5.93
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_well_blue",
+   "url": "kit/kaykit-hexagon/building_well_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.13,
+    3.96,
+    3.6
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_well_green",
+   "url": "kit/kaykit-hexagon/building_well_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.13,
+    3.96,
+    3.6
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_well_red",
+   "url": "kit/kaykit-hexagon/building_well_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.13,
+    3.96,
+    3.6
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_well_yellow",
+   "url": "kit/kaykit-hexagon/building_well_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.13,
+    3.96,
+    3.6
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_windmill_blue",
+   "url": "kit/kaykit-hexagon/building_windmill_blue.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.4,
+    7.0,
+    3.92
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_windmill_green",
+   "url": "kit/kaykit-hexagon/building_windmill_green.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.4,
+    7.0,
+    3.92
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_windmill_red",
+   "url": "kit/kaykit-hexagon/building_windmill_red.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.4,
+    7.0,
+    3.92
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/building_windmill_yellow",
+   "url": "kit/kaykit-hexagon/building_windmill_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.4,
+    7.0,
+    3.92
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/cloud_big",
+   "url": "kit/kaykit-hexagon/cloud_big.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    17.31,
+    9.34,
+    10.76
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/cloud_small",
+   "url": "kit/kaykit-hexagon/cloud_small.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    11.22,
+    8.83,
+    8.6
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_A_big",
+   "url": "kit/kaykit-hexagon/crate_A_big.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.01,
+    1.01,
+    1.01
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_A_small",
+   "url": "kit/kaykit-hexagon/crate_A_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.67,
+    0.67,
+    0.67
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_B_big",
+   "url": "kit/kaykit-hexagon/crate_B_big.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.01,
+    1.01,
+    1.01
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_B_small",
+   "url": "kit/kaykit-hexagon/crate_B_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.67,
+    0.67,
+    0.67
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_long_A",
+   "url": "kit/kaykit-hexagon/crate_long_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.92,
+    0.72,
+    0.96
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_long_B",
+   "url": "kit/kaykit-hexagon/crate_long_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.92,
+    0.72,
+    0.96
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_long_C",
+   "url": "kit/kaykit-hexagon/crate_long_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.92,
+    0.96,
+    0.96
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_long_empty",
+   "url": "kit/kaykit-hexagon/crate_long_empty.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.92,
+    0.72,
+    0.96
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/crate_open",
+   "url": "kit/kaykit-hexagon/crate_open.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.59,
+    0.99,
+    0.96
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/fence_stone_straight",
+   "url": "kit/kaykit-hexagon/fence_stone_straight.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.96,
+    1.29,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/fence_stone_straight_gate",
+   "url": "kit/kaykit-hexagon/fence_stone_straight_gate.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.96,
+    1.42,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/fence_wood_straight",
+   "url": "kit/kaykit-hexagon/fence_wood_straight.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.48,
+    2.64,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/fence_wood_straight_gate",
+   "url": "kit/kaykit-hexagon/fence_wood_straight_gate.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.67,
+    3.12,
+    5.54
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/flag_blue",
+   "url": "kit/kaykit-hexagon/flag_blue.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.26,
+    1.33,
+    1.27
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/flag_green",
+   "url": "kit/kaykit-hexagon/flag_green.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.26,
+    1.33,
+    1.27
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/flag_red",
+   "url": "kit/kaykit-hexagon/flag_red.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.26,
+    1.33,
+    1.27
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/flag_yellow",
+   "url": "kit/kaykit-hexagon/flag_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.26,
+    1.33,
+    1.27
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_coast_A",
+   "url": "kit/kaykit-hexagon/hex_coast_A.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_coast_B",
+   "url": "kit/kaykit-hexagon/hex_coast_B.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_coast_C",
+   "url": "kit/kaykit-hexagon/hex_coast_C.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_coast_D",
+   "url": "kit/kaykit-hexagon/hex_coast_D.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_coast_E",
+   "url": "kit/kaykit-hexagon/hex_coast_E.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_grass",
+   "url": "kit/kaykit-hexagon/hex_grass.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_grass_bottom",
+   "url": "kit/kaykit-hexagon/hex_grass_bottom.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_grass_sloped_high",
+   "url": "kit/kaykit-hexagon/hex_grass_sloped_high.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "nature",
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.6,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_grass_sloped_low",
+   "url": "kit/kaykit-hexagon/hex_grass_sloped_low.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "nature",
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    7.2,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_A",
+   "url": "kit/kaykit-hexagon/hex_river_A.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_A_curvy",
+   "url": "kit/kaykit-hexagon/hex_river_A_curvy.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_B",
+   "url": "kit/kaykit-hexagon/hex_river_B.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_C",
+   "url": "kit/kaykit-hexagon/hex_river_C.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_D",
+   "url": "kit/kaykit-hexagon/hex_river_D.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_E",
+   "url": "kit/kaykit-hexagon/hex_river_E.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_F",
+   "url": "kit/kaykit-hexagon/hex_river_F.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_G",
+   "url": "kit/kaykit-hexagon/hex_river_G.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_H",
+   "url": "kit/kaykit-hexagon/hex_river_H.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_I",
+   "url": "kit/kaykit-hexagon/hex_river_I.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_J",
+   "url": "kit/kaykit-hexagon/hex_river_J.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_K",
+   "url": "kit/kaykit-hexagon/hex_river_K.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_L",
+   "url": "kit/kaykit-hexagon/hex_river_L.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_crossing_A",
+   "url": "kit/kaykit-hexagon/hex_river_crossing_A.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_river_crossing_B",
+   "url": "kit/kaykit-hexagon/hex_river_crossing_B.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_A",
+   "url": "kit/kaykit-hexagon/hex_road_A.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_A_sloped_high",
+   "url": "kit/kaykit-hexagon/hex_road_A_sloped_high.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.6,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_A_sloped_low",
+   "url": "kit/kaykit-hexagon/hex_road_A_sloped_low.gltf",
+   "type": "model",
+   "tags": [
+    "terrain",
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    7.2,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_B",
+   "url": "kit/kaykit-hexagon/hex_road_B.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_C",
+   "url": "kit/kaykit-hexagon/hex_road_C.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_D",
+   "url": "kit/kaykit-hexagon/hex_road_D.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_E",
+   "url": "kit/kaykit-hexagon/hex_road_E.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_F",
+   "url": "kit/kaykit-hexagon/hex_road_F.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_G",
+   "url": "kit/kaykit-hexagon/hex_road_G.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_H",
+   "url": "kit/kaykit-hexagon/hex_road_H.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_I",
+   "url": "kit/kaykit-hexagon/hex_road_I.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_J",
+   "url": "kit/kaykit-hexagon/hex_road_J.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_K",
+   "url": "kit/kaykit-hexagon/hex_road_K.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_L",
+   "url": "kit/kaykit-hexagon/hex_road_L.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_road_M",
+   "url": "kit/kaykit-hexagon/hex_road_M.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hex_water",
+   "url": "kit/kaykit-hexagon/hex_water.gltf",
+   "type": "model",
+   "tags": [
+    "terrain"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    3.84,
+    11.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hill_single_A",
+   "url": "kit/kaykit-hexagon/hill_single_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.33,
+    1.47,
+    3.88
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hill_single_B",
+   "url": "kit/kaykit-hexagon/hill_single_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.78,
+    2.01,
+    6.53
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hill_single_C",
+   "url": "kit/kaykit-hexagon/hill_single_C.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.92,
+    2.83,
+    6.36
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hills_A",
+   "url": "kit/kaykit-hexagon/hills_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.42,
+    3.81,
+    8.34
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hills_A_trees",
+   "url": "kit/kaykit-hexagon/hills_A_trees.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.42,
+    6.39,
+    8.34
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hills_B",
+   "url": "kit/kaykit-hexagon/hills_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.08,
+    1.76,
+    7.8
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hills_B_trees",
+   "url": "kit/kaykit-hexagon/hills_B_trees.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.08,
+    6.57,
+    7.8
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hills_C",
+   "url": "kit/kaykit-hexagon/hills_C.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.33,
+    2.66,
+    7.08
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/hills_C_trees",
+   "url": "kit/kaykit-hexagon/hills_C_trees.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.14,
+    6.22,
+    9.12
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/ladder",
+   "url": "kit/kaykit-hexagon/ladder.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.21,
+    3.7,
+    0.24
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_A",
+   "url": "kit/kaykit-hexagon/mountain_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    6.84,
+    9.0
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_A_grass",
+   "url": "kit/kaykit-hexagon/mountain_A_grass.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    7.2,
+    9.0
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_A_grass_trees",
+   "url": "kit/kaykit-hexagon/mountain_A_grass_trees.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.9,
+    10.44,
+    9.0
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_B",
+   "url": "kit/kaykit-hexagon/mountain_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    8.5,
+    9.0
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_B_grass",
+   "url": "kit/kaykit-hexagon/mountain_B_grass.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    8.81,
+    9.0
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_B_grass_trees",
+   "url": "kit/kaykit-hexagon/mountain_B_grass_trees.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.64,
+    12.02,
+    9.0
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_C",
+   "url": "kit/kaykit-hexagon/mountain_C.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.44,
+    7.24,
+    9.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_C_grass",
+   "url": "kit/kaykit-hexagon/mountain_C_grass.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.44,
+    7.46,
+    9.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/mountain_C_grass_trees",
+   "url": "kit/kaykit-hexagon/mountain_C_grass_trees.gltf",
+   "type": "model",
+   "tags": [
+    "nature",
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.44,
+    10.14,
+    9.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/pallet",
+   "url": "kit/kaykit-hexagon/pallet.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.44,
+    0.38,
+    1.44
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/projectile_catapult",
+   "url": "kit/kaykit-hexagon/projectile_catapult.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.15,
+    1.36,
+    1.21
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/resource_lumber",
+   "url": "kit/kaykit-hexagon/resource_lumber.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.29,
+    1.01,
+    1.58
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/resource_stone",
+   "url": "kit/kaykit-hexagon/resource_stone.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.02,
+    1.34,
+    1.72
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/rock_single_A",
+   "url": "kit/kaykit-hexagon/rock_single_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.43,
+    0.33,
+    1.36
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/rock_single_B",
+   "url": "kit/kaykit-hexagon/rock_single_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.38,
+    0.65,
+    1.2
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/rock_single_C",
+   "url": "kit/kaykit-hexagon/rock_single_C.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.65,
+    0.94,
+    1.65
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/rock_single_D",
+   "url": "kit/kaykit-hexagon/rock_single_D.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.38,
+    0.78,
+    1.2
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/rock_single_E",
+   "url": "kit/kaykit-hexagon/rock_single_E.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.34,
+    0.94,
+    1.67
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/sack",
+   "url": "kit/kaykit-hexagon/sack.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.51,
+    0.31,
+    0.77
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/target",
+   "url": "kit/kaykit-hexagon/target.gltf",
+   "type": "model",
+   "tags": [
+    "target"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.15,
+    1.45,
+    0.68
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/tent",
+   "url": "kit/kaykit-hexagon/tent.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.48,
+    2.48,
+    2.48
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/tree_single_A",
+   "url": "kit/kaykit-hexagon/tree_single_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.76,
+    5.74,
+    2.63
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/tree_single_A_cut",
+   "url": "kit/kaykit-hexagon/tree_single_A_cut.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.82,
+    1.58,
+    0.78
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/tree_single_B",
+   "url": "kit/kaykit-hexagon/tree_single_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.29,
+    5.82,
+    3.46
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/tree_single_B_cut",
+   "url": "kit/kaykit-hexagon/tree_single_B_cut.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.87,
+    1.14,
+    0.91
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_A_cut",
+   "url": "kit/kaykit-hexagon/trees_A_cut.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.99,
+    1.01,
+    8.09
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_A_large",
+   "url": "kit/kaykit-hexagon/trees_A_large.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.34,
+    4.44,
+    9.44
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_A_medium",
+   "url": "kit/kaykit-hexagon/trees_A_medium.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.4,
+    6.22,
+    8.71
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_A_small",
+   "url": "kit/kaykit-hexagon/trees_A_small.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.84,
+    5.32,
+    6.89
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_B_cut",
+   "url": "kit/kaykit-hexagon/trees_B_cut.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.73,
+    0.83,
+    7.01
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_B_large",
+   "url": "kit/kaykit-hexagon/trees_B_large.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.88,
+    5.64,
+    9.27
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_B_medium",
+   "url": "kit/kaykit-hexagon/trees_B_medium.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.95,
+    5.64,
+    8.8
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/trees_B_small",
+   "url": "kit/kaykit-hexagon/trees_B_small.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.37,
+    4.43,
+    5.46
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wall_corner_A_gate",
+   "url": "kit/kaykit-hexagon/wall_corner_A_gate.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.45,
+    6.79,
+    7.36
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wall_corner_A_inside",
+   "url": "kit/kaykit-hexagon/wall_corner_A_inside.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.86,
+    5.28,
+    6.8
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wall_corner_A_outside",
+   "url": "kit/kaykit-hexagon/wall_corner_A_outside.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.45,
+    5.28,
+    6.87
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wall_corner_B_inside",
+   "url": "kit/kaykit-hexagon/wall_corner_B_inside.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.62,
+    5.28,
+    7.04
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wall_corner_B_outside",
+   "url": "kit/kaykit-hexagon/wall_corner_B_outside.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.63,
+    5.28,
+    6.48
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wall_straight",
+   "url": "kit/kaykit-hexagon/wall_straight.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    5.28,
+    3.84
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wall_straight_gate",
+   "url": "kit/kaykit-hexagon/wall_straight_gate.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    6.79,
+    4.3
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/waterlily_A",
+   "url": "kit/kaykit-hexagon/waterlily_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.7,
+    0.08,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/waterlily_B",
+   "url": "kit/kaykit-hexagon/waterlily_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.01,
+    0.08,
+    1.01
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/waterplant_A",
+   "url": "kit/kaykit-hexagon/waterplant_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.95,
+    0.63,
+    1.04
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/waterplant_B",
+   "url": "kit/kaykit-hexagon/waterplant_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.76,
+    1.22,
+    0.49
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/waterplant_C",
+   "url": "kit/kaykit-hexagon/waterplant_C.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.95,
+    1.19,
+    1.04
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/weaponrack",
+   "url": "kit/kaykit-hexagon/weaponrack.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    0.96,
+    1.15,
+    0.62
+   ]
+  },
+  {
+   "id": "kaykit-hexagon/wheelbarrow",
+   "url": "kit/kaykit-hexagon/wheelbarrow.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    1.14,
+    0.9,
+    2.43
    ]
   },
   {
