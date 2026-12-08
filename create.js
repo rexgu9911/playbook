@@ -44,7 +44,7 @@ var raf=window.requestAnimationFrame;window.requestAnimationFrame=function(cb){r
 var ael=EventTarget.prototype.addEventListener;EventTarget.prototype.addEventListener=function(t,f,o){types[t]=1;return ael.call(this,t,f,o)};
 function big(){var b=null,a=0;[].forEach.call(document.querySelectorAll('canvas'),function(c){var r=c.getBoundingClientRect(),x=r.width*r.height;if(x>a){a=x;b=c}});return b}
 function snap(w){var c=big();if(!c||!c.width||!c.height)return null;var o=document.createElement('canvas'),k=Math.min(1,w/c.width);o.width=Math.max(1,Math.round(c.width*k));o.height=Math.max(1,Math.round(c.height*k));try{o.getContext('2d').drawImage(c,0,0,o.width,o.height)}catch(e){return null}return o}
-function eng(){try{var t=window.__GAMIE_TEST__;return t&&t.snapshot?t.snapshot().frame:null}catch(e){return null}}
+function eng(){try{var t=window.__GAMIE_TEST__;if(!t||!t.snapshot)return null;return document.querySelector('.gm-load')?0:t.snapshot().frame}catch(e){return null}}
 function look(o){if(!o)return null;try{var g=document.createElement('canvas');g.width=16;g.height=10;var x=g.getContext('2d');x.drawImage(o,0,0,16,10);var d=x.getImageData(0,0,16,10).data,sig=[],n=0,sum=0,sq=0,seen={},cols=0;
 for(var i=0;i<d.length;i+=4){var v=Math.round((d[i]*3+d[i+1]*6+d[i+2])/10);sig.push(v);sum+=v;sq+=v*v;n++;var k=(d[i]>>5)+'.'+(d[i+1]>>5)+'.'+(d[i+2]>>5);if(!seen[k]){seen[k]=1;cols++}}
 var m=sum/n,full=o.getContext('2d').getImageData(0,0,o.width,o.height).data,fc={},fn=0;for(var j=0;j<full.length;j+=4*97){var q=(full[j]>>4)+'.'+(full[j+1]>>4)+'.'+(full[j+2]>>4);if(!fc[q]){fc[q]=1;fn++}}
@@ -519,7 +519,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const setView = () => {};   // v2 had Chat / Game tabs on phones; v3 has one stage
 
     // ---------- tuning: the CONFIG object at the top of the game becomes sliders (0 credits, saved as a version) ----------
-    const CONF_LINE = /^(\s*)([A-Za-z_$][\w$]*)\s*:\s*(-?\d+(?:\.\d+)?|"#[0-9a-fA-F]{3,8}"|'#[0-9a-fA-F]{3,8}'|true|false)\s*(,?)\s*(?:\/\/\s*(.*))?$/;
+    // numbers may drop the leading zero (`.35`): models write that often, and those lines used to vanish from the panel
+    const CONF_LINE = /^(\s*)([A-Za-z_$][\w$]*)\s*:\s*(-?(?:\d+(?:\.\d+)?|\.\d+)|"#[0-9a-fA-F]{3,8}"|'#[0-9a-fA-F]{3,8}'|true|false)\s*(,?)\s*(?:\/\/\s*(.*))?$/;
     const CONF_BLOCK = /const\s+CONFIG\s*=\s*\{[\s\S]*?\n\s*\};?/;
     const parseConfig = html => {
       const m = html.match(CONF_BLOCK); if (!m) return [];
@@ -964,8 +965,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // ---------- automatic test: run the game in a visible test frame, play it like a first-time player, take a cover ----------
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     // A game on the Gamie engine (engine M2) first downloads the engine (~2 MB) and its models from engine.gamie.io, so a
-    // cold start can take several seconds: after the usual 2.2 s it waits (up to 10 s more) until the engine's test bridge
-    // (window.__GAMIE_TEST__, engine/src/host.ts) has drawn a few frames, instead of calling a slow load a blank screen.
+    // cold start can take several seconds: after the usual 2.2 s it waits (up to 20 s more) until the engine's test bridge
+    // (window.__GAMIE_TEST__, engine/src/host.ts) has drawn a few frames AND its loading bar (.gm-load) is gone, instead of
+    // calling a slow load a blank screen (the engine draws frames under the loading bar too: B1 eval 2026-12-08).
     const ENGINE_RX = /https:\/\/engine\.gamie\.io\/v\d/;
     function playtest(html, holder, { onWait } = {}) {
       const phone = /Platform: Phone/.test(st.project?.setup || '') && !/Landscape/.test(st.project?.setup || '');
@@ -1004,7 +1006,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         await sleep(2200);
         if (ENGINE_RX.test(html)) {
           onWait?.();
-          const end = Date.now() + 10000;
+          const end = Date.now() + 20000;
           while (Date.now() < end) { const p = await ask({}, 1000); if ((p?.eng || 0) > 10) break; await sleep(400); }
         }
         const a = await ask({ shot: true });
@@ -1022,7 +1024,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         ];
         const cover = (!blank(b) && b?.shot) || (!blank(a) && a?.shot) || null;
         const pass = checks.every(c => c.ok || !c.blocking);
-        return { checks, pass, cover, errors, clip: pass && b?.canvas ? record() : Promise.resolve(null) };
+        return { checks, pass, cover, errors, shots: a?.shot && b?.shot && !blank(b) ? [a.shot, b.shot] : null, clip: pass && b?.canvas ? record() : Promise.resolve(null) };
       })();
       return { run, shoot: async () => (await ask({ shot: true }))?.shot || null, stop: () => { removeEventListener('message', onM); f.remove(); } };
     }
@@ -1100,9 +1102,35 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
             cv.querySelector('img').replaceWith(vd); vd.play().catch(() => {});
           });
           box.querySelector('#pbdFixbar').hidden = result.pass;
+          if (result.pass && result.shots) screenReview(result.shots);
           btn.disabled = !result.pass;
           btn.textContent = result.pass ? (p.gameId ? T('Update', '更新') : T('Publish', '发布')) : T('Fix the problems above to publish', '修好上面的问题才能发布');
           host.track('create/playtest', result.pass ? 'pass' : 'fail', true);
+        };
+        // Screenshot review (worker /api/review, HANDOFF B6): after the checks pass, a model that never sees the code looks at
+        // the two shots the test took next to the plan and says whether this is the game that was asked for. Free, advisory
+        // (never blocks publishing), and quiet when it can't run (no account, daily cap, network).
+        let reviewN = 0;
+        const screenReview = async shots => {
+          const n = ++reviewN, list = box.querySelector('#pbdChecks');
+          const row = document.createElement('p'); row.className = 'pbd-review'; row.textContent = T('AI is looking at the screenshots…', 'AI 正在看截图，核对是不是你要的游戏…');
+          list.append(row);
+          let j = null;
+          try {
+            const r = await apiReq('/api/review', { method: 'POST', body: { model: pick('fix'), idea: (p.plan || '').match(/^Idea: (.*)$/m)?.[1] || p.title || '', plan: p.plan || '', setup: p.setup || '', shots, projectId: cloud?.user ? p.id : undefined } });
+            j = await r.json().catch(() => null);
+            if (!r.ok) j = null;
+          } catch { j = null; }
+          if (n !== reviewN || !box.isConnected) return;
+          const v = j?.review;
+          if (!v) { row.remove(); return; }
+          if (v.pass) { row.className = 'pbd-review ok'; row.innerHTML = `<span>✓</span>${T('The screenshots match the game you asked for', '截图和你要的游戏对得上')}`; return; }
+          row.className = 'pbd-review warn';
+          row.innerHTML = `<span>!</span><span>${T('AI looked at the screenshots and thinks something is missing', 'AI 看了截图，觉得还缺点东西')}${v.missing.length ? `${T(': ', '：')}<b data-noi18n>${esc(v.missing.join(T('; ', '；')))}</b>` : ''}<br><button type="button" class="link" data-revfix>${T('Ask AI to add it (free)', '让 AI 补上（免费）')}</button></span>`;
+          row.querySelector('[data-revfix]').addEventListener('click', () => {
+            close(null);
+            generate('', { error: `Automatic screenshot review: the screen doesn't match the request yet.${v.missing.length ? ` Missing or wrong: ${v.missing.join('; ')}.` : ''} ${v.fix}`.trim() });
+          });
         };
         runTest();
         box.querySelector('[data-retest]').addEventListener('click', runTest);

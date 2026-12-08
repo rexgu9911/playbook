@@ -1310,6 +1310,12 @@ html[lang^="zh"] .s3-ready h3 { font: 800 clamp(28px, 3.4vw, 42px)/1.1 var(--bod
 .pbd-checks li { display: flex; gap: 8px; align-items: flex-start; }
 .pbd-checks li > span { flex: none; width: 18px; font-family: var(--mono); }
 .pbd-checks li.ok > span { color: #45d36f; } .pbd-checks li.bad > span { color: #ff6b6b; } .pbd-checks li.warn > span { color: var(--k-hud); }
+/* screenshot review line under the automatic checks (create.js screenReview) */
+.pbd-review { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 0; font-size: var(--fs-small, 13px); color: var(--g10, #b9b9c3); }
+.pbd-review > span:first-child { flex: none; width: 18px; font-family: var(--mono); }
+.pbd-review.ok > span:first-child { color: #45d36f; } .pbd-review.warn > span:first-child { color: var(--k-hud); }
+.pbd-review b { color: var(--g12); font-weight: 600; }
+.pbd-review .link { margin-top: 4px; }
 .pbd-cover { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 12px; }
 .pbd-cover img, .pbd-cover video { width: 120px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--rad-btn); box-shadow: inset 0 0 0 1px var(--k-line-2); }
 .pbd-cover > div { display: grid; gap: 3px; font-size: var(--fs-small); color: var(--g10); }
