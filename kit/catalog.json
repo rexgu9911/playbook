@@ -57,9 +57,39 @@
    "title": "Kenney Animated Characters: 4 realistic-proportion people (no texture until you apply a skin), animations in separate files",
    "scale": 1.55,
    "source": "Kenney"
+  },
+  "kaykit-skeletons": {
+   "title": "KayKit Skeletons: 4 rigged skeleton enemies (warrior, minion, rogue, mage), the heroes' animations plus spawn and awaken clips",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-skeleton-gear": {
+   "title": "KayKit Skeletons gear: bone axe, blade, crossbow, staff, shields, arrows, quiver",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-dungeon": {
+   "title": "KayKit Dungeon: dungeon walls, floors, stairs, pillars, doors, treasure chests, keys, torches, spike tiles, coins, barrels, tables, banners",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-halloween": {
+   "title": "KayKit Halloween: graves, coffins, crypt, iron fences and gates, pumpkins, dead trees, lanterns, candles",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-furniture": {
+   "title": "KayKit Furniture: beds, couches, armchairs, chairs, tables, cabinets, shelves, lamps, rugs, potted plants",
+   "scale": 1,
+   "source": "Kay Lousberg"
+  },
+  "kaykit-space": {
+   "title": "KayKit Space Base: base modules, landing pads, landers, cargo, space trucks, solar panels, rocks",
+   "scale": 4.8,
+   "source": "Kay Lousberg"
   }
  },
- "count": 511,
+ "count": 904,
  "items": [
   {
    "id": "kaykit-city/base",
@@ -1411,7 +1441,7 @@
    "url": "kit/kaykit-proto/table_medium.gltf",
    "type": "model",
    "tags": [
-    "prop"
+    "furniture"
    ],
    "scale": 1,
    "size_m": [
@@ -1425,7 +1455,7 @@
    "url": "kit/kaykit-proto/table_medium_Decorated.gltf",
    "type": "model",
    "tags": [
-    "prop"
+    "furniture"
    ],
    "scale": 1,
    "size_m": [
@@ -1439,7 +1469,7 @@
    "url": "kit/kaykit-proto/table_medium_long.gltf",
    "type": "model",
    "tags": [
-    "prop"
+    "furniture"
    ],
    "scale": 1,
    "size_m": [
@@ -2322,6 +2352,7 @@
    "url": "kit/kaykit-gear/shield_spikes.gltf",
    "type": "model",
    "tags": [
+    "trap",
     "shield"
    ],
    "scale": 1,
@@ -2336,6 +2367,7 @@
    "url": "kit/kaykit-gear/shield_spikes_color.gltf",
    "type": "model",
    "tags": [
+    "trap",
     "shield"
    ],
    "scale": 1,
@@ -5793,7 +5825,7 @@
    "url": "kit/kenney-racing/overheadLights.glb",
    "type": "model",
    "tags": [
-    "prop"
+    "light"
    ],
    "scale": 4,
    "size_m": [
@@ -7658,6 +7690,5915 @@
     "kit/kenney-people/skins/cyborg-feminine.png",
     "kit/kenney-people/skins/skater-feminine.png",
     "kit/kenney-people/skins/skater-masculine.png"
+   ]
+  },
+  {
+   "id": "kaykit-skeletons/Skeleton_Mage",
+   "url": "kit/kaykit-skeletons/Skeleton_Mage.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.79,
+    2.79,
+    1.74
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Jump_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Death_C_Pose",
+    "Death_C_Skeletons",
+    "Death_C_Skeletons_Resurrect",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Idle_B",
+    "Idle_Combat",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_C",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Skeleton_Inactive_Standing_Pose",
+    "Skeletons_Awaken_Floor",
+    "Skeletons_Awaken_Floor_Long",
+    "Skeletons_Awaken_Standing",
+    "Skeletons_Inactive_Floor_Pose",
+    "Spawn_Air",
+    "Spawn_Ground",
+    "Spawn_Ground_Skeletons",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcast_Summon",
+    "Spellcasting",
+    "T-Pose",
+    "Taunt",
+    "Taunt_Longer",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C",
+    "Walking_D_Skeletons"
+   ]
+  },
+  {
+   "id": "kaykit-skeletons/Skeleton_Minion",
+   "url": "kit/kaykit-skeletons/Skeleton_Minion.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.87,
+    1.04,
+    0.91
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Jump_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Death_C_Pose",
+    "Death_C_Skeletons",
+    "Death_C_Skeletons_Resurrect",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Idle_B",
+    "Idle_Combat",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_C",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Skeleton_Inactive_Standing_Pose",
+    "Skeletons_Awaken_Floor",
+    "Skeletons_Awaken_Floor_Long",
+    "Skeletons_Awaken_Standing",
+    "Skeletons_Inactive_Floor_Pose",
+    "Spawn_Air",
+    "Spawn_Ground",
+    "Spawn_Ground_Skeletons",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcast_Summon",
+    "Spellcasting",
+    "T-Pose",
+    "Taunt",
+    "Taunt_Longer",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C",
+    "Walking_D_Skeletons"
+   ]
+  },
+  {
+   "id": "kaykit-skeletons/Skeleton_Rogue",
+   "url": "kit/kaykit-skeletons/Skeleton_Rogue.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.16,
+    2.39,
+    1.15
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Jump_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Death_C_Pose",
+    "Death_C_Skeletons",
+    "Death_C_Skeletons_Resurrect",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Idle_B",
+    "Idle_Combat",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_C",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Skeleton_Inactive_Standing_Pose",
+    "Skeletons_Awaken_Floor",
+    "Skeletons_Awaken_Floor_Long",
+    "Skeletons_Awaken_Standing",
+    "Skeletons_Inactive_Floor_Pose",
+    "Spawn_Air",
+    "Spawn_Ground",
+    "Spawn_Ground_Skeletons",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcast_Summon",
+    "Spellcasting",
+    "T-Pose",
+    "Taunt",
+    "Taunt_Longer",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C",
+    "Walking_D_Skeletons"
+   ]
+  },
+  {
+   "id": "kaykit-skeletons/Skeleton_Warrior",
+   "url": "kit/kaykit-skeletons/Skeleton_Warrior.glb",
+   "type": "character",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.52,
+    2.7,
+    1.46
+   ],
+   "animations": [
+    "1H_Melee_Attack_Chop",
+    "1H_Melee_Attack_Jump_Chop",
+    "1H_Melee_Attack_Slice_Diagonal",
+    "1H_Melee_Attack_Slice_Horizontal",
+    "1H_Melee_Attack_Stab",
+    "1H_Ranged_Aiming",
+    "1H_Ranged_Reload",
+    "1H_Ranged_Shoot",
+    "1H_Ranged_Shooting",
+    "2H_Melee_Attack_Chop",
+    "2H_Melee_Attack_Slice",
+    "2H_Melee_Attack_Spin",
+    "2H_Melee_Attack_Spinning",
+    "2H_Melee_Attack_Stab",
+    "2H_Melee_Idle",
+    "2H_Ranged_Aiming",
+    "2H_Ranged_Reload",
+    "2H_Ranged_Shoot",
+    "2H_Ranged_Shooting",
+    "Block",
+    "Block_Attack",
+    "Block_Hit",
+    "Blocking",
+    "Cheer",
+    "Death_A",
+    "Death_A_Pose",
+    "Death_B",
+    "Death_B_Pose",
+    "Death_C_Pose",
+    "Death_C_Skeletons",
+    "Death_C_Skeletons_Resurrect",
+    "Dodge_Backward",
+    "Dodge_Forward",
+    "Dodge_Left",
+    "Dodge_Right",
+    "Dualwield_Melee_Attack_Chop",
+    "Dualwield_Melee_Attack_Slice",
+    "Dualwield_Melee_Attack_Stab",
+    "Hit_A",
+    "Hit_B",
+    "Idle",
+    "Idle_B",
+    "Idle_Combat",
+    "Interact",
+    "Jump_Full_Long",
+    "Jump_Full_Short",
+    "Jump_Idle",
+    "Jump_Land",
+    "Jump_Start",
+    "Lie_Down",
+    "Lie_Idle",
+    "Lie_Pose",
+    "Lie_StandUp",
+    "PickUp",
+    "Running_A",
+    "Running_B",
+    "Running_C",
+    "Running_Strafe_Left",
+    "Running_Strafe_Right",
+    "Sit_Chair_Down",
+    "Sit_Chair_Idle",
+    "Sit_Chair_Pose",
+    "Sit_Chair_StandUp",
+    "Sit_Floor_Down",
+    "Sit_Floor_Idle",
+    "Sit_Floor_Pose",
+    "Sit_Floor_StandUp",
+    "Skeleton_Inactive_Standing_Pose",
+    "Skeletons_Awaken_Floor",
+    "Skeletons_Awaken_Floor_Long",
+    "Skeletons_Awaken_Standing",
+    "Skeletons_Inactive_Floor_Pose",
+    "Spawn_Air",
+    "Spawn_Ground",
+    "Spawn_Ground_Skeletons",
+    "Spellcast_Long",
+    "Spellcast_Raise",
+    "Spellcast_Shoot",
+    "Spellcast_Summon",
+    "Spellcasting",
+    "T-Pose",
+    "Taunt",
+    "Taunt_Longer",
+    "Throw",
+    "Unarmed_Idle",
+    "Unarmed_Melee_Attack_Kick",
+    "Unarmed_Melee_Attack_Punch_A",
+    "Unarmed_Melee_Attack_Punch_B",
+    "Unarmed_Pose",
+    "Use_Item",
+    "Walking_A",
+    "Walking_B",
+    "Walking_Backwards",
+    "Walking_C",
+    "Walking_D_Skeletons"
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Arrow",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Arrow.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.12,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Arrow_Broken",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Arrow_Broken.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.32,
+    0.69,
+    0.12
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Arrow_Broken_Half",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Arrow_Broken_Half.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.58,
+    0.12
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Arrow_Half",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Arrow_Half.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.12,
+    0.36,
+    0.1
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Axe",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Axe.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.99,
+    1.25,
+    0.28
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Blade",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Blade.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.57,
+    1.5,
+    0.22
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Crossbow",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Crossbow.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.11,
+    0.51,
+    1.42
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Quiver",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Quiver.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.93,
+    0.22
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Shield_Large_A",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Shield_Large_A.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    1.14,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Shield_Large_B",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Shield_Large_B.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    1.14,
+    0.39
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Shield_Small_A",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Shield_Small_A.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.83,
+    0.83,
+    0.16
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Shield_Small_B",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Shield_Small_B.gltf",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.83,
+    0.83,
+    0.51
+   ]
+  },
+  {
+   "id": "kaykit-skeleton-gear/Skeleton_Staff",
+   "url": "kit/kaykit-skeleton-gear/Skeleton_Staff.gltf",
+   "type": "model",
+   "tags": [
+    "weapon"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    2.1,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_blue",
+   "url": "kit/kaykit-dungeon/banner_blue.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_brown",
+   "url": "kit/kaykit-dungeon/banner_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_green",
+   "url": "kit/kaykit-dungeon/banner_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternA_blue",
+   "url": "kit/kaykit-dungeon/banner_patternA_blue.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternA_brown",
+   "url": "kit/kaykit-dungeon/banner_patternA_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternA_green",
+   "url": "kit/kaykit-dungeon/banner_patternA_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternA_red",
+   "url": "kit/kaykit-dungeon/banner_patternA_red.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternA_white",
+   "url": "kit/kaykit-dungeon/banner_patternA_white.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternA_yellow",
+   "url": "kit/kaykit-dungeon/banner_patternA_yellow.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternB_blue",
+   "url": "kit/kaykit-dungeon/banner_patternB_blue.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternB_brown",
+   "url": "kit/kaykit-dungeon/banner_patternB_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternB_green",
+   "url": "kit/kaykit-dungeon/banner_patternB_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternB_red",
+   "url": "kit/kaykit-dungeon/banner_patternB_red.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternB_white",
+   "url": "kit/kaykit-dungeon/banner_patternB_white.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternB_yellow",
+   "url": "kit/kaykit-dungeon/banner_patternB_yellow.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternC_blue",
+   "url": "kit/kaykit-dungeon/banner_patternC_blue.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternC_brown",
+   "url": "kit/kaykit-dungeon/banner_patternC_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternC_green",
+   "url": "kit/kaykit-dungeon/banner_patternC_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternC_red",
+   "url": "kit/kaykit-dungeon/banner_patternC_red.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternC_white",
+   "url": "kit/kaykit-dungeon/banner_patternC_white.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_patternC_yellow",
+   "url": "kit/kaykit-dungeon/banner_patternC_yellow.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_red",
+   "url": "kit/kaykit-dungeon/banner_red.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_shield_blue",
+   "url": "kit/kaykit-dungeon/banner_shield_blue.glb",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    3.2,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_shield_brown",
+   "url": "kit/kaykit-dungeon/banner_shield_brown.glb",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    3.2,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_shield_green",
+   "url": "kit/kaykit-dungeon/banner_shield_green.glb",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    3.2,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_shield_red",
+   "url": "kit/kaykit-dungeon/banner_shield_red.glb",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    3.2,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_shield_white",
+   "url": "kit/kaykit-dungeon/banner_shield_white.glb",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    3.2,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_shield_yellow",
+   "url": "kit/kaykit-dungeon/banner_shield_yellow.glb",
+   "type": "model",
+   "tags": [
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    3.2,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_thin_blue",
+   "url": "kit/kaykit-dungeon/banner_thin_blue.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    3.17,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_thin_brown",
+   "url": "kit/kaykit-dungeon/banner_thin_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    3.17,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_thin_green",
+   "url": "kit/kaykit-dungeon/banner_thin_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    3.17,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_thin_red",
+   "url": "kit/kaykit-dungeon/banner_thin_red.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    3.17,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_thin_white",
+   "url": "kit/kaykit-dungeon/banner_thin_white.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    3.17,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_thin_yellow",
+   "url": "kit/kaykit-dungeon/banner_thin_yellow.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    3.17,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_triple_blue",
+   "url": "kit/kaykit-dungeon/banner_triple_blue.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.7,
+    3.2,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_triple_brown",
+   "url": "kit/kaykit-dungeon/banner_triple_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.7,
+    3.2,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_triple_green",
+   "url": "kit/kaykit-dungeon/banner_triple_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.7,
+    3.2,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_triple_red",
+   "url": "kit/kaykit-dungeon/banner_triple_red.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.7,
+    3.2,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_triple_white",
+   "url": "kit/kaykit-dungeon/banner_triple_white.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.7,
+    3.2,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_triple_yellow",
+   "url": "kit/kaykit-dungeon/banner_triple_yellow.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.7,
+    3.2,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_white",
+   "url": "kit/kaykit-dungeon/banner_white.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/banner_yellow",
+   "url": "kit/kaykit-dungeon/banner_yellow.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    3.2,
+    0.31
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrel_large",
+   "url": "kit/kaykit-dungeon/barrel_large.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.8,
+    2,
+    1.8
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrel_large_decorated",
+   "url": "kit/kaykit-dungeon/barrel_large_decorated.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.94,
+    2.56,
+    1.85
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrel_small",
+   "url": "kit/kaykit-dungeon/barrel_small.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.0,
+    1.02,
+    1.0
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrel_small_stack",
+   "url": "kit/kaykit-dungeon/barrel_small_stack.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.85,
+    1.77,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrier",
+   "url": "kit/kaykit-dungeon/barrier.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1.1,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrier_colum_half",
+   "url": "kit/kaykit-dungeon/barrier_colum_half.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.35,
+    1.4,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrier_column",
+   "url": "kit/kaykit-dungeon/barrier_column.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1.4,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrier_corner",
+   "url": "kit/kaykit-dungeon/barrier_corner.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.4,
+    1.4,
+    2.4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/barrier_half",
+   "url": "kit/kaykit-dungeon/barrier_half.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.1,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bed_decorated",
+   "url": "kit/kaykit-dungeon/bed_decorated.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.61,
+    1.7,
+    3.06
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bed_floor",
+   "url": "kit/kaykit-dungeon/bed_floor.glb",
+   "type": "model",
+   "tags": [
+    "furniture",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    0.56,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bed_frame",
+   "url": "kit/kaykit-dungeon/bed_frame.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1.06,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_A_brown",
+   "url": "kit/kaykit-dungeon/bottle_A_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.37,
+    0.89,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_A_green",
+   "url": "kit/kaykit-dungeon/bottle_A_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.37,
+    0.89,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_A_labeled_brown",
+   "url": "kit/kaykit-dungeon/bottle_A_labeled_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.37,
+    0.89,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_A_labeled_green",
+   "url": "kit/kaykit-dungeon/bottle_A_labeled_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.37,
+    0.89,
+    0.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_B_brown",
+   "url": "kit/kaykit-dungeon/bottle_B_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    0.89,
+    0.55
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_B_green",
+   "url": "kit/kaykit-dungeon/bottle_B_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    0.89,
+    0.55
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_C_brown",
+   "url": "kit/kaykit-dungeon/bottle_C_brown.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.74,
+    0.91,
+    0.74
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/bottle_C_green",
+   "url": "kit/kaykit-dungeon/bottle_C_green.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.74,
+    0.91,
+    0.74
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/box_large",
+   "url": "kit/kaykit-dungeon/box_large.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/box_small",
+   "url": "kit/kaykit-dungeon/box_small.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/box_small_decorated",
+   "url": "kit/kaykit-dungeon/box_small_decorated.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.49,
+    1.48,
+    1.49
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/box_stacked",
+   "url": "kit/kaykit-dungeon/box_stacked.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.48,
+    3.31,
+    3.63
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/candle",
+   "url": "kit/kaykit-dungeon/candle.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.33,
+    0.87,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/candle_lit",
+   "url": "kit/kaykit-dungeon/candle_lit.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.33,
+    1.05,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/candle_melted",
+   "url": "kit/kaykit-dungeon/candle_melted.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.33,
+    0.7,
+    0.33
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/candle_thin",
+   "url": "kit/kaykit-dungeon/candle_thin.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.19,
+    0.87,
+    0.19
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/candle_thin_lit",
+   "url": "kit/kaykit-dungeon/candle_thin_lit.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.19,
+    1.05,
+    0.19
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/candle_triple",
+   "url": "kit/kaykit-dungeon/candle_triple.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.87,
+    0.39
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/chair",
+   "url": "kit/kaykit-dungeon/chair.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.23,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/chest",
+   "url": "kit/kaykit-dungeon/chest.glb",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.7,
+    1.3,
+    1.45
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/chest_gold",
+   "url": "kit/kaykit-dungeon/chest_gold.glb",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.7,
+    1.3,
+    1.45
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/coin",
+   "url": "kit/kaykit-dungeon/coin.glb",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.36,
+    0.12,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/coin_stack_large",
+   "url": "kit/kaykit-dungeon/coin_stack_large.glb",
+   "type": "model",
+   "tags": [
+    "pickup",
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.44,
+    1.16,
+    1.66
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/coin_stack_medium",
+   "url": "kit/kaykit-dungeon/coin_stack_medium.glb",
+   "type": "model",
+   "tags": [
+    "pickup",
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.99,
+    0.64,
+    1.03
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/coin_stack_small",
+   "url": "kit/kaykit-dungeon/coin_stack_small.glb",
+   "type": "model",
+   "tags": [
+    "pickup",
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.96,
+    0.48,
+    0.9
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/column",
+   "url": "kit/kaykit-dungeon/column.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    1.4,
+    0.7
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/crates_stacked",
+   "url": "kit/kaykit-dungeon/crates_stacked.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.09,
+    2.14,
+    2.25
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_large",
+   "url": "kit/kaykit-dungeon/floor_dirt_large.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.21,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_large_rocky",
+   "url": "kit/kaykit-dungeon/floor_dirt_large_rocky.glb",
+   "type": "model",
+   "tags": [
+    "nature",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.39,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_small_A",
+   "url": "kit/kaykit-dungeon/floor_dirt_small_A.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.19,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_small_B",
+   "url": "kit/kaykit-dungeon/floor_dirt_small_B.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.19,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_small_C",
+   "url": "kit/kaykit-dungeon/floor_dirt_small_C.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.21,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_small_D",
+   "url": "kit/kaykit-dungeon/floor_dirt_small_D.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.14,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_small_corner",
+   "url": "kit/kaykit-dungeon/floor_dirt_small_corner.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.15,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_dirt_small_weeds",
+   "url": "kit/kaykit-dungeon/floor_dirt_small_weeds.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.29,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_foundation_allsides",
+   "url": "kit/kaykit-dungeon/floor_foundation_allsides.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.2,
+    2,
+    2.2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_foundation_corner",
+   "url": "kit/kaykit-dungeon/floor_foundation_corner.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.1,
+    2,
+    2.1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_foundation_diagonal_corner",
+   "url": "kit/kaykit-dungeon/floor_foundation_diagonal_corner.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.1,
+    2,
+    2.1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_foundation_front",
+   "url": "kit/kaykit-dungeon/floor_foundation_front.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    2.1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_foundation_front_and_back",
+   "url": "kit/kaykit-dungeon/floor_foundation_front_and_back.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2,
+    2.2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_foundation_front_and_sides",
+   "url": "kit/kaykit-dungeon/floor_foundation_front_and_sides.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.2,
+    2,
+    2.1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_big_grate",
+   "url": "kit/kaykit-dungeon/floor_tile_big_grate.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1.05,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_big_grate_open",
+   "url": "kit/kaykit-dungeon/floor_tile_big_grate_open.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1.05,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_big_spikes",
+   "url": "kit/kaykit-dungeon/floor_tile_big_spikes.glb",
+   "type": "model",
+   "tags": [
+    "trap",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    2.1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_extralarge_grates",
+   "url": "kit/kaykit-dungeon/floor_tile_extralarge_grates.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    8,
+    1.13,
+    8
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_extralarge_grates_open",
+   "url": "kit/kaykit-dungeon/floor_tile_extralarge_grates_open.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    8,
+    1.13,
+    8
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_grate",
+   "url": "kit/kaykit-dungeon/floor_tile_grate.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1.03,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_grate_open",
+   "url": "kit/kaykit-dungeon/floor_tile_grate_open.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1.03,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_large",
+   "url": "kit/kaykit-dungeon/floor_tile_large.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.15,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_large_rocks",
+   "url": "kit/kaykit-dungeon/floor_tile_large_rocks.glb",
+   "type": "model",
+   "tags": [
+    "nature",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.64,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_small",
+   "url": "kit/kaykit-dungeon/floor_tile_small.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.15,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_small_broken_A",
+   "url": "kit/kaykit-dungeon/floor_tile_small_broken_A.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.15,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_small_broken_B",
+   "url": "kit/kaykit-dungeon/floor_tile_small_broken_B.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.15,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_small_corner",
+   "url": "kit/kaykit-dungeon/floor_tile_small_corner.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.15,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_small_decorated",
+   "url": "kit/kaykit-dungeon/floor_tile_small_decorated.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.77,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_small_weeds_A",
+   "url": "kit/kaykit-dungeon/floor_tile_small_weeds_A.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.29,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_tile_small_weeds_B",
+   "url": "kit/kaykit-dungeon/floor_tile_small_weeds_B.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.29,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_wood_large",
+   "url": "kit/kaykit-dungeon/floor_wood_large.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.15,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_wood_large_dark",
+   "url": "kit/kaykit-dungeon/floor_wood_large_dark.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.15,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_wood_small",
+   "url": "kit/kaykit-dungeon/floor_wood_small.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.15,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/floor_wood_small_dark",
+   "url": "kit/kaykit-dungeon/floor_wood_small_dark.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.15,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/keg",
+   "url": "kit/kaykit-dungeon/keg.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.8,
+    2.05,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/keg_decorated",
+   "url": "kit/kaykit-dungeon/keg_decorated.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.52,
+    2.05,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/key",
+   "url": "kit/kaykit-dungeon/key.glb",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.9,
+    0.4,
+    0.14
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/keyring",
+   "url": "kit/kaykit-dungeon/keyring.glb",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.03,
+    0.26,
+    1.21
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/keyring_hanging",
+   "url": "kit/kaykit-dungeon/keyring_hanging.glb",
+   "type": "model",
+   "tags": [
+    "pickup"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.68,
+    1.22,
+    0.38
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/pillar",
+   "url": "kit/kaykit-dungeon/pillar.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    4,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/pillar_decorated",
+   "url": "kit/kaykit-dungeon/pillar_decorated.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    4,
+    1.71
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/plate",
+   "url": "kit/kaykit-dungeon/plate.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.97,
+    0.13,
+    0.97
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/plate_food_A",
+   "url": "kit/kaykit-dungeon/plate_food_A.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.02,
+    0.79,
+    0.97
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/plate_food_B",
+   "url": "kit/kaykit-dungeon/plate_food_B.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.97,
+    0.24,
+    0.97
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/plate_small",
+   "url": "kit/kaykit-dungeon/plate_small.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.48,
+    0.13,
+    0.48
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/plate_stack",
+   "url": "kit/kaykit-dungeon/plate_stack.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.0,
+    0.56,
+    1.0
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/rubble_half",
+   "url": "kit/kaykit-dungeon/rubble_half.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    3.5,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/rubble_large",
+   "url": "kit/kaykit-dungeon/rubble_large.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    8.13,
+    3.5,
+    3.18
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/shelf_large",
+   "url": "kit/kaykit-dungeon/shelf_large.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/shelf_small",
+   "url": "kit/kaykit-dungeon/shelf_small.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/shelf_small_candles",
+   "url": "kit/kaykit-dungeon/shelf_small_candles.glb",
+   "type": "model",
+   "tags": [
+    "light",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.99,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/shelves",
+   "url": "kit/kaykit-dungeon/shelves.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.95,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs",
+   "url": "kit/kaykit-dungeon/stairs.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    5,
+    5.1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs_narrow",
+   "url": "kit/kaykit-dungeon/stairs_narrow.glb",
+   "type": "model",
+   "tags": [
+    "weapon",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    5.1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs_wall_left",
+   "url": "kit/kaykit-dungeon/stairs_wall_left.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    5.1,
+    5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs_wall_right",
+   "url": "kit/kaykit-dungeon/stairs_wall_right.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    5.1,
+    5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs_walled",
+   "url": "kit/kaykit-dungeon/stairs_walled.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    5,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs_wide",
+   "url": "kit/kaykit-dungeon/stairs_wide.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    7,
+    5.1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs_wood",
+   "url": "kit/kaykit-dungeon/stairs_wood.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.3,
+    4.05,
+    6
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stairs_wood_decorated",
+   "url": "kit/kaykit-dungeon/stairs_wood_decorated.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.3,
+    4.05,
+    6
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/stool",
+   "url": "kit/kaykit-dungeon/stool.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/sword_shield",
+   "url": "kit/kaykit-dungeon/sword_shield.glb",
+   "type": "model",
+   "tags": [
+    "weapon",
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    1.67,
+    0.34
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/sword_shield_broken",
+   "url": "kit/kaykit-dungeon/sword_shield_broken.glb",
+   "type": "model",
+   "tags": [
+    "weapon",
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.43,
+    1.96,
+    0.34
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/sword_shield_gold",
+   "url": "kit/kaykit-dungeon/sword_shield_gold.glb",
+   "type": "model",
+   "tags": [
+    "weapon",
+    "shield"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.23,
+    1.67,
+    0.34
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_long",
+   "url": "kit/kaykit-dungeon/table_long.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_long_broken",
+   "url": "kit/kaykit-dungeon/table_long_broken.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.41,
+    1.27,
+    4.41
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_long_decorated_A",
+   "url": "kit/kaykit-dungeon/table_long_decorated_A.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.06,
+    1.89,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_long_decorated_C",
+   "url": "kit/kaykit-dungeon/table_long_decorated_C.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2.77,
+    4.03
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_long_tablecloth",
+   "url": "kit/kaykit-dungeon/table_long_tablecloth.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_long_tablecloth_decorated_A",
+   "url": "kit/kaykit-dungeon/table_long_tablecloth_decorated_A.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.06,
+    1.89,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_medium",
+   "url": "kit/kaykit-dungeon/table_medium.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_medium_broken",
+   "url": "kit/kaykit-dungeon/table_medium_broken.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.28,
+    0.97,
+    2.43
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_medium_decorated_A",
+   "url": "kit/kaykit-dungeon/table_medium_decorated_A.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.89,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_medium_tablecloth",
+   "url": "kit/kaykit-dungeon/table_medium_tablecloth.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_medium_tablecloth_decorated_B",
+   "url": "kit/kaykit-dungeon/table_medium_tablecloth_decorated_B.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.89,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_small",
+   "url": "kit/kaykit-dungeon/table_small.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_small_decorated_A",
+   "url": "kit/kaykit-dungeon/table_small_decorated_A.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.04,
+    1.62,
+    1.21
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/table_small_decorated_B",
+   "url": "kit/kaykit-dungeon/table_small_decorated_B.glb",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.01,
+    2.16,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/torch",
+   "url": "kit/kaykit-dungeon/torch.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    1.04,
+    0.55
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/torch_lit",
+   "url": "kit/kaykit-dungeon/torch_lit.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    1.13,
+    0.55
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/torch_mounted",
+   "url": "kit/kaykit-dungeon/torch_mounted.glb",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.55,
+    1.06,
+    0.62
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_large_A",
+   "url": "kit/kaykit-dungeon/trunk_large_A.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1,
+    1.3
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_large_B",
+   "url": "kit/kaykit-dungeon/trunk_large_B.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1,
+    1.3
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_large_C",
+   "url": "kit/kaykit-dungeon/trunk_large_C.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1,
+    1.3
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_medium_A",
+   "url": "kit/kaykit-dungeon/trunk_medium_A.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.73,
+    0.88
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_medium_B",
+   "url": "kit/kaykit-dungeon/trunk_medium_B.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.73,
+    0.88
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_medium_C",
+   "url": "kit/kaykit-dungeon/trunk_medium_C.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.95,
+    0.73,
+    0.88
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_small_A",
+   "url": "kit/kaykit-dungeon/trunk_small_A.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.68,
+    0.48,
+    0.58
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_small_B",
+   "url": "kit/kaykit-dungeon/trunk_small_B.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.68,
+    0.48,
+    0.58
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/trunk_small_C",
+   "url": "kit/kaykit-dungeon/trunk_small_C.glb",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.68,
+    0.48,
+    0.58
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall",
+   "url": "kit/kaykit-dungeon/wall.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_Tsplit",
+   "url": "kit/kaykit-dungeon/wall_Tsplit.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_Tsplit_sloped",
+   "url": "kit/kaykit-dungeon/wall_Tsplit_sloped.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_arched",
+   "url": "kit/kaykit-dungeon/wall_arched.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_archedwindow_gated",
+   "url": "kit/kaykit-dungeon/wall_archedwindow_gated.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_archedwindow_gated_scaffold",
+   "url": "kit/kaykit-dungeon/wall_archedwindow_gated_scaffold.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_archedwindow_open",
+   "url": "kit/kaykit-dungeon/wall_archedwindow_open.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_broken",
+   "url": "kit/kaykit-dungeon/wall_broken.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_corner",
+   "url": "kit/kaykit-dungeon/wall_corner.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.5,
+    4,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_corner_gated",
+   "url": "kit/kaykit-dungeon/wall_corner_gated.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.5,
+    4,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_corner_scaffold",
+   "url": "kit/kaykit-dungeon/wall_corner_scaffold.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.5,
+    4,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_corner_small",
+   "url": "kit/kaykit-dungeon/wall_corner_small.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    4,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_cracked",
+   "url": "kit/kaykit-dungeon/wall_cracked.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1.26
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_crossing",
+   "url": "kit/kaykit-dungeon/wall_crossing.glb",
+   "type": "model",
+   "tags": [
+    "road",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_doorway",
+   "url": "kit/kaykit-dungeon/wall_doorway.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_doorway_Tsplit",
+   "url": "kit/kaykit-dungeon/wall_doorway_Tsplit.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    8,
+    4,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_doorway_scaffold",
+   "url": "kit/kaykit-dungeon/wall_doorway_scaffold.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_doorway_sides",
+   "url": "kit/kaykit-dungeon/wall_doorway_sides.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    5,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_endcap",
+   "url": "kit/kaykit-dungeon/wall_endcap.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.07,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_gated",
+   "url": "kit/kaykit-dungeon/wall_gated.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_half",
+   "url": "kit/kaykit-dungeon/wall_half.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_half_endcap",
+   "url": "kit/kaykit-dungeon/wall_half_endcap.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_half_endcap_sloped",
+   "url": "kit/kaykit-dungeon/wall_half_endcap_sloped.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_open_scaffold",
+   "url": "kit/kaykit-dungeon/wall_open_scaffold.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_pillar",
+   "url": "kit/kaykit-dungeon/wall_pillar.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_scaffold",
+   "url": "kit/kaykit-dungeon/wall_scaffold.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_shelves",
+   "url": "kit/kaykit-dungeon/wall_shelves.glb",
+   "type": "model",
+   "tags": [
+    "furniture",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1.37
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_sloped",
+   "url": "kit/kaykit-dungeon/wall_sloped.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_window_closed",
+   "url": "kit/kaykit-dungeon/wall_window_closed.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_window_closed_scaffold",
+   "url": "kit/kaykit-dungeon/wall_window_closed_scaffold.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_window_open",
+   "url": "kit/kaykit-dungeon/wall_window_open.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-dungeon/wall_window_open_scaffold",
+   "url": "kit/kaykit-dungeon/wall_window_open_scaffold.glb",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-halloween/arch",
+   "url": "kit/kaykit-halloween/arch.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    4.22,
+    4.41,
+    0.77
+   ]
+  },
+  {
+   "id": "kaykit-halloween/arch_gate",
+   "url": "kit/kaykit-halloween/arch_gate.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    4.22,
+    4.41,
+    0.77
+   ]
+  },
+  {
+   "id": "kaykit-halloween/bench",
+   "url": "kit/kaykit-halloween/bench.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-halloween/bench_decorated",
+   "url": "kit/kaykit-halloween/bench_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.68,
+    1.02
+   ]
+  },
+  {
+   "id": "kaykit-halloween/bone_A",
+   "url": "kit/kaykit-halloween/bone_A.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.71,
+    0.28,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-halloween/bone_B",
+   "url": "kit/kaykit-halloween/bone_B.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.61,
+    0.17,
+    0.29
+   ]
+  },
+  {
+   "id": "kaykit-halloween/bone_C",
+   "url": "kit/kaykit-halloween/bone_C.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.11,
+    0.28,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-halloween/candle",
+   "url": "kit/kaykit-halloween/candle.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.79,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-halloween/candle_melted",
+   "url": "kit/kaykit-halloween/candle_melted.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.3,
+    0.63,
+    0.3
+   ]
+  },
+  {
+   "id": "kaykit-halloween/candle_thin",
+   "url": "kit/kaykit-halloween/candle_thin.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.17,
+    0.79,
+    0.17
+   ]
+  },
+  {
+   "id": "kaykit-halloween/candle_triple",
+   "url": "kit/kaykit-halloween/candle_triple.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.45,
+    0.79,
+    0.35
+   ]
+  },
+  {
+   "id": "kaykit-halloween/coffin",
+   "url": "kit/kaykit-halloween/coffin.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.32,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-halloween/coffin_decorated",
+   "url": "kit/kaykit-halloween/coffin_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.9,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-halloween/crypt",
+   "url": "kit/kaykit-halloween/crypt.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    6,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "kaykit-halloween/fence",
+   "url": "kit/kaykit-halloween/fence.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    2.2,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-halloween/fence_broken",
+   "url": "kit/kaykit-halloween/fence_broken.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    2.2,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-halloween/fence_gate",
+   "url": "kit/kaykit-halloween/fence_gate.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    3,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-halloween/fence_pillar",
+   "url": "kit/kaykit-halloween/fence_pillar.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    2.2,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-halloween/fence_pillar_broken",
+   "url": "kit/kaykit-halloween/fence_pillar_broken.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    1.5,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-halloween/fence_seperate",
+   "url": "kit/kaykit-halloween/fence_seperate.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    2,
+    0.17
+   ]
+  },
+  {
+   "id": "kaykit-halloween/fence_seperate_broken",
+   "url": "kit/kaykit-halloween/fence_seperate_broken.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    2,
+    0.17
+   ]
+  },
+  {
+   "id": "kaykit-halloween/floor_dirt",
+   "url": "kit/kaykit-halloween/floor_dirt.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    0.53,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-halloween/floor_dirt_grave",
+   "url": "kit/kaykit-halloween/floor_dirt_grave.gltf",
+   "type": "model",
+   "tags": [
+    "spooky",
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    4,
+    1.53,
+    4
+   ]
+  },
+  {
+   "id": "kaykit-halloween/floor_dirt_small",
+   "url": "kit/kaykit-halloween/floor_dirt_small.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.53,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-halloween/grave_A",
+   "url": "kit/kaykit-halloween/grave_A.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2.13,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-halloween/grave_A_destroyed",
+   "url": "kit/kaykit-halloween/grave_A_destroyed.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.08,
+    2.11,
+    1.14
+   ]
+  },
+  {
+   "id": "kaykit-halloween/grave_B",
+   "url": "kit/kaykit-halloween/grave_B.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    2.2,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-halloween/gravemarker_A",
+   "url": "kit/kaykit-halloween/gravemarker_A.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.81,
+    1.2,
+    0.28
+   ]
+  },
+  {
+   "id": "kaykit-halloween/gravemarker_B",
+   "url": "kit/kaykit-halloween/gravemarker_B.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.8,
+    1.18,
+    0.41
+   ]
+  },
+  {
+   "id": "kaykit-halloween/gravestone",
+   "url": "kit/kaykit-halloween/gravestone.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.4,
+    1.6,
+    0.4
+   ]
+  },
+  {
+   "id": "kaykit-halloween/lantern_hanging",
+   "url": "kit/kaykit-halloween/lantern_hanging.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.64,
+    1.41,
+    0.64
+   ]
+  },
+  {
+   "id": "kaykit-halloween/lantern_standing",
+   "url": "kit/kaykit-halloween/lantern_standing.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.64,
+    0.93,
+    0.64
+   ]
+  },
+  {
+   "id": "kaykit-halloween/path_A",
+   "url": "kit/kaykit-halloween/path_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.9,
+    0.1,
+    1.88
+   ]
+  },
+  {
+   "id": "kaykit-halloween/path_B",
+   "url": "kit/kaykit-halloween/path_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.89,
+    0.1,
+    1.86
+   ]
+  },
+  {
+   "id": "kaykit-halloween/path_C",
+   "url": "kit/kaykit-halloween/path_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.85,
+    0.1,
+    1.86
+   ]
+  },
+  {
+   "id": "kaykit-halloween/path_D",
+   "url": "kit/kaykit-halloween/path_D.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.66,
+    0.1,
+    1.71
+   ]
+  },
+  {
+   "id": "kaykit-halloween/pillar",
+   "url": "kit/kaykit-halloween/pillar.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-halloween/plaque",
+   "url": "kit/kaykit-halloween/plaque.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.4,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-halloween/plaque_candles",
+   "url": "kit/kaykit-halloween/plaque_candles.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.13,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-halloween/post",
+   "url": "kit/kaykit-halloween/post.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.42,
+    3.3,
+    1.57
+   ]
+  },
+  {
+   "id": "kaykit-halloween/post_lantern",
+   "url": "kit/kaykit-halloween/post_lantern.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.64,
+    3.3,
+    1.57
+   ]
+  },
+  {
+   "id": "kaykit-halloween/post_skull",
+   "url": "kit/kaykit-halloween/post_skull.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.81,
+    3.3,
+    1.57
+   ]
+  },
+  {
+   "id": "kaykit-halloween/pumpkin_orange",
+   "url": "kit/kaykit-halloween/pumpkin_orange.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.0,
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "id": "kaykit-halloween/pumpkin_orange_jackolantern",
+   "url": "kit/kaykit-halloween/pumpkin_orange_jackolantern.gltf",
+   "type": "model",
+   "tags": [
+    "light",
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1.3,
+    1.4
+   ]
+  },
+  {
+   "id": "kaykit-halloween/pumpkin_orange_small",
+   "url": "kit/kaykit-halloween/pumpkin_orange_small.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    0.55,
+    0.6
+   ]
+  },
+  {
+   "id": "kaykit-halloween/pumpkin_yellow",
+   "url": "kit/kaykit-halloween/pumpkin_yellow.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.0,
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "id": "kaykit-halloween/pumpkin_yellow_jackolantern",
+   "url": "kit/kaykit-halloween/pumpkin_yellow_jackolantern.gltf",
+   "type": "model",
+   "tags": [
+    "light",
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.5,
+    1.3,
+    1.4
+   ]
+  },
+  {
+   "id": "kaykit-halloween/pumpkin_yellow_small",
+   "url": "kit/kaykit-halloween/pumpkin_yellow_small.gltf",
+   "type": "model",
+   "tags": [
+    "spooky"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.6,
+    0.55,
+    0.6
+   ]
+  },
+  {
+   "id": "kaykit-halloween/ribcage",
+   "url": "kit/kaykit-halloween/ribcage.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.85,
+    0.86,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-halloween/shrine",
+   "url": "kit/kaykit-halloween/shrine.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    2.4,
+    1.1
+   ]
+  },
+  {
+   "id": "kaykit-halloween/shrine_candles",
+   "url": "kit/kaykit-halloween/shrine_candles.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.1,
+    1.79,
+    1.1
+   ]
+  },
+  {
+   "id": "kaykit-halloween/skull",
+   "url": "kit/kaykit-halloween/skull.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.92,
+    0.9,
+    0.91
+   ]
+  },
+  {
+   "id": "kaykit-halloween/skull_candle",
+   "url": "kit/kaykit-halloween/skull_candle.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.92,
+    1.19,
+    0.94
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_dead_large",
+   "url": "kit/kaykit-halloween/tree_dead_large.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.3,
+    5.07,
+    1.38
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_dead_large_decorated",
+   "url": "kit/kaykit-halloween/tree_dead_large_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.3,
+    5.42,
+    1.61
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_dead_medium",
+   "url": "kit/kaykit-halloween/tree_dead_medium.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.81,
+    4.19,
+    0.47
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_dead_small",
+   "url": "kit/kaykit-halloween/tree_dead_small.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.41,
+    2.99,
+    1.01
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_pine_orange_large",
+   "url": "kit/kaykit-halloween/tree_pine_orange_large.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    4.76,
+    7.47,
+    4.16
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_pine_orange_medium",
+   "url": "kit/kaykit-halloween/tree_pine_orange_medium.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.33,
+    5.87,
+    3.12
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_pine_orange_small",
+   "url": "kit/kaykit-halloween/tree_pine_orange_small.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.4,
+    4.04,
+    2.2
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_pine_yellow_large",
+   "url": "kit/kaykit-halloween/tree_pine_yellow_large.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    4.76,
+    7.47,
+    4.16
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_pine_yellow_medium",
+   "url": "kit/kaykit-halloween/tree_pine_yellow_medium.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.33,
+    5.87,
+    3.12
+   ]
+  },
+  {
+   "id": "kaykit-halloween/tree_pine_yellow_small",
+   "url": "kit/kaykit-halloween/tree_pine_yellow_small.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.4,
+    4.04,
+    2.2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/armchair",
+   "url": "kit/kaykit-furniture/armchair.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.8,
+    1.22,
+    1.6
+   ]
+  },
+  {
+   "id": "kaykit-furniture/armchair_pillows",
+   "url": "kit/kaykit-furniture/armchair_pillows.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.8,
+    1.22,
+    1.6
+   ]
+  },
+  {
+   "id": "kaykit-furniture/bed_double_A",
+   "url": "kit/kaykit-furniture/bed_double_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.1,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-furniture/bed_double_B",
+   "url": "kit/kaykit-furniture/bed_double_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3.1,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-furniture/bed_single_A",
+   "url": "kit/kaykit-furniture/bed_single_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-furniture/bed_single_B",
+   "url": "kit/kaykit-furniture/bed_single_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.6,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "kaykit-furniture/book_set",
+   "url": "kit/kaykit-furniture/book_set.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.78,
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-furniture/book_single",
+   "url": "kit/kaykit-furniture/book_single.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.26,
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cabinet_medium",
+   "url": "kit/kaykit-furniture/cabinet_medium.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    1.0
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cabinet_medium_decorated",
+   "url": "kit/kaykit-furniture/cabinet_medium_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.04,
+    1.83,
+    1.0
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cabinet_small",
+   "url": "kit/kaykit-furniture/cabinet_small.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    1.0
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cabinet_small_decorated",
+   "url": "kit/kaykit-furniture/cabinet_small_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.05,
+    1.62,
+    1.1
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cactus_medium_A",
+   "url": "kit/kaykit-furniture/cactus_medium_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    0.83,
+    0.84
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cactus_medium_B",
+   "url": "kit/kaykit-furniture/cactus_medium_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.88,
+    0.83,
+    0.84
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cactus_small_A",
+   "url": "kit/kaykit-furniture/cactus_small_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/cactus_small_B",
+   "url": "kit/kaykit-furniture/cactus_small_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/chair_A",
+   "url": "kit/kaykit-furniture/chair_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.26,
+    0.84
+   ]
+  },
+  {
+   "id": "kaykit-furniture/chair_A_wood",
+   "url": "kit/kaykit-furniture/chair_A_wood.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.26,
+    0.84
+   ]
+  },
+  {
+   "id": "kaykit-furniture/chair_B",
+   "url": "kit/kaykit-furniture/chair_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.26,
+    0.84
+   ]
+  },
+  {
+   "id": "kaykit-furniture/chair_B_wood",
+   "url": "kit/kaykit-furniture/chair_B_wood.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.26,
+    0.84
+   ]
+  },
+  {
+   "id": "kaykit-furniture/chair_C",
+   "url": "kit/kaykit-furniture/chair_C.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    1.2,
+    0.94
+   ]
+  },
+  {
+   "id": "kaykit-furniture/chair_stool",
+   "url": "kit/kaykit-furniture/chair_stool.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-furniture/chair_stool_wood",
+   "url": "kit/kaykit-furniture/chair_stool_wood.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.75,
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "id": "kaykit-furniture/couch",
+   "url": "kit/kaykit-furniture/couch.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.22,
+    1.6
+   ]
+  },
+  {
+   "id": "kaykit-furniture/couch_pillows",
+   "url": "kit/kaykit-furniture/couch_pillows.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1.22,
+    1.6
+   ]
+  },
+  {
+   "id": "kaykit-furniture/lamp_standing",
+   "url": "kit/kaykit-furniture/lamp_standing.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    2.52,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-furniture/lamp_table",
+   "url": "kit/kaykit-furniture/lamp_table.gltf",
+   "type": "model",
+   "tags": [
+    "light",
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1.02,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_large_A",
+   "url": "kit/kaykit-furniture/pictureframe_large_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    1.01,
+    1.2,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_large_B",
+   "url": "kit/kaykit-furniture/pictureframe_large_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1.2,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_medium",
+   "url": "kit/kaykit-furniture/pictureframe_medium.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.9,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_small_A",
+   "url": "kit/kaykit-furniture/pictureframe_small_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.6,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_small_B",
+   "url": "kit/kaykit-furniture/pictureframe_small_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.44,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_small_C",
+   "url": "kit/kaykit-furniture/pictureframe_small_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_standing_A",
+   "url": "kit/kaykit-furniture/pictureframe_standing_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.5,
+    0.62,
+    0.38
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pictureframe_standing_B",
+   "url": "kit/kaykit-furniture/pictureframe_standing_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.7,
+    0.47,
+    0.36
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pillow_A",
+   "url": "kit/kaykit-furniture/pillow_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.65,
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/pillow_B",
+   "url": "kit/kaykit-furniture/pillow_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 1,
+   "size_m": [
+    0.65,
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/rug_oval_A",
+   "url": "kit/kaykit-furniture/rug_oval_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    0.1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/rug_oval_B",
+   "url": "kit/kaykit-furniture/rug_oval_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    0.1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/rug_rectangle_A",
+   "url": "kit/kaykit-furniture/rug_rectangle_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    0.1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/rug_rectangle_B",
+   "url": "kit/kaykit-furniture/rug_rectangle_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    0.1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/rug_rectangle_stripes_A",
+   "url": "kit/kaykit-furniture/rug_rectangle_stripes_A.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    0.1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/rug_rectangle_stripes_B",
+   "url": "kit/kaykit-furniture/rug_rectangle_stripes_B.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    0.1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/shelf_A_big",
+   "url": "kit/kaykit-furniture/shelf_A_big.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/shelf_A_small",
+   "url": "kit/kaykit-furniture/shelf_A_small.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/shelf_B_large",
+   "url": "kit/kaykit-furniture/shelf_B_large.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/shelf_B_large_decorated",
+   "url": "kit/kaykit-furniture/shelf_B_large_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    0.82,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/shelf_B_small",
+   "url": "kit/kaykit-furniture/shelf_B_small.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/shelf_B_small_decorated",
+   "url": "kit/kaykit-furniture/shelf_B_small_decorated.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1.01,
+    0.57
+   ]
+  },
+  {
+   "id": "kaykit-furniture/table_low",
+   "url": "kit/kaykit-furniture/table_low.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2.4,
+    0.5,
+    1.5
+   ]
+  },
+  {
+   "id": "kaykit-furniture/table_medium",
+   "url": "kit/kaykit-furniture/table_medium.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/table_medium_long",
+   "url": "kit/kaykit-furniture/table_medium_long.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaykit-furniture/table_small",
+   "url": "kit/kaykit-furniture/table_small.gltf",
+   "type": "model",
+   "tags": [
+    "furniture"
+   ],
+   "scale": 1,
+   "size_m": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "kaykit-space/basemodule_A",
+   "url": "kit/kaykit-space/basemodule_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    10.79,
+    4.8,
+    10.44
+   ]
+  },
+  {
+   "id": "kaykit-space/basemodule_B",
+   "url": "kit/kaykit-space/basemodule_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.98,
+    4.8,
+    11.12
+   ]
+  },
+  {
+   "id": "kaykit-space/basemodule_C",
+   "url": "kit/kaykit-space/basemodule_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    10.59
+   ]
+  },
+  {
+   "id": "kaykit-space/basemodule_D",
+   "url": "kit/kaykit-space/basemodule_D.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    11.73,
+    4.8,
+    10.29
+   ]
+  },
+  {
+   "id": "kaykit-space/basemodule_E",
+   "url": "kit/kaykit-space/basemodule_E.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    10.67,
+    7.92,
+    10.93
+   ]
+  },
+  {
+   "id": "kaykit-space/basemodule_garage",
+   "url": "kit/kaykit-space/basemodule_garage.gltf",
+   "type": "model",
+   "tags": [
+    "building"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    11.4
+   ]
+  },
+  {
+   "id": "kaykit-space/cargo_A",
+   "url": "kit/kaykit-space/cargo_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.4,
+    2.5,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-space/cargo_A_packed",
+   "url": "kit/kaykit-space/cargo_A_packed.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.5,
+    2.54,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-space/cargo_A_stacked",
+   "url": "kit/kaykit-space/cargo_A_stacked.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.9,
+    4.9,
+    4.9
+   ]
+  },
+  {
+   "id": "kaykit-space/cargo_B",
+   "url": "kit/kaykit-space/cargo_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.4,
+    2.5,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-space/cargo_B_packed",
+   "url": "kit/kaykit-space/cargo_B_packed.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.5,
+    2.54,
+    2.5
+   ]
+  },
+  {
+   "id": "kaykit-space/cargo_B_stacked",
+   "url": "kit/kaykit-space/cargo_B_stacked.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.9,
+    4.9,
+    4.9
+   ]
+  },
+  {
+   "id": "kaykit-space/cargodepot_A",
+   "url": "kit/kaykit-space/cargodepot_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.95,
+    5.38,
+    9.99
+   ]
+  },
+  {
+   "id": "kaykit-space/cargodepot_B",
+   "url": "kit/kaykit-space/cargodepot_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    10.0,
+    4.9,
+    10.45
+   ]
+  },
+  {
+   "id": "kaykit-space/cargodepot_C",
+   "url": "kit/kaykit-space/cargodepot_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.96,
+    4.9,
+    10.06
+   ]
+  },
+  {
+   "id": "kaykit-space/containers_A",
+   "url": "kit/kaykit-space/containers_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.4,
+    0.96,
+    2.4
+   ]
+  },
+  {
+   "id": "kaykit-space/containers_B",
+   "url": "kit/kaykit-space/containers_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.4,
+    0.96,
+    2.4
+   ]
+  },
+  {
+   "id": "kaykit-space/containers_C",
+   "url": "kit/kaykit-space/containers_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.4,
+    0.96,
+    2.4
+   ]
+  },
+  {
+   "id": "kaykit-space/containers_D",
+   "url": "kit/kaykit-space/containers_D.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.4,
+    0.96,
+    2.4
+   ]
+  },
+  {
+   "id": "kaykit-space/drill_structure",
+   "url": "kit/kaykit-space/drill_structure.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.4,
+    9.6,
+    8.4
+   ]
+  },
+  {
+   "id": "kaykit-space/lander_A",
+   "url": "kit/kaykit-space/lander_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.59,
+    5.72,
+    6.83
+   ]
+  },
+  {
+   "id": "kaykit-space/lander_B",
+   "url": "kit/kaykit-space/lander_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.59,
+    5.26,
+    6.83
+   ]
+  },
+  {
+   "id": "kaykit-space/lander_base",
+   "url": "kit/kaykit-space/lander_base.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.45,
+    2.4,
+    6.45
+   ]
+  },
+  {
+   "id": "kaykit-space/landingpad_large",
+   "url": "kit/kaykit-space/landingpad_large.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    12.0,
+    2.4,
+    12.0
+   ]
+  },
+  {
+   "id": "kaykit-space/landingpad_small",
+   "url": "kit/kaykit-space/landingpad_small.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.12,
+    2.4,
+    9.12
+   ]
+  },
+  {
+   "id": "kaykit-space/lights",
+   "url": "kit/kaykit-space/lights.gltf",
+   "type": "model",
+   "tags": [
+    "light"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.26,
+    4.79,
+    3.26
+   ]
+  },
+  {
+   "id": "kaykit-space/rock_A",
+   "url": "kit/kaykit-space/rock_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.56,
+    1.2,
+    2.4
+   ]
+  },
+  {
+   "id": "kaykit-space/rock_B",
+   "url": "kit/kaykit-space/rock_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    3.34,
+    1.92,
+    3.85
+   ]
+  },
+  {
+   "id": "kaykit-space/rocks_A",
+   "url": "kit/kaykit-space/rocks_A.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.31,
+    1.7,
+    7.89
+   ]
+  },
+  {
+   "id": "kaykit-space/rocks_B",
+   "url": "kit/kaykit-space/rocks_B.gltf",
+   "type": "model",
+   "tags": [
+    "nature"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.03,
+    5.12,
+    8.34
+   ]
+  },
+  {
+   "id": "kaykit-space/roofmodule_base",
+   "url": "kit/kaykit-space/roofmodule_base.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.7,
+    0.96,
+    6.7
+   ]
+  },
+  {
+   "id": "kaykit-space/roofmodule_cargo_A",
+   "url": "kit/kaykit-space/roofmodule_cargo_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.7,
+    3.46,
+    6.7
+   ]
+  },
+  {
+   "id": "kaykit-space/roofmodule_cargo_B",
+   "url": "kit/kaykit-space/roofmodule_cargo_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.7,
+    5.86,
+    6.7
+   ]
+  },
+  {
+   "id": "kaykit-space/roofmodule_cargo_C",
+   "url": "kit/kaykit-space/roofmodule_cargo_C.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.7,
+    5.86,
+    6.7
+   ]
+  },
+  {
+   "id": "kaykit-space/roofmodule_solarpanels",
+   "url": "kit/kaykit-space/roofmodule_solarpanels.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    6.7,
+    2.74,
+    6.7
+   ]
+  },
+  {
+   "id": "kaykit-space/solarpanel",
+   "url": "kit/kaykit-space/solarpanel.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.32,
+    1.78,
+    2.16
+   ]
+  },
+  {
+   "id": "kaykit-space/spacetruck",
+   "url": "kit/kaykit-space/spacetruck.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.35,
+    2.72,
+    4.29
+   ]
+  },
+  {
+   "id": "kaykit-space/spacetruck_large",
+   "url": "kit/kaykit-space/spacetruck_large.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.42,
+    3.29,
+    4.93
+   ]
+  },
+  {
+   "id": "kaykit-space/spacetruck_trailer",
+   "url": "kit/kaykit-space/spacetruck_trailer.gltf",
+   "type": "model",
+   "tags": [
+    "vehicle",
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    2.3,
+    1.62,
+    4.8
+   ]
+  },
+  {
+   "id": "kaykit-space/structure_low",
+   "url": "kit/kaykit-space/structure_low.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.4,
+    4.8,
+    8.4
+   ]
+  },
+  {
+   "id": "kaykit-space/structure_tall",
+   "url": "kit/kaykit-space/structure_tall.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    8.4,
+    9.6,
+    8.4
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_low",
+   "url": "kit/kaykit-space/terrain_low.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_low_curved",
+   "url": "kit/kaykit-space/terrain_low_curved.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    4.8,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_mining",
+   "url": "kit/kaykit-space/terrain_mining.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.95,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_slope",
+   "url": "kit/kaykit-space/terrain_slope.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.6,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_slope_inner_corner",
+   "url": "kit/kaykit-space/terrain_slope_inner_corner.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.6,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_slope_outer_corner",
+   "url": "kit/kaykit-space/terrain_slope_outer_corner.gltf",
+   "type": "model",
+   "tags": [
+    "level"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.6,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_tall",
+   "url": "kit/kaykit-space/terrain_tall.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.6,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/terrain_tall_curved",
+   "url": "kit/kaykit-space/terrain_tall_curved.gltf",
+   "type": "model",
+   "tags": [
+    "road"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    9.6,
+    9.6
+   ]
+  },
+  {
+   "id": "kaykit-space/tunnel_diagonal_long_A",
+   "url": "kit/kaykit-space/tunnel_diagonal_long_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    14.11,
+    2.88,
+    14.11
+   ]
+  },
+  {
+   "id": "kaykit-space/tunnel_diagonal_long_B",
+   "url": "kit/kaykit-space/tunnel_diagonal_long_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    14.11,
+    2.88,
+    14.11
+   ]
+  },
+  {
+   "id": "kaykit-space/tunnel_diagonal_short_A",
+   "url": "kit/kaykit-space/tunnel_diagonal_short_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.51,
+    2.88,
+    4.51
+   ]
+  },
+  {
+   "id": "kaykit-space/tunnel_diagonal_short_B",
+   "url": "kit/kaykit-space/tunnel_diagonal_short_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    4.51,
+    2.88,
+    4.51
+   ]
+  },
+  {
+   "id": "kaykit-space/tunnel_straight_A",
+   "url": "kit/kaykit-space/tunnel_straight_A.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    2.88,
+    4.46
+   ]
+  },
+  {
+   "id": "kaykit-space/tunnel_straight_B",
+   "url": "kit/kaykit-space/tunnel_straight_B.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    9.6,
+    2.88,
+    3.84
+   ]
+  },
+  {
+   "id": "kaykit-space/windturbine_low",
+   "url": "kit/kaykit-space/windturbine_low.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    5.49,
+    7.03,
+    6.19
+   ]
+  },
+  {
+   "id": "kaykit-space/windturbine_tall",
+   "url": "kit/kaykit-space/windturbine_tall.gltf",
+   "type": "model",
+   "tags": [
+    "prop"
+   ],
+   "scale": 4.8,
+   "size_m": [
+    7.99,
+    14.4,
+    4.8
    ]
   },
   {
