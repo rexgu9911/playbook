@@ -27,26 +27,26 @@
 <p>Pick your agent. Each one is a single step.</p>
 <h3 id="claude-code">Claude Code</h3>
 <p>Run this once in your terminal:</p>
-<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add gamie -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
 <p>Then run <code>claude mcp list</code> to check that it shows as connected.</p>
 <h3 id="cursor">Cursor</h3>
 <p>Add this to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> inside a project), then reload Cursor:</p>
 <div class="code"><div class="code-h"><span>json</span><button type="button" data-copy>Copy</button></div><pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;playbook&quot;: { &quot;type&quot;: &quot;stdio&quot;, &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
+    &quot;gamie&quot;: { &quot;type&quot;: &quot;stdio&quot;, &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
   }
 }</code></pre></div>
 <h3 id="codex">Codex</h3>
 <p>Run this once (it writes <code>~/.codex/config.toml</code> for you):</p>
-<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>Copy</button></div><pre><code>codex mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>Copy</button></div><pre><code>codex mcp add gamie -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
 <h3 id="claude-desktop">Claude Desktop</h3>
 <p>In the macOS menu bar choose Claude → Settings… → Developer → Edit Config, add this to <code>claude_desktop_config.json</code>, then quit and reopen Claude:</p>
 <div class="code"><div class="code-h"><span>json</span><button type="button" data-copy>Copy</button></div><pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;playbook&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
+    &quot;gamie&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
   }
 }</code></pre></div>
-<aside class="note"><p>The server is still called &quot;playbook&quot;, Gamie&#x27;s name before it became Gamie. The name only matters inside your config file.</p></aside>
+<aside class="note"><p>Older guides call the server &quot;playbook&quot;, Gamie&#x27;s name before it became Gamie. An entry under that name keeps working; the name only matters inside your config file.</p></aside>
 <h2 id="what-your-agent-gets">What your agent gets</h2>
 <div class="tbl"><table><thead><tr><th>Tool</th><th>What it returns</th></tr></thead><tbody><tr><td><code>search</code></td><td>Recipes, mechanics and AI-made games from the web that match your words</td></tr><tr><td><code>get_mechanic</code></td><td>A mechanic&#x27;s prompt, its key numbers (named, with units) and a small working reference implementation</td></tr><tr><td><code>get_recipe</code></td><td>A Gamie game&#x27;s prompt, mechanics, art direction, palette, sound and controls, and optionally its full single-file source</td></tr><tr><td><code>list</code></td><td>Every recipe by genre, or every mechanic by category</td></tr></tbody></table></div>
 <p>You don&#x27;t call these yourself. You ask in plain words and the agent decides which tool to use.</p>

@@ -69,6 +69,6 @@ Index: https://gamie.io/s/mechanics/ . Each has a live demo, a prompt with exact
 
 ## For developers
 
-- [MCP server](https://github.com/rexgu9911/playbook-mcp): search Gamie's recipes, mechanics and listed games from Claude Code, Cursor, Codex or Claude Desktop. Install in Claude Code: `claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp`
+- [MCP server](https://github.com/rexgu9911/playbook-mcp): search Gamie's recipes, mechanics and listed games from Claude Code, Cursor, Codex or Claude Desktop. Install in Claude Code: `claude mcp add gamie -- npx -y github:rexgu9911/playbook-mcp`
 - [Mechanics JSON](https://gamie.io/api/mechanics.json), [recipes JSON](https://gamie.io/api/recipes.json), [listed games JSON](https://gamie.io/api/discover.json)
 - [Site source](https://github.com/rexgu9911/playbook)

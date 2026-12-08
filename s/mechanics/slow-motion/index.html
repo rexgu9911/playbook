@@ -28,7 +28,7 @@
 <h2 id="numbers">Key numbers</h2><div class="tbl"><table><thead><tr><th>Name</th><th>Value</th><th>What it does</th></tr></thead><tbody><tr><td><code>MIN_SCALE</code></td><td>0.1 0–1</td><td>world time scale at the bottom of the slow-mo</td></tr><tr><td><code>EASE_IN</code></td><td>0.15 s (real time)</td><td>to brake from the current speed down to MIN_SCALE</td></tr><tr><td><code>HOLD</code></td><td>1.1 s (real time)</td><td>held at MIN_SCALE</td></tr><tr><td><code>EASE_OUT</code></td><td>0.7 s (real time)</td><td>to ramp back up to 1</td></tr><tr><td><code>BARS</code></td><td>14 px</td><td>letterbox bar height at full slow-mo (0 = off)</td></tr><tr><td><code>WASH</code></td><td>0.35 0–1</td><td>opacity of the dark wash over the world at full slow-mo</td></tr></tbody></table></div>
 <h2 id="agent">Let your agent fetch it</h2>
 <p>With Gamie's free MCP server, your agent can pull this mechanic, its numbers and a working reference implementation itself. Install once in Claude Code, then ask for "slow motion" in plain words.</p>
-<div class="code"><div class="code-h"><span>Terminal</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<div class="code"><div class="code-h"><span>Terminal</span><button type="button" data-copy>Copy</button></div><pre><code>claude mcp add gamie -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
 
 <h2 id="more">More camera mechanics</h2><ul><li><a href="../camera-follow/">Smooth Camera</a>: Smooth-damped follow with look-ahead and a dead zone.</li><li><a href="../impact-zoom/">Impact Zoom</a>: A quick camera punch toward big hits, with a touch of roll, that stacks without popping.</li></ul>
 </div>

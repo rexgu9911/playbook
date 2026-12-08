@@ -27,26 +27,26 @@
 <p>选你用的 agent，每种都只要一步。</p>
 <h3 id="claude-code">Claude Code</h3>
 <p>在终端里运行一次：</p>
-<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>复制</button></div><pre><code>claude mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>复制</button></div><pre><code>claude mcp add gamie -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
 <p>然后运行 <code>claude mcp list</code>，确认它显示为已连接。</p>
 <h3 id="cursor">Cursor</h3>
 <p>把下面这段加进 <code>~/.cursor/mcp.json</code>（或项目里的 <code>.cursor/mcp.json</code>），然后重新加载 Cursor：</p>
 <div class="code"><div class="code-h"><span>json</span><button type="button" data-copy>复制</button></div><pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;playbook&quot;: { &quot;type&quot;: &quot;stdio&quot;, &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
+    &quot;gamie&quot;: { &quot;type&quot;: &quot;stdio&quot;, &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
   }
 }</code></pre></div>
 <h3 id="codex">Codex</h3>
 <p>运行一次（它会自动写好 <code>~/.codex/config.toml</code>）：</p>
-<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>复制</button></div><pre><code>codex mcp add playbook -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
+<div class="code"><div class="code-h"><span>bash</span><button type="button" data-copy>复制</button></div><pre><code>codex mcp add gamie -- npx -y github:rexgu9911/playbook-mcp</code></pre></div>
 <h3 id="claude-desktop">Claude Desktop</h3>
 <p>在 macOS 菜单栏选 Claude → Settings… → Developer → Edit Config，把下面这段加进 <code>claude_desktop_config.json</code>，然后完全退出再重新打开 Claude：</p>
 <div class="code"><div class="code-h"><span>json</span><button type="button" data-copy>复制</button></div><pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;playbook&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
+    &quot;gamie&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:rexgu9911/playbook-mcp&quot;] }
   }
 }</code></pre></div>
-<aside class="note"><p>这个服务目前还叫 &quot;playbook&quot;，那是 Gamie 改名之前的名字。这个名字只在你的配置文件里出现，不影响使用。</p></aside>
+<aside class="note"><p>旧教程里这个服务叫 &quot;playbook&quot;，那是 Gamie 改名之前的名字。用旧名字装的照样能用，这个名字只在你的配置文件里出现。</p></aside>
 <h2 id="agent-能拿到什么">agent 能拿到什么</h2>
 <div class="tbl"><table><thead><tr><th>工具</th><th>返回什么</th></tr></thead><tbody><tr><td><code>search</code></td><td>和你的描述匹配的配方、手感组件和网上的 AI 游戏</td></tr><tr><td><code>get_mechanic</code></td><td>一个手感组件的提示词、关键数值（有名字、有单位）和一份能运行的小型参考实现</td></tr><tr><td><code>get_recipe</code></td><td>一款 Gamie 游戏的提示词、用到的组件、美术方向、配色、音效和操作方式，还可以拿到完整的单文件源码</td></tr><tr><td><code>list</code></td><td>按类型列出所有配方，或按分类列出所有手感组件</td></tr></tbody></table></div>
 <p>这些工具不用你自己调用。你用平常的话说，agent 会自己决定用哪个。</p>

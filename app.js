@@ -227,21 +227,6 @@
       </div>
       <div class="rail-track">${items}</div>
     </section>`;
-  const bindRails = root => $$('.rail', root).forEach(r => {
-    const t = $('.rail-track', r), [prev, next] = $$('.rail-btn', r);
-    const sync = () => { prev.disabled = t.scrollLeft < 4; next.disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4; };
-    $$('.rail-btn', r).forEach(b => b.addEventListener('click', () => t.scrollBy({ left: +b.dataset.dir * t.clientWidth * 0.92, behavior: 'smooth' })));
-    t.addEventListener('scroll', sync, { passive: true }); sync();
-    t.tabIndex = 0; t.setAttribute('aria-label', `${$('h2', r)?.textContent.trim() || 'Games'}: use the arrow keys to scroll`);
-    t.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault(); t.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * t.clientWidth * 0.92, behavior: CALM ? 'auto' : 'smooth' });
-    });
-  });
-  const tabIc = {
-    recipes: '<svg viewBox="0 0 24 24"><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-2a5 5 0 0 1 5-5z"/></svg>',
-    mech: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>',
-  };
 
   // tiny poster for a Discover game (generated colours, no third-party images)
 
@@ -290,11 +275,6 @@
   };
   // ---------- home v5 (2026-12-02): like a studio app. Sidebar on the left (index.html), the make box on the right:
   // a row of genre characters fused to the box, a game wallpaper behind it, then Explore / My games. ----------
-  // genre pictures: art from our own games for now (distinct characters per genre are queued as generated art)
-  const GENRE_ART = { racing: 'sunset-coast-gp', driving: 'neon-fare', shooter: 'yard-siege', platformer: 'moss-hop', puzzle: 'prism-garden', rhythm: 'neon-lanes' };
-  // each genre is a 3D toy sticker from the same Blender set as the coin and the mascot
-  const GENRE_STK = { racing: 'racer', shooter: 'blaster', platformer: 'platform', puzzle: 'puzzle', rhythm: 'note', driving: 'taxi' };
-  const charImg = id => STK(GENRE_STK[id] || 'racer');
   let heroStages = [];
   // ---------- intro page (#/intro, 2026-12-02): for people who have never heard of Gamie (launch posts, ads, lists).
   // It proves the promise with a game you can play right here, the prompt that made it, and genres to start from. ----------
@@ -314,33 +294,7 @@
     { id: 'dj', badge: ['Rhythm', '节奏'], genre: 'rhythm', k: ['NEON', '霓虹'], n: ['RHYTHM', '节奏'], hud: 'eq',
       idea: ['A neon rhythm game: tap four lanes in time with the music and keep your combo going.', '霓虹节奏游戏：跟着音乐敲四条轨道，别让连击断掉。'] },
   ];
-  const cardHud = h => ({
-    nitro: '<span class="ic-hud ic-nitro"><i></i><i></i><i></i><b>NITRO</b></span>',
-    map: '<span class="ic-hud ic-map"><i></i></span>',
-    hearts: `<span class="ic-hud ic-hearts">${PIX('heart', 2)}${PIX('heart', 2)}${PIX('heart-empty', 2)}</span>`,
-    stack: '<span class="ic-hud ic-stack"><i></i><b>×64</b></span>',
-    ammo: '<span class="ic-hud ic-ammo"><i></i><b>30</b></span>',
-    eq: '<span class="ic-hud ic-eq"><i></i><i></i><i></i><i></i><i></i></span>',
-  })[h] || '';
   const introCart = (c, i) => `<button class="iw-cart ic-${c.id}" data-cart="${c.id}" style="--i:${i};--lift:${[44, 16, 2, 2, 16, 44][i]}px" aria-label="${esc(ZH ? c.k[1] + c.n[1] : c.k[0] + ' ' + c.n[0])}"><span class="iw-shell" aria-hidden="true"><i class="iw-led"></i></span><span class="iw-label" aria-hidden="true"><img src="assets/intro/char-${c.id}.webp" alt="" loading="lazy" onerror="this.remove()"></span><span class="iw-k" aria-hidden="true">${ZH ? c.k[1] : c.k[0]}</span><b class="iw-n" aria-hidden="true">${ZH ? c.n[1] : c.n[0]}</b></button>`;
-  const introCard = (c, i) => `<button class="ic ic-${c.id}" data-card="${c.id}" style="--i:${i};--lift:${Math.round((i - 2.5) ** 2 * 9)}px" aria-label="${esc(ZH ? c.k[1] + c.n[1] : c.k[0] + ' ' + c.n[0])}">
-      <span class="ic-bg" aria-hidden="true"><span class="ic-pat"></span><img class="ic-char" src="assets/intro/char-${c.id}.webp" alt="" loading="lazy" onerror="this.classList.add('missing')"></span>
-      <span class="ic-k">${ZH ? c.k[1] : c.k[0]}</span><b class="ic-n">${ZH ? c.n[1] : c.n[0]}</b><span class="ic-badge">${ZH ? c.badge[1] : c.badge[0]}</span>
-      <span class="ic-go">${ZH ? '用它开做 ▶' : 'START ▶'}</span>
-    </button>`;
-  // the 3D room shared by the home and the intro: 3D draws the world, pixel art only draws the HUD on top
-  function bindRoom(room) {
-    if (!room) return;
-    const tilt = e => { const r = room.getBoundingClientRect(); if (e.clientY > r.bottom + 40 || e.clientY < r.top - 40) return; room.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); room.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)); };
-    if (!CALM) { addEventListener('pointermove', tilt, { passive: true }); const off = () => { removeEventListener('pointermove', tilt); removeEventListener('hashchange', off); }; addEventListener('hashchange', off); }
-    room.querySelectorAll('.ig-coin').forEach(c => c.addEventListener('click', () => {
-      if (c.classList.contains('got')) return;
-      c.classList.add('got'); burst(c, ['coin', 'star'], 8);
-      let n = 0; try { n = (+localStorage.getItem('pb-coins') || 0) + 1; localStorage.setItem('pb-coins', n); } catch {}
-      dispatchEvent(new CustomEvent('gamie:coin', { detail: { total: n } }));
-      setTimeout(() => c.classList.remove('got'), 6000);
-    }));
-  }
 
   // the intro hero: a voxel world that builds itself from what you type (world.js, loaded on demand with three.js).
   // The island is a toy that shows the idea; MAKE IT / PRESS START hands the sentence to the studio (toStudio in introPage).
@@ -892,8 +846,7 @@
       });
     });
   }
-  // genre colours and short names (also used by the Create page)
-  const GENRE_COLOR = { racing: 'var(--g-racer)', driving: 'var(--g-city)', shooter: 'var(--g-shooter)', platformer: 'var(--g-platform)', puzzle: 'var(--g-puzzle)', rhythm: 'var(--g-rhythm)', defense: 'var(--g-defense)', runner: 'var(--g-runner)' };
+  // genre short names (also used by the Create page)
   const GENRE_CAP = { racing: 'Racer', driving: 'City drive', shooter: 'Shooter', platformer: 'Platform', puzzle: 'Puzzle', rhythm: 'Rhythm', defense: 'Defense', runner: 'Runner' };
   // ---------- create: one hub for making games (AI studio, asset makers, templates, game feel, MCP) ----------
   // The prompt box hands its choices to the studio through sessionStorage ('pb-create-seed'); create.js picks them up.
@@ -1511,19 +1464,6 @@
     const h = `#/play${dstate.genre !== 'All' ? '/' + encodeURIComponent(dstate.genre) : ''}${qs ? '?' + qs : ''}`;
     if (location.hash !== h) { history.replaceState(null, '', h); curHash = h; }
   }
-  // genre tiles: a muted single-colour halftone over one of the genre's own covers; full colour on hover
-  const TINTS = ['#d98a70', '#a3b878', '#9890cf', '#cfae7f', '#6fa9a6', '#c27a8f', '#c4ad5c', '#7f9cc9'];
-  const genreTiles = (max = 12) => {
-    const counts = {};
-    DISC.forEach(d => { if (d.genre) counts[d.genre] = (counts[d.genre] || 0) + 1; });
-    const used = new Set();
-    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, max).map(([g, n], i) => {
-      const pool = DISC.filter(d => d.genre === g && d.cover && !used.has(d.url)).sort(byNew);
-      const pic = pool.find(d => BEST.includes(d.title)) || pool[0];
-      if (pic) used.add(pic.url);
-      return `<a class="gtile rv" href="#/play/${encodeURIComponent(g)}" style="--tint:${TINTS[i % TINTS.length]};--d:${Math.min(i, 8) * 30}ms">${pic ? `<img src="${esc(pic.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<i class="ht" aria-hidden="true"></i><b>${esc(g)}</b><span>${n} games</span></a>`;
-    }).join('');
-  };
 
   // Community game page (stage 3, 2026-12-03; prototype p10-play "Community game"). One job: play it and credit the person
   // who made it. The creator's page loads only after PLAY HERE (games that can't be framed open on the creator's site).
