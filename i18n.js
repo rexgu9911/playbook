@@ -298,7 +298,7 @@
     'Write my prompt': '帮我写提示词',
     'Connect the Gamie MCP first': '先接入 Gamie MCP',
     "No GitHub account? If we told you about this listing, just reply to that message and we'll take care of it.": '没有 GitHub 账号？如果我们联系过你，直接回复那条消息就行，我们来处理。',
-    'Quality standards': '收录标准',
+    'Quality standards': '收录标准', 'Brand': '品牌',
     'What makes the cut': '怎样才能被收录',
     'Gamie is picky on purpose. Every game here passes the same bar, and every weekly pick is chosen by a person.': 'Gamie 是故意挑剔的。这里的每款游戏都过了同一条门槛，每周精选都由真人挑选。',
     'Made mostly with AI': '主要由 AI 制作',
