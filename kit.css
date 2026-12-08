@@ -217,11 +217,7 @@ body .sec-head > .link, body .sec-head > a, body .sec-head > button { flex: none
    lifts it, and puts it in the box as a chip. Characters: crewSvg(id) in app.js (the brand kit V3 mark per genre, DESIGN.md). */
 
 /* ---------- Phase 2d — intro polish (2026-12-03) ---------- */
-/* cartridges: a clean fan, centre on top, no card hiding its neighbour's label; more of each card shows above the edge */
-@media (min-width: 701px) {
-  .iw-hand .iw-cart { --rot: calc((var(--i) - 2.5) * 2.2deg); margin: 0 5px; z-index: calc(10 - (var(--i) - 2.5) * (var(--i) - 2.5)); transform: translateY(calc(20px + var(--lift) * .5)) rotate(var(--rot)); }
-  .iw-hand .iw-cart:hover, .iw-hand .iw-cart.on, .iw-hand .iw-cart:focus-visible { transform: translateY(-8px) rotate(0deg); z-index: 30; }
-}
+
 /* game wall: lighter edge fade, labels line up with the heading, names sit on a soft gradient instead of a dark panel */
 .gw .gw-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .gw .gw-label { margin-left: 5%; }
@@ -229,42 +225,11 @@ body .sec-head > .link, body .sec-head > a, body .sec-head > button { flex: none
 .gw .gw-info { z-index: 2; left: 14px; right: 14px; bottom: 12px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .gw .gw-info b { text-shadow: 0 2px 6px rgba(0,0,0,.6); }
 .gw .gw-tag, .gw .gw-play { z-index: 2; }
-/* the demo: the prompt card is as tall as the game, its buttons at the bottom */
-.in-play { align-items: stretch; }
-.in-play .in-receipt { display: flex; flex-direction: column; gap: 14px; }
-.in-play .in-receipt-go { margin-top: auto; }
 /* headings wrap evenly (no lone "IT" on the last line) */
 .intro h1, .intro h2, .intro h3 { text-wrap: balance; }
 @media (max-width: 700px) { .gw .gw-label { margin-left: 16px; } }
-/* letter sparks: drawn on a pixel overlay above the world, under the text */
-.iw-sparks { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; image-rendering: pixelated; }
-/* calmer hero: no always-on HUD; the world's name shows for a moment on a world change instead */
-.iw .iw-hud { display: none; }
-.iw-stagecard { position: absolute; z-index: 4; top: 9%; left: 0; right: 0; display: grid; justify-items: center; gap: 10px; text-align: center; pointer-events: none; opacity: 0; }
-.iw-stagecard i { font: 400 11px/1 'Silkscreen', var(--mono); font-style: normal; letter-spacing: .24em; color: rgba(255,255,255,.62); }
-.iw-stagecard b { font: 900 clamp(48px, 6vw, 84px)/.86 var(--display-x); font-stretch: 66%; text-transform: uppercase; color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
-html[lang^="zh"] .iw-stagecard b { font: 800 clamp(38px, 4.6vw, 60px)/1.1 var(--body); }
-html[lang^="zh"] .iw-stagecard i { font-family: var(--body); letter-spacing: .12em; font-size: var(--fs-small); }
-.iw-stagecard.show { animation: iwCard 1.6s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes iwCard { 0% { opacity: 0; transform: translateY(10px) scale(.96); letter-spacing: .02em; } 14% { opacity: 1; transform: none; } 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
-.iw.carding .iw-top, .iw.carding .iw-start { opacity: 0 !important; transition: opacity .2s; }
-/* the cartridges you did not pick step back a little, so the picked one and the island lead */
-@media (min-width: 701px) { .iw-hand:has(.iw-cart.on) .iw-cart:not(.on):not(:hover) { filter: var(--sh) brightness(.7) saturate(.8); } }
-@media (prefers-reduced-motion: reduce) { .iw-stagecard.show { animation: none; } }
 
 /* ---------- Phase 2e — intro below the hero: cartridge shelf, engine panels, live step mocks (2026-12-03) ---------- */
-/* cartridges: a straight shelf, every card fully on screen; the picked one rises with a light under it */
-@media (min-width: 701px) {
-  .iw .iw-hand { height: 214px; align-items: flex-end; gap: 0; padding-bottom: 14px; }
-  .iw .iw-hand::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(to bottom, rgba(4,4,8,0), rgba(4,4,8,.66)); pointer-events: none; }
-  .iw-hand .iw-cart { --rot: 0deg; margin: 0 -11px; transform: translateY(0) scale(.84); transform-origin: 50% 100%; }
-  .iw-hand .iw-cart:hover { transform: translateY(-6px) scale(.84); z-index: 30; }
-  .iw-hand .iw-cart.on, .iw-hand .iw-cart:focus-visible { transform: translateY(-16px) scale(.86); z-index: 31; }
-  .iw-hand .iw-cart.on::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -30px; height: 16px; border-radius: 50%; background: radial-gradient(rgba(255,211,77,.5), transparent 70%); pointer-events: none; }
-  .iw-hand .iw-cart.ins { animation: iwSeat .42s cubic-bezier(.3,1.4,.5,1) both; }
-  .iw .iw-dock { bottom: calc(236px + var(--iw-nav)); }
-}
-@keyframes iwSeat { 0% { transform: translateY(-16px) scale(.86); } 40% { transform: translateY(8px) scale(.83); } 100% { transform: translateY(-16px) scale(.86); } }
 
 /* section heads: centred, like a product page */
 .in-head-c { max-width: 780px; margin: 0 auto 44px; text-align: center; }
@@ -350,30 +315,15 @@ html[lang^="zh"] .st3-i > b { font: 700 var(--fs-head)/1.2 var(--body); text-tra
 @media (max-width: 700px) {
   .m-win { top: 60%; left: 20%; }
   /* phone cartridges: a swipeable row that sits fully above the tab bar */
-  .iw .iw-hand { height: 178px; align-items: flex-end; padding-bottom: 10px; }
-  .iw .iw-hand .iw-cart { transform: translateY(0) scale(.92); transform-origin: 50% 100%; }
-  .iw .iw-hand .iw-cart.on, .iw .iw-hand .iw-cart:focus-visible { transform: translateY(-8px) scale(.94); }
-  .iw .iw-dock { bottom: calc(194px + var(--iw-nav)); }
 }
 
 /* ---------- Phase 2f — one hero for home and intro (2026-12-03) ----------
    Both pages show the same world sky (sky.js: dithered gradient, glow, hills, clouds), the same eyebrow, the same prompt
    surface and the same orange button (.kh-go). The headline's second line takes the world's colour on both pages. */
-.gsky { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
 
-/* the intro's prompt: same surface as the home box */
-body .iw .ih-pill { height: 64px; padding: 0 10px 0 22px; border-radius: var(--rad-panel); background: rgba(20,20,24,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--k-line-2), inset 0 1px 0 rgba(255,255,255,.06), var(--k-lift); }
-body .iw .ih-pill:focus-within { box-shadow: inset 0 0 0 1px var(--k-line-3), 0 0 0 4px rgba(255,255,255,.05), var(--k-lift); }
-body .iw .ih-pill input { font-size: var(--fs-body-l); }
-body .iw .ih-pill input::placeholder { color: var(--g9); }
 /* one orange button everywhere (.kh-go): links too, and a Chinese label in the body font */
 a.kh-go { text-decoration: none; }
-body .ih-pill .kh-go { flex: none; margin: 0; }
-body .iw.built .ih-pill .kh-go { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.14), 0 3px 0 var(--k-act-edge), 0 0 0 2px rgba(255,211,77,.9), 0 0 18px rgba(255,211,77,.3); }
 html[lang^="zh"] .kh-go { font: 700 var(--fs-body)/1 var(--body); letter-spacing: .02em; }
-/* intro headline: once the world is built the second line takes the world's colour, like home */
-.iw.built .iw-title span:last-child, .iw.nogl .iw-title span:last-child { color: var(--iw-ink, #fff); transition: color .6s var(--k-ease); }
-@media (max-width: 700px) { body .iw .ih-pill { height: 56px; padding-left: 16px; } body .iw .ih-pill input { font-size: var(--fs-body-l); } body .ih-pill .kh-go { height: 40px; padding: 0 14px; } }
 
 /* =====================================================================================================
    Phase 3 — Home (2026-12-03, prototype research_notes/设计学习/prototypes/p26-play-mark; numbers held to Kimi's:
