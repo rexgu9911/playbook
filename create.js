@@ -81,15 +81,6 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
   const withProbe = html => HEAD.test(html) ? html.replace(HEAD, m => m + KIT_DEV + PROBE) : KIT_DEV + PROBE + html;
 
   const IMG_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
-  const STARTERS = [
-    ['A neon snake game where the snake leaves a glowing trail', '一条会留下发光轨迹的霓虹贪吃蛇'],
-    ['A cozy 3D marble maze you tilt with the arrow keys', '用方向键倾斜的治愈 3D 弹珠迷宫'],
-    ['A one-button rhythm runner with procedural music', '配程序生成音乐的单键节奏跑酷'],
-    ['A top-down space shooter with waves and a boss', '有一波波敌人和 Boss 的俯视角太空射击'],
-  ];
-
-  // change ideas offered after the first game (they only fill the chat box)
-  const TRY = [['Make it a bit harder', '难一点'], ['Add sound effects', '加上音效'], ['Try a different colour palette', '换一套配色']];
 
   // line icons (24px grid, stroked)
   const ICONS = {
@@ -468,7 +459,6 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // A new game on some models costs a fixed price (server: models.ts NEW_GAME_PRICE). That one is a real price, so it is shown.
     const fixedPrice = (kind = 'auto') => (kind === 'new' || (kind === 'auto' && !ver())) ? (st.credit.newGame?.[pick('new')] || 0) : 0;
     const freePlan = () => !!st.credit.newGame?.[pick('plan')] && pick('plan') !== 'mock';
-    const fixedTag = (kind = 'auto') => { const n = fixedPrice(kind); return n ? ` · ${n} credits` : ''; };
     const estimate = (kind = 'auto') => {
       const m = curModel(kind); if (!m) return 0;
       if (st.credit.newGame?.[m.id] && kind === 'plan') return 0;   // planning is free before a fixed-price game

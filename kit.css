@@ -217,7 +217,11 @@ body .sec-head > .link, body .sec-head > a, body .sec-head > button { flex: none
    lifts it, and puts it in the box as a chip. Characters: crewSvg(id) in app.js (the brand kit V3 mark per genre, DESIGN.md). */
 
 /* ---------- Phase 2d — intro polish (2026-12-03) ---------- */
-
+/* cartridges: a clean fan, centre on top, no card hiding its neighbour's label; more of each card shows above the edge */
+@media (min-width: 701px) {
+  .iw-hand .iw-cart { --rot: calc((var(--i) - 2.5) * 2.2deg); margin: 0 5px; z-index: calc(10 - (var(--i) - 2.5) * (var(--i) - 2.5)); transform: translateY(calc(20px + var(--lift) * .5)) rotate(var(--rot)); }
+  .iw-hand .iw-cart:hover, .iw-hand .iw-cart.on, .iw-hand .iw-cart:focus-visible { transform: translateY(-8px) rotate(0deg); z-index: 30; }
+}
 /* game wall: lighter edge fade, labels line up with the heading, names sit on a soft gradient instead of a dark panel */
 .gw .gw-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .gw .gw-label { margin-left: 5%; }
@@ -225,11 +229,42 @@ body .sec-head > .link, body .sec-head > a, body .sec-head > button { flex: none
 .gw .gw-info { z-index: 2; left: 14px; right: 14px; bottom: 12px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .gw .gw-info b { text-shadow: 0 2px 6px rgba(0,0,0,.6); }
 .gw .gw-tag, .gw .gw-play { z-index: 2; }
+/* the demo: the prompt card is as tall as the game, its buttons at the bottom */
+.in-play { align-items: stretch; }
+.in-play .in-receipt { display: flex; flex-direction: column; gap: 14px; }
+.in-play .in-receipt-go { margin-top: auto; }
 /* headings wrap evenly (no lone "IT" on the last line) */
 .intro h1, .intro h2, .intro h3 { text-wrap: balance; }
 @media (max-width: 700px) { .gw .gw-label { margin-left: 16px; } }
+/* letter sparks: drawn on a pixel overlay above the world, under the text */
+.iw-sparks { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; image-rendering: pixelated; }
+/* calmer hero: no always-on HUD; the world's name shows for a moment on a world change instead */
+.iw .iw-hud { display: none; }
+.iw-stagecard { position: absolute; z-index: 4; top: 9%; left: 0; right: 0; display: grid; justify-items: center; gap: 10px; text-align: center; pointer-events: none; opacity: 0; }
+.iw-stagecard i { font: 400 11px/1 'Silkscreen', var(--mono); font-style: normal; letter-spacing: .24em; color: rgba(255,255,255,.62); }
+.iw-stagecard b { font: 900 clamp(48px, 6vw, 84px)/.86 var(--display-x); font-stretch: 66%; text-transform: uppercase; color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
+html[lang^="zh"] .iw-stagecard b { font: 800 clamp(38px, 4.6vw, 60px)/1.1 var(--body); }
+html[lang^="zh"] .iw-stagecard i { font-family: var(--body); letter-spacing: .12em; font-size: var(--fs-small); }
+.iw-stagecard.show { animation: iwCard 1.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes iwCard { 0% { opacity: 0; transform: translateY(10px) scale(.96); letter-spacing: .02em; } 14% { opacity: 1; transform: none; } 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+.iw.carding .iw-top, .iw.carding .iw-start { opacity: 0 !important; transition: opacity .2s; }
+/* the cartridges you did not pick step back a little, so the picked one and the island lead */
+@media (min-width: 701px) { .iw-hand:has(.iw-cart.on) .iw-cart:not(.on):not(:hover) { filter: var(--sh) brightness(.7) saturate(.8); } }
+@media (prefers-reduced-motion: reduce) { .iw-stagecard.show { animation: none; } }
 
 /* ---------- Phase 2e — intro below the hero: cartridge shelf, engine panels, live step mocks (2026-12-03) ---------- */
+/* cartridges: a straight shelf, every card fully on screen; the picked one rises with a light under it */
+@media (min-width: 701px) {
+  .iw .iw-hand { height: 214px; align-items: flex-end; gap: 0; padding-bottom: 14px; }
+  .iw .iw-hand::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(to bottom, rgba(4,4,8,0), rgba(4,4,8,.66)); pointer-events: none; }
+  .iw-hand .iw-cart { --rot: 0deg; margin: 0 -11px; transform: translateY(0) scale(.84); transform-origin: 50% 100%; }
+  .iw-hand .iw-cart:hover { transform: translateY(-6px) scale(.84); z-index: 30; }
+  .iw-hand .iw-cart.on, .iw-hand .iw-cart:focus-visible { transform: translateY(-16px) scale(.86); z-index: 31; }
+  .iw-hand .iw-cart.on::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -30px; height: 16px; border-radius: 50%; background: radial-gradient(rgba(255,211,77,.5), transparent 70%); pointer-events: none; }
+  .iw-hand .iw-cart.ins { animation: iwSeat .42s cubic-bezier(.3,1.4,.5,1) both; }
+  .iw .iw-dock { bottom: calc(236px + var(--iw-nav)); }
+}
+@keyframes iwSeat { 0% { transform: translateY(-16px) scale(.86); } 40% { transform: translateY(8px) scale(.83); } 100% { transform: translateY(-16px) scale(.86); } }
 
 /* section heads: centred, like a product page */
 .in-head-c { max-width: 780px; margin: 0 auto 44px; text-align: center; }
@@ -315,15 +350,30 @@ html[lang^="zh"] .st3-i > b { font: 700 var(--fs-head)/1.2 var(--body); text-tra
 @media (max-width: 700px) {
   .m-win { top: 60%; left: 20%; }
   /* phone cartridges: a swipeable row that sits fully above the tab bar */
+  .iw .iw-hand { height: 178px; align-items: flex-end; padding-bottom: 10px; }
+  .iw .iw-hand .iw-cart { transform: translateY(0) scale(.92); transform-origin: 50% 100%; }
+  .iw .iw-hand .iw-cart.on, .iw .iw-hand .iw-cart:focus-visible { transform: translateY(-8px) scale(.94); }
+  .iw .iw-dock { bottom: calc(194px + var(--iw-nav)); }
 }
 
 /* ---------- Phase 2f — one hero for home and intro (2026-12-03) ----------
    Both pages show the same world sky (sky.js: dithered gradient, glow, hills, clouds), the same eyebrow, the same prompt
    surface and the same orange button (.kh-go). The headline's second line takes the world's colour on both pages. */
+.gsky { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
 
+/* the intro's prompt: same surface as the home box */
+body .iw .ih-pill { height: 64px; padding: 0 10px 0 22px; border-radius: var(--rad-panel); background: rgba(20,20,24,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--k-line-2), inset 0 1px 0 rgba(255,255,255,.06), var(--k-lift); }
+body .iw .ih-pill:focus-within { box-shadow: inset 0 0 0 1px var(--k-line-3), 0 0 0 4px rgba(255,255,255,.05), var(--k-lift); }
+body .iw .ih-pill input { font-size: var(--fs-body-l); }
+body .iw .ih-pill input::placeholder { color: var(--g9); }
 /* one orange button everywhere (.kh-go): links too, and a Chinese label in the body font */
 a.kh-go { text-decoration: none; }
+body .ih-pill .kh-go { flex: none; margin: 0; }
+body .iw.built .ih-pill .kh-go { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.14), 0 3px 0 var(--k-act-edge), 0 0 0 2px rgba(255,211,77,.9), 0 0 18px rgba(255,211,77,.3); }
 html[lang^="zh"] .kh-go { font: 700 var(--fs-body)/1 var(--body); letter-spacing: .02em; }
+/* intro headline: once the world is built the second line takes the world's colour, like home */
+.iw.built .iw-title span:last-child, .iw.nogl .iw-title span:last-child { color: var(--iw-ink, #fff); transition: color .6s var(--k-ease); }
+@media (max-width: 700px) { body .iw .ih-pill { height: 56px; padding-left: 16px; } body .iw .ih-pill input { font-size: var(--fs-body-l); } body .ih-pill .kh-go { height: 40px; padding: 0 14px; } }
 
 /* =====================================================================================================
    Phase 3 — Home (2026-12-03, prototype research_notes/设计学习/prototypes/p26-play-mark; numbers held to Kimi's:
@@ -1725,7 +1775,7 @@ html[lang^="zh"] .hc-tag { letter-spacing: .04em; }
 .ct-go .fav { width: 34px; height: 34px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); color: var(--ink); }
 .ct-go .fav.on { background: var(--accent); box-shadow: none; color: #0b0b0c; }
 /* Chinese eyebrows: the wide tracking meant for uppercase Latin spread the characters apart ("怎 么 玩") */
-html[lang^="zh"] body :is(.hb-k, .hb-hint, .kh-k, .kh-tag, .pbd-k, .s3-k, .ft3-cols b, .ft4-cols b, .side-recent .sr-k, .in-k, .in-card-k, .gw-label, .gw-tag, .eng-tag) { letter-spacing: .04em; }
+html[lang^="zh"] body :is(.hb-k, .hb-hint, .pbd-k, .ft4-cols b, .side-recent .sr-k, .in-k, .gw-label, .gw-tag, .eng-tag) { letter-spacing: .04em; }
 /* the Toolkit and legal pages still use the older .wrap container: give it the same 1180px column as every .pl page */
 #app .wrap { max-width: 1180px; }
 /* studio finish (design review, 2026-12-08). Version tags are neutral grey (yellow only means selected-as-reward);
@@ -1755,79 +1805,6 @@ body .s3:has(#crReady:not([hidden])) .s3-pub { background: var(--k-s3); color: #
 body .s3-send.ready { background: var(--g12); color: var(--g1); box-shadow: none; }
 @media (max-width: 640px) { .s3-work-h { flex-wrap: wrap; row-gap: 8px; } .s3-work-h b { flex-basis: calc(100% - 40px); } .s3-kb { white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { .s3-bar i.n { animation: none; } .s3-ready-crew .s3-confetti { display: none; } }
-
-/* 2026-12-08 intro: first screen from prototype A (headline, prompt box, wall of our six games),
-   second screen from prototype C (the real prompt beside the real game, crew tabs, type glow) */
-.ia { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; max-width: 1240px; min-height: min(calc(100svh - 12px), 900px); margin: 0 auto; padding: clamp(40px, 7vh, 88px) 28px 64px; overflow: hidden; }
-.ia-k { display: inline-flex; align-items: center; gap: 10px; }
-.ia-title { margin: 18px 0 0; font: 900 clamp(52px, 6vw, 92px)/.9 var(--k-display); font-stretch: var(--k-display-stretch); text-transform: uppercase; letter-spacing: -.005em; color: #fff; }
-.ia-title em { font-style: normal; color: var(--k-act-hi); }
-html[lang^="zh"] .ia-title { font-weight: 800; font-size: clamp(42px, 4.8vw, 70px); line-height: 1.12; text-transform: none; letter-spacing: -.01em; }
-.ia-sub { max-width: 520px; margin: 22px 0 0; font-size: var(--fs-body-l); line-height: 1.6; color: rgba(236,236,240,.7); }
-.ia-ask { display: flex; align-items: center; gap: 10px; max-width: 580px; margin-top: 28px; padding: 8px 8px 8px 20px; border-radius: var(--rad-panel); background: var(--g3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), var(--k-lift); transition: box-shadow .2s; }
-.ia-ask:focus-within { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 0 0 4px rgba(255,255,255,.05), var(--k-lift); }
-.ia-ask input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: none; color: #fff; font: 400 var(--fs-body-l)/1.2 var(--body); }
-.ia-ask input::placeholder { color: var(--g9); }
-.ia-ask .kh-go { flex: none; color: var(--k-act-ink, #0c0c0e); }
-.ia-ask .kh-go svg { width: 14px; height: 14px; fill: currentColor; }
-.ia-row { margin-top: 14px; }
-.ia-note { margin: 14px 0 0; max-width: 520px; font-size: var(--fs-small); color: var(--g10); }
-.ia-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; transform: rotate(-4deg); margin-right: 8px; }
-.ia-cov { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; padding: 0; border: 0; border-radius: var(--rad-panel); background: var(--g4); cursor: pointer; transition: box-shadow .3s var(--k-ease), transform .3s var(--k-ease); }
-.ia-cov:nth-child(even) { transform: translateY(36px); }
-.ia-cov img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .3s; }
-.ia-cov::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); pointer-events: none; transition: box-shadow .3s; }
-.ia-wall:has(.on) .ia-cov:not(.on, :hover) img { filter: brightness(.6) saturate(.8); }
-.ia-cov.on, .ia-cov:hover { box-shadow: 0 30px 70px -30px var(--c); }
-.ia-cov.on::after, .ia-cov:hover::after { box-shadow: inset 0 0 0 2px var(--c); }
-.ia-cov:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.ia-cap { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: var(--rad-card); background: rgba(8,8,10,.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: var(--fs-small); color: var(--g10); text-align: left; }
-.ia-cap b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: var(--fs-body); font-weight: 600; }
-.ia-cap span { flex: none; white-space: nowrap; }
-.ia-cap i, .ipg-crew .in-pick i, .ipg-now i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--c); }
-
-.ipg-arrow { color: var(--k-act-hi); }
-.ipg-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: stretch; }
-.ipg-prompt { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: var(--rad-panel); background: var(--g3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-.ipg-k { display: flex; align-items: center; justify-content: space-between; }
-.ipg-prompt .in-prompt { flex: 1; min-height: 168px; margin: 0; padding: 18px; background: #0e0e10; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.ipg-prompt .in-prompt::before { color: var(--k-act-hi); }
-.ipg-type.typing::after { content: ''; display: inline-block; width: 8px; height: 1.05em; margin-left: 2px; vertical-align: -3px; background: var(--k-act-hi); }
-.ipg-prompt .in-receipt-go { margin-top: auto; }
-.ipg-game { position: relative; overflow: hidden; border-radius: var(--rad-panel); background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
-.ipg-game .in-screen { height: 100%; min-height: 100%; border-radius: 0; }
-.ipg-game .in-start img { filter: brightness(.8); }
-.ipg-game .in-start:hover img { filter: brightness(.92); }
-.ipg-game .in-start .ipg-glow { position: absolute; inset: 0; display: block; padding: 0; border-radius: 0; background: radial-gradient(70% 60% at 50% 115%, var(--c, #707078) 0%, color-mix(in srgb, var(--c, #707078) 30%, transparent) 45%, transparent 75%); box-shadow: none; opacity: .7; mix-blend-mode: screen; pointer-events: none; animation: none; }
-.ipg-game .in-start .ipg-go { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: var(--rad-btn); background: linear-gradient(180deg, var(--k-act-hi), var(--k-act) 55%); color: var(--k-act-ink, #0c0c0e); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 0 var(--k-act-edge); font: 600 var(--fs-body-l)/1 var(--body); letter-spacing: 0; animation: none; }
-.ipg-game .in-start:hover .ipg-go { background: var(--k-act-hi); animation: none; }
-.ipg-now { position: absolute; z-index: 2; left: 14px; top: 14px; display: inline-flex; align-items: center; padding: 7px 10px; border-radius: var(--rad-tag); background: rgba(8,8,10,.74); font: 400 10px/1 var(--k-px); letter-spacing: .12em; color: var(--g10); pointer-events: none; }
-.ipg-now b { margin-left: 4px; color: #fff; font-weight: 400; letter-spacing: .06em; }
-html[lang^="zh"] .ipg-now { font: 600 var(--fs-small)/1 var(--body); letter-spacing: .02em; }
-.ipg-game:has(iframe) .ipg-now { display: none; }
-.ipg-right { display: flex; flex-direction: column; min-width: 0; }
-.ipg-right .ipg-game { flex: 1; }
-.ipg-crew { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.ipg-crew .in-pick { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 0; border-radius: var(--rad-pill); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); color: var(--g11); font: 500 var(--fs-small)/1 var(--body); cursor: pointer; }
-.ipg-crew .in-pick i { margin-right: 8px; }
-.ipg-crew .in-pick:hover { color: #fff; background: rgba(255,255,255,.08); }
-.ipg-crew .in-pick.on { color: #fff; background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); }
-@media (max-width: 900px) {
-  .ia { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 32px 16px 24px; gap: 28px; }
-  .ia-title { font-size: clamp(44px, 12vw, 64px); }
-  html[lang^="zh"] .ia-title { font-size: clamp(36px, 10vw, 52px); }
-  .ia-wall { transform: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .ia-cov, .ia-cov:nth-child(even) { transform: none; border-radius: var(--rad-card); }
-  .ia-cap { display: none; }
-  .ipg-split { grid-template-columns: minmax(0, 1fr); }
-  .ipg-right { order: -1; }
-  .ipg-game { aspect-ratio: 16 / 10; }
-  .ipg-prompt .in-prompt { min-height: 0; }
-  .ipg-crew { flex-wrap: nowrap; overflow-x: auto; margin-right: -14px; padding-right: 14px; scrollbar-width: none; }
-  .ipg-crew .in-pick { flex: none; }
-}
-@media (min-width: 901px) { .ipg-game { min-height: 420px; } }
-@media (prefers-reduced-motion: reduce) { .ia-cov, .ia-cov img { transition: none; } }
 
 /* 2026-12-08 brand page (#/brand, from intro prototype B) */
 .br .pl-head h1 { margin-top: 12px; }
@@ -1887,7 +1864,6 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
 @media (max-width: 900px) {
   .br-grid > * { grid-column: 1 / -1; }
   .br-sw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ia-ask .kh-go { padding: 0 14px; }
   .br-mark { height: 60px; } .br-lock { height: 42px; } .br-light img { height: 30px; }
   .br-pair { gap: 20px; }
 }

@@ -276,59 +276,106 @@
   // ---------- home v5 (2026-12-02): like a studio app. Sidebar on the left (index.html), the make box on the right:
   // a row of genre characters fused to the box, a game wallpaper behind it, then Explore / My games. ----------
   let heroStages = [];
-  // ---------- intro page (#/intro, 2026-12-02; first screen redone 2026-12-08 from prototype A + C, reports/intro-prototypes-2026-12-08):
-  // for people who have never heard of Gamie (launch posts, ads, lists). First screen: one headline, the prompt box and a wall of
-  // the six games our studio made; the box types each game's idea in turn and its cover lights up. Second screen: the real
-  // prompt beside the real game, one tab per crew, with the crew's type glow behind the game. ----------
-  const INTRO_DEMO = ['sunset-coast-gp', 'neon-fare', 'yard-siege', 'moss-hop', 'prism-garden', 'neon-lanes'];
-  // each game's idea in a short sentence (the full prompt we typed is on the second screen and on the game's page)
-  const INTRO_IDEA = {
-    'sunset-coast-gp': ['A 3D arcade racer on a seaside circuit at golden hour: three AI cars, three laps, drift to fill a boost meter', '黄昏海边赛道上的 3D 街机赛车：三辆 AI 车、三圈，漂移攒加速'],
-    'neon-fare': ['A 3D city taxi game: pick up passengers at glowing curb markers and beat their timer', '3D 城市出租车：到发光的路边标记接客，在倒计时前送到'],
-    'yard-siege': ['A 3D third-person shooter: a hooded ranger with a sci-fi blaster holds a walled yard against knights', '3D 第三人称射击：戴兜帽的游侠拿着爆能枪守住院子，挡住一波波骑士'],
-    'moss-hop': ['A polished 2D platformer about a small moss sprite hopping through a forest at dusk', '一款精致的 2D 平台跳跃：小苔藓精灵在黄昏的森林里跳来跳去'],
-    'prism-garden': ['A calm light-beam puzzle: rotate mirrors and prisms to guide the light to every crystal', '安静的光束解谜：转动镜子和棱镜，把光引到每一颗水晶'],
-    'neon-lanes': ['A neon rhythm game: notes glide down four lanes in time with music made live in the browser', '霓虹节奏游戏：音符沿四条轨道落下，音乐在浏览器里实时合成'],
-  };
-  const ideaOf = id => (INTRO_IDEA[id] || [])[ZH ? 1 : 0] || '';
-  // the brand's three pixel blocks (kit.css .px3)
-  const PX3 = '<span class="px3" aria-hidden="true"><i></i><i></i><i></i></span>';
+  // ---------- intro page (#/intro, 2026-12-02): for people who have never heard of Gamie (launch posts, ads, lists).
+  // It proves the promise with a game you can play right here, the prompt that made it, and genres to start from. ----------
+  const INTRO_DEMO = ['moss-hop', 'neon-lanes', 'prism-garden', 'sunset-coast-gp'];
+  // characters are original (made for Gamie); each card nods to a genre, never to a particular game
+  const INTRO_CARDS = [
+    { id: 'racer', badge: ['Racing', '赛车'], genre: 'racing', k: ['STREET', '街头'], n: ['RACER', '极速赛车'], hud: 'nitro',
+      idea: ['A neon street racer: drift through night city corners to charge nitro and beat three rivals over three laps.', '霓虹街头赛车：在夜晚城市的弯道漂移攒氮气，三圈内甩开三个对手。'] },
+    { id: 'city', badge: ['Open world', '开放世界'], genre: 'driving', k: ['OPEN', '开放'], n: ['CITY', '城市'], hud: 'map',
+      idea: ['A small open city at sunset: drive around, take odd jobs from quirky locals and explore every street.', '日落时分的小型开放城市：开车闲逛，帮古怪的居民跑腿，把每条街都逛一遍。'] },
+    { id: 'quest', badge: ['Adventure', '冒险'], genre: '', k: ['FANTASY', '奇幻'], n: ['QUEST', '冒险'], hud: 'hearts',
+      idea: ['A small fantasy adventure: explore a forest valley, solve light puzzles in old ruins and find three lost crystals.', '一段奇幻小冒险：探索森林山谷，在古老遗迹里解光线谜题，找回三颗丢失的水晶。'] },
+    { id: 'blocks', badge: ['Sandbox', '沙盒'], genre: '', k: ['BLOCK', '方块'], n: ['WORLD', '世界'], hud: 'stack',
+      idea: ['A cozy block-building sandbox: mine blocks, craft simple tools and build a home before night falls.', '温馨的方块建造沙盒：挖方块、做简单工具，天黑前给自己盖一座小房子。'] },
+    { id: 'ops', badge: ['Shooter', '射击'], genre: 'shooter', k: ['TACTICAL', '战术'], n: ['OPS', '射击'], hud: 'ammo',
+      idea: ['A top-down tactical shooter: lead a small squad room by room, use cover and get the hostage out.', '俯视角战术射击：带一支小队逐个房间推进，利用掩体，把人质救出来。'] },
+    { id: 'dj', badge: ['Rhythm', '节奏'], genre: 'rhythm', k: ['NEON', '霓虹'], n: ['RHYTHM', '节奏'], hud: 'eq',
+      idea: ['A neon rhythm game: tap four lanes in time with the music and keep your combo going.', '霓虹节奏游戏：跟着音乐敲四条轨道，别让连击断掉。'] },
+  ];
+  const introCart = (c, i) => `<button class="iw-cart ic-${c.id}" data-cart="${c.id}" style="--i:${i};--lift:${[44, 16, 2, 2, 16, 44][i]}px" aria-label="${esc(ZH ? c.k[1] + c.n[1] : c.k[0] + ' ' + c.n[0])}"><span class="iw-shell" aria-hidden="true"><i class="iw-led"></i></span><span class="iw-label" aria-hidden="true"><img src="assets/intro/char-${c.id}.webp" alt="" loading="lazy" onerror="this.remove()"></span><span class="iw-k" aria-hidden="true">${ZH ? c.k[1] : c.k[0]}</span><b class="iw-n" aria-hidden="true">${ZH ? c.n[1] : c.n[0]}</b></button>`;
 
-  // the first screen: until the visitor touches the box it types one game's idea after another and lights that cover.
-  // A cover click puts its idea in the box; MAKE IT hands the sentence to the studio (toStudio in introPage).
-  function introHero(T, toStudio) {
-    const hero = $('#ia'), input = $('#ihIdea'), covs = $$('.ia-cov', hero);
-    let job = 0, timer = 0, touched = false, lit = null, k = 0;
-    const light = el => { covs.forEach(c => c.classList.toggle('on', c === el)); lit = el; };
-    const typeInto = (text, done) => {
-      const me = ++job, chars = [...text]; let i = 0; input.value = '';
-      if (CALM) { input.value = text; if (done) done(); return; }
-      const step = () => { if (me !== job || !hero.isConnected) return; input.value = chars.slice(0, ++i).join(''); input.scrollLeft = input.scrollWidth; if (i < chars.length) timer = setTimeout(step, (ZH ? 90 : 34) + Math.random() * 30); else if (done) done(); };
-      timer = setTimeout(step, 250);
+  // the intro hero: a voxel world that builds itself from what you type (world.js, loaded on demand with three.js).
+  // The island is a toy that shows the idea; MAKE IT / PRESS START hands the sentence to the studio (toStudio in introPage).
+  function introWorld(T, toStudio) {
+    const hero = $('#iw'), input = $('#ihIdea'), carts = $$('.iw-cart', hero), countEl = $('#iwCount'), worldEl = $('#iwWorld');
+    let world = null, typingJob = 0, demoOn = false, demoTimer = 0, touched = false, demoIdx = 0, lastCart = null;
+    const hand = $('.iw-hand', hero);
+    const mark = el => {
+      carts.forEach(c => c.classList.toggle('on', c === el)); lastCart = el;
+      // on phones the cartridges are a swipeable row: bring the chosen one to the middle (inside the row only, never the page)
+      if (el && hand.scrollWidth > hand.clientWidth + 4) hand.scrollTo({ left: el.offsetLeft - (hand.clientWidth - el.offsetWidth) / 2, behavior: CALM ? 'auto' : 'smooth' });
     };
+    const cls = (k, v) => hero.classList.toggle(k, v);
+    const sync = () => world && world.setText(input.value);
+    const typeInto = (text, done, quiet = false) => {
+      const job = ++typingJob; input.value = ''; if (!quiet) sync(); let i = 0; const chars = [...text];
+      const step = () => { if (job !== typingJob || !hero.isConnected) return; input.value = chars.slice(0, ++i).join(''); if (!quiet) sync(); if (i < chars.length) setTimeout(step, CALM ? 0 : (ZH ? 120 : 45) + Math.random() * (quiet ? 20 : 40)); else if (done) done(); };
+      setTimeout(step, quiet ? 120 : 200);
+    };
+    // a cartridge: the island ripples into that world while its sentence types itself, then the mascot lands
+    const WORLD_ZH = { '1-1': '草原', RACE: '赛道', WOODS: '森林', FROST: '雪原', CITY: '城市', QUEST: '冒险', BLOCKS: '方块', OPS: '战术', STAGE: '舞台', SHORE: '海岸' };
+    const card = $('#iwCard', hero); let worldNo = 1, cardT = 0;
+    const showCard = name => {
+      if (!card || CALM) return; worldNo++;
+      $('i', card).textContent = `${T('WORLD', '世界')} ${worldNo}`; $('b', card).textContent = ZH ? (WORLD_ZH[name] || name) : name;
+      card.classList.remove('show'); void card.offsetWidth; card.classList.add('show'); cls('carding', true);
+      clearTimeout(cardT); cardT = setTimeout(() => cls('carding', false), 1700);
+    };
+    // where the burst of sparks starts: the top middle of the cartridge
+    const fromCart = el => { if (!el) return null; const h = hero.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - h.left, y: Math.max(r.top + 30, h.top + 40) - h.top }; };
+    // a cartridge: sparks burst out of it, the island ripples into that world and the sky changes with it, the world's name
+    // shows for a moment, the mascot lands on its own; the sentence types itself in the prompt
+    const swapTo = (el, done) => { const idea = ideaOf(el); if (!world) return typeInto(idea, done); world.swap(idea, fromCart(el)); showCard(worldEl.textContent); typeInto(idea, () => { if (world) world.finish(); if (done) done(); }, true); };
+    const cardOf = el => INTRO_CARDS.find(x => x.id === (el && el.dataset.cart));
+    const ideaOf = el => { const c = cardOf(el); return c ? (ZH ? c.idea[1] : c.idea[0]) : ''; };
     const demo = () => {
-      if (touched || !hero.isConnected) return;
-      const el = covs[k++ % covs.length]; light(el);
-      typeInto(ideaOf(el.dataset.cov), () => { if (!touched) timer = setTimeout(demo, 2600); });
+      if (touched || !hero.isConnected || !world) return; demoOn = true;
+      const first = demoIdx === 0, el = carts[demoIdx++ % carts.length]; mark(el);
+      const next = () => { demoTimer = setTimeout(() => { if (demoOn) demo(); }, 5600); };
+      if (first) typeInto(ideaOf(el), () => { if (!demoOn) return; world.finish(); next(); });
+      else swapTo(el, () => { if (demoOn) next(); });
     };
-    const stop = () => { job++; clearTimeout(timer); };
-    const take = () => { if (touched) return; touched = true; stop(); input.value = ''; light(null); };
+    const stopDemo = () => { demoOn = false; clearTimeout(demoTimer); typingJob++; };
+    const take = () => { if (touched) return; touched = true; if (demoOn) { stopDemo(); input.value = ''; sync(); if (world) world.reset(); mark(null); } };
     input.addEventListener('focus', take);
-    input.addEventListener('input', () => { take(); light(null); });
-    covs.forEach(el => el.addEventListener('click', () => {
-      touched = true; stop(); light(el); track('intro/cov', el.dataset.cov, true);
-      typeInto(ideaOf(el.dataset.cov), () => input.focus({ preventScroll: true }));
+    input.addEventListener('input', () => { take(); stopDemo(); mark(null); sync(); });
+    carts.forEach(el => el.addEventListener('click', () => {
+      touched = true; stopDemo(); mark(el); el.classList.remove('ins'); void el.offsetWidth; el.classList.add('ins');
+      track('intro/cart', el.dataset.cart, true); swapTo(el);
     }));
-    $('#ihPill').addEventListener('submit', e => {
-      e.preventDefault();
-      // pressed while a cover's idea is still typing: hand over the whole sentence, not the half-typed one
-      const full = lit ? ideaOf(lit.dataset.cov) : '';
-      if (full && full.startsWith(input.value)) { stop(); input.value = full; }
-      const v = input.value.trim();
-      track('intro/pill', v ? (lit ? 'cov-' + lit.dataset.cov : 'idea') : 'empty', true);
-      toStudio(v);
-    });
-    if (CALM) { light(covs[0]); input.value = ideaOf(covs[0].dataset.cov); } else setTimeout(demo, 600);
+    const go = () => {
+      // pressed while a cartridge is mid-demo or mid-typing: hand over its whole sentence, not the half-typed one
+      if (lastCart && ideaOf(lastCart).startsWith(input.value) && input.value.length < ideaOf(lastCart).length) { typingJob++; input.value = ideaOf(lastCart); sync(); }
+      const v = input.value.trim(), c = cardOf(lastCart);
+      track('intro/pill', v ? (c ? 'cart-' + c.id : 'idea') : 'empty', true);
+      if (!v || !world || CALM || !CREATE_API) { toStudio(v); return; }
+      stopDemo(); const was = world.built; world.finish(); setTimeout(() => toStudio(v), was ? 0 : 1100);
+    };
+    $('#ihPill').addEventListener('submit', e => { e.preventDefault(); go(); });
+    $('#iwStart').addEventListener('click', go);
+    import('./world.js?v=14').then(m => {
+      if (!hero.isConnected) return;
+      world = m.mount(hero, {
+        calm: CALM,
+        band: () => { const r = el => el.getBoundingClientRect(), h = r(hero), top = r($('.iw-top', hero)), dock = r($('.iw-dock', hero)), st = r($('#iwStart')); return { flat: [top.bottom - h.top + 8, dock.top - h.top - 8], built: [st.bottom - h.top + 8, dock.top - h.top - 8] }; },
+        sparkFrom: () => {
+          const h = hero.getBoundingClientRect(), r = input.getBoundingClientRect(), cs = getComputedStyle(input);
+          const m = introWorld.meas || (introWorld.meas = document.createElement('canvas').getContext('2d')); m.font = cs.font;
+          const x = Math.min(r.right - 16, r.left + parseFloat(cs.paddingLeft) + m.measureText(input.value).width - input.scrollLeft);
+          return { x: x - h.left, y: r.top + r.height * 0.3 - h.top };
+        },
+        onCount: n => { countEl.textContent = String(n).padStart(3, '0'); },
+        onTheme: (name, k) => { worldEl.textContent = name; const ink = m.SKY && m.SKY[k] && m.SKY[k].ink; if (ink) hero.style.setProperty('--iw-ink', ink); },
+        onBuilt: () => cls('built', true), onLanded: () => cls('landed', true), onReset: () => { cls('built', false); cls('landed', false); },
+      });
+      heroStages.push(world); cls('live', true);
+      if (document.fonts) document.fonts.ready.then(() => world && world.refit());
+      if (input.value) sync();
+      if (CALM) { mark(carts[0]); input.value = ideaOf(carts[0]); sync(); world.finish(true); }
+      else setTimeout(demo, 700);
+    }).catch(() => cls('nogl', true));
   }
 
   // ---------- the game wall (intro, STAGE 03): two rows that scroll on their own. Top row: games made on Gamie.
@@ -384,26 +431,33 @@
     const step = (n, ic, h, p) => `<li class="in-step"><span class="in-step-n">${n}</span><span class="in-step-ic">${PIX(ic, 3)}</span><b>${h}</b><p>${p}</p></li>`;
     app.innerHTML = `
       <section class="intro" data-noi18n>
-        <div class="ia" id="ia">
-          <div class="ia-copy">
-            <span class="in-k ia-k">${PX3}GAMIE · ${T('AI GAME STUDIO', 'AI 游戏工作室')}</span>
-            <h1 class="ia-title">${T('Type a sentence.<br><em>Play</em> the game.', '写一句话，<br><em>玩</em>你的游戏。')}</h1>
-            <p class="ia-sub">${T('Gamie turns your idea into a small web game you can play, change and share. No code. Nothing to install.', 'Gamie 把你的点子变成一个能玩、能改、能分享的网页小游戏。不用写代码，也不用安装。')}</p>
-            <form class="ia-ask" id="ihPill"><input id="ihIdea" maxlength="400" autocomplete="off" placeholder="${T('Describe a game you want to play', '描述一个你想玩的游戏')}" aria-label="${T('Describe a game you want to play', '描述一个你想玩的游戏')}"><button class="kh-go" type="submit"><span>${T('Make it', '做出来')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></form>
-            <div class="ia-row"><a class="in-ghost" href="#introPlay" data-introscroll>${T('Play one first', '先玩一款')}<span aria-hidden="true">↓</span></a></div>
-            <p class="ia-note">${T('Every game here was made on Gamie from one sentence. Pick one to try its idea.', '这里每一款都是 Gamie 用一句话做出来的。点一款，试试它的点子。')}</p>
+        <div class="iw" id="iw">
+          <div class="iw-fx" aria-hidden="true"></div>
+          <div class="iw-stagecard" id="iwCard" aria-hidden="true"><i></i><b></b></div>
+          <div class="iw-hud" aria-hidden="true"><span><i>1UP</i>${T('BLOCKS', '方块')} <b id="iwCount">000</b></span><span>${T('WORLD', '世界')} <b id="iwWorld">1-1</b></span></div>
+          <div class="iw-top">
+            <span class="in-k">GAMIE · ${T('AI GAME STUDIO', 'AI 游戏工作室')}</span>
+            <h1 class="iw-title">${T('<span>Type a sentence.</span><span>Play the game.</span>', '<span>写一句话，</span><span>玩到一个游戏。</span>')}</h1>
+            <p class="iw-sub">${T('Gamie turns your idea into a small web game you can play, change and share. No code. Nothing to install.', 'Gamie 把你的点子变成一个能玩、能改、能分享的网页小游戏。不用写代码，也不用安装。')}</p>
           </div>
-          <div class="ia-wall">${demos.map(m => `<button type="button" class="ia-cov" data-cov="${m.id}" style="--c:${glowC(m.genre, m.title)}" aria-label="${esc(T('Use the idea behind ', '用这款的点子：') + m.title)}"><img src="made/covers/${m.id}-art.webp" alt="" decoding="async"><span class="ia-cap"><b>${esc(m.title)}</b><span><i></i>${m.kind} · ${esc(m.genre)}</span></span></button>`).join('')}</div>
+          <button class="iw-start" id="iwStart" type="button" tabindex="-1"><span>▶ ${T('PRESS START', '按开始')}</span></button>
+          <div class="iw-dock">
+            <form class="ih-pill" id="ihPill"><input id="ihIdea" maxlength="400" autocomplete="off" placeholder="${T('Start typing… every letter drops a block', '开始打字…每个字都会落下方块')}" aria-label="${T('Describe a game you want to play', '描述一个你想玩的游戏')}"><button class="kh-go" type="submit"><span>${T('MAKE IT', '开做')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></form>
+            <p class="ih-hint">${T('Type to build · or pick a cartridge', '打字就会搭起来 · 也可以挑一张卡带')}</p>
+          </div>
+          <div class="iw-hand">${INTRO_CARDS.map(introCart).join('')}</div>
+          <a class="in-ghost iw-play" href="#introPlay" data-introscroll>${T('Play one first', '先玩一个')}<span aria-hidden="true">↓</span></a>
         </div>
 
-        <section class="in-sec ipg" id="introPlay">
-          <div class="in-head in-head-c"><span class="in-k">STAGE 01 · ${T('PLAY ONE NOW', '现在就玩')}</span><h2>${T('One sentence <span class="ipg-arrow">→</span> a game you can play.', '一句话 <span class="ipg-arrow">→</span> 一款能玩的游戏。')}</h2><p>${T('The sentence we typed, and the game Gamie made from it. Press start and play it in this page.', '我们写的那句话，和 Gamie 用它做出来的游戏。按开始，就在这一页里玩。')}</p></div>
-          <div class="ipg-split">
-            <aside class="ipg-prompt" id="inReceipt"></aside>
-            <div class="ipg-right">
-              <div class="ipg-game" id="icGame"><div class="in-screen" id="inScreen"></div><span class="ipg-now" aria-hidden="true"><i></i>${T('NOW PLAYING', '正在玩')} · <b id="inNow"></b></span></div>
-              <div class="ipg-crew" role="tablist" aria-label="${T('Games', '游戏')}">${demos.map((m, i) => `<button type="button" role="tab" class="in-pick" data-demo="${m.id}" aria-selected="${!i}" style="--c:${glowC(m.genre, m.title)}"><i></i>${esc(m.genre)}</button>`).join('')}</div>
+        <section class="in-sec" id="introPlay">
+          <div class="in-head in-head-c"><span class="in-k">STAGE 01 · ${T('PLAY ONE NOW', '现在就玩')}</span><h2>${T('This came from one sentence.', '这只是一句话做出来的。')}</h2><p>${T('Each game here was made on Gamie from the prompt beside it. Press start and play it in this page.', '这里的每个游戏都是在 Gamie 上，用旁边那句提示词做出来的。按开始，就在这一页里玩。')}</p></div>
+          <div class="in-play">
+            <div class="in-cab">
+              <div class="in-cab-top"><span>${T('NOW PLAYING', '正在播放')}</span><b id="inNow"></b></div>
+              <div class="in-screen" id="inScreen"></div>
+              <div class="in-picks" role="tablist" aria-label="${T('Games', '游戏')}">${demos.map((m, i) => `<button role="tab" class="in-pick${i ? '' : ' on'}" data-demo="${m.id}" aria-selected="${!i}"><img src="made/covers/${m.id}-art.webp" alt="" loading="lazy"><span>${esc(m.title)}</span></button>`).join('')}</div>
             </div>
+            <aside class="in-receipt" id="inReceipt"></aside>
           </div>
         </section>
 
@@ -501,7 +555,7 @@
       $('[data-soon-play]', modalBody)?.addEventListener('click', () => { closeModal(); $('#introPlay')?.scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'start' }); });
       track('intro/soon', '', true);
     };
-    introHero(T, toStudio);
+    introWorld(T, toStudio);
     // the wall only drifts while it is on screen
     const gw = $('.gw'); if (gw && 'IntersectionObserver' in window) { gw.classList.add('gw-off'); new IntersectionObserver(es => gw.classList.toggle('gw-off', !es[0].isIntersecting)).observe(gw); }
     const typeIn = el => { const t = el.dataset.type || ''; if (CALM) { el.textContent = t; return; } let i = 0; el.classList.add('typing'); const step = () => { el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(step, 16); else el.classList.remove('typing'); }; step(); };
@@ -514,41 +568,22 @@
       if (CALM) { st3.classList.add('on', 'calm'); sec.textContent = '23'; } else new IntersectionObserver(es => run(es[0].isIntersecting), { threshold: .3 }).observe(st3);
     }
     $$('.cap-devices .cap-vis, .cap-feel .cap-vis').forEach(el => { const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io2.disconnect(); e.target.closest('.cap')?.classList.add('in'); } }), { threshold: .4 }); io2.observe(el); });
-    // the second screen: the prompt types itself beside the game's poster (crew glow behind it) until you press start,
-    // then the real game in an iframe
-    let promptJob = 0;
-    const typePrompt = (el, text) => {
-      const me = ++promptJob; if (CALM) { el.textContent = text; return; }
-      let i = 0; el.classList.add('typing');
-      const step = () => { if (me !== promptJob || !el.isConnected) return; i = Math.min(text.length, i + 3); el.textContent = text.slice(0, i); if (i < text.length) setTimeout(step, 16); else el.classList.remove('typing'); };
-      step();
-    };
-    let promptSeen = false;
+    // the demo cabinet: a poster until you press start, then the real game in an iframe
     const show = (id, play) => {
       const m = demos.find(x => x.id === id) || demos[0]; if (!m) return;
       $('#inNow').textContent = m.title;
-      $('#icGame').style.setProperty('--c', glowC(m.genre, m.title));
       $('#inScreen').innerHTML = play
         ? `<iframe src="made/${m.id}.html?v=${m.v || 1}" title="${esc(m.title)}" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`
-        : `<button class="in-start" data-start="${m.id}"><img src="made/covers/${m.id}-art.webp" alt=""><span class="ipg-glow" aria-hidden="true"></span><span class="ipg-go">▶ ${T('Press start', '开始玩')}</span></button>`;
-      if (play) return;
+        : `<button class="in-start" data-start="${m.id}"><img src="made/covers/${m.id}-art.webp" alt=""><span>${PIX('play', 4)}${T('PRESS START', '按开始')}</span></button>`;
       $('#inReceipt').innerHTML = `
-        <span class="in-k ipg-k"><span>${T('THE PROMPT', '提示词')}</span>${PX3}</span>
-        <p class="in-prompt"><span class="ipg-type"></span></p>
+        <span class="in-k">${T('THE PROMPT', '提示词')}</span>
+        <p class="in-prompt">${esc(m.prompt)}</p>
         <div class="in-meta"><span>${m.kind}</span><span>${esc(m.genre)}</span>${m.model ? `<span>${esc(m.model)}</span>` : ''}${m.edits && m.edits.length ? `<span>${T(`+${m.edits.length} edit${m.edits.length > 1 ? 's' : ''}`, `另改了 ${m.edits.length} 次`)}</span>` : ''}</div>
         <p class="in-controls"><b>${T('Controls', '操作')}</b>${esc(m.controls)}</p>
         <div class="in-receipt-go"><a class="in-ghost" href="#/made/${m.id}">${T('Open full game', '打开完整页面')}<span aria-hidden="true">›</span></a><button class="in-ghost" data-remix="${m.id}">${T('Remix this prompt', '用这句改一个')}</button></div>`;
       $$('.in-pick').forEach(b => { const on = b.dataset.demo === m.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-      // the prompt types itself once the section is on screen, and again on every tab
-      const tEl = $('.ipg-type'); $('.in-prompt').setAttribute('aria-label', m.prompt);
-      if (promptSeen) typePrompt(tEl, m.prompt);
     };
     show(demos[0]?.id, false);
-    const icSec = $('#introPlay');
-    if (icSec && 'IntersectionObserver' in window && !CALM) {
-      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); promptSeen = true; const on = $('.in-pick.on'); typePrompt($('.ipg-type'), (demos.find(x => x.id === on?.dataset.demo) || demos[0]).prompt); }, { threshold: .35 });
-      io.observe(icSec);
-    } else { promptSeen = true; $('.ipg-type').textContent = demos[0]?.prompt || ''; }
     app.querySelector('.intro').addEventListener('click', e => {
       const st = e.target.closest('[data-start]'); if (st) { show(st.dataset.start, true); track('intro/play', st.dataset.start, true); return; }
       const pk = e.target.closest('[data-demo]'); if (pk) { show(pk.dataset.demo, false); return; }
@@ -1228,16 +1263,6 @@
   };
   // ---------- Made with Gamie: games our own AI studio made (made.js); each page shows the prompt behind it ----------
   const MADE = (window.PB_MADE || []).map(m => ({ ...m, title: ZH && m.title_zh ? m.title_zh : m.title, blurb: m.blurb[ZH ? 1 : 0], genre: m.genre[ZH ? 1 : 0], controls: m.controls[ZH ? 1 : 0] }));
-  const showCard = (m, i = 0) => `
-    <article class="card dcard gcard rv" style="--d:${Math.min(i, 8) * 30}ms" data-noi18n>
-      <a class="dlink" href="#/made/${m.id}" aria-label="${esc(m.title)}: ${ZH ? '玩' : 'play'}">
-        <div class="media has-cover"><img class="cover" src="made/covers/${m.id}-art.webp" alt="" loading="lazy" decoding="async"><div class="scan"></div>
-          <div class="top"><span><span class="chip">${m.kind}</span></span><span></span></div>
-          <span class="playbtn" aria-hidden="true">${playIco}</span>
-        </div>
-      </a>
-      <div class="gmeta"><h3>${esc(m.title)}</h3><div class="gby"><span class="gsub">${esc(m.genre)} · ${ZH ? 'Gamie 制作' : 'Made with Gamie'}</span></div></div>
-    </article>`;
   // Made with Gamie game page (stage 3, 2026-12-03; prototype p10-play "Gamie game"). One job: play it, then make your own
   // from its sentence. The game loads only after PLAY (it used to start on arrival, full screen). Saved as "gamie:made/<id>".
   function madeGamePage(id) {
@@ -1538,6 +1563,8 @@
   // ---------- brand (#/brand, 2026-12-08, from intro prototype B): how Gamie looks, on one page, for press, partners and
   // creators. Every rule and colour here comes from docs/DESIGN.md (brand kit V3, colours, type); the files are the
   // ones in brand/, served as they are. ----------
+  // the three pixel squares from the V3 logo, the site's one "working" mark (.px3 in kit.css)
+  const PX3 = '<span class="px3" aria-hidden="true"><i></i><i></i><i></i></span>';
   function brandPage() {
     const T = (en, zh) => (ZH ? zh : en);
     const COLORS = [
@@ -1669,7 +1696,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 52, CLOUD_V = 12;
+  const CREATE_V = 53, CLOUD_V = 12;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
