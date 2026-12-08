@@ -1998,3 +1998,30 @@ html[lang^="zh"] .hc-tag { letter-spacing: .04em; }
 html[lang^="zh"] body :is(.hb-k, .hb-hint, .kh-k, .kh-tag, .pbd-k, .s3-k, .ft3-cols b, .ft4-cols b, .side-recent .sr-k, .in-k, .in-card-k, .gw-label, .gw-tag, .eng-tag) { letter-spacing: .04em; }
 /* the Toolkit and legal pages still use the older .wrap container: give it the same 1180px column as every .pl page */
 #app .wrap { max-width: 1180px; }
+/* studio finish (design review, 2026-12-08). Version tags are neutral grey (yellow only means selected-as-reward);
+   the waiting room and STAGE CLEAR stand the crew member on its type glow (--c, set by create.js, grey when no genre);
+   progress and confetti are the brand's pixel blocks, moving in whole steps with no easing or transparency;
+   Publish is the play screen's one orange button, so the composer's send turns Chalk instead of orange. */
+.s3-v { background: var(--k-s2); }
+.s3-v.on, .s3-drawer .cr-vtag.on { background: var(--g6); color: #fff; box-shadow: inset 0 0 0 1px var(--k-line-3); }
+.s3-v small { opacity: 1; color: var(--g10); }
+.s3-mini-art.glow { width: 72px; height: 72px; border-radius: var(--rad-card); box-shadow: inset 0 0 0 1px var(--k-line-2); }
+.s3-mini-art.glow .crew { width: 46px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.35)); }
+.s3-now { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.s3-now .px3, .s3-work-h .px3 { flex: none; height: 12px; }
+.s3-bar { gap: 4px; }
+.s3-bar i, .s3-work .s3-bar i { height: auto; aspect-ratio: 1; border-radius: 0; }
+.s3-bar i.n { background: var(--k-act); animation: s3Px .6s steps(1) infinite; }
+@keyframes s3Px { 50% { background: var(--k-s3); } }
+.s3-work .s3-bar { grid-template-columns: repeat(24, 8px); }
+.s3-ready-crew.glow { position: relative; display: grid; place-items: center; width: 132px; height: 132px; border-radius: var(--rad-pill); box-shadow: inset 0 0 0 1px var(--k-line-2); }
+.s3-ready-crew.glow .crew { width: 76px; filter: drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
+.s3-ready-crew .s3-confetti { position: absolute; z-index: -1; inset: auto; left: 50%; top: 50%; width: 0; height: 0; }
+.s3-ready-crew .s3-confetti i { top: -3px; left: -3px; width: 6px; height: 6px; animation: s3Scatter 1.6s steps(12, end) 1 both; }
+@keyframes s3Scatter { 0% { transform: translate(0, 0); } 35% { transform: translate(var(--x), var(--y)); } 100% { transform: translate(var(--x), calc(var(--y) + 100vh)); } }
+body .s3-pub:not(.done) { background: var(--k-act); color: var(--k-act-ink, #0c0c0e); box-shadow: 0 2px 0 var(--k-act-edge); }
+body .s3-pub:not(.done):hover:not(:disabled) { background: var(--k-act-hi); }
+body .s3:has(#crReady:not([hidden])) .s3-pub { background: var(--k-s3); color: #fff; box-shadow: inset 0 0 0 1px var(--k-line-2); }
+body .s3-send.ready { background: var(--g12); color: var(--g1); box-shadow: none; }
+@media (max-width: 640px) { .s3-work-h { flex-wrap: wrap; row-gap: 8px; } .s3-work-h b { flex-basis: calc(100% - 40px); } .s3-kb { white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .s3-bar i.n { animation: none; } .s3-ready-crew .s3-confetti { display: none; } }

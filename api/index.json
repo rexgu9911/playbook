@@ -1,7 +1,7 @@
 {
  "name": "Gamie API",
  "version": 1,
- "updated": "2026-12-08T06:52:36+00:00",
+ "updated": "2026-12-08T07:23:46+00:00",
  "base": "https://gamie.io/api",
  "endpoints": {
   "recipes": "recipes.json",

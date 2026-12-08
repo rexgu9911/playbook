@@ -221,6 +221,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       return (CREW_RX.find(([, rx]) => rx.test(txt)) || [g || 'gamie'])[0];
     };
     const crew = (state = '', id = crewOf()) => host.crew ? host.crew(id, 's3-crew', state) : '';
+    // type glow (DESIGN.md: .glow + --c): the crew colour of the game's genre, neutral grey when there is none
+    const glowOf = () => { const id = crewOf(); return id === 'gamie' ? '#707078' : CREW_COL[id]; };
+    // the brand's three pixel blocks (kit.css .px3): the one "working" motif across the site
+    const PX3 = '<span class="px3" aria-hidden="true"><i></i><i></i><i></i></span>';
     // where it plays and how a run works, in our own words (the plan's words stay as written)
     const PLAT = () => [['both', T('Phone and computer', '手机和电脑')], ['computer', T('Computer', '电脑')], ['phone-portrait', T('Phone, held upright', '手机竖屏')], ['phone-landscape', T('Phone, sideways', '手机横屏')]];
     const MODES = () => [['arcade', T('Arcade', '街机'), T('one run, one high score', '一局一个最高分')], ['levels', T('Levels', '关卡'), T('1 to 3 stars each, progress saved', '每关 1 到 3 星，进度会保存')]];
@@ -281,7 +285,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const idea = $('#crIdea', root), had = idea && document.activeElement === idea;
       if (idea && w) w.idea = idea.value;
       app.dataset.mode = m;
-      app.style.setProperty('--crew', CREW_COL[crewOf()]);
+      app.style.setProperty('--crew', CREW_COL[crewOf()]); app.style.setProperty('--c', glowOf());
       const ml = $('.s3-model', root); if (ml && view.contains(ml)) $('#crMSlot', root).append(ml);
       if (m === 'play') { view.innerHTML = ''; return; }
       if (m === 'wait' && was === 'wait' && $('.s3-wait', view)) { updBuild(); return; }   // keep the mini game running
@@ -305,8 +309,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const p = st.project, b = st.busy, [mf, mn, mz] = MINI[crewOf()] || MINI.gamie;
       return `<div class="s3-wait">
         <div class="s3-wait-l" role="status">
-          <div class="s3-mini"><span class="s3-mini-art">${crew('work')}</span><div><b data-noi18n>${esc(p?.title || T('Your game', '你的游戏'))}</b><span data-noi18n>${tagLine()}</span></div></div>
-          <div class="s3-prog"><div class="s3-prog-h"><span id="s3Now">${esc(b?.status || '')}</span><span class="s3-time" data-elapsed>${b?.t0 ? mmss(Math.max(0, Math.floor((Date.now() - b.t0) / 1000))) : '0:00'}</span></div>
+          <div class="s3-mini"><span class="s3-mini-art glow">${crew('work')}</span><div><b data-noi18n>${esc(p?.title || T('Your game', '你的游戏'))}</b><span data-noi18n>${tagLine()}</span></div></div>
+          <div class="s3-prog"><div class="s3-prog-h"><span class="s3-now">${PX3}<span id="s3Now">${esc(b?.status || '')}</span></span><span class="s3-time" data-elapsed>${b?.t0 ? mmss(Math.max(0, Math.floor((Date.now() - b.t0) / 1000))) : '0:00'}</span></div>
             ${cells(fill(b))}
             <small class="s3-steps"><b id="s3Step"></b><span id="s3StepName"></span><span id="s3Kb"></span></small></div>
           <div class="s3-acts">${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">${T('Stop · not charged', '停止 · 不扣钱')}</button></div>
@@ -331,7 +335,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const drawBuild = () => {
       const box = $('#crBuild', root), b = st.busy, on = !!b && !!ver();
       box.hidden = !on; $('#crChips', root).hidden = on;
-      box.innerHTML = on ? `<div class="s3-work-h"><span class="cr-spin" aria-hidden="true"></span><b id="crStatus2">${esc(b.status)}</b><span class="s3-kb" id="crSize2"></span><span class="s3-time" data-elapsed>0:00</span>${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">${T('Stop · not charged', '停止 · 不扣钱')}</button></div>${cells(fill(b))}` : '';
+      box.innerHTML = on ? `<div class="s3-work-h">${PX3}<b id="crStatus2">${esc(b.status)}</b><span class="s3-kb" id="crSize2"></span><span class="s3-time" data-elapsed>0:00</span>${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">${T('Stop · not charged', '停止 · 不扣钱')}</button></div>${cells(fill(b))}` : '';
       if (on) updBuild();
       $('#crSend', root).disabled = !!b;
     };
@@ -340,9 +344,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const box = $('#crReady', root), r = st.ready;
       box.hidden = !r || modeOf() !== 'play';
       if (box.hidden) { box.innerHTML = ''; return; }
-      const cols = Object.values(CREW_COL).concat('#FFD34D');
-      box.innerHTML = `<div class="s3-confetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 29 + 7) % 100}%;background:${cols[i % cols.length]};animation-delay:${((i % 9) * .07).toFixed(2)}s;animation-duration:${(1.5 + (i % 5) * .25).toFixed(2)}s"></i>`).join('')}</div>
-        <div class="s3-ready-in"><span class="s3-ready-crew">${crew('done')}</span><span class="s3-clear">STAGE CLEAR</span><h3 data-noi18n>${esc(st.project?.title || T('Your game', '你的游戏'))}</h3><p class="s3-ready-sub">${T('Your game is ready', '你的游戏做好了')}</p>
+      const cols = [...new Set([CREW_COL.gamie, CREW_COL[crewOf()]])];
+      const bits = Array.from({ length: 30 }, (_, i) => { const a = i * 2.39996, d = 110 + (i * 37) % 190; return `<i style="--x:${Math.round(Math.cos(a) * d * 1.5)}px;--y:${Math.round(Math.sin(a) * d - 40)}px;background:${cols[i % cols.length]};animation-delay:${((i % 6) * .06).toFixed(2)}s"></i>`; }).join('');
+      box.innerHTML = `<div class="s3-ready-in"><span class="s3-ready-crew glow">${crew('done')}<span class="s3-confetti" aria-hidden="true">${bits}</span></span><span class="s3-clear">STAGE CLEAR</span><h3 data-noi18n>${esc(st.project?.title || T('Your game', '你的游戏'))}</h3><p class="s3-ready-sub">${T('Your game is ready', '你的游戏做好了')}</p>
           <div class="s3-stats">${r.secs ? `<span><small>${T('Built in', '用时')}</small><b>${mmss(r.secs)}</b></span>` : ''}${r.credits ? `<span><small>${T('Cost', '花费')}</small><b>${r.credits}</b></span>` : ''}<span><small>${T('Version', '版本')}</small><b>v${r.v + 1}</b></span></div>
           <button type="button" class="s3-go big" data-act="play-now">${icon('play')}<span>${T('Play', '开玩')}</span></button></div>`;
       host.apply?.(box);
@@ -429,7 +433,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       $$('.s3-tools .s3-ic', root).forEach(b => { b.disabled = !vs.length; });
       drawPub(); drawDownload();
     };
-    const drawPub = () => { const b = $('#crPub', root); if (!b) return; b.hidden = !cloud; b.disabled = !ver(); b.textContent = st.project?.gameStatus === 'hidden' ? T('Taken down', '已下架') : st.project?.gameId ? T('Published', '已发布') : T('Publish', '发布'); };
+    const drawPub = () => { const b = $('#crPub', root); if (!b) return; b.hidden = !cloud; b.disabled = !ver(); b.textContent = st.project?.gameStatus === 'hidden' ? T('Taken down', '已下架') : st.project?.gameId ? T('Published', '已发布') : T('Publish', '发布'); b.classList.toggle('done', !!st.project?.gameId); };
     const device = () => { const s = st.project?.setup || ''; return /Platform: Phone(;|$)/.test(s) ? (/Landscape/.test(s) ? 'landscape' : 'portrait') : 'full'; };
     const drawFrame = () => {
       const v = ver(); hideErr(); st.frameAt = Date.now();
