@@ -236,7 +236,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const w = st.wiz, pl = st.project?.plan || '', fresh = w?.plan && w.plan.title === st.project?.title;
       const g = (fresh ? w.plan.genre : '') || pl.match(/^Genre: (.*)$/m)?.[1];
       const s = (fresh && w.style > -1 ? w.plan.styles[w.style]?.name : '') || pl.match(/^Art direction: ([^:\n]*)/m)?.[1];
-      const on = fresh ? platName(w) : (st.project?.setup || '').match(/Platform: ([^;\n]*)/)?.[1];
+      // a saved setup holds the English labels ("Platform: Phone; Orientation: Landscape"); turn them back into our own words
+      const su = st.project?.setup || '', sp = su.match(/Platform: ([^;\n]*)/)?.[1];
+      const on = fresh ? platName(w) : sp && platName({ platform: { 'Phone': 'phone', 'Computer': 'computer', 'Phone and computer': 'both' }[sp], orientation: /Orientation: Landscape/.test(su) ? 'landscape' : 'portrait' });
       return [g, s, on].filter(Boolean).map(x => esc(x)).join(' · ');
     };
     // the progress cells (like an XP bar), filled from the real steps and, while code comes in, from how much has been written
