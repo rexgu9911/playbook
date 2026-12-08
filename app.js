@@ -1117,7 +1117,7 @@
   function mechanicPage(slug) {
     const m = mechBySlug[slug]; if (!m) return notFound();
     const used = games.filter(g => g.mechanics.includes(slug) && !g.parent);
-    const cmd = `Use playbook get_mechanic ${m.slug} and add it to my game`;
+    const cmd = `Use gamie get_mechanic ${m.slug} and add it to my game`;
     app.innerHTML = `
       <section class="gpage"><div class="wrap">
         <div class="crumbs"><a href="#/mechanics">Mechanics</a><span>/</span><span>${esc(m.cat)}</span></div>
@@ -1134,7 +1134,7 @@
             ${m.keys?.length ? `<div class="rsec" style="margin-top:18px"><label>Key numbers</label><div class="keys">${m.keys.map(k => `<div><code>${esc(k.name)}</code><b>${esc(String(k.value))}${k.unit ? ` <span>${esc(k.unit)}</span>` : ''}</b><p>${esc(zMech(m).keys?.[k.name] || k.note)}</p></div>`).join('')}</div></div>` : ''}
             <div class="rsec" style="margin-top:18px"><label>Or paste into your agent</label><div class="prompt">${esc(m.prompt)}</div><div class="prompt-row"><button class="copy" data-copy="${esc(m.prompt)}">Copy prompt</button></div></div>
             <div class="rsec"><label>Works with</label><div class="mchips"><span class="mchip">Canvas 2D</span><span class="mchip">Three.js</span><span class="mchip">Phaser</span></div></div>
-            <p class="note">The first line works once <a class="link" href="#/mcp">Playbook MCP</a> is installed; the prompt works in any coding agent as is.</p>
+            <p class="note">The first line works once <a class="link" href="#/mcp">Gamie MCP</a> is installed; the prompt works in any coding agent as is.</p>
           </div></aside>
         </div>
       </div></section>
@@ -1566,7 +1566,7 @@
         ${(() => {
           const picked = pk?.w;
           const kinds = [['featured-dark', 'Dark'], ['featured-light', 'Light'], ...(picked ? [['pick-orange', 'Weekly pick'], ['pick-dark', 'Weekly pick, dark']] : [])];
-          const post = picked ? `My game ${d.title} was picked in This week in vibe gaming #${picked.no} on Gamie 🎮 ${share}`
+          const post = picked ? `My game ${d.title} is a Community pick on Gamie 🎮 ${share}`
             : `My game ${d.title} is featured on Gamie, the home of vibe gaming 🎮 ${share}`;
           return `<details class="gx-kit"><summary>${T('Made this game? Get the share kit', '这是你做的？领取分享徽章')}</summary><p>${T('Show it’s on Gamie. Badges link back here.', '告诉大家它在 Gamie 上，徽章会链接回这一页。')} <a class="link" href="#/standards">${T('Our standards', '收录标准')}</a></p>
           <div class="kit-grid">${kinds.map(([b, lab]) => {
@@ -1625,8 +1625,8 @@
   // ---------- open source: what Gamie is built on, with licenses (studio entries only where the studio exists) ----------
   const OSS = [
     ['three.js', 'https://github.com/mrdoob/three.js', 'MIT', 'The 3D templates and game-feel demos.', 'site'],
-    ['MCP TypeScript SDK', 'https://github.com/modelcontextprotocol/typescript-sdk', 'MIT', 'The Playbook MCP server for coding agents.', 'site'],
-    ['Zod', 'https://github.com/colinhacks/zod', 'MIT', 'Checks the inputs of the Playbook MCP tools.', 'site'],
+    ['MCP TypeScript SDK', 'https://github.com/modelcontextprotocol/typescript-sdk', 'MIT', 'The Gamie MCP server for coding agents.', 'site'],
+    ['Zod', 'https://github.com/colinhacks/zod', 'MIT', 'Checks the inputs of the Gamie MCP tools.', 'site'],
     ['Geist', 'https://github.com/vercel/geist-font', 'OFL-1.1', 'The typeface of this site.', 'site'],
     ['Silkscreen', 'https://fonts.google.com/specimen/Silkscreen', 'OFL-1.1', 'The pixel display type.', 'site'],
   ];
@@ -2068,7 +2068,7 @@
     const steps = [
       ['Make it here', 'Pick a preset or a shape, tweak it until it feels right, and download it.'],
       ['Drop it in your project', 'WAV files and PNG sprite sheets load in Phaser, three.js, Godot or a plain canvas. The copy buttons give you working code.'],
-      ['Let your agent wire it up', 'Ask your coding agent to use the files, and add game feel with the Playbook MCP.'],
+      ['Let your agent wire it up', 'Ask your coding agent to use the files, and add game feel with the Gamie MCP.'],
       ['Share the game', 'Made something good? Submit it. The best ones go into the community picks, credited to you.'],
     ];
     app.innerHTML = `
@@ -2554,7 +2554,7 @@
         <div class="field"><label>Player is</label><input id="rHero" value="a tiny submarine" maxlength="60"></div>
         <div class="field"><label>Difficulty</label><select id="rDiff"><option>Chill</option><option selected>Same as original</option><option>Brutal</option></select></div>
       </div>
-      <div class="tabs" id="rtabs"><button class="on" data-t="prompt">With Playbook MCP</button><button data-t="plain">Without MCP</button></div>
+      <div class="tabs" id="rtabs"><button class="on" data-t="prompt">With Gamie MCP</button><button data-t="plain">Without MCP</button></div>
       <div class="prompt" id="rOut"></div>
       <div class="prompt-row"><button class="copy" id="rCopy">Copy</button></div>
       <p class="note">Paste into Claude Code, Cursor or Codex. The MCP version also pulls the source and mechanic code: <a class="link" href="#/mcp">install it</a>.</p>`);

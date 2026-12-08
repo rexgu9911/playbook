@@ -11,6 +11,10 @@ Games listed from the web belong to their creators: Gamie links to them and neve
 - [How to Use Gamie MCP in Claude Code, Cursor and Codex (Setup Guide)](https://gamie.io/learn/gamie-mcp-coding-agent/): How to connect Gamie's free MCP server to Claude Code, Cursor, Codex or Claude Desktop, what its four tools do, and what to ask your coding agent once it's connected. No account or API key.
 - [How to Choose Music and Sound Effects for Your Game: Licences, AI Music and Code (2026)](https://gamie.io/learn/game-music-sound-guide/): How to pick music that fits your game, which free and AI music sources you can actually use in a game (with the licence terms checked in December 2026), and tested Web Audio code for unlocking, gapless loops, volume buses, ducking and sound effects that don't get tiring.
 
+## Make a game
+
+- [AI game generator](https://gamie.io/ai-game-generator/): what Gamie's AI game studio does, the three steps from one sentence to a playable web game, and answers to common questions ([中文](https://gamie.io/ai-game-generator/zh/))
+
 ## Games
 
 - [Game index](https://gamie.io/s/): every listed AI-made web game, grouped by genre, each with its own page
