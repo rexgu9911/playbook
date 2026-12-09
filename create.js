@@ -909,6 +909,21 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         }
       }
     }
+    // After Stop: the run settles on the server a moment later. Once the model has started writing, a stopped run is still
+    // paid for (a new game its fixed price, a change what it used; Worker jobs.ts), so read its final result and say so.
+    async function stopCharge(job, p) {
+      try {
+        const r = await apiReq(`/api/generate/${job}/events`, { signal: AbortSignal.timeout(60_000) });
+        if (!r.ok) return;
+        let fin = null;
+        await readSSE(r, ev => { if (ev.t === 'done' || ev.t === 'error') fin = ev; });
+        if (!fin || fin.t !== 'error' || !(fin.credits > 0)) return;
+        cloud?.setBalance(fin.balance);
+        p.messages.push({ role: 'error', text: `The model had already started, so ${fin.credits} credits were charged for the work it did.` });
+        if (st.project === p) drawMsgs();
+        save();
+      } catch { /* the balance shows the charge the next time it loads */ }
+    }
     const setStatus = msg => { st.busy.status = msg; const s = $('#crStatus', root); if (s) s.textContent = msg; updBuild(); };
     // Reads the generation's events; when the connection drops before the end, reconnects to the job and carries on.
     async function follow(p, first, meta) {
@@ -1614,7 +1629,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       // after a reload there is no request in memory: the first thing asked in this project is sent again
       if (a === 'retry') { const req = st.lastReq || (() => { const m = st.project?.messages.find(x => x.role === 'user'); return m ? { prompt: m.text } : null; })(); if (req && !st.busy) generate(req.prompt, { error: req.error, retry: !!st.lastReq || st.project.messages[st.project.messages.length - 1]?.role === 'error', image: req.image }); return; }
       if (a === 'notify') { toggleNotify(e.target.closest('[data-act]')); return; }
-      if (a === 'stop' && st.busy) { const j = st.busy.job; st.busy.ctl.abort(); if (j) apiReq(`/api/generate/${j}/stop`, { method: 'POST' }).catch(() => {}); }
+      if (a === 'stop' && st.busy) { const j = st.busy.job, p = st.project; st.busy.ctl.abort(); if (j) apiReq(`/api/generate/${j}/stop`, { method: 'POST' }).then(() => stopCharge(j, p)).catch(() => {}); }
       if (a === 'play-now') { st.ready = null; drawReady(); try { $('iframe', frameBox)?.focus(); } catch {} clearTimeout(st.rateT); st.rateT = setTimeout(() => { st.rateOn = true; drawRate(); }, 25000); return; }
       if (a === 'rate-x') { const tip = rateTip(); if (tip) { tip.skipped = true; save(); } drawRate(); return; }
       if (a === 'history') { st.hist = !st.hist; if (st.hist) st.tune = false; drawDrawers(); return; }
