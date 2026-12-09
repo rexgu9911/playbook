@@ -1701,7 +1701,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 56, CLOUD_V = 12;
+  const CREATE_V = 57, CLOUD_V = 12;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
@@ -2016,6 +2016,7 @@
                 ${g.mine ? '' : `<button class="link" id="mdReport">Report</button>`}
               </div>
               <section class="made-board" id="mdBoard" hidden></section>
+              <section class="made-board mp-credits" id="mdCredits" hidden></section>
               <a class="mp-cta" href="#/" id="mdMake"><b>Make your own game</b><span>Describe it in a sentence. The AI plans it with you and builds it.</span></a>
               <p class="made-fine">Made with Gamie Create and published by its creator. Games run in a locked-down sandbox and can't see your account.</p>
             </aside>
@@ -2048,6 +2049,19 @@
     };
     draw();
     cloud.req(`/api/games/${gid}/play`, { method: 'POST' }).catch(() => {});
+    // Credits (worker drafts.ts, R0): the Gamie kit packs this version really used, from the engine's evidence at its check
+    cloud.getJSON(`/api/games/${gid}/credits`).then(j => {
+      const el = $('#mdCredits'); if (!el || !j?.credits?.length) return;
+      el.hidden = false;
+      el.innerHTML = `<h2>${ZH ? '素材署名' : 'Credits'}</h2><ul class="mpc-list">${j.credits.map(c => `<li><b data-noi18n>${esc(c.title.replace(/-/g, ' '))}</b><span class="muted small" data-noi18n>${esc(c.author)} · ${esc(c.license)}${/^https:\/\//.test(c.url || '') ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">${ZH ? '来源' : 'source'}</a>` : ''}</span></li>`).join('')}</ul><p class="muted small">${ZH ? '来自 Gamie 素材库的免费模型。' : 'Free models from the Gamie kit.'}</p>`;
+    }).catch(() => {});
+    // pause / resume (game.platform, engine v1.2): the game pauses when it scrolls mostly out of view and resumes when it's back
+    { const fr = $('.made-frame'); let out = false;
+      if (fr) { const io2 = new IntersectionObserver(es => {
+        if (!fr.isConnected) return io2.disconnect();
+        const now = !es[es.length - 1].isIntersecting; if (now === out) return; out = now;
+        try { $('iframe', fr)?.contentWindow?.postMessage({ __pbHost: out ? 'pause' : 'resume', v: 1 }, '*'); } catch {}
+      }, { threshold: 0.25 }); io2.observe(fr); } }
     // funnel: the page was opened, and 30 s of play = 30 s with the page in front and the game at least half on screen
     FUN.ev('view', gid);
     { const fr = $('.made-frame'); let ms = 0, seen = true;
@@ -2099,10 +2113,24 @@
         try { f.contentWindow.postMessage({ __pbReply: d.id, data }, '*'); } catch {}
       }
     };
+    // game.platform (engine v1.2, PLATFORM-SDK.md): an achievement is kept per player in this browser for now and shown
+    // once as a toast; share opens the share sheet with this game's link (at most every 3 s)
+    const AKEY = `pb-ach-${gid}`;
+    let shareAt = 0;
+    const onPlatform = d => {
+      if (d.__pbGame === 'achievement') {
+        if (typeof d.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(d.id)) return;
+        let got = []; try { got = JSON.parse(localStorage.getItem(AKEY) || '[]'); } catch {}
+        if (!Array.isArray(got) || got.includes(d.id) || got.length >= 100) return;
+        got.push(d.id); try { localStorage.setItem(AKEY, JSON.stringify(got)); } catch {}
+        toast(ZH ? `解锁成就：${d.id.replace(/-/g, ' ')}` : `Achievement unlocked: ${d.id.replace(/-/g, ' ')}`);
+      } else if (Date.now() - shareAt > 3000) { shareAt = Date.now(); FUN.share(g); }
+    };
     const onScore = e => {
       if (!document.body.contains($('#mdBoard'))) return removeEventListener('message', onScore);
       const f = $('.made-frame iframe');
       const d = e.data;
+      if (f && e.source === f.contentWindow && d && (d.__pbGame === 'achievement' || d.__pbGame === 'share')) return onPlatform(d);
       if (f && e.source === f.contentWindow && d && (d.__pbGame === 'save' || d.__pbGame === 'load')) return onSave(d, f);
       if (!f || e.source !== f.contentWindow || !d || (d.__pbGame !== 'gameOver' && d.__pbGame !== 'score') || typeof d.score !== 'number') return;
       if (Date.now() - lastAt < 1500) return;   // a game that reports every frame doesn't flood the server

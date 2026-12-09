@@ -60,6 +60,7 @@ key('keydown','ArrowRight','ArrowRight',39);key('keydown','KeyD','d',68);setTime
 if(d.__pbCmd==='clip'){var cv=big(),co={__pbProbe:d.id};try{var ty=window.MediaRecorder&&cv&&cv.captureStream?['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0]:null;if(!ty)throw 0;
 var ms=cv.captureStream(24),rec=new MediaRecorder(ms,{mimeType:ty,videoBitsPerSecond:d.bps||900000}),ch=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
 rec.onstop=function(){ms.getTracks().forEach(function(t){t.stop()});co.clip=new Blob(ch,{type:ty.split(';')[0]});P.postMessage(co,'*')};rec.start(250);setTimeout(function(){try{rec.stop()}catch(x){P.postMessage(co,'*')}},d.ms||3000)}catch(x){P.postMessage(co,'*')}return}
+if(d.__pbCmd==='report'){var rp=null,og={};try{var tb=window.__GAMIE_TEST__;if(tb&&tb.report)rp=JSON.parse(JSON.stringify(tb.report()))}catch(x){}try{performance.getEntriesByType('resource').forEach(function(r){try{var u=new URL(r.name);if(/^https?:$/.test(u.protocol))og[u.origin]=1}catch(x){}})}catch(x){}P.postMessage({__pbProbe:d.id,report:rp,origins:Object.keys(og),vw:[innerWidth,innerHeight]},'*');return}
 if(d.__pbCmd==='probe'){raf.call(window,function(){var o=snap(d.w||640),out={__pbProbe:d.id,errs:errs,frames:frames,eng:eng(),types:Object.keys(types),canvas:!!big(),text:((document.body&&document.body.innerText)||'').trim().length,nodes:document.body?document.body.getElementsByTagName('*').length:0,look:look(o),rc:(function(){var c=big();if(!c)return null;var r=c.getBoundingClientRect();return[r.left/innerWidth,r.top/innerHeight,r.width/innerWidth,r.height/innerHeight]})()};
 if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessage(out,'*')})}});
 })();<\/script>`;
@@ -1054,6 +1055,40 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       return { run, shoot: async () => (await ask({ shot: true }))?.shot || null, stop: () => { removeEventListener('message', onM); f.remove(); } };
     }
 
+    // Pre-publish machine check (worker drafts.ts, R0): after the test-play the engine's own report (__GAMIE_TEST__.report(),
+    // engine v1.2+) or, for other games, what the probe saw (errors, sites loaded) goes to the server, which checks the
+    // saved files plus the report and stores the verdict for that version. Advisory here; PUBLISH_GATE=1 makes it required.
+    function testReport(f, result) {
+      return new Promise(res => {
+        if (!f?.contentWindow) return res(null);
+        const id = Math.random().toString(36).slice(2);
+        const on = e => { if (e.source === f.contentWindow && e.data?.__pbProbe === id) { clearTimeout(t); removeEventListener('message', on); res(e.data); } };
+        const t = setTimeout(() => { removeEventListener('message', on); res(null); }, 2500);
+        addEventListener('message', on);
+        try { f.contentWindow.postMessage({ __pbCmd: 'report', id }, '*'); } catch { clearTimeout(t); removeEventListener('message', on); res(null); }
+      }).then(d => {
+        if (!d) return null;
+        // on a local preview the kit comes from the dev server (KIT_DEV), standing in for assets.gamie.io
+        if (KIT_DEV) for (const r of [d.report, d]) if (Array.isArray(r?.origins)) r.origins = r.origins.filter(o => o !== 'http://127.0.0.1:4393');
+        if (d.report && typeof d.report.started === 'boolean') return d.report;
+        // the studio's own test decides: started = kept running, a blank screen counts as blank (as in its checks above)
+        const ok = id => result?.checks?.find(c => c.id === id)?.ok !== false;
+        return { format: 'gamie-probe/1', engine: '', started: ok('runs'), ready: true, loadMs: null, errors: (result?.errors || []).slice(0, 20), drawCalls: 0, triangles: 0, assets: [], origins: d.origins || [], touchTargets: [], viewport: d.vw, ...(ok('screen') ? {} : { blank: 0 }) };
+      });
+    }
+    // what each check finding means, in Chinese (the server's messages are English)
+    const CHECK_ZH = {
+      'asset-missing': '有个模型没加载出来，游戏里显示成了方块。', errors: '测试时游戏报错了。', 'load-slow': '游戏加载太慢。',
+      'draw-calls': '绘制调用太多，手机上可能会卡。', triangles: '画面里的三角面太多，手机上可能会卡。', blank: '游戏画面是一片纯色，什么都没画出来。',
+      'engine-mixed': '游戏加载了不止一个引擎版本。', 'engine-unpinned': '游戏要固定加载一个引擎版本。', 'import-origin': '游戏从 Gamie 不允许的网站加载东西。',
+      'importmap-broken': 'import map 不是有效的 JSON。', localstorage: '发布后的游戏在沙盒里运行，localStorage 会出错；要改用 game.platform.save / load。',
+      'no-runtime': '游戏还没试玩过。', 'not-a-game': '这看起来不是能玩的游戏文件。', 'not-started': '游戏没有启动。',
+      'origin-blocked': '试玩时游戏从 Gamie 不允许的网站加载了东西。', 'postmessage-any': '不要用 postMessage 发给 "*"。', redirect: '游戏不能跳转到别的页面。',
+      'touch-small': '有个按钮太小，手机上不好点。', 'url-origin': '代码里有允许范围以外的地址，游戏加载它时会被拦下。',
+      'asset-source': '有素材不是来自 Gamie 素材库，授权情况不明。', 'asset-unused': '有模型加载了但没放进游戏。', 'asset-not-drawn': '有模型放进了游戏，但测试时没出现在画面上。',
+    };
+    const checkText = f => host.zh ? (CHECK_ZH[f.code] || f.message) : f.message;
+
     // A multi-file version downloads as a zip from the account (GET .../versions/:n/zip: its files plus a README with the
     // engine version and licences). Unsaved versions are saved first.
     async function downloadZip() {
@@ -1128,6 +1163,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           });
           box.querySelector('#pbdFixbar').hidden = result.pass;
           if (result.pass && result.shots) screenReview(result.shots);
+          machineReview();
           btn.disabled = !result.pass;
           btn.textContent = result.pass ? (p.gameId ? T('Update', '更新') : T('Publish', '发布')) : T('Fix the problems above to publish', '修好上面的问题才能发布');
           host.track('create/playtest', result.pass ? 'pass' : 'fail', true);
@@ -1155,6 +1191,35 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           row.querySelector('[data-revfix]').addEventListener('click', () => {
             close(null);
             generate('', { error: `Automatic screenshot review: the screen doesn't match the request yet.${v.missing.length ? ` Missing or wrong: ${v.missing.join('; ')}.` : ''} ${v.fix}`.trim() });
+          });
+        };
+        // The pre-publish machine check (testReport above): one row under the checks. Problems can go to the AI as a free fix.
+        let checkN = 0;
+        const machineReview = async () => {
+          const n = ++checkN, list = box.querySelector('#pbdChecks'), at = st.cur;
+          const row = document.createElement('p'); row.className = 'pbd-review pbd-mcheck'; row.textContent = T('Running the pre-publish check…', '正在做发布前检查…');
+          list.append(row);
+          let j = null;
+          try {
+            const report = await testReport(box.querySelector('#pbdTF iframe'), result);
+            j = await cloud.getJSON(`/api/projects/${p.id}/versions/${at}/check`, { method: 'POST', body: { report } });
+          } catch { j = null; }
+          if (n !== checkN || !box.isConnected) return;
+          const vd = j?.verdict;
+          if (!vd) { row.remove(); return; }
+          const notes = vd.warnings || [], probs = vd.problems || [];
+          const list2 = fs => { const c = new Map(); for (const f of fs) { const t = checkText(f); c.set(t, (c.get(t) || 0) + 1); } return `<b data-noi18n>${esc([...c].slice(0, 4).map(([t, k]) => (k > 1 ? t + T(` (×${k})`, `（×${k}）`) : t)).join(T(' ', '')))}</b>`; };
+          host.track('create/check', vd.pass ? 'pass' : 'fail', true);
+          if (vd.pass) {
+            row.className = 'pbd-review pbd-mcheck ok';
+            row.innerHTML = `<span>✓</span><span>${T('Pre-publish check passed', '发布前检查通过')}${notes.length ? `<br><small>${T(`${notes.length} note${notes.length > 1 ? 's' : ''}: `, `${notes.length} 条提示：`)}${list2(notes)}</small>` : ''}</span>`;
+            return;
+          }
+          row.className = 'pbd-review pbd-mcheck warn';
+          row.innerHTML = `<span>!</span><span>${T(`The pre-publish check found ${probs.length} problem${probs.length > 1 ? 's' : ''}`, `发布前检查发现 ${probs.length} 个问题`)}${T(': ', '：')}${list2(probs)}<br><button type="button" class="link" data-chkfix>${T('Ask AI to fix it', '让 AI 修复')}</button></span>`;
+          row.querySelector('[data-chkfix]').addEventListener('click', () => {
+            close(null);
+            generate('', { error: `Pre-publish check: ${probs.map(f => f.message + (f.detail ? ` (${f.detail})` : '')).join(' ')}`.slice(0, 1500) });
           });
         };
         runTest();
@@ -1591,6 +1656,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         st.scoreAt = Date.now();
         host.toast(host.zh ? `排行榜已接通：游戏上报了 ${e.data.score} 分。发布后会进入这款游戏的排行榜。` : `Leaderboard works: the game reported a score of ${e.data.score}. Once published, scores go on its leaderboard.`);
       }
+      // achievements and share (game.platform, engine v1.2): the studio says they work; the game page answers them for real
+      if (f && e.source === f.contentWindow && e.data?.__pbGame === 'achievement' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(e.data.id || '')) host.toast(T(`Achievement unlocked: ${e.data.id.replace(/-/g, ' ')}. Once published, players see this too.`, `解锁成就：${e.data.id.replace(/-/g, ' ')}。发布后玩家也会看到。`));
+      if (f && e.source === f.contentWindow && e.data?.__pbGame === 'share' && Date.now() - (st.shareAt || 0) > 4000) { st.shareAt = Date.now(); host.toast(T('Sharing works: once published, this opens the share sheet with the game’s link.', '分享已接通：发布后，这里会打开分享面板，带上游戏链接。')); }
     };
     addEventListener('message', onMsg);
 
