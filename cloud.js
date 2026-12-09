@@ -42,7 +42,8 @@
       // credits the account a moment later: say the payment arrived right away, then confirm once the balance goes up.
       const PAID = /[?&]paid=[^&#]*/;
       if (PAID.test(location.search) || PAID.test(location.hash)) {
-        const id = decodeURIComponent(((location.search + location.hash).match(/[?&]paid=([^&#]*)/) || [])[1] || '');
+        let id = ((location.search + location.hash).match(/[?&]paid=([^&#]*)/) || [])[1] || '';
+        try { id = decodeURIComponent(id); } catch {}   // ?paid=%E0 must not break sign-in (L21)
         const drop = q => q.replace(/([?&])paid=[^&#]*&?/, (m, sep) => (m.endsWith('&') ? sep : '')).replace(/[?&]$/, '');
         try { history.replaceState(history.state, '', location.pathname + drop(location.search) + drop(location.hash)); } catch {}
         if (!st.user) toast?.(T('Payment received. Sign in with the account you paid from to see your credits.', '已收到付款。用付款时的账号登录就能看到 credits。'));
@@ -349,9 +350,31 @@
       }, { wide: true });
     }
 
+    // Signing out leaves nothing of the account in this browser (audit 2026-12-09 L20): the studio's copies of cloud projects
+    // (prompts and game code) would still be listed, and per-game saves would be uploaded as the next account's own.
+    // Projects made here and never moved to an account stay.
+    function forgetLocal() {
+      try { Object.keys(localStorage).filter(k => k.startsWith('pb-save-')).forEach(k => localStorage.removeItem(k)); } catch {}
+      return new Promise(res => {
+        try {
+          const r = indexedDB.open('pb-create', 1);
+          r.onupgradeneeded = () => r.transaction.abort();   // the studio was never used here: nothing to forget, and no empty database is made
+          r.onerror = () => res();
+          r.onsuccess = () => {
+            const db = r.result;
+            try {
+              const t = db.transaction('projects', 'readwrite'), cur = t.objectStore('projects').openCursor();
+              cur.onsuccess = () => { const c = cur.result; if (!c) return; if (c.value?.cloud) c.delete(); c.continue(); };
+              t.oncomplete = t.onerror = t.onabort = () => { db.close(); res(); };
+            } catch { db.close(); res(); }
+          };
+        } catch { res(); }
+      });
+    }
+
     async function signOut() {
       try { await req('/api/auth/signout', { method: 'POST' }); } catch {}
-      setToken(null); st.user = null; emit(); toast?.(T('Signed out', '已退出'));
+      setToken(null); st.user = null; await forgetLocal(); emit(); toast?.(T('Signed out', '已退出'));
     }
 
     return {

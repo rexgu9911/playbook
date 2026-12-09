@@ -1119,7 +1119,10 @@
 
   // ---------- discover: games from around the web (link + credit only) ----------
   // note: our one-line description, in Chinese on the Chinese site when we have it (note_en keeps the English for search)
-  const DISC = (window.PB_DISCOVER || []).filter(d => !d.stale).map((d, i) => ({ ...d, _i: i, note_en: d.note, note: ZH && d.note_zh ? d.note_zh : d.note }));
+  // only absolute http(s) links reach href / src / iframes (audit 2026-12-09 L19; tools/pbcommon.py web_url checks the same when saving)
+  const webUrl = u => typeof u === 'string' && /^https?:\/\/[^\s/?#]+/i.test(u);
+  const DISC = (window.PB_DISCOVER || []).filter(d => !d.stale && webUrl(d.url)).map((d, i) => ({ ...d, _i: i, note_en: d.note, note: ZH && d.note_zh ? d.note_zh : d.note,
+    source: webUrl(d.source) ? d.source : '', cover: webUrl(d.cover) ? d.cover : '', code: webUrl(d.code) ? d.code : '' }));
   // a page of its own for every listed game: #/g/<slug>
   const G_BY = {};
   // slugs are fixed in discover.js (tools/pbcommon.py assign_slugs); the title rule is only a fallback for entries without one
@@ -1701,7 +1704,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 58, CLOUD_V = 12;
+  const CREATE_V = 58, CLOUD_V = 13;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
@@ -1835,7 +1838,6 @@
             <a class="am-it" href="#/mine" role="menuitem">${mi.grid}${T2('My games', '我的游戏')}</a>
             <a class="am-it" href="#/library" role="menuitem">${mi.lib}${T2('Library', '游戏库')}</a>
             <button class="am-it" data-name role="menuitem">${mi.user}${T2('Display name', '显示名')}</button>
-            <button class="am-it" data-lang role="menuitem">${mi.globe}${T2('Language', '语言')}<kbd>${ZH ? '中文 → EN' : 'EN → 中文'}</kbd></button>
             <button class="am-it" data-tok role="menuitem">${mi.key}${T2('Access tokens', '访问令牌')}</button>
             <hr><button class="am-it" data-out role="menuitem">${mi.out}${T2('Sign out', '退出登录')}</button>`;
           document.body.append(m);
@@ -2048,10 +2050,13 @@
       fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'More made on Gamie', 'New games people made with the AI studio and published.');
     };
     draw();
+    // this page's own frame and panels: after moving on to another game page, late replies and that game's messages never
+    // reach this one (audit 2026-12-09 M1: game B could overwrite game A's save and score)
+    const frame = $('.made-frame iframe'), boardEl = $('#mdBoard'), credEl = $('#mdCredits');
     cloud.req(`/api/games/${gid}/play`, { method: 'POST' }).catch(() => {});
     // Credits (worker drafts.ts, R0): the Gamie kit packs this version really used, from the engine's evidence at its check
     cloud.getJSON(`/api/games/${gid}/credits`).then(j => {
-      const el = $('#mdCredits'); if (!el || !j?.credits?.length) return;
+      const el = credEl; if (!el?.isConnected || !j?.credits?.length) return;
       el.hidden = false;
       el.innerHTML = `<h2>${ZH ? '素材署名' : 'Credits'}</h2><ul class="mpc-list">${j.credits.map(c => `<li><b data-noi18n>${esc(c.title.replace(/-/g, ' '))}</b><span class="muted small" data-noi18n>${esc(c.author)} · ${esc(c.license)}${/^https:\/\//.test(c.url || '') ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">${ZH ? '来源' : 'source'}</a>` : ''}</span></li>`).join('')}</ul><p class="muted small">${ZH ? '来自 Gamie 素材库的免费模型。' : 'Free models from the Gamie kit.'}</p>`;
     }).catch(() => {});
@@ -2076,7 +2081,7 @@
     // Signed-in players' scores are saved (best per player); others are asked to sign in. Shown once there is a score.
     let board = { scores: [], you: null }, pending = null, lastAt = 0;
     const drawBoard = note => {
-      const el = $('#mdBoard'); if (!el) return;
+      const el = boardEl; if (!el?.isConnected) return;
       if (!board.scores.length && !note) { el.hidden = true; return; }
       el.hidden = false;
       el.innerHTML = `<div class="mb-head"><h2>Leaderboard</h2>${board.you ? `<span class="muted small">${ZH ? `你的最好成绩 <b>${board.you.best}</b> · 第 ${board.you.rank} 名` : `Your best <b>${board.you.best}</b> · #${board.you.rank}`}</span>` : ''}</div>
@@ -2114,7 +2119,9 @@
       }
     };
     // game.platform (engine v1.2, PLATFORM-SDK.md): an achievement is kept per player in this browser for now and shown
-    // once as a toast; share opens the share sheet with this game's link (at most every 3 s)
+    // once as a toast; share opens the share sheet with this game's link, only right after the player clicked or pressed
+    // a key (the click inside the game counts) and at most every 3 s (audit 2026-12-09 L18: a game could rewrite the
+    // clipboard every 3 s on its own)
     const AKEY = `pb-ach-${gid}`;
     let shareAt = 0;
     const onPlatform = d => {
@@ -2124,11 +2131,11 @@
         if (!Array.isArray(got) || got.includes(d.id) || got.length >= 100) return;
         got.push(d.id); try { localStorage.setItem(AKEY, JSON.stringify(got)); } catch {}
         toast(ZH ? `解锁成就：${d.id.replace(/-/g, ' ')}` : `Achievement unlocked: ${d.id.replace(/-/g, ' ')}`);
-      } else if (Date.now() - shareAt > 3000) { shareAt = Date.now(); FUN.share(g); }
+      } else if (Date.now() - shareAt > 3000 && (!navigator.userActivation || navigator.userActivation.isActive)) { shareAt = Date.now(); FUN.share(g); }
     };
     const onScore = e => {
-      if (!document.body.contains($('#mdBoard'))) return removeEventListener('message', onScore);
-      const f = $('.made-frame iframe');
+      if (!boardEl?.isConnected || !frame?.isConnected) return removeEventListener('message', onScore);
+      const f = frame;
       const d = e.data;
       if (f && e.source === f.contentWindow && d && (d.__pbGame === 'achievement' || d.__pbGame === 'share')) return onPlatform(d);
       if (f && e.source === f.contentWindow && d && (d.__pbGame === 'save' || d.__pbGame === 'load')) return onSave(d, f);
@@ -2818,7 +2825,7 @@
     const tab = page === 'create' && arg === 'studio' ? 'mine' : { home: 'home', play: 'play', weeks: 'play', creators: 'play', library: 'library', mine: 'mine' }[nav];
     setMore(false);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !LANDING && a.dataset.tab === tab));
-    const a = decodeURIComponent(arg);
+    const a = (() => { try { return decodeURIComponent(arg); } catch { return arg; } })();   // #/g/%E0 must not blank the page (L21)
     document.body.classList.remove('on-scene'); if (navEl) navEl.classList.toggle('over', false);
     ({ '': LANDING ? introPage : home, intro: introPage, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, mine: myGamesPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, brand: brandPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), takedown: () => legalPage('takedown', a), copyright: () => location.replace('#/takedown'), dmca: () => location.replace('#/takedown'), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
     hydrate();
