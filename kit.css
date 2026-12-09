@@ -1873,3 +1873,5 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
   .br-mark { height: 60px; } .br-lock { height: 42px; } .br-light img { height: 30px; }
   .br-pair { gap: 20px; }
 }
+.mp-share { display: inline-flex; align-items: center; gap: 6px; }
+.mp-share svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

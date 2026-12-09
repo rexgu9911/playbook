@@ -934,6 +934,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (done) {
         p.versions.push({ html: done.html, ...(done.files ? { files: done.files, fileList: listOf(done.files) } : {}), summary: done.summary, prompt: error ? 'Fix: ' + error.slice(0, 60) : prompt, at: Date.now(), model: done.model, credits: done.credits, costUsd: done.costUsd, usage: done.usage, mode: done.mode });
         st.cur = p.versions.length - 1; st.fresh = st.cur; st.fixCheck = -1;
+        { const v = st.cur; setTimeout(() => { if (st.project === p && st.cur === v && st.fresh === v && !st.err && !st.busy) host.funnel?.('playable'); }, 12500); }   // funnel: a game the AI made ran 12 s clean
         if (error && model !== 'mock') { const v = st.fixCheck = st.cur; setTimeout(() => { if (st.fixCheck === v && st.cur === v) fixResult(true); }, 12500); }
         if (done.free && error && cloud?.user) cloud.user.freeFixesLeft = Math.max(0, (cloud.user.freeFixesLeft || 1) - 1);
         if (done.overtime && cloud?.user) cloud.user.overtimeLeft = Math.max(0, (cloud.user.overtimeLeft || 1) - 1);
@@ -1144,8 +1145,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         });
         const showDone = (url, gid) => {
           const d = box.querySelector('#pbdDone'); d.hidden = false;
-          d.innerHTML = `<b>${T('Live', '已上线')}</b><div class="cmd"><code data-noi18n>${esc(url)}</code><button class="copy" data-cp>${T('Copy', '复制')}</button></div><div class="pbd-acts"><a class="btn" href="#/m/${esc(gid)}">${T('Open the game page', '打开游戏页')}</a><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${T('Play full screen', '全屏玩')}</a></div>`;
-          d.querySelector('[data-cp]').addEventListener('click', () => { host.copy?.(url); cloud?.req('/api/metrics/share', { method: 'POST' }).catch(() => {}); });
+          const link = host.shareLink ? host.shareLink(gid) : url;
+          d.innerHTML = `<b>${T('Live', '已上线')}</b><div class="cmd"><code data-noi18n>${esc(link)}</code><button class="copy" data-cp>${host.canShare?.() ? T('Share', '分享') : T('Copy', '复制')}</button></div><div class="pbd-acts"><a class="btn" href="#/m/${esc(gid)}">${T('Open the game page', '打开游戏页')}</a><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${T('Play full screen', '全屏玩')}</a></div>`;
+          d.querySelector('[data-cp]').addEventListener('click', () => { if (host.share) host.share({ id: gid, title: p.title }, 'publish'); else { host.copy?.(url); cloud?.req('/api/metrics/share', { method: 'POST' }).catch(() => {}); } });
           d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => close(true)));
         };
         box.querySelector('#pbdPub').addEventListener('submit', async e => {

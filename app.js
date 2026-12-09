@@ -1281,7 +1281,7 @@
           <div><h1 data-noi18n>${esc(m.title)}</h1>
             <div class="gx-tags"><span class="gx-made"><img src="brand/gamie-mark.svg?v=5" alt="" width="14" height="14">${T('Made with Gamie', 'Gamie 出品')}</span><span data-noi18n>${m.kind} · ${esc(m.genre)}</span><span>${m.platform === 'computer' ? T('Computer', '电脑') : m.platform === 'phone' ? T('Phone', '手机') : T('Phone and computer', '手机和电脑')}</span></div>
             <p class="gx-line" data-noi18n>${esc(m.blurb)}</p></div>
-          <div class="gx-acts" id="gxActs">${gxIc(`data-fav="${key}" aria-pressed="${saved}"`, heart, T('Save', '收藏'), saved ? 'on' : '')}${gxIc(`data-copy="${LIVE}#/made/${m.id}"`, shareIco, T('Copy link', '复制链接'))}</div>
+          <div class="gx-acts" id="gxActs">${gxIc(`data-fav="${key}" aria-pressed="${saved}"`, heart, T('Save', '收藏'), saved ? 'on' : '')}${gxIc(`data-copy="${LIVE}s/made/${m.id}/"`, shareIco, T('Copy link', '复制链接'))}</div>
         </div>
         <section class="gx-card gx-recipe">
           <div><span class="hb-k gx-k">${T('THE SENTENCE BEHIND IT', '背后的那句话')}</span><p class="gx-mono" data-noi18n>${esc(m.prompt)}</p>
@@ -1696,7 +1696,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 54, CLOUD_V = 12;
+  const CREATE_V = 55, CLOUD_V = 12;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
@@ -1713,6 +1713,52 @@
     document.head.append(sc);
   }));
   const loadCloud = () => loadLib('cloud.js', CLOUD_V, 'PB_CLOUD').then(c => c && c.init({ api: CREATE_API, esc, toast, zh: ZH, apply: I18N ? r => I18N.apply(r) : null, tr: t => (I18N ? I18N.tr(t) : t) }));
+  // ---------- share loop and funnel (worker/src/funnel.ts) ----------
+  // First-party counts only, sent to our own API, nothing to third parties: a random id this browser made for itself (pb-vid,
+  // only ever in a request body), the random ref of a shared link (/s/<game>?s=<ref>, says nothing about who shared), and a
+  // few events: a game page opened, 30 s played, Make / Remix pressed, the first game the AI made that runs.
+  const FUN = (() => {
+    const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch {} return null; };
+    const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => (b % 36).toString(36)).join('');
+    let vid = ls('pb-vid'); if (!/^[a-z0-9]{12,32}$/.test(vid || '')) { vid = rnd(16); ls('pb-vid', vid); }
+    // a shared link brought this visitor: remember its ref for a week (sign-ups count within a day of landing, on the server),
+    // then take it out of the address so it isn't passed on again
+    let ref = null, landed = null;
+    const sm = location.search.match(/[?&]s=([a-z0-9]{10})(?:&|$)/);
+    if (sm) {
+      ref = sm[1]; landed = (location.hash.match(/^#\/m\/(m_[a-z0-9]{4,32})/) || [])[1] || null; ls('pb-ref', `${ref}|${Date.now()}`);
+      try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])s=[a-z0-9]{10}(&|$)/, (m, a, b) => (b ? a : '')).replace(/[?&]$/, '') + location.hash); } catch {}
+    } else { const [r, at] = (ls('pb-ref') || '').split('|'); if (/^[a-z0-9]{10}$/.test(r || '') && Date.now() - +at < 7 * 86_400_000) ref = r; }
+    const post = (path, body) => {
+      if (!CREATE_API) return;
+      const tok = ls('pb-session');
+      try { fetch(CREATE_API + path, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: JSON.stringify(body) }).catch(() => {}); } catch {}
+    };
+    const sent = new Set();
+    const ev = (e, game = '') => { const k = `${e}|${game}`; if (sent.has(k)) return; sent.add(k); post('/api/funnel', { vid, ev: e, game, ...(ref ? { ref } : {}) }); };
+    // a day this visitor came (and, once signed in, this account): for 7-day return, and to link a new account to its share
+    const visit = uid => { const day = new Date().toISOString().slice(0, 10), key = uid ? 'pb-visit-u' : 'pb-visit', k = `${day}|${uid || ''}`; if (ls(key) === k) return; ls(key, k); post('/api/funnel', { vid, ev: 'visit', ...(ref ? { ref } : {}) }); };
+    if (CREATE_API) {
+      visit(null);
+      if (landed) ev('open', landed);
+      // signing in (or already signed in): count the day for the account too; renderAcct loads cloud.js on every page
+      if (ls('pb-session') || ref) loadCloud().then(c => { if (!c) return; const f = u => u && visit(u.id); c.ready.then(() => f(c.user)); c.on(f); });
+    }
+    // Share a published game: phones get the system share sheet, computers copy the link; X opens a post.
+    // The ref is made here so the sheet or the copy happens in the same tap (iPhone Safari needs that); the server registers it.
+    const canNative = () => !!navigator.share && matchMedia('(pointer: coarse)').matches;
+    const link = gid => `${CREATE_API}/s/${gid}`;
+    async function share(g, via = '') {
+      const r = rnd(10), url = `${link(g.id)}?s=${r}`;
+      const how = via === 'x' ? 'x' : canNative() ? 'native' : via === 'publish' ? 'publish' : 'copy';
+      post('/api/funnel/share', { game: g.id, via: how, vid, ref: r });
+      const text = ZH ? `来玩《${g.title}》，在 Gamie 上做的` : `Play ${g.title}, made on Gamie`;
+      if (how === 'x') { window.open(`https://x.com/intent/post?${new URLSearchParams({ text, url })}`, '_blank', 'noopener'); return; }
+      if (how === 'native') { try { await navigator.share({ title: g.title, text, url }); return; } catch (e) { if (e?.name === 'AbortError') return; } }
+      copy(url);
+    }
+    return { ev, share, link, canNative };
+  })();
   // ---------- game HUD (v6): a pixel toast and a burst of 3D stickers. Shown only as a reward for something the person did. ----------
   const STK = k => (window.GamieArcade && GamieArcade.has(k)) ? GamieArcade.url(k) : `assets/v6/${k}.webp`;
   const PIX = (k, px = 2) => window.GamieArcade ? GamieArcade.svg(k, px) : '';
@@ -1888,7 +1934,7 @@
     Promise.all([loadLib('create.js', CREATE_V, 'PB_CREATE'), loadCloud()]).then(([lib, cloud]) => {
       const box = $('#crRoot'); if (!box?.isConnected) return;
       if (!lib) { box.innerHTML = '<div class="empty"><b>Could not load the studio</b>Check your connection and reload the page.</div>'; I18N?.apply(box); return; }
-      lib.mount(box, { api: CREATE_API, cloud, open: open || null, esc, toast, track, copy: txt => copy(txt), apply: I18N ? r => I18N.apply(r) : null, tr: t => (I18N ? I18N.tr(t) : t), zh: ZH,
+      lib.mount(box, { api: CREATE_API, cloud, open: open || null, esc, toast, track, copy: txt => copy(txt), share: FUN.share, shareLink: FUN.link, canShare: FUN.canNative, funnel: e => FUN.ev(e), apply: I18N ? r => I18N.apply(r) : null, tr: t => (I18N ? I18N.tr(t) : t), zh: ZH,
         recipes: games.filter(g => !g.parent).map(g => ({ id: g.id, title: g.title, src: g.src, cover: g.cover || '', genre: g.genres?.[0] || '' })), genres: STARTER_GENRES, crew: crewSvg });
     });
   }
@@ -1949,12 +1995,13 @@
                 <button class="btn mp-like ${g.liked ? 'on' : ''}" id="mdLike" aria-pressed="${g.liked}">${heart}<span>${g.liked ? 'Liked' : 'Like'}</span></button>
               </div>
               <div class="mp-acts">
-                <button class="btn btn-sm" id="mdShare">Copy link</button>
+                <button class="btn btn-sm mp-share" id="mdShare">${shareIco}<span>${FUN.canNative() ? 'Share' : 'Copy link'}</span></button>
+                <button class="btn btn-sm" id="mdX">Post on X</button>
                 <a class="btn btn-sm" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Full screen ↗</a>
                 ${g.mine ? '' : `<button class="link" id="mdReport">Report</button>`}
               </div>
               <section class="made-board" id="mdBoard" hidden></section>
-              <a class="mp-cta" href="#/create"><b>Make your own game</b><span>Describe it in a sentence. The AI plans it with you and builds it.</span></a>
+              <a class="mp-cta" href="#/" id="mdMake"><b>Make your own game</b><span>Describe it in a sentence. The AI plans it with you and builds it.</span></a>
               <p class="made-fine">Made with Gamie Create and published by its creator. Games run in a locked-down sandbox and can't see your account.</p>
             </aside>
           </div>
@@ -1971,10 +2018,15 @@
         } catch (e) { toast(e.message); }
       });
       $('#mdRemix')?.addEventListener('click', async () => {
+        FUN.ev('remix', gid);
         if (!cloud.user && !(await cloud.signIn(ZH ? '登录后可以改编这款游戏，改编免费。' : 'Sign in to remix this game. Remixing is free.'))) return;
         try { const j = await cloud.getJSON(`/api/games/${gid}/remix`, { method: 'POST' }); location.hash = `#/create/studio/${j.projectId}`; } catch (e) { toast(e.message); }
       });
-      $('#mdShare').addEventListener('click', () => { copy(location.href.split('?')[0]); cloud.req('/api/metrics/share', { method: 'POST' }).catch(() => {}); });
+      // the link people get is the share page (worker /s/<id>): its own preview card, then this page (funnel.ts)
+      $('#mdShare').addEventListener('click', () => FUN.share(g));
+      $('#mdX').addEventListener('click', () => FUN.share(g, 'x'));
+      // Make your own: Home is the one place to start a game (DESIGN.md §1)
+      $('#mdMake').addEventListener('click', e => { e.preventDefault(); FUN.ev('make', gid); newGame(); });
       $('#mdReport')?.addEventListener('click', () => {
         const T2 = (en, zh) => (ZH ? zh : en);
         const why = [['broken', T2("Broken or won't load", '坏了或打不开')], ['harmful', T2('Offensive or harmful', '冒犯或有害')], ['copy', T2("Copies someone else's work", '抄袭别人的作品')], ['other', T2('Something else', '其他')]];
@@ -1997,6 +2049,15 @@
     };
     draw();
     cloud.req(`/api/games/${gid}/play`, { method: 'POST' }).catch(() => {});
+    // funnel: the page was opened, and 30 s of play = 30 s with the page in front and the game at least half on screen
+    FUN.ev('view', gid);
+    { const fr = $('.made-frame'); let ms = 0, seen = true;
+      const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, { threshold: 0.5 }); if (fr) io.observe(fr);
+      const tick = setInterval(() => {
+        if (!fr?.isConnected) { clearInterval(tick); io.disconnect(); return; }
+        if (seen && document.visibilityState === 'visible') ms += 1000;
+        if (ms >= 30000) { FUN.ev('play30', gid); clearInterval(tick); io.disconnect(); }
+      }, 1000); }
 
     // Leaderboard: the game reports scores with window.playbook.gameOver(score) (the SDK is added when it is served).
     // Signed-in players' scores are saved (best per player); others are asked to sign in. Shown once there is a score.

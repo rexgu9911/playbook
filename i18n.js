@@ -126,6 +126,7 @@
     'Your published games': '你发布的游戏', 'Games you made in the studio and published.': '你在工作室里做好并发布的游戏。',
     'Nothing published yet': '还没有发布的游戏', 'Publish a game from the studio and it shows up here.': '在工作室里发布游戏后，会出现在这里。',
     'Loading the game…': '正在加载游戏…', 'Remix in the studio': '在工作室里改编', 'Copy link': '复制链接', 'Full screen ↗': '全屏 ↗', 'Edit in the studio': '在工作室里编辑',
+    'Share': '分享', 'Post on X': '发到 X',
     'Report': '举报', 'Like': '点赞', 'Liked': '已点赞', 'plays': '次游玩', 'likes': '个赞', 'remixes': '次改编', 'Publish': '发布', 'Published': '已发布',
     'Made with Gamie Create and published by its creator. Games run in a locked-down sandbox and can\'t see your account.': '由作者用 Gamie Create 制作并发布。游戏在严格隔离的沙盒里运行，看不到你的账号。',
     'Or start from a Gamie template': '或者从 Gamie 模板开始',
