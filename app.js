@@ -1650,7 +1650,7 @@
 
   // ---------- legal: terms (with content rules and refunds) and privacy, in both languages (legal.js, loaded on demand) ----------
   // The same file builds the static pages s/terms/ and s/privacy/ (tools/build_share.py). #/terms/<section> jumps to a section.
-  const LEGAL_V = 2;
+  const LEGAL_V = 3;
   const L = (en, cn) => (ZH ? cn : en);
   const legalContact = () => CONTACT_EMAIL ? `<a class="link" href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>`
     : L('the Report button on any published game, or {{a contact email for private requests, to be added}}', '任意已发布游戏页上的举报按钮，或 {{处理私人请求的联系邮箱，待补充}}');
@@ -1674,7 +1674,7 @@
           <h1>${esc(d.title[k])}</h1>
           <p>${esc(d.lead[k])}</p>
           <div class="lg-meta"><span>${L('Last updated', '最后更新')}: ${date}</span>
-            <nav class="lg-tabs" aria-label="${L('Legal pages', '法律页面')}"><a href="#/terms" class="${kind === 'terms' ? 'on' : ''}">${L('Terms', '服务条款')}</a><a href="#/privacy" class="${kind === 'privacy' ? 'on' : ''}">${L('Privacy', '隐私政策')}</a></nav></div>
+            <nav class="lg-tabs" aria-label="${L('Legal pages', '法律页面')}"><a href="#/terms" class="${kind === 'terms' ? 'on' : ''}">${L('Terms', '服务条款')}</a><a href="#/privacy" class="${kind === 'privacy' ? 'on' : ''}">${L('Privacy', '隐私政策')}</a><a href="#/takedown" class="${kind === 'takedown' ? 'on' : ''}">${L('Copyright', '版权与下架')}</a></nav></div>
         </div></section>
         <div class="wrap lg" data-noi18n>
           <nav class="lg-toc" aria-label="${L('On this page', '本页目录')}"><b>${L('On this page', '本页目录')}</b>${d.sections.map(x => `<button type="button" data-jump="${x.id}">${esc(x.h[k])}</button>`).join('')}</nav>
@@ -1683,6 +1683,11 @@
         </div>`;
       $$('[data-jump]', app).forEach(b => b.addEventListener('click', () => $(`#lg-${b.dataset.jump}`)?.scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'start' })));
       if (jump) requestAnimationFrame(() => $(`#lg-${jump}`)?.scrollIntoView({ block: 'start' }));
+      // #/takedown ends with the rights holders' claim form (report.js); without the studio's API it says how to reach us instead
+      if (kind === 'takedown') {
+        const slot = document.createElement('div'); slot.className = 'rp-slot'; $('#lg-claim')?.append(slot);
+        Promise.all([loadReport(), CREATE_API ? loadCloud() : null]).then(([lib, cloud]) => { if (lib && slot.isConnected) lib.claimForm(slot, reportHost(cloud)); });
+      }
       document.title = `${d.title[k]} — Gamie`;
     });
   }
@@ -1940,7 +1945,11 @@
   }
 
   // ---------- moderation (#/create/admin): the report queue, for moderators only (admin.js, loaded on demand) ----------
-  const ADMIN_V = 6;
+  const ADMIN_V = 7;
+  // ---------- reports, claims, removed notices, appeals (report.js, loaded on demand; worker/src/reports.ts) ----------
+  const REPORT_V = 1;
+  const loadReport = () => loadLib('report.js', REPORT_V, 'PB_REPORT');
+  const reportHost = cloud => ({ cloud, esc, toast, zh: ZH, apply: I18N ? r => I18N.apply(r) : null });
   function adminPage() {
     app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty is-loading"><b>Loading…</b><span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></div></section>`;
     Promise.all([loadLib('admin.js', ADMIN_V, 'PB_ADMIN'), loadCloud()]).then(([lib, cloud]) => {
@@ -1971,7 +1980,13 @@
     app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty is-loading"><b>Loading the game…</b><span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></div></section>`;
     const cloud = await loadCloud();
     let g;
-    try { g = (await cloud.getJSON(`/api/games/${encodeURIComponent(gid)}`)).game; } catch { if (app.isConnected) notFound(); return; }
+    try { g = (await cloud.getJSON(`/api/games/${encodeURIComponent(gid)}`)).game; } catch (e) {
+      // 410: a moderator took it down; say why (and let its owner appeal) instead of a plain "not found"
+      const lib = e.status === 410 && e.data?.removed ? await loadReport() : null;
+      if (!app.isConnected) return;
+      if (lib) { lib.removed(app, reportHost(cloud), gid, e.data.removed); I18N?.apply(app); } else notFound();
+      return;
+    }
     document.title = `${g.title} — Gamie`;
     // big game on the left, everything about it on the right (like the big game platforms); the game never reloads on Like
     const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
@@ -2027,24 +2042,8 @@
       $('#mdX').addEventListener('click', () => FUN.share(g, 'x'));
       // Make your own: Home is the one place to start a game (DESIGN.md §1)
       $('#mdMake').addEventListener('click', e => { e.preventDefault(); FUN.ev('make', gid); newGame(); });
-      $('#mdReport')?.addEventListener('click', () => {
-        const T2 = (en, zh) => (ZH ? zh : en);
-        const why = [['broken', T2("Broken or won't load", '坏了或打不开')], ['harmful', T2('Offensive or harmful', '冒犯或有害')], ['copy', T2("Copies someone else's work", '抄袭别人的作品')], ['other', T2('Something else', '其他')]];
-        cloud.dialog(`<span class="pbd-k">${T2('REPORT', '举报')}</span><h2>${T2("What's wrong?", '哪里有问题？')}</h2><p class="pbd-p">${T2('We read every report.', '每一条举报我们都会看。')}</p>
-          <form id="pbdRep"><div class="pbd-opts" role="radiogroup" aria-label="${T2('Reason', '原因')}">${why.map(([k, l], i) => `<button type="button" class="pbd-opt" role="radio" aria-checked="${i === 0}" data-why="${k}">${l}</button>`).join('')}</div>
-          <label class="pbd-l" for="pbdR" style="margin-top:16px">${T2('More detail', '补充说明')} <span class="pbd-cnt">${T2('optional', '可不填')}</span></label><textarea id="pbdR" maxlength="440" style="margin-top:6px"></textarea>
-          <p class="pbd-err" id="pbdErr" role="alert"></p>
-          <div class="pbd-acts"><button class="pbd-go" type="submit">${T2('Send report', '提交举报')}</button><button class="btn" type="button" data-pbd-close>${T2('Cancel', '取消')}</button></div></form>`, (box, close) => {
-          box.querySelector('.pbd-opts').addEventListener('click', e => { const o = e.target.closest('[data-why]'); if (!o) return; box.querySelectorAll('[data-why]').forEach(x => x.setAttribute('aria-checked', x === o)); });
-          box.querySelector('#pbdRep').addEventListener('submit', async e => {
-            e.preventDefault();
-            const k = box.querySelector('[data-why][aria-checked="true"]').dataset.why, d = box.querySelector('#pbdR').value.trim();
-            const label = { broken: "Broken or won't load", harmful: 'Offensive or harmful', copy: "Copies someone else's work", other: 'Something else' }[k];
-            try { await cloud.req(`/api/games/${gid}/report`, { method: 'POST', body: { reason: d ? `${label}: ${d}` : label } }); toast(T2('Thanks, we’ll take a look.', '谢谢，我们会看一下。')); close(true); }
-            catch (x) { box.querySelector('#pbdErr').textContent = x.message; }
-          });
-        });
-      });
+      // Report: reasons, an optional note, and a rights holder's claim (report.js, loaded on demand)
+      $('#mdReport')?.addEventListener('click', async () => { const lib = await loadReport(); if (lib) lib.open(reportHost(cloud), gid); else toast(ZH ? '加载失败，刷新页面再试。' : 'Could not load. Reload the page and try again.'); });
       fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'More made on Gamie', 'New games people made with the AI studio and published.');
     };
     draw();
@@ -2793,7 +2792,7 @@
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !LANDING && a.dataset.tab === tab));
     const a = decodeURIComponent(arg);
     document.body.classList.remove('on-scene'); if (navEl) navEl.classList.toggle('over', false);
-    ({ '': LANDING ? introPage : home, intro: introPage, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, mine: myGamesPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, brand: brandPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
+    ({ '': LANDING ? introPage : home, intro: introPage, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, mine: myGamesPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, brand: brandPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), takedown: () => legalPage('takedown', a), copyright: () => location.replace('#/takedown'), dmca: () => location.replace('#/takedown'), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
     hydrate();
     fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'Made on Gamie', '');
     window.scrollTo(0, back || 0);

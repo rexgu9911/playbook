@@ -102,7 +102,7 @@
     'The reference image is too big. Try a smaller one.': '参考图太大了，换一张小一点的。',
     'Game not found.': '找不到这款游戏。', 'Moderation': '审核', 'Loading…': '加载中…', 'Could not load this page': '无法加载这个页面',
     'Open source': '开源致谢', 'Leaderboard': '排行榜',
-    'Terms': '服务条款', 'Privacy': '隐私政策', 'Terms of Service': '服务条款', 'Privacy Policy': '隐私政策', 'Terms of Service — Gamie': '服务条款 — Gamie', 'Privacy Policy — Gamie': '隐私政策 — Gamie',
+    'Terms': '服务条款', 'Privacy': '隐私政策', 'Copyright': '版权与下架', 'Copyright and takedowns — Gamie': '版权与下架 — Gamie', 'Terms of Service': '服务条款', 'Privacy Policy': '隐私政策', 'Terms of Service — Gamie': '服务条款 — Gamie', 'Privacy Policy — Gamie': '隐私政策 — Gamie',
     'Made with Gamie': 'Gamie 做的游戏', 'Made with Gamie — Gamie': 'Gamie 做的游戏 — Gamie',
     'Games our AI studio made. Open one to play it and see the prompt behind it.': '我们的 AI 工作室做的游戏。点开就能玩，还能看到做它用的提示词。',
     'Built on open source': '建立在<em>开源</em>之上',

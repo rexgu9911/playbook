@@ -1875,3 +1875,36 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
 }
 .mp-share { display: inline-flex; align-items: center; gap: 6px; }
 .mp-share svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Reports, claims and takedowns (2026-12-09, report.js + admin.js; worker/src/reports.ts) ===== */
+.rp-form .rp-l { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 6px; font-size: var(--fs-small); font-weight: 500; color: var(--g11); }
+.rp-form input:not([type=checkbox]):not([type=radio]), .rp-form textarea { display: block; width: 100%; min-height: 44px; padding: 11px 14px; border: 0; border-radius: var(--rad-btn); background: var(--g2); color: var(--g12); font: inherit; font-size: var(--fs-body); line-height: 1.45; box-shadow: inset 0 0 0 1px var(--k-line-2); outline: none; resize: vertical; }
+.rp-form input:focus-visible, .rp-form textarea:focus-visible { box-shadow: inset 0 0 0 1px var(--k-line-3), 0 0 0 3px rgba(255,255,255,.08); }
+.rp-form .pbd-err:empty { display: none; }
+.rp-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: var(--fs-small); line-height: 1.5; color: var(--g11); cursor: pointer; }
+.rp-check input, .rp-roles input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--k-hud); }
+.rp-check[hidden], .rp-claim[hidden] { display: none; }
+.rp-roles { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: var(--fs-body); color: var(--g12); }
+.rp-roles label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.rp-roles input { margin: 0; }
+.rp-claim { margin-top: 6px; padding: 2px 14px 12px; border-radius: var(--rad-btn); box-shadow: inset 0 0 0 1px var(--k-line); }
+.rp-fine, .rp-form p.rp-fine, .lg-body .rp-slot p.rp-fine { margin: 12px 0 0; font-size: var(--fs-small); color: var(--g10); }
+.rp-page { max-width: 560px; margin-top: 8px; }
+.rp-page > .btn { margin-top: 18px; }
+.rp-slot { margin-top: 6px; }
+/* a hidden game's page: why it was removed; its owner's appeal */
+.rm { max-width: 640px; }
+.rm h1 { margin-top: 6px; }
+.rm-own { margin-top: 22px; padding: 16px 18px; border-radius: var(--rad-card); background: var(--g3); box-shadow: inset 0 0 0 1px var(--k-line); }
+.rm-own b { display: block; color: var(--g12); font-size: var(--fs-body-l); }
+.rm-own p { margin: 6px 0 12px; color: var(--g10); font-size: var(--fs-body); }
+.rm-own p:last-child { margin-bottom: 0; }
+.rm-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; }
+/* moderation: report kind chips and a rights holder's claim */
+.adm-rk { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.adm-reps .adm-rk .chip { font-size: var(--fs-small); color: var(--g12); }
+.adm-claim { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 8px 0 6px; font-size: var(--fs-small); }
+.adm-claim dt { color: var(--g10); }
+.adm-claim dd { margin: 0; color: var(--g12); overflow-wrap: anywhere; }
+.pbd-form select { width: 100%; height: 46px; padding: 0 12px; border: 0; border-radius: var(--rad-btn); background: #111113; color: #fff; font: inherit; font-size: var(--fs-body); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); outline: none; }
+.pbd-form select:focus-visible { box-shadow: inset 0 0 0 1px rgba(255,255,255,.24), 0 0 0 3px rgba(255,255,255,.08); }

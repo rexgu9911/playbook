@@ -10,12 +10,15 @@
     const when = t => new Date(t).toLocaleString(host.zh ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     const hue = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
     const STATUS = { live: T('Live', '在线'), hidden: T('Hidden', '已下架'), removed: T('Unpublished by owner', '作者已取消发布'), missing: T('Deleted', '已删除') };
+    // report kinds (reports.ts) and why a game was hidden (shown on its "removed" notice)
+    const KIND = { copyright: T('Copyright', '版权'), trademark: T('Trademark', '商标'), harmful: T('Harmful or illegal', '有害或违法'), broken: T('Broken', '坏了'), other: T('Other', '其他'), appeal: T('Owner’s appeal', '作者申诉') };
+    const WHY = { copyright: T('Copyright claim', '版权投诉'), trademark: T('Trademark claim', '商标投诉'), harmful: T('Harmful or illegal', '有害或违法'), rules: T('Breaks the content rules', '违反内容规范') };
     const ACTION = { hide: T('Hid game', '下架游戏'), restore: T('Restored game', '恢复游戏'), dismiss: T('Dismissed reports', '驳回举报'), block: T('Blocked account', '封禁账号'), unblock: T('Unblocked account', '解封账号') };
 
     root.innerHTML = `<section class="page-head dots"><div class="wrap">
         <div class="crumbs"><a href="#/create">${T('Create', '创作')}</a><span>/</span><span>${T('Moderation', '审核')}</span></div>
         <h1>${T('Moderation', '审核')}</h1>
-        <p class="lead">${T('Reports people sent about published games. Hiding a game takes it down everywhere, and its owner can’t publish it again. Every action is logged.', '用户对已发布游戏的举报。下架后游戏在所有地方都看不到，作者也不能重新发布。每个操作都会记录下来。')}</p>
+        <p class="lead">${T('Reports and rights holders’ claims about published games, and owners’ appeals. Claims and appeals come first. Hiding a game takes it down everywhere and shows a “removed” notice; its owner can appeal once. Every action is logged.', '用户对已发布游戏的举报、权利人的投诉，以及作者的申诉。投诉和申诉排在最前。下架后游戏在所有地方都看不到，链接显示“已下架”；作者可以申诉一次。每个操作都会记录下来。')}</p>
       </div></section>
       <section class="wrap adm" id="admBody"><div class="empty"><b>${T('Loading…', '加载中…')}</b></div></section>`;
     const body = root.querySelector('#admBody');
@@ -44,13 +47,25 @@
       draw();
     }
 
-    const reportList = rs => rs.length ? `<ul class="adm-reps">${rs.map(r => `<li class="${r.status && r.status !== 'open' ? 'done' : ''}">
-        <p data-noi18n>${esc(r.reason)}</p>
+    const isUrl = v => /^https?:\/\/\S+$/i.test(v || '');
+    // a rights holder's claim: who, how to reach them, the original work, the signed statement (moderators only)
+    const claimHTML = c => `<dl class="adm-claim">
+        <dt>${T('Claimant', '投诉人')}</dt><dd data-noi18n>${esc(c.name)} · ${c.role === 'agent' ? T('acts for the owner', '代表权利人') : T('owns the rights', '本人是权利人')}</dd>
+        <dt>${T('Contact', '联系方式')}</dt><dd data-noi18n><a class="link" href="mailto:${esc(c.contact)}">${esc(c.contact)}</a></dd>
+        <dt>${T('Original work', '原作品')}</dt><dd data-noi18n>${isUrl(c.work) ? `<a class="link" href="${esc(c.work)}" target="_blank" rel="noopener noreferrer">${esc(c.work)}</a>` : esc(c.work)}</dd>
+        <dt>${T('Signed', '签名')}</dt><dd data-noi18n>${esc(c.signature)}${c.sworn ? ' ✓' : ''}</dd></dl>`;
+    // claims and appeals first, then the rest by time (newest first, as the Worker sends them)
+    const urgent = r => (r.claim || r.kind === 'appeal' ? 1 : 0);
+    const reportList = rs => rs.length ? `<ul class="adm-reps">${[...rs].sort((a, b) => urgent(b) - urgent(a)).map(r => `<li class="${r.status && r.status !== 'open' ? 'done' : ''}">
+        <div class="adm-rk"><span class="chip ${r.claim || r.kind === 'appeal' ? 'bad' : ''}">${KIND[r.kind] || KIND.other}</span>${r.claim ? `<span class="chip">${T('Rights holder', '权利人')}</span>` : ''}</div>
+        ${r.note ? `<p data-noi18n>${esc(r.note)}</p>` : r.kind && r.kind !== 'other' ? '' : `<p data-noi18n>${esc(r.reason)}</p>`}
+        ${r.claim ? claimHTML(r.claim) : ''}
         <span><span data-noi18n>${r.by ? esc(r.by) : ''}</span>${r.by ? '' : T('Signed-out visitor', '未登录访客')} · ${when(r.created)}${r.status && r.status !== 'open' ? ` · ${r.status === 'dismissed' ? T('dismissed', '已驳回') : T('acted on', '已处理')}` : ''}</span></li>`).join('')}</ul>`
       : `<p class="adm-none">${T('No reports for this game.', '这款游戏没有举报。')}</p>`;
 
     function card(g) {
       const open = (g.reports || []).filter(r => !r.status || r.status === 'open').length;
+      const appeal = (g.reports || []).some(r => r.kind === 'appeal' && (!r.status || r.status === 'open'));
       if (!g.title) return `<article class="adm-card" data-g="${esc(g.id)}"><div class="adm-main"><div class="adm-h"><b>${T('Deleted game', '已删除的游戏')}</b><span class="chip">${STATUS.missing}</span></div>
         <p class="adm-sub"><code data-noi18n>${esc(g.id)}</code></p>${reportList(g.reports)}
         <div class="adm-acts"><button class="btn btn-sm" data-a="dismiss">${T('Dismiss reports', '驳回举报')}</button></div></div></article>`;
@@ -58,12 +73,12 @@
       return `<article class="adm-card" data-g="${esc(g.id)}" data-u="${esc(a.id)}">
         ${g.playUrl ? `<a class="adm-cover" href="${esc(g.playUrl)}" target="_blank" rel="noopener" style="--h:${hue(g.id)}" aria-label="${T('Play', '试玩')}">` : `<div class="adm-cover off" style="--h:${hue(g.id)}">`}${g.coverUrl ? `<img src="${esc(g.coverUrl)}" alt="" loading="lazy">` : `<b data-noi18n>${esc(g.title)}</b>`}${g.playUrl ? '</a>' : '</div>'}
         <div class="adm-main">
-          <div class="adm-h"><b data-noi18n>${esc(g.title)}</b><span class="chip ${esc(g.status)}">${STATUS[g.status] || esc(g.status)}</span>${open ? `<span class="chip bad">${host.zh ? `${open} 条待处理` : `${open} open report${open === 1 ? '' : 's'}`}</span>` : ''}</div>
+          <div class="adm-h"><b data-noi18n>${esc(g.title)}</b><span class="chip ${esc(g.status)}">${STATUS[g.status] || esc(g.status)}</span>${g.status === 'hidden' ? `<span class="chip">${WHY[g.takedown] || WHY.rules}</span>` : ''}${open ? `<span class="chip bad">${host.zh ? `${open} 条待处理` : `${open} open report${open === 1 ? '' : 's'}`}</span>` : ''}</div>
           <p class="adm-sub">${T('by', '作者')} <b data-noi18n>${esc(a.name)}</b>${a.blocked ? ` <span class="chip bad">${T('Blocked', '已封禁')}</span>` : ''} · ${host.zh ? `${a.liveGames} 款在线游戏` : `${a.liveGames} live game${a.liveGames === 1 ? '' : 's'}`} · ${host.zh ? `${g.plays} 次游玩` : `${g.plays} plays`}${g.playUrl ? ` · <a class="link" href="${esc(g.playUrl)}" target="_blank" rel="noopener">${T('Play', '试玩')}</a>` : ''}</p>
           ${reportList(g.reports)}
           <div class="adm-acts">
-            ${g.status === 'hidden' ? `<button class="btn btn-sm" data-a="restore">${T('Restore game', '恢复游戏')}</button>` : `<button class="btn btn-sm btn-bad" data-a="hide">${T('Hide game', '下架游戏')}</button>`}
-            ${open ? `<button class="btn btn-sm" data-a="dismiss">${T('Keep it up', '保留，驳回举报')}</button>` : ''}
+            ${g.status === 'hidden' ? `<button class="btn btn-sm" data-a="restore">${appeal ? T('Accept appeal and restore', '接受申诉，恢复游戏') : T('Restore game', '恢复游戏')}</button>` : `<button class="btn btn-sm btn-bad" data-a="hide">${T('Hide game', '下架游戏')}</button>`}
+            ${open ? `<button class="btn btn-sm" data-a="dismiss">${g.status === 'hidden' ? T('Keep it down', '维持下架，驳回申诉') : T('Keep it up', '保留，驳回举报')}</button>` : ''}
             ${a.blocked ? `<button class="link" data-a="unblock">${T('Unblock author', '解封作者')}</button>` : `<button class="link" data-a="block">${T('Block author', '封禁作者')}</button>`}
           </div>
         </div></article>`;
@@ -123,32 +138,35 @@
     }
 
     // hide and block ask first (with an optional note for the log); dismiss and restore act at once
-    function confirmAct(kind, name) {
+    function confirmAct(kind, name, why) {
       const txt = {
         hide: [T('Hide this game?', '下架这款游戏？'), T('It stops being served, leaves the feed and its page, and its open reports are closed. The owner can’t publish it again. You can restore it later.', '游戏会停止提供，从列表和游戏页消失，待处理举报会关闭。作者不能重新发布。之后可以恢复。'), T('Hide game', '下架游戏')],
         block: [T('Block this account?', '封禁这个账号？'), T('The account can’t publish any more (in the studio or with access tokens), and all of its live games are hidden. Unblocking lets it publish again but doesn’t bring hidden games back.', '这个账号不能再发布游戏（工作室和访问令牌都不行），它所有在线的游戏都会下架。解封后可以重新发布，但已下架的游戏不会自动恢复。'), T('Block account', '封禁账号')],
       }[kind];
       return cloud.dialog(`<h2>${txt[0]}</h2><p class="pbd-p"><b data-noi18n>${esc(name)}</b></p><p class="pbd-p">${txt[1]}</p>
-        <form class="pbd-form" id="admCf"><label class="pbd-l" for="admNote">${T('Note for the log (optional)', '操作备注（可选）')}</label><input id="admNote" maxlength="300" autocomplete="off">
+        <form class="pbd-form" id="admCf">${kind === 'hide' ? `<label class="pbd-l" for="admWhy">${T('Reason (shown on the removed notice)', '原因（显示在下架提示上）')}</label><select id="admWhy">${Object.entries(WHY).map(([k, l]) => `<option value="${k}"${k === why ? ' selected' : ''}>${l}</option>`).join('')}</select>` : ''}<label class="pbd-l" for="admNote">${T('Note for the log (optional)', '操作备注（可选）')}</label><input id="admNote" maxlength="300" autocomplete="off">
         <button class="btn btn-accent btn-bad" type="submit">${txt[2]}</button></form>`,
-      (box, close) => box.querySelector('#admCf').addEventListener('submit', e => { e.preventDefault(); close({ note: box.querySelector('#admNote').value }); }));
+      (box, close) => box.querySelector('#admCf').addEventListener('submit', e => { e.preventDefault(); close({ note: box.querySelector('#admNote').value, reason: box.querySelector('#admWhy')?.value }); }));
     }
 
     async function act(a, el) {
       const c = el.closest('.adm-card'); if (!c || st.busy) return;
       const gid = c.dataset.g, uid = c.dataset.u, name = c.querySelector('.adm-h b')?.textContent || gid;
-      let note = '';
+      let note = '', reason;
       if (a === 'hide' || a === 'block') {
-        const r = await confirmAct(a, a === 'block' ? (c.querySelector('.adm-sub b')?.textContent || '') : name);
-        if (!r) return; note = r.note;
+        // the reason starts from the reports: a rights holder's claim, else a harmful report, else the content rules
+        const g = [st.look, ...(st.queue?.games || [])].find(x => x && x.id === gid), open = (g?.reports || []).filter(r => !r.status || r.status === 'open');
+        const why = open.find(r => r.claim)?.kind || (open.some(r => r.kind === 'harmful') ? 'harmful' : 'rules');
+        const r = await confirmAct(a, a === 'block' ? (c.querySelector('.adm-sub b')?.textContent || '') : name, why);
+        if (!r) return; note = r.note; reason = r.reason;
       }
       st.busy = true; c.classList.add('busy');
       try {
         const out = a === 'block' || a === 'unblock'
           ? await call(`/api/admin/users/${encodeURIComponent(uid)}`, { method: 'POST', body: { action: a, note } })
-          : await call(`/api/admin/games/${encodeURIComponent(gid)}`, { method: 'POST', body: { action: a, note } });
+          : await call(`/api/admin/games/${encodeURIComponent(gid)}`, { method: 'POST', body: { action: a, note, ...(reason ? { reason } : {}) } });
         host.toast({
-          hide: T('Game hidden', '游戏已下架'), restore: T('Game restored', '游戏已恢复'), dismiss: T('Reports dismissed', '举报已驳回'),
+          hide: T('Game hidden', '游戏已下架'), restore: T('Game restored', '游戏已恢复'), dismiss: T('Reports dismissed', '已驳回'),
           block: host.zh ? `账号已封禁，下架了 ${out.hidden} 款游戏` : `Account blocked. ${out.hidden} game${out.hidden === 1 ? '' : 's'} hidden.`, unblock: T('Account unblocked', '账号已解封'),
         }[a]);
         if (st.look) { try { st.look = (await call(`/api/admin/games/${encodeURIComponent(st.look.id)}`)).game; } catch { st.look = null; } }

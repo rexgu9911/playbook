@@ -5,7 +5,7 @@
 // Inline: [text](url) link; {contact} how to reach us (CONTACT_EMAIL in app.js, else the report button);
 // {{text}} a placeholder the owner still has to fill in (shown highlighted).
 window.PB_LEGAL = {
-"updated": "2026-12-03",
+"updated": "2026-12-09",
 "terms": {
   "title": ["Terms of Service", "服务条款"],
   "lead": ["The rules for using Gamie: playing games, making them in the studio, publishing them and buying credits. Content rules and refunds are part of these terms.", "使用 Gamie 的规则：玩游戏、在工作室里做游戏、发布游戏、购买 credits。内容规范和退款说明也是条款的一部分。"],
@@ -41,7 +41,7 @@ window.PB_LEGAL = {
       ["li", "Content about real people that is defamatory or invades their privacy.", "诽谤真实人物或侵犯其隐私的内容。"],
       ["li", "Games that harm players or the site: malware, phishing, crypto mining, collecting passwords or personal data, tracking players, or trying to break out of the game sandbox.", "伤害玩家或网站的游戏：恶意代码、钓鱼、挖矿、收集密码或个人信息、追踪玩家、试图突破游戏沙盒。"],
       ["li", "Real-money gambling, scams, spam, or anything illegal where you or your players are.", "真钱赌博、诈骗、垃圾内容，或在你或玩家所在地违法的任何内容。"],
-      ["p", "Every published game has a Report button. Moderators review reports and can hide a game, and block an account from publishing (which also hides its games). Rights holders can ask for a takedown the same way or via {contact}. If you think we got a decision wrong, contact us via {contact}.", "每款已发布的游戏都有举报按钮。审核员会处理举报，可以下架游戏，也可以禁止账号发布（同时下架它的所有游戏）。权利人可以用同样的方式或通过 {contact} 要求下架。如果你认为我们处理错了，请通过 {contact} 联系我们。"]
+      ["p", "Every published game has a Report button. Moderators review reports and can hide a game, and block an account from publishing (which also hides its games). Rights holders can file a copyright or trademark claim from the Report button or the [takedown page](#/takedown). If your game was taken down and you think we got it wrong, appeal from the game's page. How this works: [Copyright and takedowns](#/takedown).", "每款已发布的游戏都有举报按钮。审核员会处理举报，可以下架游戏，也可以禁止账号发布（同时下架它的所有游戏）。权利人可以通过举报按钮或[下架页](#/takedown)提交版权或商标投诉。如果你的游戏被下架、你认为我们处理错了，可以在游戏页上申诉。具体做法见[版权与下架](#/takedown)。"]
     ]},
     {"id": "credits", "h": ["7. Credits, payments and refunds", "7. Credits、付款和退款"], "body": [
       ["li", "Credits are prepaid units you spend on AI generations in the studio. Every action shows its expected cost before you spend anything, and you pay what the generation really used, which is usually a bit less.", "credits 是预付的点数，用来在工作室里支付 AI 生成。每一步花费前都会先显示预计价格，实际按这次生成真正的用量扣费，通常会少一点。"],
@@ -87,7 +87,7 @@ window.PB_LEGAL = {
       ["li", "Credits and payments: your balance and its history, and for each purchase the pack, amount, status and Stripe's payment reference. Card details go to Stripe, never to us.", "credits 和付款：你的余额和变动记录；每笔购买记录充值包、金额、状态和 Stripe 的付款编号。卡号等信息直接交给 Stripe，不经过我们。"],
       ["li", "What you make: your projects (ideas, chat, plan, game code and versions), assets you upload, and small thumbnails of reference images you attach (the full image is sent to the AI model for that request, not stored). For published games: the game, its cover and a short gameplay clip, likes, leaderboard scores, cloud saves and play counts.", "你做的东西：你的项目（想法、对话、计划、游戏代码和各个版本）、你上传的素材、你附加的参考图的小缩略图（原图只在那次请求里发给 AI 模型，不保存）。已发布的游戏：游戏本身、封面和一小段游玩片段、点赞、排行榜成绩、云存档和游玩次数。"],
       ["li", "Usage records: for each generation, the model, its size in tokens, its cost and any error, for billing, refunds and our daily limits.", "使用记录：每次生成的模型、token 用量、成本和报错，用于计费、退款和每日上限。"],
-      ["li", "Reports you send, linked to your account if you're signed in.", "你提交的举报，登录时会关联你的账号。"],
+      ["li", "Reports you send, linked to your account if you're signed in. A copyright or trademark claim also keeps the name, email address and signature you give, which only moderators see.", "你提交的举报，登录时会关联你的账号。版权或商标投诉还会保存你填写的名字、邮箱和签名，只有审核员能看到。"],
       ["li", "Abuse prevention: Cloudflare processes your IP address to deliver each request. We don't store IP addresses in our database; we keep short-lived counters keyed by a one-way hash of your IP (for rate limits and trial credits), and play counts use a daily one-way hash.", "防滥用：Cloudflare 处理你的 IP 地址来完成每个请求。我们的数据库不保存 IP 地址；只保存以 IP 单向哈希为键的短期计数（用于限速和试用 credits），游玩次数用每天变化的单向哈希统计。"]
     ]},
     {"id": "use", "h": ["4. How we use it", "4. 我们怎么用"], "body": [
@@ -121,6 +121,53 @@ window.PB_LEGAL = {
     ]},
     {"id": "changes", "h": ["11. Changes", "11. 修改"], "body": [
       ["p", "We may update this policy. The date at the top shows the latest version, and we will point out important changes on the site.", "我们可能更新本政策。页面顶部的日期就是最新版本，重要的修改会在网站上说明。"]
+    ]}
+  ]
+},
+"takedown": {
+  "title": ["Copyright and takedowns", "版权与下架"],
+  "lead": ["How to report a game, how rights holders get a game taken down, and how creators appeal.", "怎么举报游戏，权利人怎么让游戏下架，创作者怎么申诉。"],
+  "sections": [
+    {"id": "approach", "h": ["1. How Gamie handles other people's work", "1. Gamie 怎么处理别人的作品"], "body": [
+      ["p", "Gamie doesn't limit what people make: you describe a game and the studio builds it. In return, we act on complaints. If a game on Gamie uses your work without permission, tell us and a moderator takes it down. This is the same notice-and-takedown approach other creator platforms use.", "Gamie 不限制大家做什么：你描述一款游戏，工作室就把它做出来。相应地，我们认真处理投诉。如果 Gamie 上的游戏未经许可用了你的作品，告诉我们，审核员会把它下架。这和其他创作者平台用的“通知—下架”做法一样。"],
+      ["p", "Creators are responsible for what they publish (see the [content rules](#/terms/rules)). We don't check every game before it goes live, so reports are how problems reach us.", "创作者要对自己发布的内容负责（见[内容规范](#/terms/rules)）。我们不会在每款游戏上线前逐一检查，所以问题主要靠举报传到我们这里。"]
+    ]},
+    {"id": "report", "h": ["2. Report a game", "2. 举报一款游戏"], "body": [
+      ["p", "Every published game has a Report button on its page. Pick what's wrong:", "每款已发布游戏的页面上都有举报按钮。选一个问题："],
+      ["li", "Copyright: it copies art, music, characters, code or a game that belongs to someone else.", "版权：抄了属于别人的美术、音乐、角色、代码或游戏。"],
+      ["li", "Trademark: it uses someone's name or logo in a way that confuses people about who made it.", "商标：用了别人的名字或 logo，让人误会是谁做的。"],
+      ["li", "Harmful or illegal: it breaks the content rules, harms players, or is illegal.", "有害或违法：违反内容规范、伤害玩家或违法。"],
+      ["li", "Broken: it doesn't load or can't be played.", "坏了：打不开或玩不了。"],
+      ["li", "Something else, with a few words about it.", "其他问题，写几句说明。"],
+      ["p", "You don't need an account to report. Each person's reports on a game count once, and reports are rate-limited so they can't be used to flood us.", "举报不需要账号。同一个人对同一款游戏的举报只算一次；举报有频率限制，不能用来刷屏。"]
+    ]},
+    {"id": "claim-rules", "h": ["3. Copyright and trademark claims", "3. 版权和商标投诉"], "body": [
+      ["p", "If you own the rights to a work, or act for the owner, file a claim: choose Copyright or Trademark in the Report dialog and tick \"I own the rights or act for the owner\", or use the form at the bottom of this page. A complete claim has:", "如果你是作品的权利人或代表权利人，请提交投诉：在举报窗口里选“版权”或“商标”，再勾选“我是权利人或代表权利人”；也可以用本页底部的表单。完整的投诉包括："],
+      ["li", "The game on Gamie (its link).", "Gamie 上的那款游戏（链接）。"],
+      ["li", "The original work: a link to it, or a description we can check.", "原作品：链接，或者我们能核实的描述。"],
+      ["li", "Your full name or your organisation's name, and an email address where we can reach you about this claim.", "你的全名或机构名称，以及我们能就这件事联系到你的邮箱。"],
+      ["li", "A statement that you believe in good faith the use isn't authorised by the owner or the law, and that the information is accurate and you are the owner or allowed to act for them.", "一段声明：你真诚地认为这种使用没有得到权利人或法律的许可，所填信息准确，并且你是权利人或有权代表权利人。"],
+      ["li", "Your signature (type your full name).", "你的签名（输入全名）。"],
+      ["p", "Only moderators see your contact details. Don't file claims you know are false: we ignore claims from people who misuse this process.", "只有审核员能看到你的联系方式。不要提交你明知不实的投诉：滥用这个流程的人，我们不再受理他们的投诉。"]
+    ]},
+    {"id": "next", "h": ["4. What happens next", "4. 接下来会怎样"], "body": [
+      ["li", "A moderator reviews every report and claim by hand. Claims and appeals go to the top of the queue.", "审核员会逐条人工处理举报和投诉。投诉和申诉排在最前面。"],
+      ["li", "If the claim is complete and the game uses the work, we hide the game. It leaves the feed and search, and its page and play link show that it was removed and why (for example, \"after a copyright complaint\").", "如果投诉完整、游戏确实用了这件作品，我们会下架游戏。它会从游戏列表和搜索里消失，游戏页和游玩链接会显示已下架和原因（比如“因版权投诉”）。"],
+      ["li", "If a report doesn't hold up, the game stays up and the report is closed.", "如果举报不成立，游戏保留，举报关闭。"],
+      ["li", "Every action is logged: who acted, when and why.", "每个操作都有记录：谁处理的、什么时候、为什么。"]
+    ]},
+    {"id": "appeal", "h": ["5. If your game was taken down", "5. 如果你的游戏被下架"], "body": [
+      ["p", "Open your game's page while signed in: it shows why the game was removed and an Appeal button. Say why the game should come back (for example, you made everything in it, or you have permission). For a copyright or trademark takedown, you also confirm in good faith that it was removed by mistake. A moderator reviews the appeal and either restores the game or keeps it down. You can have one open appeal at a time.", "登录后打开你的游戏页：上面会写明下架原因，并有一个申诉按钮。说明为什么游戏应该恢复（比如里面的东西全是你做的，或者你有授权）。如果是因版权或商标下架，你还要真诚地确认它是被误下架的。审核员会处理申诉，恢复游戏或维持下架。同一时间只能有一个待处理的申诉。"],
+      ["p", "Accounts that keep publishing other people's work can lose the ability to publish.", "反复发布别人作品的账号，可能会被禁止发布。"]
+    ]},
+    {"id": "harmful", "h": ["6. Harmful or illegal content", "6. 有害或违法内容"], "body": [
+      ["p", "Report it from the game's page. We remove games that break the [content rules](#/terms/rules), and can block accounts that publish them. If someone is in immediate danger, contact your local emergency services first.", "在游戏页上举报。违反[内容规范](#/terms/rules)的游戏我们会下架，发布这类游戏的账号可能被封禁。如果有人正处在紧急危险中，请先联系当地的紧急服务。"]
+    ]},
+    {"id": "listed", "h": ["7. Games listed from other sites", "7. 收录自其他网站的游戏"], "body": [
+      ["p", "Play and Discover also link to games hosted on their creators' own sites. We never copy or host those games. If one is yours, use \"Is this yours?\" on its page to claim it or ask us to remove it: we honour removal requests from creators without questions.", "Play 和发现页也会链接到托管在作者自己网站上的游戏。我们从不复制或托管这些游戏。如果其中有你的作品，在它的页面上点“是你的吗？”来认领，或要求我们下架：作者的下架请求我们一律照办。"]
+    ]},
+    {"id": "claim", "h": ["8. File a claim", "8. 提交投诉"], "body": [
+      ["p", "Use the Report button on the game's page, or the form below.", "用游戏页上的举报按钮，或者下面的表单。"]
     ]}
   ]
 }
