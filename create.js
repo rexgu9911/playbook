@@ -118,7 +118,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
   function mount(root, host) {
     const { esc } = host, cloud = host.cloud, T = (en, cn) => (host.zh ? cn : en);
     // ids from before the model menu (2026-12-09), as saved in this browser and in old versions
-    const OLD_IDS = { auto: 'gpt-6.2-sol', standard: 'gpt-6.2-sol', strong: 'gpt-6.2-astra', 'standard-b': 'kimi-k3.1-pro' };
+    // ('auto' is the menu's Auto row again since 2026-12-09: the server picks the model, and each result names it)
+    const OLD_IDS = { standard: 'gpt-6.2-sol', strong: 'gpt-6.2-astra', 'standard-b': 'kimi-k3.1-pro' };
     // the server's answers that mean "this model can't run, pick another" (worker index.ts payer, gen.ts errorCode)
     const MODEL_CODES = ['model_unavailable', 'model_region', 'unknown_model'];
     // short: a "Pick another model" link follows, so the sentence that says so is left out
@@ -474,7 +475,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // model (st.fixModel), and the menu says so.
     const pick = () => st.model;
     const curModel = () => st.models.find(x => x.id === pick());
-    const modelName = id => { const m = st.models.find(x => x.id === (OLD_IDS[id] || id)) || (st.fixModel?.id === id ? st.fixModel : null); return m ? (m.name || m.label || id) : ''; };
+    const modelName = id => { const m = st.models.find(x => x.id === (OLD_IDS[id] || id)) || (st.fixModel?.id === id ? st.fixModel : null); return m ? (m.id === 'auto' ? T('Auto', '自动') : m.name || m.label || id) : ''; };
     // A new game costs the chosen model's fixed price (server: models.ts PRICES). That one is a real price, so it is shown.
     const fixedPrice = (kind = 'auto') => (kind === 'new' || (kind === 'auto' && !ver())) ? (curModel()?.newGame || st.credit.newGame?.[pick()] || 0) : 0;
     const freePlan = () => !!fixedPrice('new') && pick() !== 'mock';
@@ -1477,7 +1478,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const MAKER = { OpenAI: ['O', '#10a37f'], MiniMax: ['M', '#e5484d'], 'Moonshot AI': ['K', '#3e63dd'], Gamie: ['G', '#ff5a1f'] };
     const mark = m => { const [l, c] = MAKER[m.maker] || [(m.maker || m.name || '?').slice(0, 1).toUpperCase(), '#6e6e78']; return `<i class="s3-mk" style="--mk:${c}" aria-hidden="true">${esc(l)}</i>`; };
     const traits = m => (host.zh ? m.traitsZh : '') || m.traits || m.note || '';
-    const mName = m => (m.id === 'mock' ? T('Demo', '演示') : m.name || m.label);
+    const mName = m => (m.id === 'mock' ? T('Demo', '演示') : m.id === 'auto' ? T('Auto', '自动') : m.name || m.label);
     const drawModel = () => {
       const b = $('#crModel', root); if (!b) return;
       const m = curModel();
