@@ -89,7 +89,7 @@
     "Today's free trial generations are used up. Come back tomorrow (UTC), or top up to keep going.": "今天的免费试用额度用完了。明天（UTC 时间）再来，或者充值继续。",
     "Temporary email addresses can't sign up. Use an inbox you keep.": "不能用临时邮箱注册，请换一个你长期使用的邮箱。",
     "Too many tries. Ask for a new code.": "试错次数太多，请重新获取验证码。",
-    "Unknown model.": "不认识这个模型。",
+    "Unknown model.": "不认识这个模型。", "Unknown model. Pick one from the menu.": "不认识这个模型，请从菜单里选一个。", "This model is unavailable right now. Pick another model.": "这个模型现在用不了，换一个模型吧。", "This model is busy right now. Try again in a minute, or pick another model.": "这个模型现在很忙，一分钟后再试，或者换一个模型。",
     "Versions are out of sync. Reload the project.": "版本不同步，请重新打开项目。",
     "You have too many projects. Delete some first.": "项目太多了，先删掉一些。",
     "Wait for the current generation to finish, or stop it first.": "先等这次生成结束，或者先停止它。",
@@ -397,6 +397,7 @@
     [/^No games match “(.*)”\. Try a genre like racing or puzzle\.$/, (_, q) => `没有和“${q}”匹配的游戏。试试“racing”或“puzzle”这样的类型。`],
     [/^(.+): use the arrow keys to scroll$/, (_, t) => `${tr(t)}：用方向键滚动`], [/^(.+): details and play$/, (_, t) => `${t}：详情和游玩`],
     [/^Play (.+) on (.+) \(opens in a new tab\)$/, (_, t, h) => `在 ${h} 上玩 ${t}（新标签页打开）`],
+    [/^(.+) is unavailable right now\. Pick another model\.$/, (_, t) => `${t} 现在用不了，换一个模型吧。`], [/^(.+) isn't offered in your region\. Pick another model\.$/, (_, t) => `你所在的地区用不了 ${t}，换一个模型吧。`],
     [/^(.+) — Gamie$/, (_, t) => `${tr(t)} — Gamie`], [/^Gamie — the home of vibe gaming$/, () => 'Gamie — AI 游戏的主场'],
     [/^Week of (\w{3}) (\d+), (\d{4}) — Gamie$/, (_, m, d, y) => `${week(m, d, y)} — Gamie`],
   ];

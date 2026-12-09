@@ -101,6 +101,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     spark: '<path d="M12 3.5 13.7 9 19 10.5l-5.3 1.6L12 17.5l-1.7-5.4L5 10.5 10.3 9z"/><path d="M19 17.5v3M17.5 19h3"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
+    check: '<path d="M5 12.5 10 17.5 19 7"/>',
     send: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     image: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -115,7 +116,22 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
 
   function mount(root, host) {
     const { esc } = host, cloud = host.cloud, T = (en, cn) => (host.zh ? cn : en);
-    const st = { models: [], real: false, model: 'mock', project: null, cur: -1, busy: null, err: '', view: 'game', list: [], credit: { usd: 0.01, markup: 2, freeFixes: 2, mock: 0 }, fixStreak: 0, fresh: -1, frameAt: 0, fixCheck: -1, tune: false, sync: Promise.resolve(), syncErr: '' };
+    // ids from before the model menu (2026-12-09), as saved in this browser and in old versions
+    const OLD_IDS = { auto: 'gpt-6.2-sol', standard: 'gpt-6.2-sol', strong: 'gpt-6.2-astra', 'standard-b': 'kimi-k3.1-pro' };
+    // the server's answers that mean "this model can't run, pick another" (worker index.ts payer, gen.ts errorCode)
+    const MODEL_CODES = ['model_unavailable', 'model_region', 'unknown_model'];
+    // short: a "Pick another model" link follows, so the sentence that says so is left out
+    const unavailText = (d, short) => {
+      const name = modelName(d?.model) || T('This model', '这个模型');
+      const [en, zh] = d?.code === 'model_region' ? [`${name} isn’t offered in your region.`, `你所在的地区用不了 ${name}`]
+        : d?.code === 'unknown_model' ? ['That model isn’t on the menu any more.', '这个模型已经不在菜单上了']
+        : /busy/i.test(d?.msg || d?.error || '') ? [`${name} is busy right now. Try again in a minute${short ? '.' : ', or pick another model.'}`, `${name} 现在很忙，一分钟后再试${short ? '。' : '，或者换一个模型。'}`]
+        : [`${name} is unavailable right now.`, `${name} 现在用不了`];
+      return short || /busy/i.test(d?.msg || d?.error || '') ? T(en, zh.replace(/[^。]$/, '$&。')) : T(`${en} Pick another model.`, `${zh}，换一个模型吧。`);
+    };
+    // a model the server just said can't run is greyed out on the menu until the page is reloaded (a busy one stays pickable)
+    const markOut = d => { const m = st.models.find(x => x.id === d?.model); if (m && d?.code !== 'unknown_model' && !/busy/i.test(d?.msg || d?.error || '')) m.available = false; };
+    const st = { models: [], real: false, model: 'mock', fixModel: null, project: null, cur: -1, busy: null, err: '', view: 'game', list: [], credit: { usd: 0.01, markup: 2, freeFixes: 2, mock: 0 }, fixStreak: 0, fresh: -1, frameAt: 0, fixCheck: -1, tune: false, sync: Promise.resolve(), syncErr: '' };
     const tool = (act, ic, label, extra = '') => `<button type="button" class="s3-ic" data-act="${act}" aria-label="${label}" data-tip="${label}" ${extra}>${icon(ic)}</button>`;
     // Studio v3 (DESIGN.md v6 §7.2–7.3, prototype p9-studio): say → see → play. One thing owns the stage at a time:
     // the start box, the game card, the waiting room, or the game itself with a dock under it for changes.
@@ -171,16 +187,21 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
                 <div class="s3-addm" id="crAddMenu" hidden><button type="button" data-attach="chat">${icon('image')}<span>${T('Reference image for this change', '这次修改的参考图')}</span></button><button type="button" data-act="assets">${icon('assets')}<span class="cr-acount">${T('Use my own images and sounds', '用我自己的图片和音效')}</span></button></div>
               </div>
               ${tool('tune', 'tune', T('Tune (free)', '调参（免费）'), 'id="crTuneBtn" aria-pressed="false" hidden')}
-              <span class="s3-mslot" id="crMSlot"><label class="s3-model" title="${T('Model', '模型')}">${icon('spark')}<select id="crModel" aria-label="${T('Model', '模型')}"></select>${icon('chev')}</label></span>
+              <span class="s3-mslot" id="crMSlot"><span class="s3-model"><button type="button" class="s3-mbtn" id="crModel" aria-haspopup="listbox" aria-expanded="false" aria-controls="crMMenu" title="${T('Choose the AI model', '选择 AI 模型')}">${icon('spark')}<span class="s3-mname" data-noi18n>…</span>${icon('chev')}</button></span></span>
               <button class="s3-send" type="submit" id="crSend" aria-label="${T('Send', '发送')}">${icon('send')}</button>
             </form>
           </div>
           <aside class="s3-drawer left" id="crHist" aria-label="${T('History', '历史')}"><header><b>${T('History', '历史')}</b>${tool('close-d', 'x', T('Close', '关闭'))}</header><div class="cr-msgs s3-in" id="crMsgs" aria-live="polite"></div></aside>
           <aside class="s3-drawer right" id="crTuneD" aria-label="${T('Tune', '调参')}"><header><b>${T('Tune', '调参')} · <span class="s3-free">${T('free', '免费')}</span></b>${tool('close-d', 'x', T('Close', '关闭'))}</header><div class="s3-in" id="crTune"></div></aside>
           <input type="file" id="crFile" accept="image/png,image/jpeg,image/webp,image/gif,image/*" hidden>
+          <div class="s3-mback" id="crMBack" hidden></div>
+          <div class="s3-mmenu" id="crMMenu" role="dialog" aria-label="${T('AI model', 'AI 模型')}" hidden></div>
           <input type="file" id="crAssetFile" accept="image/png,image/jpeg,image/webp,image/gif,audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/x-m4a,.mp3,.ogg,.wav,.m4a" multiple hidden>
         </section>
       </div>`;
+    // the model menu floats over everything (position: fixed): kept outside the stage, whose overflow is hidden, so focusing
+    // a row can't scroll the stage sideways
+    root.append($('#crMBack', root), $('#crMMenu', root));
     const msgs = $('#crMsgs', root), input = $('#crIn', root), frameBox = $('#crFrame', root), app = $('.s3', root), view = $('#crView', root);
     const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 132) + 'px'; };
 
@@ -250,13 +271,14 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const errHTML = (m, isLast) => `<div class="cr-msg bad"><span>${esc(m.text)}</span>${isLast && !st.busy ? [
         m.retry ? `<button class="link" data-act="retry">${T('Try again', '重试')}</button>` : '',
         m.pending ? `<button class="link" data-act="resume">${T('Check again', '再看一下')}</button>` : '',
-        m.resume ? `<button class="link" data-act="topup-resume">${T('Top up and continue', '充值后继续')}</button>` : ''].join('') : ''}${m.topup ? `<button class="link" data-act="topup">${T('Get credits', '购买 credits')}</button>` : ''}${m.signin ? `<button class="link" data-act="signin">${T('Sign in', '登录')}</button>` : ''}</div>`;
+        m.resume ? `<button class="link" data-act="topup-resume">${T('Top up and continue', '充值后继续')}</button>` : '',
+        m.models ? `<button class="link" data-act="models">${T('Pick another model', '换一个模型')}</button>` : ''].join('') : ''}${m.topup ? `<button class="link" data-act="topup">${T('Get credits', '购买 credits')}</button>` : ''}${m.signin ? `<button class="link" data-act="signin">${T('Sign in', '登录')}</button>` : ''}</div>`;
     const costTag = m => m.overtime ? T(`Free small change · ${m.left} left today`, `免费小修改 · 今天还剩 ${m.left} 次`) : m.free ? T('Error fixed', '修好了报错') : m.credits ? `${m.credits} credits` : T('0 credits', '0 credits');
     const msgHTML = (m, p) => m.role === 'user'
       ? `<div class="cr-msg me" data-noi18n>${IMG_RE.test(m.img || '') ? `<img class="cr-msg-img" src="${m.img}" alt="${T('Reference image', '参考图')}">` : ''}${esc(String(m.text || '').replace(/\n\n[(（](?:I pointed|我指的)[\s\S]*$/, ''))}</div>`
       : m.role === 'tip' ? `<p class="s3-hnote">${T('First game ready', '第一款游戏做好了')}${m.rated > 0 ? ` · ${'★'.repeat(m.rated)}` : ''}</p>`
       : m.role === 'error' ? errHTML(m, m === p.messages[p.messages.length - 1])
-      : `<div class="cr-msg ai"><div class="cr-v"><button class="cr-vtag ${m.v === st.cur ? 'on' : ''}" data-goto="${+m.v || 0}" title="${m.v === st.cur ? T('Playing this version', '正在玩这个版本') : T('Open this version', '打开这个版本')}">v${m.v + 1}</button><span class="cr-cost ${m.free || m.overtime || !m.credits ? 'free' : ''}">${costTag(m)}</span>${m.fixed ? `<span class="cr-cost">${T('fixed price', '固定价')}</span>` : ''}${m.mode === 'edit' ? `<span class="cr-cost">${T('small edit', '增量修改')}</span>` : ''}</div><p data-noi18n>${esc(m.text || 'Done.')}</p>${m.changed?.length ? `<p class="cr-changed">${T('Changed', '改了')} <span data-noi18n>${m.changed.slice(0, 6).map(f => `<code>${esc(f)}</code>`).join(' ')}${m.changed.length > 6 ? ` +${m.changed.length - 6}` : ''}</span></p>` : ''}</div>`;
+      : `<div class="cr-msg ai"><div class="cr-v"><button class="cr-vtag ${m.v === st.cur ? 'on' : ''}" data-goto="${+m.v || 0}" title="${m.v === st.cur ? T('Playing this version', '正在玩这个版本') : T('Open this version', '打开这个版本')}">v${m.v + 1}</button><span class="cr-cost ${m.free || m.overtime || !m.credits ? 'free' : ''}">${costTag(m)}</span>${m.fixed ? `<span class="cr-cost">${T('fixed price', '固定价')}</span>` : ''}${modelName(m.model) ? `<span class="cr-cost cr-by" data-noi18n>${esc(modelName(m.model))}</span>` : ''}${m.mode === 'edit' ? `<span class="cr-cost">${T('small edit', '增量修改')}</span>` : ''}</div><p data-noi18n>${esc(m.text || 'Done.')}</p>${m.changed?.length ? `<p class="cr-changed">${T('Changed', '改了')} <span data-noi18n>${m.changed.slice(0, 6).map(f => `<code>${esc(f)}</code>`).join(' ')}${m.changed.length > 6 ? ` +${m.changed.length - 6}` : ''}</span></p>` : ''}</div>`;
     // the History drawer (everything said and what each change cost), the error line in the dock, then the stage
     const drawMsgs = () => {
       const p = st.project, wiz = isWiz();
@@ -446,22 +468,18 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // a rough estimate from list prices, used only to warn early when the balance is clearly too low. It is never shown
     // as a price: what a change really costs can't be known in advance (the bill comes after, from real usage).
     // (new game ≈ 18k output tokens; an edit ≈ 2.5k output plus reading the file)
-    // "Auto" (the default when real models are on): the server's tiers (worker models.ts), not model names. For now the
-    // standard tier does every step; the eval may move changes to a cheaper tier later.
-    const AUTO = { plan: 'standard', new: 'standard', edit: 'standard' };
-    const hasAuto = () => st.real && Object.values(AUTO).every(id => st.models.some(m => m.id === id));
-    const pick = (kind = 'auto') => {
-      if (st.model !== 'auto') return st.model;
-      const k = kind === 'plan' ? 'plan' : (kind === 'fix' || kind === 'edit' || (kind === 'auto' && ver())) ? 'edit' : 'new';
-      return AUTO[k];
-    };
-    const curModel = kind => st.models.find(x => x.id === pick(kind));
-    // A new game on some models costs a fixed price (server: models.ts NEW_GAME_PRICE). That one is a real price, so it is shown.
-    const fixedPrice = (kind = 'auto') => (kind === 'new' || (kind === 'auto' && !ver())) ? (st.credit.newGame?.[pick('new')] || 0) : 0;
-    const freePlan = () => !!st.credit.newGame?.[pick('plan')] && pick('plan') !== 'mock';
+    // The model menu (like Higgsfield's): the person picks the model and that model plans, builds and changes the game
+    // (worker models.ts: the server never swaps in another). Free fixes and screenshot checks run on the server's house
+    // model (st.fixModel), and the menu says so.
+    const pick = () => st.model;
+    const curModel = () => st.models.find(x => x.id === pick());
+    const modelName = id => { const m = st.models.find(x => x.id === (OLD_IDS[id] || id)) || (st.fixModel?.id === id ? st.fixModel : null); return m ? (m.name || m.label || id) : ''; };
+    // A new game costs the chosen model's fixed price (server: models.ts PRICES). That one is a real price, so it is shown.
+    const fixedPrice = (kind = 'auto') => (kind === 'new' || (kind === 'auto' && !ver())) ? (curModel()?.newGame || st.credit.newGame?.[pick()] || 0) : 0;
+    const freePlan = () => !!fixedPrice('new') && pick() !== 'mock';
     const estimate = (kind = 'auto') => {
       const m = curModel(kind); if (!m) return 0;
-      if (st.credit.newGame?.[m.id] && kind === 'plan') return 0;   // planning is free before a fixed-price game
+      if ((m.newGame || st.credit.newGame?.[m.id]) && kind === 'plan') return 0;   // planning is free before a fixed-price game
       const fixed = fixedPrice(kind); if (fixed) return fixed;
       if (!m.price?.output) return m.id === 'mock' && cloud?.user ? (kind === 'plan' ? Math.ceil(st.credit.mock / 4) : st.credit.mock) : 0;
       const img = (kind === 'plan' || kind === 'new' || (kind === 'auto' && !ver()) ? st.wiz?.ref : kind === 'auto' ? st.attach : null) ? 1600 : 0;   // an image is about 1,600 input tokens
@@ -721,7 +739,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
             ${style?.description ? `<p class="s3-lookd" data-noi18n>${esc(style.description)}</p>` : ''}` : ''}
           ${slotCard(p.assets)}
           <div class="s3-own">${refHTML(w.ref, 'wiz')}<button type="button" class="s3-lnk" data-act="assets">${icon('assets')}<span class="cr-acount">${assetLabel()}</span></button></div>
-          ${w.err ? `<p class="s3-err-line">${esc(w.err)}</p>` : ''}
+          ${errLine(w)}
           <div class="s3-go-row"><small>${T('Credits are only used if the game gets made.', '做成了才扣 credits。')}${left ? `<br>${left}` : ''}</small><span data-mslot></span>
             <button type="button" class="s3-go big" data-wiz-build><span>${T('Build it', '开始制作')}</span>${price ? `<span class="s3-cost">${price} credits</span>` : ''}</button></div>
         </div>
@@ -734,6 +752,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           <p class="s3-quote" data-noi18n>${esc(st.wiz.idea)}</p>${cells(0, 'run')}<p class="s3-hnote">${T('Usually 10 to 30 seconds. Next you get a card with every choice made; change anything, then build.', '通常 10 到 30 秒。接着会出一张选好的游戏卡，想改哪里点哪里，然后开始制作。')}</p></div>
       </div>`;
     // the first screen: one box and one button (a genre, an image or a template are optional)
+    // the wizard's error line; when the model can't run, a link that opens the model menu
+    const errLine = w => w.err ? `<p class="s3-err-line">${esc(w.err)}${w.errModels ? ` <button type="button" class="s3-lnk" data-act="models">${T('Pick another model', '换一个模型')}</button>` : ''}</p>` : '';
     const startHTML = () => {
       const w = st.wiz, ready = st.models.length > 0, hideAt = 5, gi = (host.genres || []).findIndex(g => g.id === w.genre);
       const ph = [T('A one-button runner where you jump to the beat…', '比如：跟着节拍跳跃的单键跑酷……'), T('A cozy farming game where crops grow while you sleep…', '比如：睡一觉庄稼就长大的悠闲农场……'), T('A top-down shooter where every enemy you beat drops a new gun…', '比如：每打倒一个敌人就掉一把新枪的俯视射击……')][Math.floor(Date.now() / 60000) % 3];
@@ -748,7 +768,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
             <button type="button" class="s3-go" data-wiz-start ${ready ? '' : 'disabled'}>${T('Plan it', '开始规划')}${freePlan() ? `<small>${T('free', '免费')}</small>` : ''}</button>
           </div>
         </div>
-        ${w.err ? `<p class="s3-err-line">${esc(w.err)}</p>` : ''}
+        ${errLine(w)}
         ${ready ? '' : `<p class="s3-err-line">${T('The studio server is offline.', '工作室服务器没有连上。')}</p>`}
         ${host.genres?.length ? `<div class="s3-genres${gi >= hideAt ? ' all' : ''}" role="group" aria-label="${T('Start from a genre', '从一个类型开始')}">${host.genres.map((g, i) => `<button type="button" class="s3-gen ${w.genre === g.id ? 'on' : ''}${i >= hideAt ? ' s3-gx' : ''}" data-genre="${g.id}" style="--c:${CREW_COL[GENRE_CREW[g.id] || 'gamie']}">${crew('', GENRE_CREW[g.id] || 'gamie')}<span>${esc(T(g.name[0], g.name[1]).replace(/^3D\s*(.)/, (_, c) => c.toUpperCase()))}</span></button>`).join('')}${host.genres.length > hideAt ? `<button type="button" class="s3-gen s3-more" data-act="genres">${T('More', '更多')}${icon('chev')}</button>` : ''}</div>` : ''}
         ${tplGrid()}
@@ -785,9 +805,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (m && m.id !== 'mock' && !cloud?.user && cloud && !(await cloud.signIn(T('Sign in to plan your game', '登录后开始规划你的游戏'), { title: idea.slice(0, 80), note: T('Your idea is kept', '你的想法已保留') }))) return;
       if (!(await canSpend(estimate('plan'), T('Plan the game', '规划游戏')))) return;
       // planning is free, but only worth doing if the game itself can be paid for
-      const need = freePlan() ? st.credit.newGame[pick('plan')] : 0;
+      const need = freePlan() ? fixedPrice('new') : 0;
       if (need && cloud?.user && cloud.user.balance < need) { await cloud.topUp({ need }); if (!cloud.user || cloud.user.balance < need) return; }
-      w.err = ''; w.step = 'planning'; w.t0 = Date.now(); drawMsgs();
+      w.err = ''; w.errModels = false; w.step = 'planning'; w.t0 = Date.now(); drawMsgs();
       try {
         const j = cloud ? await cloud.getJSON('/api/plan', { method: 'POST', body: { model: pick('plan'), idea, setup: setupText(w), image: w.ref?.data } })
           : await (async () => { const r = await fetch(`${host.api}/api/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: pick('plan'), idea, setup: setupText(w), image: w.ref?.data }) }); const x = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(x.error || `Request failed (${r.status})`), { status: r.status }); return x; })();
@@ -799,8 +819,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         host.track('create/plan', pick('plan'), true);
       } catch (e) {
         cloud?.setBalance(e.data?.balance);
-        w.err = e.status === 402 ? T('Not enough credits for this. Top up to continue.', 'credits 不够了，充值后继续。') : e.status === 0 ? T('Could not reach Gamie Create. Is the local server running?', '连不上 Gamie Create，本地服务器开着吗？') : host.tr(e.message);
+        w.err = e.status === 402 ? T('Not enough credits for this. Top up to continue.', 'credits 不够了，充值后继续。') : e.status === 0 ? T('Could not reach Gamie Create. Is the local server running?', '连不上 Gamie Create，本地服务器开着吗？') : MODEL_CODES.includes(e.data?.code) ? unavailText(e.data, true) : host.tr(e.message);
         w.step = 'idea';
+        w.errModels = MODEL_CODES.includes(e.data?.code);
+        if (w.errModels) markOut(e.data);
         if (e.status === 402) cloud?.topUp();
       }
       drawMsgs();
@@ -938,7 +960,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (error && model !== 'mock') { const v = st.fixCheck = st.cur; setTimeout(() => { if (st.fixCheck === v && st.cur === v) fixResult(true); }, 12500); }
         if (done.free && error && cloud?.user) cloud.user.freeFixesLeft = Math.max(0, (cloud.user.freeFixesLeft || 1) - 1);
         if (done.overtime && cloud?.user) cloud.user.overtimeLeft = Math.max(0, (cloud.user.overtimeLeft || 1) - 1);
-        p.messages.push({ role: 'ai', text: done.summary, v: st.cur, credits: done.credits, free: !!done.free, fixed: !!done.fixed, mode: done.mode, ...(done.changed?.length ? { changed: done.changed.slice(0, 40) } : {}), ...(done.overtime ? { overtime: true, left: cloud?.user?.overtimeLeft ?? 0 } : {}) });
+        p.messages.push({ role: 'ai', text: done.summary, v: st.cur, model: done.model, credits: done.credits, free: !!done.free, fixed: !!done.fixed, mode: done.mode, ...(done.changed?.length ? { changed: done.changed.slice(0, 40) } : {}), ...(done.overtime ? { overtime: true, left: cloud?.user?.overtimeLeft ?? 0 } : {}) });
         // the first game the AI made in this project: STAGE CLEAR with the real time and cost, then a rating after a while
         const first = !error && !p.versions.slice(0, -1).some(v => v.model && v.model !== 'recipe' && v.model !== 'tune');
         if (first) { p.messages.push({ role: 'tip' }); st.ready = { secs: t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 0, credits: done.credits || 0, v: st.cur }; }
@@ -955,7 +977,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         // Out of credits (before the run, or the change didn't fit what the account has): nothing is lost, the last version stays
         // as it was, and "Top up and continue" sends the same request again once credits are added (like Lovable's pause/resume).
         const short = status === 402 || /Top up and try again\.$/.test(failed || '');
-        p.messages.push({ role: 'error', text: msg + (failData?.refunded ? ' ' + T('Your credits were refunded.', '已退还 credits。') : '') + (short && p.versions.length ? ' ' + T('Your game is unchanged.', '游戏没有被改动。') : ''), retry: !pending && !capped && !short && failed !== 'Stopped.' && status !== 401, pending: !!pending, resume: short, topup: capped === 'trial', signin: status === 401 });
+        const mcode = MODEL_CODES.includes(failData?.code);
+        if (mcode) markOut(failData);
+        p.messages.push({ role: 'error', models: mcode, text: (mcode ? unavailText(failData, true) : msg) + (failData?.refunded ? ' ' + T('Your credits were refunded.', '已退还 credits。') : '') + (short && p.versions.length ? ' ' + T('Your game is unchanged.', '游戏没有被改动。') : ''), retry: !pending && !capped && !short && failed !== 'Stopped.' && status !== 401, pending: !!pending, resume: short, topup: capped === 'trial', signin: status === 401 });
         if (error && !capped && st.fixStreak >= st.credit.freeFixes) p.messages.push({ role: 'error', text: host.tr('Automatic fixes did not solve it. Describe what you see going wrong, or open an earlier version.') });
         drawMsgs(); drawPrice();
         if (short) topUpAndContinue();
@@ -1145,6 +1169,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         });
         const showDone = (url, gid) => {
           const d = box.querySelector('#pbdDone'); d.hidden = false;
+          // the link to send is the share page (worker /s/<id>: the game's own preview card, then its page); phones share it
           const link = host.shareLink ? host.shareLink(gid) : url;
           d.innerHTML = `<b>${T('Live', '已上线')}</b><div class="cmd"><code data-noi18n>${esc(link)}</code><button class="copy" data-cp>${host.canShare?.() ? T('Share', '分享') : T('Copy', '复制')}</button></div><div class="pbd-acts"><a class="btn" href="#/m/${esc(gid)}">${T('Open the game page', '打开游戏页')}</a><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${T('Play full screen', '全屏玩')}</a></div>`;
           d.querySelector('[data-cp]').addEventListener('click', () => { if (host.share) host.share({ id: gid, title: p.title }, 'publish'); else { host.copy?.(url); cloud?.req('/api/metrics/share', { method: 'POST' }).catch(() => {}); } });
@@ -1382,7 +1407,69 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     });
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#crForm', root).requestSubmit(); } });
     input.addEventListener('input', () => { grow(); drawPrice(); });
-    $('#crModel', root).addEventListener('change', e => { st.model = e.target.value; try { localStorage.setItem('pb-create-model', st.model); } catch {} drawPrice(); if (!ver()) drawMsgs(); });
+    // ---------- the model menu ----------
+    // what each maker's mark looks like on a row (a letter on its colour; no logos copied)
+    const MAKER = { OpenAI: ['O', '#10a37f'], MiniMax: ['M', '#e5484d'], 'Moonshot AI': ['K', '#3e63dd'], Gamie: ['G', '#ff5a1f'] };
+    const mark = m => { const [l, c] = MAKER[m.maker] || [(m.maker || m.name || '?').slice(0, 1).toUpperCase(), '#6e6e78']; return `<i class="s3-mk" style="--mk:${c}" aria-hidden="true">${esc(l)}</i>`; };
+    const traits = m => (host.zh ? m.traitsZh : '') || m.traits || m.note || '';
+    const mName = m => (m.id === 'mock' ? T('Demo', '演示') : m.name || m.label);
+    const drawModel = () => {
+      const b = $('#crModel', root); if (!b) return;
+      const m = curModel();
+      b.querySelector('.s3-mname').textContent = m ? mName(m) : T('Offline', '离线');
+      b.disabled = !st.models.length;
+    };
+    const drawMenu = () => {
+      const box = $('#crMMenu', root);
+      const rows = st.models.map(m => {
+        const on = m.id === st.model, off = m.available === false;
+        const price = m.newGame ? `<b>${m.newGame}</b><small>credits</small>` : m.id === 'mock' ? `<b class="free">${T('Free', '免费')}</b>` : '';
+        return `<button type="button" class="s3-mrow${on ? ' on' : ''}" role="option" aria-selected="${on}" ${off ? 'aria-disabled="true"' : ''} data-model="${esc(m.id)}">${mark(m)}
+          <span class="s3-mt"><span class="s3-mn"><b data-noi18n>${esc(mName(m))}</b>${m.default ? `<em>${T('Recommended', '推荐')}</em>` : ''}</span>
+          <span class="s3-md"><span data-noi18n>${esc(m.maker || '')}</span>${m.maker ? ' · ' : ''}<span data-noi18n>${esc(traits(m))}</span></span></span>
+          <span class="s3-mp">${off ? `<span class="s3-moff">${T('Unavailable', '暂不可用')}</span>` : price}</span>${on ? icon('check') : ''}</button>`;
+      }).join('');
+      box.innerHTML = `<div class="s3-mh"><b>${T('AI model', 'AI 模型')}</b><span>${T('Price of a new game. Changes cost what they use.', '价格是做一款新游戏的价钱。修改按实际用量收。')}</span></div>
+        <div class="s3-mlist" role="listbox" aria-label="${T('AI model', 'AI 模型')}">${rows}</div>
+        ${st.fixModel ? `<p class="s3-mf">${T(`Free fixes and screenshot checks use <span data-noi18n>${esc(st.fixModel.name)}</span>.`, `免费修复和截图检查用 <span data-noi18n>${esc(st.fixModel.name)}</span>。`)}</p>` : ''}`;
+    };
+    const placeMenu = () => {
+      const box = $('#crMMenu', root), b = $('#crModel', root);
+      if (box.hidden || !b) return;
+      box.style.left = box.style.top = box.style.bottom = '';
+      if (innerWidth < 640) return;   // a bottom sheet on phones (kit.css)
+      const r = b.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      const left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w));
+      const up = r.top - h - 8 >= 8 || r.top > innerHeight - r.bottom;
+      box.style.left = left + 'px';
+      box.style.top = (up ? Math.max(8, r.top - h - 8) : Math.min(innerHeight - h - 8, r.bottom + 8)) + 'px';
+    };
+    function openMenu() {
+      if (!st.models.length) return;
+      drawMenu(); host.apply?.($('#crMMenu', root));
+      $('#crMMenu', root).hidden = false; $('#crMBack', root).hidden = false; $('#crModel', root)?.setAttribute('aria-expanded', 'true');
+      placeMenu();
+      ($('.s3-mrow.on', root) || $('.s3-mrow', root))?.focus({ preventScroll: true });
+    }
+    function closeMenu(refocus) {
+      const box = $('#crMMenu', root); if (box.hidden) return;
+      box.hidden = true; $('#crMBack', root).hidden = true; $('#crModel', root)?.setAttribute('aria-expanded', 'false');
+      if (refocus) $('#crModel', root)?.focus();
+    }
+    function chooseModel(id) {
+      const m = st.models.find(x => x.id === id);
+      if (!m) return;
+      if (m.available === false) { host.toast(unavailText({ model: id })); return; }
+      st.model = id; try { localStorage.setItem('pb-create-model', id); } catch {}
+      closeMenu(true); drawModel(); drawPrice(); if (!ver()) drawMsgs();
+    }
+    addEventListener('resize', placeMenu);
+    $('#crMMenu', root).addEventListener('keydown', e => {
+      const rows = [...root.querySelectorAll('.s3-mrow')], i = rows.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); rows[(i + (e.key === 'ArrowDown' ? 1 : rows.length - 1)) % rows.length]?.focus(); }
+      if (e.key === 'Escape') { e.stopPropagation(); closeMenu(true); }
+      if (e.key === 'Tab') closeMenu();
+    });
     root.addEventListener('change', e => { if (e.target.matches('[data-ask]')) cloud?.setAsk(e.target.checked); });
     root.addEventListener('keydown', e => {
       if (e.target.id === 'crIdea' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); startPlanning(); return; }
@@ -1395,6 +1482,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       try { const html = await (await fetch(r.src)).text(); st.project = newProject(); st.project.title = r.title; st.project.versions.push({ html, summary: `Started from the Gamie template ${r.title}.`, prompt: `Template: ${r.title}`, at: Date.now(), model: 'recipe', credits: 0 }); st.project.messages.push({ role: 'ai', text: `${T('Started from the Gamie template ', '从 Gamie 模板开始：')}${r.title}`, v: 0 }); st.cur = 0; st.ready = null; drawAll(); save(); return true; } catch { host.toast(T('Could not load that template', '无法加载这个模板')); return false; }
     }
     root.addEventListener('click', async e => {
+      if (e.target.closest('#crModel')) { $('#crMMenu', root).hidden ? openMenu() : closeMenu(); return; }
+      const mr = e.target.closest('[data-model]'); if (mr) { chooseModel(mr.dataset.model); return; }
+      if (!e.target.closest('#crMMenu')) closeMenu();
       if (!e.target.closest('.s3-add')) closeAdd();
       const at = e.target.closest('[data-attach]'); if (at) { closeAdd(); st.attachSlot = $('#crIdea', root) || isWiz() ? 'wiz' : at.dataset.attach; fileIn.click(); return; }   // before a game exists every image button attaches to the idea
       const rx = e.target.closest('[data-ref-x]'); if (rx) { if (rx.dataset.refX === 'wiz') { st.wiz.ref = null; drawMsgs(); } else { st.attach = null; drawAtt(); } return; }
@@ -1454,6 +1544,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (a === 'new') { if (st.busy) return; $('#crProjects', root).hidden = true; st.project = null; st.cur = -1; st.wiz = newWiz(); st.attach = null; st.ready = null; st.spot = null; st.hist = st.tune = false; setPoint(false); drawAtt(); drawSpot(); drawAll(); }
       if (a === 'resume') { const p = st.project, j = p && jobs.get(p.id); if (j && !st.busy) { p.messages = p.messages.filter(m => !m.pending); resumeJob(p, j); } else host.toast(T('That generation is no longer running. Try again.', '那次生成已经不在运行了，请再试一次。')); return; }
       if (a === 'topup-resume') { topUpAndContinue(); return; }
+      if (a === 'models') { openMenu(); return; }
       // after a reload there is no request in memory: the first thing asked in this project is sent again
       if (a === 'retry') { const req = st.lastReq || (() => { const m = st.project?.messages.find(x => x.role === 'user'); return m ? { prompt: m.text } : null; })(); if (req && !st.busy) generate(req.prompt, { error: req.error, retry: !!st.lastReq || st.project.messages[st.project.messages.length - 1]?.role === 'error', image: req.image }); return; }
       if (a === 'notify') { toggleNotify(e.target.closest('[data-act]')); return; }
@@ -1508,21 +1599,20 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       drawAcct();
       let h = null;
       try { h = cloud ? await cloud.ready : await (await fetch(`${host.api}/api/health`)).json(); } catch {}
-      st.models = h?.models || []; st.real = !!h?.real; if (h?.credit) st.credit = { ...st.credit, ...h.credit };
-      const sel = $('#crModel', root);
+      st.models = h?.models || []; st.real = !!h?.real; st.fixModel = h?.fixModel || null; if (h?.credit) st.credit = { ...st.credit, ...h.credit };
       if (!st.models.length) {
-        sel.innerHTML = '<option>Offline</option>'; sel.disabled = true; $('#crSend', root).disabled = true;
+        $('#crSend', root).disabled = true;
       } else {
         let saved = null; try { saved = localStorage.getItem('pb-create-model'); } catch {}
-        const auto = hasAuto();
-        // the menu shows tiers (the server picks the model behind each), with a short hint
-        const NAME = { standard: T('Standard', '标准'), strong: T('Stronger', '更强'), mock: T('Demo (no model)', '演示（不调用模型）') };
-        const TAG = { standard: T('balanced', '均衡'), strong: T('best quality, costs more', '效果最好，更贵') };
-        // a model saved before the switch to tiers (claude-*), or the retired "fast" tier (2026-12-03), falls back to Auto
-        st.model = (saved === 'auto' && auto) || st.models.some(m => m.id === saved) ? saved : auto ? 'auto' : (st.models.find(m => m.id === 'standard') || st.models[0]).id;
-        sel.innerHTML = (auto ? `<option value="auto" ${st.model === 'auto' ? 'selected' : ''} title="${T('Picks the right model for each step', '每一步自动选合适的模型')}">${T('Auto (recommended)', '自动（推荐）')}</option>` : '')
-          + st.models.map(m => `<option value="${esc(m.id)}" ${m.id === st.model ? 'selected' : ''}>${esc(NAME[m.id] || m.label)}${TAG[m.id] ? ' · ' + TAG[m.id] : ''}</option>`).join('');
+        saved = OLD_IDS[saved] || saved;   // 'auto', 'standard', 'strong' from before the menu
+        const usable = m => m && m.available !== false;
+        const want = st.models.find(m => m.id === saved), dflt = st.models.find(m => m.id === h?.default) || st.models.find(m => m.default && usable(m));
+        // the model picked last time, else the recommended one, else the first that can run (the demo model locally)
+        st.model = (usable(want) ? want : usable(dflt) ? dflt : st.models.find(usable) || st.models[0]).id;
+        // the saved pick can't run right now: say so, rather than quietly using another one
+        if (want && !usable(want)) host.toast(T(`${want.name} is unavailable right now, so the menu is on ${modelName(st.model)}. You can change it.`, `${want.name} 现在用不了，菜单先选了 ${modelName(st.model)}，可以换。`));
       }
+      drawModel();
       drawAcct();
       // a game started from a prompt box (home, #/create): straight to planning when it is free, so the next screen is the card
       let seed = null; try { seed = JSON.parse(sessionStorage.getItem('pb-create-seed') || 'null'); sessionStorage.removeItem('pb-create-seed'); } catch {}

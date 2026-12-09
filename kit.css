@@ -1873,6 +1873,60 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
   .br-mark { height: 60px; } .br-lock { height: 42px; } .br-light img { height: 30px; }
   .br-pair { gap: 20px; }
 }
+
+/* ===== Model menu (2026-12-09): the person picks the AI model, like Higgsfield's model picker. One row per model: maker
+   mark, name, maker and a short true line, the new-game price on the right, a "Recommended" tag on the default. A popover
+   on computers (placed by create.js placeMenu), a bottom sheet on phones. ===== */
+.s3 .s3-model, .s3-model { padding: 0; height: auto; }
+.s3-model:hover { background: none; }
+.s3-mbtn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 9px; border: 0; border-radius: var(--rad-btn); background: transparent; color: var(--g11); font: 500 var(--fs-small)/1 var(--body); cursor: pointer; white-space: nowrap; }
+.s3-mbtn:hover, .s3-mbtn[aria-expanded="true"] { background: var(--k-hov); color: #fff; }
+.s3-mbtn:focus-visible { outline: 2px solid var(--k-act); outline-offset: 1px; }
+.s3-mbtn:disabled { opacity: .5; cursor: default; }
+.s3-mbtn .ico { width: 14px; height: 14px; flex: none; }
+.s3-mbtn .s3-mname { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.s3-mback { position: fixed; inset: 0; z-index: 60; }
+.s3-mmenu { position: fixed; z-index: 61; width: min(400px, calc(100vw - 16px)); max-height: min(480px, calc(100vh - 24px)); overflow: auto; padding: 8px; border-radius: var(--rad-panel); background: #18181c; box-shadow: inset 0 0 0 1px var(--k-line-2), var(--k-lift); animation: s3-mpop .16s var(--k-ease); }
+@keyframes s3-mpop { from { opacity: 0; transform: translateY(4px) scale(.985); } }
+.s3-mh { display: grid; gap: 3px; padding: 8px 10px 10px; }
+.s3-mh b { font-size: var(--fs-body); color: #fff; }
+.s3-mh span { font-size: var(--fs-small); color: var(--g10); line-height: 1.4; }
+.s3-mlist { display: grid; gap: 2px; }
+.s3-mrow { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 10px 34px 10px 10px; border: 0; border-radius: var(--rad-card); background: transparent; color: var(--g12); text-align: left; cursor: pointer; }
+.s3-mrow:hover, .s3-mrow:focus-visible { background: var(--k-hov); outline: none; }
+.s3-mrow.on { background: var(--k-sel); }
+.s3-mrow[aria-disabled="true"] { cursor: not-allowed; }
+.s3-mrow[aria-disabled="true"] > :not(.s3-mp) { opacity: .45; }
+.s3-mrow > .ico { position: absolute; right: 10px; top: 50%; width: 16px; height: 16px; margin-top: -8px; fill: none; stroke: var(--k-act); stroke-width: 2.6; }
+.s3-err-line .s3-lnk { margin-left: 6px; }
+.s3-mk { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: color-mix(in srgb, var(--mk) 22%, #1b1b1f); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk) 45%, transparent); color: #fff; font: 700 15px/1 var(--body); font-style: normal; }
+.s3-mt { display: grid; gap: 4px; min-width: 0; }
+.s3-mn { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.s3-mn b { font-size: var(--fs-body); font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s3-mn em { flex: none; padding: 3px 7px; border-radius: var(--rad-tag); background: rgba(255,90,31,.16); color: #ff9a6b; font: 600 11px/1 var(--body); font-style: normal; letter-spacing: .02em; }
+.s3-md { font-size: var(--fs-small); line-height: 1.4; color: var(--g10); }
+.s3-mp { display: grid; justify-items: end; gap: 2px; }
+.s3-mp b { font: 600 var(--fs-body)/1 var(--body); color: #fff; font-variant-numeric: tabular-nums; }
+.s3-mp b.free { color: var(--g11); font-weight: 500; }
+.s3-mp small { font-size: 11px; color: var(--g9); }
+.s3-moff { padding: 3px 7px; border-radius: var(--rad-tag); box-shadow: inset 0 0 0 1px var(--k-line-2); font-size: 11px; color: var(--g10); white-space: nowrap; }
+.s3-mf { margin: 6px 0 2px; padding: 10px 10px 4px; border-top: 1px solid var(--k-line); font-size: var(--fs-small); line-height: 1.45; color: var(--g10); }
+.cr-cost.cr-by { color: var(--g10); }
+@media (max-width: 860px) {
+  .s3-mbtn { padding: 0 6px; gap: 4px; }
+  .s3-mbtn .ico:first-child { display: none; }
+  .s3-mbtn .s3-mname { max-width: 96px; }
+}
+@media (max-width: 639px) {
+  .s3-mback { background: rgba(0,0,0,.55); }
+  .s3-mmenu { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100%; max-height: 82vh; padding: 10px 10px calc(14px + env(safe-area-inset-bottom)); border-radius: var(--rad-panel) var(--rad-panel) 0 0; animation: s3-msheet .24s var(--k-ease); }
+  .s3-mmenu::before { content: ""; display: block; width: 38px; height: 4px; margin: 2px auto 8px; border-radius: 2px; background: var(--k-line-3); }
+  .s3-mrow { padding-block: 12px; }
+}
+@keyframes s3-msheet { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .s3-mmenu { animation: none; } }
+
+/* Made-on-Gamie game page: the Share button (system share sheet on phones, copy on computers; app.js FUN.share) */
 .mp-share { display: inline-flex; align-items: center; gap: 6px; }
 .mp-share svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
