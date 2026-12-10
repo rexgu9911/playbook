@@ -1,5 +1,8 @@
 (() => {
-  const { creators, games, mechanics, byId, mechBySlug } = window.PB;
+  const { creators, games, mechanics } = window.PB;
+  // lookup tables with no prototype, so a route like #/game/constructor finds nothing instead of Object's own members
+  const table = o => Object.assign(Object.create(null), o);
+  const byId = table(window.PB.byId), mechBySlug = table(window.PB.mechBySlug);
   // Launch: show no invented numbers or personas. In-house games and mechanics are made by Gamie.
   creators.Gamie = { name: 'Gamie', bio: 'Open recipes for web games, made in-house.', hue: 18 };
   games.forEach(g => { g.by = 'Gamie'; g.plays = 0; g.remixes = 0; });
@@ -64,6 +67,7 @@
         }
         f = document.createElement('iframe');
         f.loading = 'lazy'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+        f.setAttribute('sandbox', 'allow-scripts');   // template games run without access to gamie.io (audit 2026-12-10 L5)
         f.title = ''; f.src = el.dataset.src;
         f.addEventListener('load', () => f.classList.add('on'));
         el.insertBefore(f, el.querySelector('.scan'));
@@ -1027,7 +1031,7 @@
       track(`template-play/${g.id}`, "", true);
       const th = $('#gxTh');
       th.classList.add('playing');
-      th.innerHTML = `<iframe id="game" src="${esc(g.src)}" title="${esc(g.title)}" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`;
+      th.innerHTML = `<iframe id="game" src="${esc(g.src)}" title="${esc(g.title)}" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`;   // like made/ games: no access to gamie.io (audit 2026-12-10 L5)
       const f = $('#game'); f.focus();
       $('#tpStart').insertAdjacentHTML('beforebegin', gxIc('data-gxredo', icon.redo, 'Restart') + gxIc('data-gxfull', icon.full, 'Full screen'));
       $('[data-gxredo]').onclick = () => { f.src = f.src; f.focus(); };
@@ -1107,7 +1111,7 @@
   const DISC = (window.PB_DISCOVER || []).filter(d => !d.stale && webUrl(d.url)).map((d, i) => ({ ...d, _i: i, note_en: d.note, note: d.note,
     source: webUrl(d.source) ? d.source : '', cover: webUrl(d.cover) ? d.cover : '', code: webUrl(d.code) ? d.code : '' }));
   // a page of its own for every listed game: #/g/<slug>
-  const G_BY = {};
+  const G_BY = Object.create(null);
   // slugs are fixed in discover.js (tools/pbcommon.py assign_slugs); the title rule is only a fallback for entries without one
   DISC.forEach(d => { if (d.slug && !G_BY[d.slug]) { G_BY[d.slug] = d; return; } const base = slugify(d.title) || 'game'; let k = base, n = 2; while (G_BY[k]) k = `${base}-${n++}`; d.slug = k; G_BY[k] = d; });
   const gLink = d => `#/g/${d.slug}`;
@@ -1313,7 +1317,7 @@
       .map(c => ({ ...c, games: c.games.sort((a, b) => (a.cover ? 0 : 1) - (b.cover ? 0 : 1) || byNew(a, b)) }))
       .sort((a, b) => b.games.length - a.games.length || covered(b) - covered(a) || byNew(a.games[0], b.games[0]));
   })();
-  const crBySlug = Object.fromEntries(CREATORS.map(c => [c.slug, c]));
+  const crBySlug = table(Object.fromEntries(CREATORS.map(c => [c.slug, c])));
   // avoid: games already on screen, so a creator card shows something new
   const crTop = (c, avoid = null) => {
     const fresh = avoid instanceof Set ? c.games.filter(g => !avoid.has(g.url)) : c.games;
@@ -1678,7 +1682,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 60, CLOUD_V = 14;
+  const CREATE_V = 61, CLOUD_V = 15;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
@@ -1845,7 +1849,8 @@
     let items = [], label = '';
     if (CREATE_API) {
       const cloud = await loadCloud().catch(() => null); try { await cloud?.ready; } catch {}
-      const local = await readProjects(), seen = new Set(local.map(p => p.id));
+      // copies of cloud projects only while signed in (audit 2026-12-10 L4: they're an account's, not this browser's)
+      const local = (await readProjects()).filter(p => !p.cloud || cloud?.user), seen = new Set(local.map(p => p.id));
       let remote = [];
       if (cloud?.user) { try { remote = ((await cloud.getJSON('/api/projects')).projects || []).filter(p => !seen.has(p.id)); } catch {} }
       let jobs = {}; try { jobs = JSON.parse(localStorage.getItem('pb-jobs') || '{}'); } catch {}
@@ -1952,9 +1957,9 @@
     } catch {}
   }
   // ---------- E2: embed a game on another site, download it to host it anywhere (#/host explains both) ----------
-  const EXPORT_V = 1;
+  const EXPORT_V = 2;
   function embedDialog(cloud, g) {
-    const code = `<iframe src="${g.embedUrl}" title="${esc(g.title)}" width="960" height="600" style="border:0;max-width:100%" allow="autoplay; fullscreen; gamepad; accelerometer" allowfullscreen loading="lazy"></iframe>\n<p><a href="${LIVE}#/m/${g.id}">${esc(g.title)}</a>${g.author ? ` by ${esc(g.author)}` : ''}, made with <a href="${LIVE}">Gamie</a></p>`;
+    const code = `<iframe src="${esc(g.embedUrl)}" title="${esc(g.title)}" width="960" height="600" style="border:0;max-width:100%" allow="autoplay; fullscreen; gamepad; accelerometer" allowfullscreen loading="lazy"></iframe>\n<p><a href="${LIVE}#/m/${esc(g.id)}">${esc(g.title)}</a>${g.author ? ` by ${esc(g.author)}` : ''}, made with <a href="${LIVE}">Gamie</a></p>`;
     cloud.dialog(`<span class="pbd-k">EMBED</span><h2>Put this game on your site</h2>
       <p class="pbd-p">Paste this code into your page. It always plays the latest published version.</p>
       <textarea class="em-code" id="emCode" readonly rows="5" spellcheck="false" aria-label="Embed code">${esc(code)}</textarea>
@@ -2847,7 +2852,7 @@
     if (LANDING && page && page !== 'intro') { leave(hash); return; }
     if (!LANDING && page === 'intro') { location.replace('/' + landingUrl()); return; }
     // old or retired routes (the Jam and Publish pages return when they are real)
-    const moved = { charts: '#/play', creator: '#/creators', jam: '#/play', publish: '#/create', make: '#/create' }[page];
+    const moved = table({ charts: '#/play', creator: '#/creators', jam: '#/play', publish: '#/create', make: '#/create' })[page];
     if (moved) { location.replace(moved); return; }
     if (curHash !== null) SCROLL[curHash] = scrollY;
     const back = Date.now() - clickNav > 700 ? SCROLL[hash] : undefined;
@@ -2863,7 +2868,7 @@
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !LANDING && a.dataset.tab === tab));
     const a = (() => { try { return decodeURIComponent(arg); } catch { return arg; } })();   // #/g/%E0 must not blank the page (L21)
     document.body.classList.remove('on-scene'); if (navEl) navEl.classList.toggle('over', false);
-    ({ '': LANDING ? introPage : home, intro: introPage, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, mine: myGamesPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, host: hostPage, brand: brandPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), takedown: () => legalPage('takedown', a), copyright: () => location.replace('#/takedown'), dmca: () => location.replace('#/takedown'), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
+    (table({ '': LANDING ? introPage : home, intro: introPage, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, mine: myGamesPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, host: hostPage, brand: brandPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), takedown: () => legalPage('takedown', a), copyright: () => location.replace('#/takedown'), dmca: () => location.replace('#/takedown'), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound })[page] || notFound)();
     hydrate();
     fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'Made on Gamie', '');
     window.scrollTo(0, back || 0);
@@ -2871,7 +2876,7 @@
     if (sub === 'kit') requestAnimationFrame(() => $('.kit')?.scrollIntoView({ block: 'start' }));
     if (sub === 'claim') { if (page === 'g' && G_BY[a]) claimModal(G_BY[a]._i); if (page === 'c' && crBySlug[a]) claimCreatorModal(a); }
     const ttl = LANDING ? 'AI Game Generator: make a game from one sentence' : page === 'game' && byId[a] ? byId[a].title : page === 'made' && MADE.find(x => x.id === a) ? MADE.find(x => x.id === a).title : page === 'mechanic' && mechBySlug[a] ? mechBySlug[a].name : page === 'c' && crBySlug[a] ? crBySlug[a].handle : page === 'g' && G_BY[a] ? G_BY[a].title : page === 'week' ? 'Community picks' : page === 'guide' && GUIDES.find(x => x.slug === a) ? GUIDES.find(x => x.slug === a).title
-      : { intro: 'Make a game from one sentence', m: CREATE_API ? 'Made on Gamie' : '', create: a === 'studio' ? (CREATE_API ? 'AI game studio' : '') : a === 'admin' ? (CREATE_API ? 'Moderation' : '') : 'Toolkit', studio: 'Studio', library: 'Library', mine: CREATE_API ? 'My games' : 'Library', standards: 'Quality standards', saved: 'Library', guides: 'Guides', weeks: 'Community picks', play: 'Play', discover: 'Play', creators: 'Creators', mechanics: 'Game feel', games: 'Templates', mcp: 'Connect MCP', host: 'Host your game', 'open-source': 'Open source', terms: 'Terms of Service', privacy: 'Privacy Policy' }[page];
+      : table({ intro: 'Make a game from one sentence', m: CREATE_API ? 'Made on Gamie' : '', create: a === 'studio' ? (CREATE_API ? 'AI game studio' : '') : a === 'admin' ? (CREATE_API ? 'Moderation' : '') : 'Toolkit', studio: 'Studio', library: 'Library', mine: CREATE_API ? 'My games' : 'Library', standards: 'Quality standards', saved: 'Library', guides: 'Guides', weeks: 'Community picks', play: 'Play', discover: 'Play', creators: 'Creators', mechanics: 'Game feel', games: 'Templates', mcp: 'Connect MCP', host: 'Host your game', 'open-source': 'Open source', terms: 'Terms of Service', privacy: 'Privacy Policy' })[page];
     document.title = ttl ? `${ttl} — Gamie` : 'Gamie — the home of vibe gaming';
     track('/' + path.replace(/^\//, ''), document.title);
   }

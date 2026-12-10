@@ -19,7 +19,7 @@
       try {
         r = await fetch(api + path, { method, signal, headers: { ...(body ? { 'Content-Type': 'application/json' } : raw ? { 'Content-Type': raw.type || 'application/octet-stream' } : {}), ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: body ? JSON.stringify(body) : raw || undefined });
       } catch (e) { const err = new Error(e.name === 'AbortError' ? 'Stopped.' : 'Can’t reach Gamie. Check your connection.'); err.status = 0; err.abort = e.name === 'AbortError'; throw err; }
-      if (r.status === 401 && tok && path !== '/api/me') { setToken(null); st.user = null; emit(); }
+      if (r.status === 401 && tok && path !== '/api/me') { setToken(null); st.user = null; await forgetLocal(); emit(); }   // emit after: the studio redraws from what's left
       if (!r.ok) { const j = await r.json().catch(() => ({})); const err = new Error((j.error || `Request failed (${r.status})`)); err.status = r.status; err.data = j; throw err; }
       return r;
     }
@@ -29,8 +29,10 @@
 
     async function refresh() {
       if (!tok) { st.user = null; emit(); return null; }
-      try { st.user = (await getJSON('/api/me')).user; } catch (e) { if (e.status) st.user = null; }
+      let gone = false;
+      try { st.user = (await getJSON('/api/me')).user; } catch (e) { if (e.status) st.user = null; gone = e.status === 401; }
       if (!st.user && tok) setToken(null);
+      if (gone) await forgetLocal();
       emit(); return st.user;
     }
     st.ready = (async () => {
@@ -350,7 +352,9 @@
 
     // Signing out leaves nothing of the account in this browser (audit 2026-12-09 L20): the studio's copies of cloud projects
     // (prompts and game code) would still be listed, and per-game saves would be uploaded as the next account's own.
-    // Projects made here and never moved to an account stay.
+    // Projects made here and never moved to an account stay. The same happens when the server says the session is over
+    // (401: expired, revoked, account blocked), the usual way a shared computer gets "signed out" (audit 2026-12-10 L4); other
+    // failures (the server down, no network) keep everything.
     function forgetLocal() {
       try { Object.keys(localStorage).filter(k => k.startsWith('pb-save-')).forEach(k => localStorage.removeItem(k)); } catch {}
       return new Promise(res => {

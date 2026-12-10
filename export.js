@@ -141,7 +141,7 @@ https://gamie.io
       'saves stay in the player\'s browser and scores aren\'t kept.', ''];
     if (o.online.length) L.push('STILL LOADED FROM THE INTERNET', 'This game also loads these, so it needs a connection for them:', ...o.online.map(u => `  ${u}`), '');
     if (o.missing.length) L.push('NOT INCLUDED', 'These couldn\'t be downloaded when this copy was made:', ...o.missing.map(u => `  ${u}`), '');
-    L.push('Credits and licences: CREDITS.txt.', '');
+    L.push(`Credits and licences: ${o.creditsName || 'CREDITS.txt'}.`, '');
     return L.join('\n');
   }
   function creditsText(d, o) {
@@ -227,7 +227,13 @@ https://gamie.io
     for (const [u, b] of engineFiles) if (b) entries.push([`engine/${u.slice(ENGINE.length)}`, b]);
     for (const v of engines) entries.push([`engine/${v}/LICENSE.txt`, ENGINE_LICENSE(v)]);
     for (const [p, b] of kitBytes) entries.push([`kit/${p}`, b]);
-    entries.push(['README.txt', readme(d, o)], ['CREDITS.txt', creditsText(d, o)]);
+    // the game's own README.txt / CREDITS.txt keep their names; ours step aside (a zip with two entries of one name unpacks
+    // only one of them, audit 2026-12-10)
+    const taken = new Set(entries.map(e => e[0].toLowerCase()));
+    const free = n => { let m = n; for (let i = 1; taken.has(m.toLowerCase()); i++) m = `GAMIE${i > 1 ? i : ''}-${n}`; taken.add(m.toLowerCase()); return m; };
+    o.creditsName = free('CREDITS.txt');
+    const readmeName = free('README.txt');
+    entries.push([readmeName, readme(d, o)], [o.creditsName, creditsText(d, o)]);
     const name = slug(d.title);
     return { name, bytes: zip(entries, name), missing, online: o.online, files: entries.length };
   }

@@ -217,7 +217,11 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const sy = $('#crSync', root);
       sy.innerHTML = st.syncErr ? `<span class="bad" title="${esc(st.syncErr)}">Not saved</span>` : st.project?.versions.length ? `<span>${u && st.project.cloud ? 'Saved to your account' : 'Saved in this browser'}</span>` : '';
     };
-    cloud?.on(() => { drawAcct(); drawPrice(); drawPub(); });
+    cloud?.on(() => {
+      // signed out (or the session ended) with an account's project open: close it, its copy here is already gone (cloud.js forgetLocal)
+      if (!cloud.user && st.project?.cloud && !st.busy) { st.project = null; st.cur = -1; st.wiz = newWiz(); st.ready = null; drawAll(); }
+      drawAcct(); drawPrice(); drawPub();
+    });
 
     // ---------- rendering ----------
     const ver = () => st.project?.versions[st.cur];
@@ -327,7 +331,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           <div class="s3-prog"><div class="s3-prog-h"><span class="s3-now">${PX3}<span id="s3Now">${esc(b?.status || '')}</span></span><span class="s3-time" data-elapsed>${b?.t0 ? mmss(Math.max(0, Math.floor((Date.now() - b.t0) / 1000))) : '0:00'}</span></div>
             ${cells(fill(b))}
             <small class="s3-steps"><b id="s3Step"></b><span id="s3StepName"></span><span id="s3Kb"></span></small></div>
-          <div class="s3-acts">${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">Stop · not charged</button></div>
+          <div class="s3-acts">${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop" title="Free until the model starts writing. After that, a new game costs its price and a change costs what it has used.">Stop</button></div>
           <p class="s3-leave">You can leave this page. Your game keeps being made and waits for you here.</p>
         </div>
         <div class="s3-wait-r"><span class="s3-wl">Play while you wait · <b>${mn}</b></span><iframe src="mechanics/${mf}.html" title="A small game while you wait" sandbox="allow-scripts" loading="lazy"></iframe></div>
@@ -349,7 +353,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const drawBuild = () => {
       const box = $('#crBuild', root), b = st.busy, on = !!b && !!ver();
       box.hidden = !on; $('#crChips', root).hidden = on;
-      box.innerHTML = on ? `<div class="s3-work-h">${PX3}<b id="crStatus2">${esc(b.status)}</b><span class="s3-kb" id="crSize2"></span><span class="s3-time" data-elapsed>0:00</span>${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">Stop · not charged</button></div>${cells(fill(b))}` : '';
+      box.innerHTML = on ? `<div class="s3-work-h">${PX3}<b id="crStatus2">${esc(b.status)}</b><span class="s3-kb" id="crSize2"></span><span class="s3-time" data-elapsed>0:00</span>${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop" title="Free until the model starts writing. After that, a new game costs its price and a change costs what it has used.">Stop</button></div>${cells(fill(b))}` : '';
       if (on) updBuild();
       $('#crSend', root).disabled = !!b;
     };
@@ -639,6 +643,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     }
     const save = async () => {
       const p = st.project; if (!p?.versions.length && !p?.messages.length && !p?.assets?.length) return;
+      if (p.cloud && !cloud?.user) return;   // signed out: an account's project is never written back to this browser (audit 2026-12-10 L4)
       p.updated = Date.now();
       try { await DB.put(strip(p)); } catch { host.toast('Could not save in this browser'); }
       dispatchEvent(new CustomEvent('gamie:projects'));
