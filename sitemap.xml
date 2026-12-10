@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gamie.io/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://gamie.io/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://gamie.io/s/week/2026-11-23/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://gamie.io/s/week/2026-11-16/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://gamie.io/s/week/2026-11-09/</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://gamie.io/s/guides/ai-made-games-that-dont-look-ai-made/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://gamie.io/s/guides/vibe-jam-2026-winners/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://gamie.io/s/guides/best-vibe-coded-racing-games/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://gamie.io/s/guides/made-with-claude-fable-5-2/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://gamie.io/s/guides/vibe-coded-games-for-your-phone/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://gamie.io/s/guides/ai-made-games-that-dont-look-ai-made/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://gamie.io/s/guides/vibe-jam-2026-winners/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://gamie.io/s/guides/best-vibe-coded-racing-games/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://gamie.io/s/guides/made-with-claude-fable-5-2/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://gamie.io/s/guides/vibe-coded-games-for-your-phone/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://gamie.io/s/g/mist-locked-mountain-gate/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://gamie.io/s/g/fable-5-2-fps-repro/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://gamie.io/s/g/oil-paint/</loc><lastmod>2026-12-07</lastmod></url>
@@ -278,9 +278,10 @@
   <url><loc>https://gamie.io/s/g/forest-chaos/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://gamie.io/s/g/super-anthropic-ipo/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://gamie.io/s/g/verti-go/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://gamie.io/s/standards/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://gamie.io/s/terms/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://gamie.io/s/privacy/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://gamie.io/s/standards/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://gamie.io/s/terms/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://gamie.io/s/privacy/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://gamie.io/s/takedown/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://gamie.io/s/mechanics/platformer-controller/</loc></url>
   <url><loc>https://gamie.io/s/mechanics/screen-shake/</loc></url>
   <url><loc>https://gamie.io/s/mechanics/hit-stop/</loc></url>
@@ -350,17 +351,11 @@
   <url><loc>https://gamie.io/s/c/kay13/</loc></url>
   <url><loc>https://gamie.io/s/c/tuper/</loc></url>
   <url><loc>https://gamie.io/s/creators/</loc></url>
-  <url><loc>https://gamie.io/s/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://gamie.io/s/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://gamie.io/learn/blender-claude-code-game-assets/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://gamie.io/learn/threejs-browser-game-guide/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://gamie.io/learn/gamie-mcp-coding-agent/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://gamie.io/learn/game-music-sound-guide/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://gamie.io/learn/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://gamie.io/learn/zh/blender-claude-code-game-assets/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://gamie.io/learn/zh/threejs-browser-game-guide/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://gamie.io/learn/zh/gamie-mcp-coding-agent/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://gamie.io/learn/zh/game-music-sound-guide/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://gamie.io/learn/zh/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://gamie.io/ai-game-generator/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://gamie.io/ai-game-generator/zh/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://gamie.io/ai-game-generator/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

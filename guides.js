@@ -3,9 +3,7 @@ window.PB_GUIDES = [
  {
   "slug": "ai-made-games-that-dont-look-ai-made",
   "title": "AI-made games that don't look AI-made",
-  "title_zh": "一点也不像 AI 做的 AI 游戏",
   "intro": "No neon, no generic sci-fi: painterly, calm and carefully art-directed games where the look is the point. All made mostly with AI.",
-  "intro_zh": "没有霓虹，没有千篇一律的科幻风：这些游戏的画面本身就是看点，有油画感、有安静的氛围、有认真的美术方向。它们都主要由 AI 做出来。",
   "urls": [
    "https://starrynightrider.com/",
    "https://patch.gg/blendi/oil-paint",
@@ -23,14 +21,12 @@ window.PB_GUIDES = [
    "https://wavedash.com/games/pando-garden",
    "https://longsilence.anshu.dev/"
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
  },
  {
   "slug": "vibe-jam-2026-winners",
   "title": "Cursor Vibe Jam 2026: the winners you can still play",
-  "title_zh": "Cursor Vibe Jam 2026：还能玩到的获奖作品",
   "intro": "945 games were entered. These are the top-ranked ones and award winners that are still online, in final ranking order.",
-  "intro_zh": "这届比赛共有 945 款参赛作品。这里是排名最靠前、以及获得各项奖项、现在依然能玩的作品，按最终排名排序。",
   "urls": [
    "https://capybara-vibejam26.leocoout.dev/",
    "https://fantos-megamart.vercel.app",
@@ -53,14 +49,12 @@ window.PB_GUIDES = [
    "https://playnapless.com",
    "https://kottbullar-metal.vercel.app"
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
  },
  {
   "slug": "best-vibe-coded-racing-games",
   "title": "The best vibe-coded racing games",
-  "title_zh": "最好玩的 vibe 竞速游戏",
   "intro": "Karts, rally cars, jet skis and a grocery cart: the AI-made racing games worth your next five minutes.",
-  "intro_zh": "卡丁车、拉力赛车、水上摩托，还有一辆超市购物车：值得你花五分钟的 AI 竞速游戏。",
   "urls": [
    "https://fantos-megamart.vercel.app",
    "https://capybara-vibejam26.leocoout.dev/",
@@ -75,14 +69,12 @@ window.PB_GUIDES = [
    "https://ridgedrift.netlify.app/",
    "https://js-drift.fly.dev/"
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
  },
  {
   "slug": "made-with-claude-fable-5-2",
   "title": "Games made with Claude Fable 5.2",
-  "title_zh": "用 Claude Fable 5.2 做的游戏",
   "intro": "What people built in the first weeks after Fable 5.2 came out, from one-afternoon experiments to full open worlds.",
-  "intro_zh": "Fable 5.2 发布后头几周大家做出来的游戏，从一个下午的小实验，到完整的开放世界。",
   "urls": [
    "https://helixngc7293.itch.io/gandg",
    "https://patch.gg/blendi/oil-paint",
@@ -105,14 +97,12 @@ window.PB_GUIDES = [
    "https://robinduckett.github.io/boo-mas/",
    "https://op7418.github.io/guizang-game-skill/"
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
  },
  {
   "slug": "vibe-coded-games-for-your-phone",
   "title": "Vibe-coded games you can play on your phone",
-  "title_zh": "能在手机上玩的 vibe 游戏",
   "intro": "Games with touch controls built in, so they work on a phone or tablet straight from the browser.",
-  "intro_zh": "自带触屏操作的游戏，在手机或平板的浏览器里直接就能玩。",
   "urls": [
    "https://longsilence.anshu.dev/",
    "https://capybara-vibejam26.leocoout.dev/",
@@ -135,6 +125,6 @@ window.PB_GUIDES = [
    "https://tailgrab.io/",
    "https://seiryu.miraicode.one/"
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
  }
 ];

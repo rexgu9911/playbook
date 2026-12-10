@@ -13,7 +13,7 @@ Games listed from the web belong to their creators: Gamie links to them and neve
 
 ## Make a game
 
-- [AI game generator](https://gamie.io/ai-game-generator/): what Gamie's AI game studio does, the three steps from one sentence to a playable web game, and answers to common questions ([中文](https://gamie.io/ai-game-generator/zh/))
+- [AI game generator](https://gamie.io/ai-game-generator/): what Gamie's AI game studio does, the three steps from one sentence to a playable web game, and answers to common questions
 
 ## Games
 

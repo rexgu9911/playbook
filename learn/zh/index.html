@@ -1,38 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>用 AI 学做游戏 · Gamie 学做游戏</title>
-<meta name="description" content="用 AI 做真正的游戏的深度指南：工具、3D 素材、声音、性能，以及经得起考验的工作流程。都在真实游戏上验证过，附数据。">
-<link rel="canonical" href="https://gamie.io/learn/zh/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Gamie">
-<meta property="og:title" content="用 AI 学做游戏 · Gamie 学做游戏"><meta property="og:description" content="用 AI 做真正的游戏的深度指南：工具、3D 素材、声音、性能，以及经得起考验的工作流程。都在真实游戏上验证过，附数据。">
-<meta property="og:image" content="https://gamie.io/learn/media/covers/blender.jpg"><meta property="og:url" content="https://gamie.io/learn/zh/">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="用 AI 学做游戏 · Gamie 学做游戏">
-<meta name="twitter:description" content="用 AI 做真正的游戏的深度指南：工具、3D 素材、声音、性能，以及经得起考验的工作流程。都在真实游戏上验证过，附数据。"><meta name="twitter:image" content="https://gamie.io/learn/media/covers/blender.jpg">
-<link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@500..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../s/s.css?v=7a18ab80"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Gamie 学做游戏", "url": "https://gamie.io/learn/zh/", "inLanguage": "zh-CN", "blogPost": [{"@type": "BlogPosting", "headline": "如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测）", "url": "https://gamie.io/learn/zh/blender-claude-code-game-assets/", "datePublished": "2026-12-03"}, {"@type": "BlogPosting", "headline": "如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南）", "url": "https://gamie.io/learn/zh/threejs-browser-game-guide/", "datePublished": "2026-12-03"}, {"@type": "BlogPosting", "headline": "如何在 Claude Code、Cursor、Codex 里用 Gamie MCP（安装指南）", "url": "https://gamie.io/learn/zh/gamie-mcp-coding-agent/", "datePublished": "2026-12-03"}, {"@type": "BlogPosting", "headline": "游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南）", "url": "https://gamie.io/learn/zh/game-music-sound-guide/", "datePublished": "2026-12-03"}]}</script><link rel="alternate" hreflang="en" href="https://gamie.io/learn/"><link rel="alternate" hreflang="zh-CN" href="https://gamie.io/learn/zh/"><link rel="alternate" hreflang="x-default" href="https://gamie.io/learn/"><script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cf06cb0d19e94ccb9f83856659b6b3b9"}');document.head.appendChild(s)}</script>
-</head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a>
-<nav aria-label="主导航"><a href="../../?lang=zh#/play">玩游戏</a><a href="../../?lang=zh#/weeks">每周精选</a><a href="../../?lang=zh#/guides">游戏指南</a><a href="../../learn/zh/">学做游戏</a><a href="../../s/mechanics/">手感组件</a><a href="../../s/">游戏索引</a></nav>
-<a class="lang" href="../../learn/" lang="en" hreflang="en">English</a></div></header>
-<main class="wrap"><header class="lhead"><div class="kicker">学做游戏</div><h1>用 AI 学做游戏</h1><p class="lead">用 AI 做真正的游戏的深度指南：工具、3D 素材、声音、性能，以及经得起考验的工作流程。都在真实游戏上验证过，附数据。</p></header>
-
-<a class="lcard big" href="/learn/zh/blender-claude-code-game-assets/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/blender.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何用 Blender + Claude Code 做 3D 游戏素材（2026 实测）</b><span class="ldesc">怎么把 Claude Code 接到 Blender，agent 在 3D 里擅长和不擅长什么，从一句需求到 .glb 的一次真实过程（包括它犯的每个错），以及我们怎么把一个 3.66 MB 的动画角色压到 421 KB。</span></span></a>
-<div class="lgrid"><a class="lcard" href="/learn/zh/threejs-browser-game-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/threejs.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何用 Three.js 和 AI 做 3D 网页游戏（2026 完整指南）</b><span class="ldesc">不用构建工具怎么搭 Three.js，2026 年底该选哪个渲染器和物理引擎，按阶段推进的计划和给 agent 的提示词，手机上真正要紧的性能规则，以及 agent 最常犯的错误和修法。</span></span></a><a class="lcard" href="/learn/zh/gamie-mcp-coding-agent/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/mcp.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>如何在 Claude Code、Cursor、Codex 里用 Gamie MCP（安装指南）</b><span class="ldesc">怎么把 Gamie 免费的 MCP 服务接到 Claude Code、Cursor、Codex 或 Claude Desktop，它的四个工具分别做什么，接好之后可以怎么问你的编程 agent。不需要账号，也不需要 API key。</span></span></a><a class="lcard" href="/learn/zh/game-music-sound-guide/" data-cat="tutorial"><span class="cover"><img src="/learn/media/covers/music.jpg" alt="" loading="lazy"></span><span class="lmeta"><span class="kicker">教程 · 2026年12月3日</span><b>游戏配乐和音效怎么选：授权、AI 音乐和代码（2026 指南）</b><span class="ldesc">怎么挑适合游戏的音乐，哪些免费音乐库和 AI 音乐能真正用在游戏里（授权条款于 2026 年 12 月核对），以及测试过的 Web Audio 代码：解锁、无缝循环、音量总线、闪避压低和不让人听烦的音效。</span></span></a></div>
-<script>(() => {
-  const c = new URLSearchParams(location.search).get('c') || '';
-  const set = c => { document.querySelectorAll('.lchips a').forEach(a => a.classList.toggle('on', a.dataset.c === c));
-    document.querySelectorAll('.lcard').forEach(x => x.hidden = !!c && x.dataset.cat !== c);
-    document.querySelector('.lcard.big')?.classList.toggle('flat', !!c); };
-  document.querySelector('.lchips')?.addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault();
-    history.replaceState(null, '', a.dataset.c ? '?c=' + a.dataset.c : location.pathname); set(a.dataset.c); });
-  set(c);
-})();</script></main>
-<footer class="foot"><div class="wrap">
-<div><a class="brand" href="../../?lang=zh" aria-label="Gamie 首页"><img class="brand-logo" src="../../brand/gamie-lockup-on-dark.svg" alt="Gamie" width="99" height="33"></a><p>游戏玩家和创作者的家。玩最好的 AI 网页游戏，认识做游戏的人，也让你自己的游戏这么好玩。</p></div>
-<div class="cols"><div><b>玩游戏</b><a href="../../?lang=zh#/play">全部游戏</a><a href="../../?lang=zh#/weeks">每周精选</a><a href="../../?lang=zh#/guides">游戏指南</a><a href="../../s/creators/">创作者</a><a href="../../s/made/">Gamie 出品</a></div>
-<div><b>创作</b><a href="../../learn/zh/">学做游戏</a><a href="../../?lang=zh#/studio/sfx">音效</a><a href="../../?lang=zh#/studio/sprites">像素素材</a><a href="../../s/recipes/">开源配方</a><a href="../../s/mechanics/">手感组件</a></div>
-<div><b>关于</b><a href="../../s/standards/">收录标准</a><a href="../../?lang=zh#/mcp">开发者（MCP）</a><a href="../../s/">游戏索引</a><a href="../../s/terms/">条款</a><a href="../../s/privacy/">隐私</a><a href="https://github.com/rexgu9911/playbook" rel="noopener">GitHub</a></div></div>
-<p class="fine">Gamie 上收录的游戏属于它们的创作者。我们只链接到他们自己的页面、显示他们公开的封面，不复制也不托管任何内容；创作者随时可以认领或下架。</p>
-</div></footer>
-</body></html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gamie</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gamie.io/learn/">
+<meta http-equiv="refresh" content="0; url=/learn/">
+<script>location.replace("/learn/" + location.hash)</script>
+</head><body><p>This page has moved to <a href="/learn/">gamie.io/learn/</a>.</p></body></html>

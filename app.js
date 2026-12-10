@@ -1,7 +1,4 @@
 (() => {
-  // Gamie is English only (2026-12-09). The old Chinese landing page address goes to the English one (old links and search
-  // results keep working; the # part is kept).
-  if (/\/ai-game-generator\/zh\//.test(location.pathname)) { location.replace(location.pathname.replace(/zh\/(index\.html)?$/, '') + location.hash); return; }
   const { creators, games, mechanics, byId, mechBySlug } = window.PB;
   // Launch: show no invented numbers or personas. In-house games and mechanics are made by Gamie.
   creators.Gamie = { name: 'Gamie', bio: 'Open recipes for web games, made in-house.', hue: 18 };
@@ -1631,7 +1628,7 @@
 
   // ---------- legal: terms (with content rules and refunds) and privacy (legal.js, loaded on demand) ----------
   // The same file builds the static pages s/terms/ and s/privacy/ (tools/build_share.py). #/terms/<section> jumps to a section.
-  const LEGAL_V = 3;
+  const LEGAL_V = 4;
   const legalContact = () => CONTACT_EMAIL ? `<a class="link" href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>`
     : 'the Report button on any published game, or {{a contact email for private requests, to be added}}';
   const legalInline = t => esc(t).replace(/\{contact\}/g, legalContact).replace(/\{\{(.+?)\}\}/g, '<span class="lg-ph">$1</span>')
@@ -1651,14 +1648,14 @@
       }, '');
       app.innerHTML = `
         <section class="page-head ph-sm dots"><div class="wrap">
-          <h1>${esc(d.title[0])}</h1>
-          <p>${esc(d.lead[0])}</p>
+          <h1>${esc(d.title)}</h1>
+          <p>${esc(d.lead)}</p>
           <div class="lg-meta"><span>Last updated: ${date}</span>
             <nav class="lg-tabs" aria-label="Legal pages"><a href="#/terms" class="${kind === 'terms' ? 'on' : ''}">Terms</a><a href="#/privacy" class="${kind === 'privacy' ? 'on' : ''}">Privacy</a><a href="#/takedown" class="${kind === 'takedown' ? 'on' : ''}">Copyright</a></nav></div>
         </div></section>
         <div class="wrap lg">
-          <nav class="lg-toc" aria-label="On this page"><b>On this page</b>${d.sections.map(x => `<button type="button" data-jump="${x.id}">${esc(x.h[0])}</button>`).join('')}</nav>
-          <article class="lg-body">${d.sections.map(x => `<section id="lg-${x.id}"><h2>${esc(x.h[0])}</h2>${blocks(x.body)}</section>`).join('')}
+          <nav class="lg-toc" aria-label="On this page"><b>On this page</b>${d.sections.map(x => `<button type="button" data-jump="${x.id}">${esc(x.h)}</button>`).join('')}</nav>
+          <article class="lg-body">${d.sections.map(x => `<section id="lg-${x.id}"><h2>${esc(x.h)}</h2>${blocks(x.body)}</section>`).join('')}
             <p class="lg-note">This is a plain-language description of how Gamie works. It is not legal advice.</p></article>
         </div>`;
       $$('[data-jump]', app).forEach(b => b.addEventListener('click', () => $(`#lg-${b.dataset.jump}`)?.scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'start' })));
@@ -1668,7 +1665,7 @@
         const slot = document.createElement('div'); slot.className = 'rp-slot'; $('#lg-claim')?.append(slot);
         Promise.all([loadReport(), CREATE_API ? loadCloud() : null]).then(([lib, cloud]) => { if (lib && slot.isConnected) lib.claimForm(slot, reportHost(cloud)); });
       }
-      document.title = `${d.title[0]} — Gamie`;
+      document.title = `${d.title} — Gamie`;
     });
   }
 
