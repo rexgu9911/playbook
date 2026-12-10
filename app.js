@@ -1951,6 +1951,74 @@
       hydrate(el);
     } catch {}
   }
+  // ---------- E2: embed a game on another site, download it to host it anywhere (#/host explains both) ----------
+  const EXPORT_V = 1;
+  function embedDialog(cloud, g) {
+    const code = `<iframe src="${g.embedUrl}" title="${esc(g.title)}" width="960" height="600" style="border:0;max-width:100%" allow="autoplay; fullscreen; gamepad; accelerometer" allowfullscreen loading="lazy"></iframe>\n<p><a href="${LIVE}#/m/${g.id}">${esc(g.title)}</a>${g.author ? ` by ${esc(g.author)}` : ''}, made with <a href="${LIVE}">Gamie</a></p>`;
+    cloud.dialog(`<span class="pbd-k">EMBED</span><h2>Put this game on your site</h2>
+      <p class="pbd-p">Paste this code into your page. It always plays the latest published version.</p>
+      <textarea class="em-code" id="emCode" readonly rows="5" spellcheck="false" aria-label="Embed code">${esc(code)}</textarea>
+      <div class="pbd-acts"><button class="btn btn-accent" id="emCopy" data-autofocus>${icon.link}Copy code</button><a class="btn" href="#/host">How embedding works</a></div>
+      <p class="pbd-p em-fine">Embedded, the game plays as it does here, but scores and saves aren't kept.</p>`, box => {
+      const ta = $('#emCode', box);
+      ta.addEventListener('focus', () => ta.select());
+      $('#emCopy', box).addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(code); toast('Embed code copied'); } catch { ta.focus(); ta.select(); toast('Press Ctrl+C (⌘C on a Mac) to copy'); }
+      });
+    }, { wide: true });
+  }
+  async function downloadGame(cloud, g, btn) {
+    if (btn.disabled) return;
+    const label = btn.textContent, say = t => { if (btn.isConnected) btn.textContent = t; };
+    btn.style.minWidth = `${btn.offsetWidth}px`; btn.disabled = true; say('Preparing…');
+    try {
+      const [lib, data] = await Promise.all([loadLib('export.js', EXPORT_V, 'PB_EXPORT'), cloud.getJSON(`/api/games/${encodeURIComponent(g.id)}/export`)]);
+      if (!lib) throw new Error('Could not load. Reload the page and try again.');
+      const r = await lib.build(data, { onStep: say });
+      const url = URL.createObjectURL(new Blob([r.bytes], { type: 'application/zip' }));
+      const a = document.createElement('a'); a.href = url; a.download = `${r.name}.zip`; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast(r.missing.length ? `Downloaded, but ${r.missing.length} file${r.missing.length > 1 ? 's' : ''} couldn't be fetched (listed in its README). Try again later for a full copy.` : 'Downloaded. Unzip it and see README.txt to play or host it.');
+    } catch (e) { toast(e.message || 'Could not make the download. Try again.'); }
+    btn.disabled = false; say(label); btn.style.minWidth = '';
+  }
+  function hostPage() {
+    const S = [
+      ['what', 'What you can do', `<p>Every game published on Gamie can be played anywhere on the web, two ways:</p>
+        <ul><li><b>Embed it</b>: anyone can put a published game on their own page with the <b>Embed</b> button on the game's page. It plays from Gamie, so it's always the latest version.</li>
+        <li><b>Host a copy</b>: the creator can press <b>Download</b> on their own game's page and get a zip that plays without Gamie: the game, the engine version it uses, the models and sounds it uses, the licences and a README.</li></ul>
+        <p>Either way the game keeps a small <b>Made with Gamie</b> link to its page here.</p>`],
+      ['embed', 'Embed a game', `<p>Open the game on Gamie, press <b>Embed</b> and copy the code into your page (any site that lets you paste HTML: a blog, a portfolio, Notion-style builders with an embed block, your own site).</p>
+        <p>The address in the code (<code>play.gamie.io/embed/…</code>) stays the same if Gamie changes where games are served, so embeds don't break.</p>`],
+      ['download', 'Download your game', `<p>On your published game's page, press <b>Download</b>. Your browser builds the zip (a few megabytes for 3D games, mostly the engine and models). Unzip it and you'll find:</p>
+        <ul><li><code>index.html</code> and the game's own files</li><li><code>engine/</code>: the Gamie engine version the game uses, with three.js and Rapier inside</li>
+        <li><code>kit/</code>: the models, textures and sounds it uses from the Gamie kit</li><li><code>README.txt</code> and <code>CREDITS.txt</code>: how to run it, and who made what</li></ul>
+        <p>3D games use JavaScript modules, which browsers won't run straight from a file. To try the copy on your computer, start a small server in the folder (<code>npx serve .</code>, or <code>python3 -m http.server</code>) and open the address it prints.</p>`],
+      ['itch', 'itch.io', `<ul><li>Create a new project and set <b>Kind of project</b> to <b>HTML</b>.</li>
+        <li>Upload the zip and tick <b>This file will be played in the browser</b>. If itch.io says it can't find <code>index.html</code>, zip the <i>contents</i> of the unzipped folder (so <code>index.html</code> is at the top) and upload that instead.</li>
+        <li>Set the embed size (960 × 600 works for most games), and turn on the fullscreen button and mobile friendly if your game supports touch.</li></ul>`],
+      ['github', 'GitHub Pages', `<ul><li>Create a repository and upload the unzipped folder's contents (so <code>index.html</code> is at the top).</li>
+        <li>In <b>Settings → Pages</b>, deploy from the main branch.</li><li>Your game is at <code>https://&lt;you&gt;.github.io/&lt;repository&gt;/</code> a minute later.</li></ul>`],
+      ['netlify', 'Netlify, Cloudflare Pages, Vercel', `<p>Any static host works. On Netlify, drag the unzipped folder onto the deploy area of a new site; Cloudflare Pages and Vercel take the same folder as a "no build step" project.</p>`],
+      ['own', 'Your own site', `<p>Upload the folder anywhere your web server serves files, for example <code>yoursite.com/games/my-game/</code>, and link to it or put it in an <code>&lt;iframe&gt;</code>. It needs nothing but static files: no database, no server code.</p>`],
+      ['missing', 'What a self-hosted copy doesn\'t have', `<p>The copy is the game on its own. These only exist on Gamie, so they don't work in a downloaded or embedded copy:</p>
+        <ul><li>leaderboards and scores</li><li>cloud saves (a copy keeps saves in the player's browser instead)</li><li>plays, likes, remixes and the game's stats</li></ul>
+        <p>Updating the game on Gamie doesn't change a copy you host; download it again after you publish a new version. Embeds always show the latest version.</p>`],
+      ['licence', 'Licences', `<ul><li><b>Your game</b> is yours. You can host it, share it and sell it.</li>
+        <li><b>The Gamie engine</b> inside the download may be distributed with your game, free or commercially (its licence is in <code>engine/&lt;version&gt;/LICENSE.txt</code>). Please don't distribute the engine files on their own.</li>
+        <li><b>three.js</b> (MIT) and <b>Rapier</b> (Apache-2.0) are inside the engine; their licences come with it.</li>
+        <li><b>Kit models, textures and sounds</b> (KayKit, Kenney, Poly Haven) are CC0: free for any use. CREDITS.txt lists the ones your game uses.</li>
+        <li><b>Images and sounds you uploaded</b> are inside the game. You're responsible for having the rights to them, as on Gamie.</li></ul>`],
+    ];
+    app.innerHTML = `
+      <section class="page-head ph-sm dots"><div class="wrap"><h1>Host your game anywhere</h1>
+        <p>Embed a Gamie game on your site, or download your own and put it on itch.io, GitHub Pages, Netlify or any web host.</p></div></section>
+      <div class="wrap lg">
+        <nav class="lg-toc" aria-label="On this page"><b>On this page</b>${S.map(([id, h]) => `<button type="button" data-jump="${id}">${h}</button>`).join('')}</nav>
+        <article class="lg-body">${S.map(([id, h, body]) => `<section id="lg-${id}"><h2>${h}</h2>${body}</section>`).join('')}</article>
+      </div>`;
+    $$('[data-jump]', app).forEach(b => b.addEventListener('click', () => $(`#lg-${b.dataset.jump}`)?.scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'start' })));
+  }
   async function madePage(gid) {
     app.innerHTML = `<section class="page-head dots"><div class="wrap"><div class="empty is-loading"><b>Loading the game…</b><span class="px3" aria-hidden="true"><i></i><i></i><i></i></span></div></div></section>`;
     const cloud = await loadCloud();
@@ -1988,6 +2056,8 @@
                 <button class="btn btn-sm mp-share" id="mdShare">${shareIco}<span>${FUN.canNative() ? 'Share' : 'Copy link'}</span></button>
                 <button class="btn btn-sm" id="mdX">Post on X</button>
                 <a class="btn btn-sm" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Full screen ↗</a>
+                ${g.embedUrl ? '<button class="btn btn-sm" id="mdEmbed">Embed</button>' : ''}
+                ${g.mine ? '<button class="btn btn-sm" id="mdDl">Download</button>' : ''}
                 ${g.mine ? '' : `<button class="link" id="mdReport">Report</button>`}
               </div>
               <section class="made-board" id="mdBoard" hidden></section>
@@ -2015,6 +2085,10 @@
       // the link people get is the share page (worker /s/<id>): its own preview card, then this page (funnel.ts)
       $('#mdShare').addEventListener('click', () => FUN.share(g));
       $('#mdX').addEventListener('click', () => FUN.share(g, 'x'));
+      // Embed (E2): code for another site; its address stays the same when games move (worker /embed/<id> redirects)
+      $('#mdEmbed')?.addEventListener('click', () => embedDialog(cloud, g));
+      // Download (E2, the author only): a zip that plays without Gamie, built in this browser (export.js)
+      $('#mdDl')?.addEventListener('click', e => downloadGame(cloud, g, e.currentTarget));
       // Make your own: Home is the one place to start a game (DESIGN.md §1)
       $('#mdMake').addEventListener('click', e => { e.preventDefault(); FUN.ev('make', gid); newGame(); });
       // Report: reasons, an optional note, and a rights holder's claim (report.js, loaded on demand)
@@ -2636,7 +2710,7 @@
 
   // ---------- search palette (⌘K or /) ----------
   const cmdk = $('#cmdk'), cmdkIn = $('#cmdkInput'), cmdkList = $('#cmdkList');
-  const PAGES = [['Community picks', '#/weeks'], ['Quality standards', '#/standards'], ['Guides', '#/guides'], ['Learn', 'learn/'], ['Library', '#/library'], ['Play all games', '#/play'], ['Toolkit', '#/create'], ['Game feel (mechanics)', '#/mechanics'], ['Templates', '#/games'], ['Connect Gamie MCP', '#/mcp'], ['Open source', '#/open-source'], ['Terms of Service', '#/terms'], ['Privacy Policy', '#/privacy'], ['Studio: sound effects', '#/studio/sfx'], ['Studio: pixel sprites', '#/studio/sprites'], ['Studio: music loops', '#/studio/music']];
+  const PAGES = [['Community picks', '#/weeks'], ['Quality standards', '#/standards'], ['Guides', '#/guides'], ['Learn', 'learn/'], ['Library', '#/library'], ['Play all games', '#/play'], ['Toolkit', '#/create'], ['Game feel (mechanics)', '#/mechanics'], ['Templates', '#/games'], ['Connect Gamie MCP', '#/mcp'], ['Host your game anywhere', '#/host'], ['Open source', '#/open-source'], ['Terms of Service', '#/terms'], ['Privacy Policy', '#/privacy'], ['Studio: sound effects', '#/studio/sfx'], ['Studio: pixel sprites', '#/studio/sprites'], ['Studio: music loops', '#/studio/music']];
   let cmdkItems = [], cmdkSel = 0;
   const lc = s => String(s || '').toLowerCase();
   function searchAll(q) {
@@ -2789,7 +2863,7 @@
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !LANDING && a.dataset.tab === tab));
     const a = (() => { try { return decodeURIComponent(arg); } catch { return arg; } })();   // #/g/%E0 must not blank the page (L21)
     document.body.classList.remove('on-scene'); if (navEl) navEl.classList.toggle('over', false);
-    ({ '': LANDING ? introPage : home, intro: introPage, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, mine: myGamesPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, brand: brandPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), takedown: () => legalPage('takedown', a), copyright: () => location.replace('#/takedown'), dmca: () => location.replace('#/takedown'), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
+    ({ '': LANDING ? introPage : home, intro: introPage, create: () => (a === 'studio' ? (CREATE_API ? createPage(sub) : notFound()) : a === 'admin' ? (CREATE_API ? adminPage() : notFound()) : createHub()), m: () => (CREATE_API ? madePage(a) : notFound()), made: () => madeGamePage(a), studio: () => studioPage(a), library: savedPage, mine: myGamesPage, standards: standardsPage, saved: savedPage, guides: guidesPage, guide: () => guidePage(a), week: () => weekPage(a), weeks: weeksPage, g: () => discGamePage(a), play: () => discoverPage(a), discover: () => discoverPage(a), creators: creatorsPage, c: () => creatorProfile(a), games: () => gamesPage(a), mcp: mcpPage, host: hostPage, brand: brandPage, 'open-source': openSourcePage, terms: () => legalPage('terms', a), privacy: () => legalPage('privacy', a), takedown: () => legalPage('takedown', a), copyright: () => location.replace('#/takedown'), dmca: () => location.replace('#/takedown'), game: () => gamePage(a), mechanics: mechanicsPage, mechanic: () => mechanicPage(a), review: LOCAL ? reviewPage : notFound }[page] || notFound)();
     hydrate();
     fillMade($('#madeRail'), '/api/games?sort=new&limit=12', 'Made on Gamie', '');
     window.scrollTo(0, back || 0);
@@ -2797,7 +2871,7 @@
     if (sub === 'kit') requestAnimationFrame(() => $('.kit')?.scrollIntoView({ block: 'start' }));
     if (sub === 'claim') { if (page === 'g' && G_BY[a]) claimModal(G_BY[a]._i); if (page === 'c' && crBySlug[a]) claimCreatorModal(a); }
     const ttl = LANDING ? 'AI Game Generator: make a game from one sentence' : page === 'game' && byId[a] ? byId[a].title : page === 'made' && MADE.find(x => x.id === a) ? MADE.find(x => x.id === a).title : page === 'mechanic' && mechBySlug[a] ? mechBySlug[a].name : page === 'c' && crBySlug[a] ? crBySlug[a].handle : page === 'g' && G_BY[a] ? G_BY[a].title : page === 'week' ? 'Community picks' : page === 'guide' && GUIDES.find(x => x.slug === a) ? GUIDES.find(x => x.slug === a).title
-      : { intro: 'Make a game from one sentence', m: CREATE_API ? 'Made on Gamie' : '', create: a === 'studio' ? (CREATE_API ? 'AI game studio' : '') : a === 'admin' ? (CREATE_API ? 'Moderation' : '') : 'Toolkit', studio: 'Studio', library: 'Library', mine: CREATE_API ? 'My games' : 'Library', standards: 'Quality standards', saved: 'Library', guides: 'Guides', weeks: 'Community picks', play: 'Play', discover: 'Play', creators: 'Creators', mechanics: 'Game feel', games: 'Templates', mcp: 'Connect MCP', 'open-source': 'Open source', terms: 'Terms of Service', privacy: 'Privacy Policy' }[page];
+      : { intro: 'Make a game from one sentence', m: CREATE_API ? 'Made on Gamie' : '', create: a === 'studio' ? (CREATE_API ? 'AI game studio' : '') : a === 'admin' ? (CREATE_API ? 'Moderation' : '') : 'Toolkit', studio: 'Studio', library: 'Library', mine: CREATE_API ? 'My games' : 'Library', standards: 'Quality standards', saved: 'Library', guides: 'Guides', weeks: 'Community picks', play: 'Play', discover: 'Play', creators: 'Creators', mechanics: 'Game feel', games: 'Templates', mcp: 'Connect MCP', host: 'Host your game', 'open-source': 'Open source', terms: 'Terms of Service', privacy: 'Privacy Policy' }[page];
     document.title = ttl ? `${ttl} — Gamie` : 'Gamie — the home of vibe gaming';
     track('/' + path.replace(/^\//, ''), document.title);
   }
