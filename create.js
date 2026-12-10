@@ -116,7 +116,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
   const icon = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 
   function mount(root, host) {
-    const { esc } = host, cloud = host.cloud, T = (en, cn) => (host.zh ? cn : en);
+    const { esc } = host, cloud = host.cloud;
     // ids from before the model menu (2026-12-09), as saved in this browser and in old versions
     // ('auto' is the menu's Auto row again since 2026-12-09: the server picks the model, and each result names it)
     const OLD_IDS = { standard: 'gpt-6.2-sol', strong: 'gpt-6.2-astra', 'standard-b': 'kimi-k3.1-pro' };
@@ -124,12 +124,12 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const MODEL_CODES = ['model_unavailable', 'model_region', 'unknown_model'];
     // short: a "Pick another model" link follows, so the sentence that says so is left out
     const unavailText = (d, short) => {
-      const name = modelName(d?.model) || T('This model', '这个模型');
-      const [en, zh] = d?.code === 'model_region' ? [`${name} isn’t offered in your region.`, `你所在的地区用不了 ${name}`]
-        : d?.code === 'unknown_model' ? ['That model isn’t on the menu any more.', '这个模型已经不在菜单上了']
-        : /busy/i.test(d?.msg || d?.error || '') ? [`${name} is busy right now. Try again in a minute${short ? '.' : ', or pick another model.'}`, `${name} 现在很忙，一分钟后再试${short ? '。' : '，或者换一个模型。'}`]
-        : [`${name} is unavailable right now.`, `${name} 现在用不了`];
-      return short || /busy/i.test(d?.msg || d?.error || '') ? T(en, zh.replace(/[^。]$/, '$&。')) : T(`${en} Pick another model.`, `${zh}，换一个模型吧。`);
+      const name = modelName(d?.model) || 'This model';
+      const [en] = d?.code === 'model_region' ? [`${name} isn’t offered in your region.`]
+        : d?.code === 'unknown_model' ? ['That model isn’t on the menu any more.']
+        : /busy/i.test(d?.msg || d?.error || '') ? [`${name} is busy right now. Try again in a minute${short ? '.' : ', or pick another model.'}`]
+        : [`${name} is unavailable right now.`];
+      return short || /busy/i.test(d?.msg || d?.error || '') ? en : `${en} Pick another model.`;
     };
     // a model the server just said can't run is greyed out on the menu until the page is reloaded (a busy one stays pickable)
     const markOut = d => { const m = st.models.find(x => x.id === d?.model); if (m && d?.code !== 'unknown_model' && !/busy/i.test(d?.msg || d?.error || '')) m.available = false; };
@@ -142,16 +142,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       <div class="s3" data-mode="start">
         <header class="s3-top">
           <div class="s3-top-l">
-            <a class="s3-ic s3-back" href="#/" aria-label="${T('Back', '返回')}">${icon('back')}</a>
-            <button class="cr-proj" id="crProjBtn" aria-expanded="false" aria-haspopup="true"><span class="cr-proj-k">${T('Project', '项目')}</span><span class="cr-proj-t" id="crTitle" data-noi18n>${T('New game', '新游戏')}</span>${icon('chev')}</button>
-            ${tool('new', 'plus', T('New game', '新游戏'))}
+            <a class="s3-ic s3-back" href="#/" aria-label="Back">${icon('back')}</a>
+            <button class="cr-proj" id="crProjBtn" aria-expanded="false" aria-haspopup="true"><span class="cr-proj-k">Project</span><span class="cr-proj-t" id="crTitle">New game</span>${icon('chev')}</button>
+            ${tool('new', 'plus', 'New game')}
             <span class="cr-sync" id="crSync"></span>
             <div class="cr-projects" id="crProjects" hidden></div>
           </div>
           <div class="s3-top-r">
-            ${tool('history', 'history', T('History', '历史'), 'id="crHistBtn" aria-expanded="false" hidden')}
+            ${tool('history', 'history', 'History', 'id="crHistBtn" aria-expanded="false" hidden')}
             <div class="cr-acct" id="crAcct"></div>
-            <button class="s3-pub" data-act="publish" id="crPub">${T('Publish', '发布')}</button>
+            <button class="s3-pub" data-act="publish" id="crPub">Publish</button>
           </div>
         </header>
         <section class="s3-stage">
@@ -159,45 +159,45 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           <div class="s3-play">
             <div class="s3-frame" id="crFrameWrap">
               <div class="cr-frame" id="crFrame"></div>
-              <pre class="cr-code" id="crCode" hidden data-noi18n></pre>
+              <pre class="cr-code" id="crCode" hidden></pre>
               <div class="s3-tools">
-                ${tool('restart', 'restart', T('Restart the game', '重新开始'))}
-                ${tool('phone', 'phone', T('Phone view', '手机视图'), 'aria-pressed="false"')}
-                ${tool('code', 'code', T('Show the code', '查看代码'), 'aria-pressed="false"')}
-                ${tool('download', 'download', T('Download HTML', '下载 HTML'))}
-                ${tool('full', 'full', T('Full screen', '全屏'))}
+                ${tool('restart', 'restart', 'Restart the game')}
+                ${tool('phone', 'phone', 'Phone view', 'aria-pressed="false"')}
+                ${tool('code', 'code', 'Show the code', 'aria-pressed="false"')}
+                ${tool('download', 'download', 'Download HTML')}
+                ${tool('full', 'full', 'Full screen')}
               </div>
-              <div class="s3-point" id="crPoint" hidden><span>${T('Click the part of the game you want to change', '点一下游戏里你想改的地方')}</span></div>
+              <div class="s3-point" id="crPoint" hidden><span>Click the part of the game you want to change</span></div>
               <span class="s3-pin" id="crPin" hidden aria-hidden="true"></span>
               <div class="s3-ready" id="crReady" hidden></div>
               <div class="s3-rate" id="crRate" hidden></div>
-              <div class="cr-err s3-err" id="crErr" hidden><span id="crErrText" data-noi18n></span><button class="s3-btn" data-act="fix" id="crFixBtn">${T('Fix it', '修复')}</button><button class="s3-btn ghost" data-act="back" id="crBackBtn" hidden></button><button class="s3-ic sm" data-act="dismiss" aria-label="${T('Dismiss', '关闭')}">${icon('x')}</button></div>
+              <div class="cr-err s3-err" id="crErr" hidden><span id="crErrText"></span><button class="s3-btn" data-act="fix" id="crFixBtn">Fix it</button><button class="s3-btn ghost" data-act="back" id="crBackBtn" hidden></button><button class="s3-ic sm" data-act="dismiss" aria-label="Dismiss">${icon('x')}</button></div>
             </div>
           </div>
           <div class="s3-dock" id="crDock">
-            <div class="s3-meta"><div class="s3-vers" id="crVer" aria-label="${T('Versions', '版本')}"></div><span class="s3-fine" id="crFine"></span></div>
+            <div class="s3-meta"><div class="s3-vers" id="crVer" aria-label="Versions"></div><span class="s3-fine" id="crFine"></span></div>
             <div class="s3-work" id="crBuild" hidden></div>
             <div class="s3-note" id="crNote" hidden></div>
             <div class="s3-chips" id="crChips"></div>
             <form class="s3-box" id="crForm">
-              ${tool('point', 'target', T('Point at something to change it', '指一下要改的地方'), 'id="crPointBtn" aria-pressed="false"')}
+              ${tool('point', 'target', 'Point at something to change it', 'id="crPointBtn" aria-pressed="false"')}
               <span class="s3-spot" id="crSpot" hidden></span>
               <div class="cr-att" id="crAtt" hidden></div>
-              <textarea id="crIn" rows="1" maxlength="4000" placeholder="${T('Make it harder, add a boss…', '难一点、加一个 Boss……')}" aria-label="${T('Describe what to change', '描述要怎么改')}"></textarea>
+              <textarea id="crIn" rows="1" maxlength="4000" placeholder="Make it harder, add a boss…" aria-label="Describe what to change"></textarea>
               <div class="s3-add">
-                ${tool('addmenu', 'plus', T('Add an image or a sound', '添加图片或音效'), 'aria-expanded="false" aria-haspopup="true"')}
-                <div class="s3-addm" id="crAddMenu" hidden><button type="button" data-attach="chat">${icon('image')}<span>${T('Reference image for this change', '这次修改的参考图')}</span></button><button type="button" data-act="assets">${icon('assets')}<span class="cr-acount">${T('Use my own images and sounds', '用我自己的图片和音效')}</span></button></div>
+                ${tool('addmenu', 'plus', 'Add an image or a sound', 'aria-expanded="false" aria-haspopup="true"')}
+                <div class="s3-addm" id="crAddMenu" hidden><button type="button" data-attach="chat">${icon('image')}<span>Reference image for this change</span></button><button type="button" data-act="assets">${icon('assets')}<span class="cr-acount">Use my own images and sounds</span></button></div>
               </div>
-              ${tool('tune', 'tune', T('Tune (free)', '调参（免费）'), 'id="crTuneBtn" aria-pressed="false" hidden')}
-              <span class="s3-mslot" id="crMSlot"><span class="s3-model"><button type="button" class="s3-mbtn" id="crModel" aria-haspopup="listbox" aria-expanded="false" aria-controls="crMMenu" title="${T('Choose the AI model', '选择 AI 模型')}">${icon('spark')}<span class="s3-mname" data-noi18n>…</span>${icon('chev')}</button></span></span>
-              <button class="s3-send" type="submit" id="crSend" aria-label="${T('Send', '发送')}">${icon('send')}</button>
+              ${tool('tune', 'tune', 'Tune (free)', 'id="crTuneBtn" aria-pressed="false" hidden')}
+              <span class="s3-mslot" id="crMSlot"><span class="s3-model"><button type="button" class="s3-mbtn" id="crModel" aria-haspopup="listbox" aria-expanded="false" aria-controls="crMMenu" title="Choose the AI model">${icon('spark')}<span class="s3-mname">…</span>${icon('chev')}</button></span></span>
+              <button class="s3-send" type="submit" id="crSend" aria-label="Send">${icon('send')}</button>
             </form>
           </div>
-          <aside class="s3-drawer left" id="crHist" aria-label="${T('History', '历史')}"><header><b>${T('History', '历史')}</b>${tool('close-d', 'x', T('Close', '关闭'))}</header><div class="cr-msgs s3-in" id="crMsgs" aria-live="polite"></div></aside>
-          <aside class="s3-drawer right" id="crTuneD" aria-label="${T('Tune', '调参')}"><header><b>${T('Tune', '调参')} · <span class="s3-free">${T('free', '免费')}</span></b>${tool('close-d', 'x', T('Close', '关闭'))}</header><div class="s3-in" id="crTune"></div></aside>
+          <aside class="s3-drawer left" id="crHist" aria-label="History"><header><b>History</b>${tool('close-d', 'x', 'Close')}</header><div class="cr-msgs s3-in" id="crMsgs" aria-live="polite"></div></aside>
+          <aside class="s3-drawer right" id="crTuneD" aria-label="Tune"><header><b>Tune · <span class="s3-free">free</span></b>${tool('close-d', 'x', 'Close')}</header><div class="s3-in" id="crTune"></div></aside>
           <input type="file" id="crFile" accept="image/png,image/jpeg,image/webp,image/gif,image/*" hidden>
           <div class="s3-mback" id="crMBack" hidden></div>
-          <div class="s3-mmenu" id="crMMenu" role="dialog" aria-label="${T('AI model', 'AI 模型')}" hidden></div>
+          <div class="s3-mmenu" id="crMMenu" role="dialog" aria-label="AI model" hidden></div>
           <input type="file" id="crAssetFile" accept="image/png,image/jpeg,image/webp,image/gif,audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/x-m4a,.mp3,.ogg,.wav,.m4a" multiple hidden>
         </section>
       </div>`;
@@ -212,10 +212,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const box = $('#crAcct', root), u = cloud?.user;
       if (!cloud) { box.hidden = true; return; }
       box.innerHTML = u
-        ? `<button class="cr-bal" data-act="topup" title="${T('Your credits. Click to top up.', '你的 credits，点击充值')}"><b>${u.balance}</b><span>credits</span><i>+</i></button><details class="cr-menu"><summary aria-label="${T('Account', '账号')}"><span class="cr-ava" data-noi18n>${esc((u.name || '?').slice(0, 1).toUpperCase())}</span></summary><div><b class="cr-who" data-noi18n>${esc(u.name)}</b><button class="link" data-act="ledger">${T('Credit history', 'credits 记录')}</button><button class="link" data-act="name">${T('Display name', '显示名')}</button>${u.admin ? `<a class="link" href="#/create/admin">${T('Moderation', '审核')}</a>` : ''}<button class="link" data-act="signout">${T('Sign out', '退出登录')}</button></div></details>`
-        : `<button class="btn btn-sm" data-act="signin">${T('Sign in', '登录')}</button>`;
+        ? `<button class="cr-bal" data-act="topup" title="Your credits. Click to top up."><b>${u.balance}</b><span>credits</span><i>+</i></button><details class="cr-menu"><summary aria-label="Account"><span class="cr-ava">${esc((u.name || '?').slice(0, 1).toUpperCase())}</span></summary><div><b class="cr-who">${esc(u.name)}</b><button class="link" data-act="ledger">Credit history</button><button class="link" data-act="name">Display name</button>${u.admin ? `<a class="link" href="#/create/admin">Moderation</a>` : ''}<button class="link" data-act="signout">Sign out</button></div></details>`
+        : `<button class="btn btn-sm" data-act="signin">Sign in</button>`;
       const sy = $('#crSync', root);
-      sy.innerHTML = st.syncErr ? `<span class="bad" title="${esc(st.syncErr)}">${T('Not saved', '未保存')}</span>` : st.project?.versions.length ? `<span>${u && st.project.cloud ? T('Saved to your account', '已存进账号') : T('Saved in this browser', '已存在这个浏览器')}</span>` : '';
+      sy.innerHTML = st.syncErr ? `<span class="bad" title="${esc(st.syncErr)}">Not saved</span>` : st.project?.versions.length ? `<span>${u && st.project.cloud ? 'Saved to your account' : 'Saved in this browser'}</span>` : '';
     };
     cloud?.on(() => { drawAcct(); drawPrice(); drawPub(); });
 
@@ -240,8 +240,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // the brand's three pixel blocks (kit.css .px3): the one "working" motif across the site
     const PX3 = '<span class="px3" aria-hidden="true"><i></i><i></i><i></i></span>';
     // where it plays and how a run works, in our own words (the plan's words stay as written)
-    const PLAT = () => [['both', T('Phone and computer', '手机和电脑')], ['computer', T('Computer', '电脑')], ['phone-portrait', T('Phone, held upright', '手机竖屏')], ['phone-landscape', T('Phone, sideways', '手机横屏')]];
-    const MODES = () => [['arcade', T('Arcade', '街机'), T('one run, one high score', '一局一个最高分')], ['levels', T('Levels', '关卡'), T('1 to 3 stars each, progress saved', '每关 1 到 3 星，进度会保存')]];
+    const PLAT = () => [['both', 'Phone and computer'], ['computer', 'Computer'], ['phone-portrait', 'Phone, held upright'], ['phone-landscape', 'Phone, sideways']];
+    const MODES = () => [['arcade', 'Arcade', 'one run, one high score'], ['levels', 'Levels', '1 to 3 stars each, progress saved']];
     const platKey = w => w.platform === 'phone' ? `phone-${w.orientation === 'landscape' ? 'landscape' : 'portrait'}` : (w.platform || 'both');
     const platName = w => (PLAT().find(x => x[0] === platKey(w)) || [, ''])[1];
     const modeName = w => (MODES().find(x => x[0] === w.mode) || MODES()[0])[1];
@@ -257,8 +257,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     // the progress cells (like an XP bar), filled from the real steps and, while code comes in, from how much has been written
     const STEPS = (isNew = !ver()) => isNew
-      ? [T('Read the request', '读懂需求'), T('Set up the scene', '搭场景'), T('Write the gameplay', '写玩法'), T('Start the game', '启动游戏')]
-      : [T('Read the request', '读懂需求'), T('Change the code', '修改代码'), T('Start the game', '启动游戏')];
+      ? ['Read the request', 'Set up the scene', 'Write the gameplay', 'Start the game']
+      : ['Read the request', 'Change the code', 'Start the game'];
     const stageOf = msg => /writ|chang|rewrit|写|改/i.test(msg || '') ? 1 : 0;
     const CELLS = 24;
     const fill = b => {
@@ -268,31 +268,29 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       return at === 0 ? 1 : at === 1 ? Math.min(8, 4 + k) : Math.min(CELLS - 3, 9 + k);
     };
     const cells = (n, cls = '') => `<div class="s3-bar ${cls}" aria-hidden="true">${Array.from({ length: CELLS }, (_, i) => `<i class="${i < n ? 'f' : i === n ? 'n' : ''}"></i>`).join('')}</div>`;
-    const notifyBtn = () => `<button type="button" class="s3-notify ${notifyOn() ? 'on' : ''}" data-act="notify" aria-pressed="${notifyOn()}" title="${T('Flash this tab and play a sound when it is done, if you are in another tab', '如果你在别的标签页，做好后让标签闪烁并响一声')}"><i class="s3-tog" aria-hidden="true"></i><span>${T('Tell me when it’s ready', '做好了提醒我')}</span></button>`;
+    const notifyBtn = () => `<button type="button" class="s3-notify ${notifyOn() ? 'on' : ''}" data-act="notify" aria-pressed="${notifyOn()}" title="Flash this tab and play a sound when it is done, if you are in another tab"><i class="s3-tog" aria-hidden="true"></i><span>Tell me when it’s ready</span></button>`;
     // an error in the chat: what went wrong and, on the newest one, what to do about it
     const errHTML = (m, isLast) => `<div class="cr-msg bad"><span>${esc(m.text)}</span>${isLast && !st.busy ? [
-        m.retry ? `<button class="link" data-act="retry">${T('Try again', '重试')}</button>` : '',
-        m.pending ? `<button class="link" data-act="resume">${T('Check again', '再看一下')}</button>` : '',
-        m.resume ? `<button class="link" data-act="topup-resume">${T('Top up and continue', '充值后继续')}</button>` : '',
-        m.models ? `<button class="link" data-act="models">${T('Pick another model', '换一个模型')}</button>` : ''].join('') : ''}${m.topup ? `<button class="link" data-act="topup">${T('Get credits', '购买 credits')}</button>` : ''}${m.signin ? `<button class="link" data-act="signin">${T('Sign in', '登录')}</button>` : ''}</div>`;
-    const costTag = m => m.overtime ? T(`Free small change · ${m.left} left today`, `免费小修改 · 今天还剩 ${m.left} 次`) : m.free ? T('Error fixed', '修好了报错') : m.credits ? `${m.credits} credits` : T('0 credits', '0 credits');
+        m.retry ? `<button class="link" data-act="retry">Try again</button>` : '',
+        m.pending ? `<button class="link" data-act="resume">Check again</button>` : '',
+        m.resume ? `<button class="link" data-act="topup-resume">Top up and continue</button>` : '',
+        m.models ? `<button class="link" data-act="models">Pick another model</button>` : ''].join('') : ''}${m.topup ? `<button class="link" data-act="topup">Get credits</button>` : ''}${m.signin ? `<button class="link" data-act="signin">Sign in</button>` : ''}</div>`;
+    const costTag = m => m.overtime ? `Free small change · ${m.left} left today` : m.free ? 'Error fixed' : m.credits ? `${m.credits} credits` : '0 credits';
     const msgHTML = (m, p) => m.role === 'user'
-      ? `<div class="cr-msg me" data-noi18n>${IMG_RE.test(m.img || '') ? `<img class="cr-msg-img" src="${m.img}" alt="${T('Reference image', '参考图')}">` : ''}${esc(String(m.text || '').replace(/\n\n[(（](?:I pointed|我指的)[\s\S]*$/, ''))}</div>`
-      : m.role === 'tip' ? `<p class="s3-hnote">${T('First game ready', '第一款游戏做好了')}${m.rated > 0 ? ` · ${'★'.repeat(m.rated)}` : ''}</p>`
+      ? `<div class="cr-msg me">${IMG_RE.test(m.img || '') ? `<img class="cr-msg-img" src="${m.img}" alt="Reference image">` : ''}${esc(String(m.text || '').replace(/\n\n[(（](?:I pointed|我指的)[\s\S]*$/, ''))}</div>`
+      : m.role === 'tip' ? `<p class="s3-hnote">First game ready${m.rated > 0 ? ` · ${'★'.repeat(m.rated)}` : ''}</p>`
       : m.role === 'error' ? errHTML(m, m === p.messages[p.messages.length - 1])
-      : `<div class="cr-msg ai"><div class="cr-v"><button class="cr-vtag ${m.v === st.cur ? 'on' : ''}" data-goto="${+m.v || 0}" title="${m.v === st.cur ? T('Playing this version', '正在玩这个版本') : T('Open this version', '打开这个版本')}">v${m.v + 1}</button><span class="cr-cost ${m.free || m.overtime || !m.credits ? 'free' : ''}">${costTag(m)}</span>${m.fixed ? `<span class="cr-cost">${T('fixed price', '固定价')}</span>` : ''}${modelName(m.model) ? `<span class="cr-cost cr-by" data-noi18n>${esc(modelName(m.model))}</span>` : ''}${m.mode === 'edit' ? `<span class="cr-cost">${T('small edit', '增量修改')}</span>` : ''}</div><p data-noi18n>${esc(m.text || 'Done.')}</p>${m.changed?.length ? `<p class="cr-changed">${T('Changed', '改了')} <span data-noi18n>${m.changed.slice(0, 6).map(f => `<code>${esc(f)}</code>`).join(' ')}${m.changed.length > 6 ? ` +${m.changed.length - 6}` : ''}</span></p>` : ''}</div>`;
+      : `<div class="cr-msg ai"><div class="cr-v"><button class="cr-vtag ${m.v === st.cur ? 'on' : ''}" data-goto="${+m.v || 0}" title="${m.v === st.cur ? 'Playing this version' : 'Open this version'}">v${m.v + 1}</button><span class="cr-cost ${m.free || m.overtime || !m.credits ? 'free' : ''}">${costTag(m)}</span>${m.fixed ? `<span class="cr-cost">fixed price</span>` : ''}${modelName(m.model) ? `<span class="cr-cost cr-by">${esc(modelName(m.model))}</span>` : ''}${m.mode === 'edit' ? `<span class="cr-cost">small edit</span>` : ''}</div><p>${esc(m.text || 'Done.')}</p>${m.changed?.length ? `<p class="cr-changed">Changed <span>${m.changed.slice(0, 6).map(f => `<code>${esc(f)}</code>`).join(' ')}${m.changed.length > 6 ? ` +${m.changed.length - 6}` : ''}</span></p>` : ''}</div>`;
     // the History drawer (everything said and what each change cost), the error line in the dock, then the stage
     const drawMsgs = () => {
       const p = st.project, wiz = isWiz();
-      msgs.innerHTML = wiz ? `<p class="s3-hnote">${T('What you ask for and what each change cost shows up here.', '你说过的话和每次修改花了多少，会显示在这里。')}</p>`
-        : (p.plan ? `<details class="cr-plan"><summary>${T('Game plan', '游戏计划')}</summary><pre data-noi18n>${esc(p.plan)}</pre></details>` : '') + p.messages.map(m => msgHTML(m, p)).join('');
-      if (st.busy) msgs.insertAdjacentHTML('beforeend', `<div class="cr-msg ai busy"><span class="cr-spin" aria-hidden="true"></span><span id="crStatus">${esc(st.busy.status)}</span><span class="cr-size" id="crSize"></span><button class="link" data-act="stop">${T('Stop', '停止')}</button></div>`);
-      host.apply?.(msgs);
+      msgs.innerHTML = wiz ? `<p class="s3-hnote">What you ask for and what each change cost shows up here.</p>`
+        : (p.plan ? `<details class="cr-plan"><summary>Game plan</summary><pre>${esc(p.plan)}</pre></details>` : '') + p.messages.map(m => msgHTML(m, p)).join('');
+      if (st.busy) msgs.insertAdjacentHTML('beforeend', `<div class="cr-msg ai busy"><span class="cr-spin" aria-hidden="true"></span><span id="crStatus">${esc(st.busy.status)}</span><span class="cr-size" id="crSize"></span><button class="link" data-act="stop">Stop</button></div>`);
       msgs.scrollTop = msgs.scrollHeight;
       const last = p?.messages[p.messages.length - 1], note = $('#crNote', root);
       note.hidden = !(last?.role === 'error' && !st.busy && ver());
       note.innerHTML = note.hidden ? '' : errHTML(last, true);
-      host.apply?.(note);
       $('#crHistBtn', root).hidden = wiz;
       drawView(); drawBuild(); drawChips(); drawReady(); drawRate();
     };
@@ -307,14 +305,13 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (m === 'play') { view.innerHTML = ''; return; }
       if (m === 'wait' && was === 'wait' && $('.s3-wait', view)) { updBuild(); return; }   // keep the mini game running
       view.innerHTML = m === 'start' ? startHTML() : m === 'planning' ? planningHTML() : m === 'card' ? cardHTML() : m === 'wait' ? waitHTML() : failHTML();
-      host.apply?.(view);
       const slot = $('[data-mslot]', view); if (slot && ml) slot.append(ml);
       if (m === 'wait') updBuild();
       const box = $('#crIdea', root);
       if (box && (had || was !== 'start')) setTimeout(() => { box.focus({ preventScroll: true }); box.setSelectionRange(box.value.length, box.value.length); }, 30);
     };
     // a small game from the Toolkit while the real one is made (our own demos, mechanics/*.html)
-    const MINI = { hopper: ['double-jump', 'Double jump', '二段跳'], ops: ['muzzle-flash', 'Muzzle flash', '枪口火光'], racer: ['dash-trail', 'Dash trail', '冲刺拖尾'], cabby: ['topdown-movement', 'Top-down movement', '俯视角移动'], blocks: ['pickup-magnet', 'Pickup magnet', '拾取磁吸'], beat: ['button-juice', 'Button juice', '按钮手感'], gamie: ['grapple-hook', 'Grapple hook', '钩爪'] };
+    const MINI = { hopper: ['double-jump', 'Double jump'], ops: ['muzzle-flash', 'Muzzle flash'], racer: ['dash-trail', 'Dash trail'], cabby: ['topdown-movement', 'Top-down movement'], blocks: ['pickup-magnet', 'Pickup magnet'], beat: ['button-juice', 'Button juice'], gamie: ['grapple-hook', 'Grapple hook'] };
     const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     // the real time since this run started, on the waiting room and the dock's progress line
     const tick = setInterval(() => {
@@ -326,33 +323,33 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const p = st.project, b = st.busy, [mf, mn, mz] = MINI[crewOf()] || MINI.gamie;
       return `<div class="s3-wait">
         <div class="s3-wait-l" role="status">
-          <div class="s3-mini"><span class="s3-mini-art glow">${crew('work')}</span><div><b data-noi18n>${esc(p?.title || T('Your game', '你的游戏'))}</b><span data-noi18n>${tagLine()}</span></div></div>
+          <div class="s3-mini"><span class="s3-mini-art glow">${crew('work')}</span><div><b>${esc(p?.title || 'Your game')}</b><span>${tagLine()}</span></div></div>
           <div class="s3-prog"><div class="s3-prog-h"><span class="s3-now">${PX3}<span id="s3Now">${esc(b?.status || '')}</span></span><span class="s3-time" data-elapsed>${b?.t0 ? mmss(Math.max(0, Math.floor((Date.now() - b.t0) / 1000))) : '0:00'}</span></div>
             ${cells(fill(b))}
             <small class="s3-steps"><b id="s3Step"></b><span id="s3StepName"></span><span id="s3Kb"></span></small></div>
-          <div class="s3-acts">${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">${T('Stop · not charged', '停止 · 不扣钱')}</button></div>
-          <p class="s3-leave">${T('You can leave this page. Your game keeps being made and waits for you here.', '可以先离开这个页面。游戏会继续做，回来就在这里。')}</p>
+          <div class="s3-acts">${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">Stop · not charged</button></div>
+          <p class="s3-leave">You can leave this page. Your game keeps being made and waits for you here.</p>
         </div>
-        <div class="s3-wait-r"><span class="s3-wl">${T('Play while you wait', '等的时候玩一会儿')} · <b>${T(mn, mz)}</b></span><iframe src="mechanics/${mf}.html" title="${T('A small game while you wait', '等的时候玩一会儿')}" sandbox="allow-scripts" loading="lazy"></iframe></div>
+        <div class="s3-wait-r"><span class="s3-wl">Play while you wait · <b>${mn}</b></span><iframe src="mechanics/${mf}.html" title="A small game while you wait" sandbox="allow-scripts" loading="lazy"></iframe></div>
       </div>`;
     };
     const failHTML = () => {
       const p = st.project, last = p.messages[p.messages.length - 1];
-      return `<div class="s3-fail"><span class="s3-fail-art">${crew()}</span><b data-noi18n>${esc(p.title || T('Your game', '你的游戏'))}</b>
-        ${last?.role === 'error' ? errHTML(last, true) : `<p class="s3-hnote">${T('This game has no version yet.', '这个游戏还没有版本。')}</p>`}
-        <div class="s3-acts">${last?.role === 'error' && (last.retry || last.resume || last.pending || last.signin) ? '' : `<button type="button" class="s3-go" data-act="retry">${T('Build it again', '再做一次')}</button>`}<button type="button" class="s3-btn ghost" data-act="new">${T('Start over', '重新开始')}</button></div></div>`;
+      return `<div class="s3-fail"><span class="s3-fail-art">${crew()}</span><b>${esc(p.title || 'Your game')}</b>
+        ${last?.role === 'error' ? errHTML(last, true) : `<p class="s3-hnote">This game has no version yet.</p>`}
+        <div class="s3-acts">${last?.role === 'error' && (last.retry || last.resume || last.pending || last.signin) ? '' : `<button type="button" class="s3-go" data-act="retry">Build it again</button>`}<button type="button" class="s3-btn ghost" data-act="new">Start over</button></div></div>`;
     };
     // the dock: what a change costs (real numbers only), change ideas, and the progress line while a change is made
-    const CHIPS = [['Make it harder', '难一点'], ['Add sound effects', '加上音效'], ['Add a boss', '加一个 Boss'], ['Make hits feel punchier', '打击感更强'], ['Try a different colour palette', '换一套配色']];
+    const CHIPS = [['Make it harder'], ['Add sound effects'], ['Add a boss'], ['Make hits feel punchier'], ['Try a different colour palette']];
     const drawChips = () => {
       const own = (st.project?.ideas || []).slice(0, 3).map(x => [x.t, x.p]);
-      const all = [...own, ...CHIPS.map(([en, cn]) => [T(en, cn), T(en, cn)])].slice(0, 6);
-      $('#crChips', root).innerHTML = all.map(([t, p], i) => `<button type="button" class="${i < own.length ? 'own' : ''}" data-try="${esc(p)}" data-noi18n>${esc(t)}</button>`).join('');
+      const all = [...own, ...CHIPS.map(([en]) => [en, en])].slice(0, 6);
+      $('#crChips', root).innerHTML = all.map(([t, p], i) => `<button type="button" class="${i < own.length ? 'own' : ''}" data-try="${esc(p)}">${esc(t)}</button>`).join('');
     };
     const drawBuild = () => {
       const box = $('#crBuild', root), b = st.busy, on = !!b && !!ver();
       box.hidden = !on; $('#crChips', root).hidden = on;
-      box.innerHTML = on ? `<div class="s3-work-h">${PX3}<b id="crStatus2">${esc(b.status)}</b><span class="s3-kb" id="crSize2"></span><span class="s3-time" data-elapsed>0:00</span>${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">${T('Stop · not charged', '停止 · 不扣钱')}</button></div>${cells(fill(b))}` : '';
+      box.innerHTML = on ? `<div class="s3-work-h">${PX3}<b id="crStatus2">${esc(b.status)}</b><span class="s3-kb" id="crSize2"></span><span class="s3-time" data-elapsed>0:00</span>${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop">Stop · not charged</button></div>${cells(fill(b))}` : '';
       if (on) updBuild();
       $('#crSend', root).disabled = !!b;
     };
@@ -363,10 +360,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (box.hidden) { box.innerHTML = ''; return; }
       const cols = [...new Set([CREW_COL.gamie, CREW_COL[crewOf()]])];
       const bits = Array.from({ length: 30 }, (_, i) => { const a = i * 2.39996, d = 110 + (i * 37) % 190; return `<i style="--x:${Math.round(Math.cos(a) * d * 1.5)}px;--y:${Math.round(Math.sin(a) * d - 40)}px;background:${cols[i % cols.length]};animation-delay:${((i % 6) * .06).toFixed(2)}s"></i>`; }).join('');
-      box.innerHTML = `<div class="s3-ready-in"><span class="s3-ready-crew glow">${crew('done')}<span class="s3-confetti" aria-hidden="true">${bits}</span></span><span class="s3-clear">STAGE CLEAR</span><h3 data-noi18n>${esc(st.project?.title || T('Your game', '你的游戏'))}</h3><p class="s3-ready-sub">${T('Your game is ready', '你的游戏做好了')}</p>
-          <div class="s3-stats">${r.secs ? `<span><small>${T('Built in', '用时')}</small><b>${mmss(r.secs)}</b></span>` : ''}${r.credits ? `<span><small>${T('Cost', '花费')}</small><b>${r.credits}</b></span>` : ''}<span><small>${T('Version', '版本')}</small><b>v${r.v + 1}</b></span></div>
-          <button type="button" class="s3-go big" data-act="play-now">${icon('play')}<span>${T('Play', '开玩')}</span></button></div>`;
-      host.apply?.(box);
+      box.innerHTML = `<div class="s3-ready-in"><span class="s3-ready-crew glow">${crew('done')}<span class="s3-confetti" aria-hidden="true">${bits}</span></span><span class="s3-clear">STAGE CLEAR</span><h3>${esc(st.project?.title || 'Your game')}</h3><p class="s3-ready-sub">Your game is ready</p>
+          <div class="s3-stats">${r.secs ? `<span><small>Built in</small><b>${mmss(r.secs)}</b></span>` : ''}${r.credits ? `<span><small>Cost</small><b>${r.credits}</b></span>` : ''}<span><small>Version</small><b>v${r.v + 1}</b></span></div>
+          <button type="button" class="s3-go big" data-act="play-now">${icon('play')}<span>Play</span></button></div>`;
       setTimeout(() => $('[data-act="play-now"]', box)?.focus({ preventScroll: true }), 60);
     };
     // after the first play: one quick question (counts only, asked once per game)
@@ -375,12 +371,12 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const box = $('#crRate', root), tip = st.rateOn && !st.ready && modeOf() === 'play' && rateTip();
       if (!tip && st.share && modeOf() === 'play' && !st.ready) {
         box.hidden = false;
-        box.innerHTML = st.share === 'pub' ? `<span>${T('Nice. Publish it so friends can play?', '不错！发布出去让朋友也玩玩？')}</span><button type="button" class="s3-btn" data-act="share-pub">${T('Publish', '发布')}</button>${tool('share-x', 'x', T('Not now', '先不'))}`
-          : `<span>${T('Tell the AI what to change in the box below.', '在下面的输入框告诉 AI 哪里要改。')}</span>${tool('share-x', 'x', T('Close', '关闭'))}`;
+        box.innerHTML = st.share === 'pub' ? `<span>Nice. Publish it so friends can play?</span><button type="button" class="s3-btn" data-act="share-pub">Publish</button>${tool('share-x', 'x', 'Not now')}`
+          : `<span>Tell the AI what to change in the box below.</span>${tool('share-x', 'x', 'Close')}`;
         return;
       }
       box.hidden = !tip;
-      box.innerHTML = tip ? `<span>${T('Close to what you wanted?', '和你想要的接近吗？')}</span><span class="s3-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rate="${n}" aria-label="${n} / 5">★</button>`).join('')}</span>${tool('rate-x', 'x', T('Not now', '先不评'))}` : '';
+      box.innerHTML = tip ? `<span>Close to what you wanted?</span><span class="s3-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rate="${n}" aria-label="${n} / 5">★</button>`).join('')}</span>${tool('rate-x', 'x', 'Not now')}` : '';
     };
 
     // "Tell me when done": if the person is in another tab when a run ends, flash the tab title, play a short chime and,
@@ -413,7 +409,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (on) {
         try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch {}   // created on the click, so it may play later
         if ('Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch {} }
-        host.toast(T('We will flash this tab and play a sound when it is done.', '做好后会让这个标签页闪烁并响一声。'));
+        host.toast('We will flash this tab and play a sound when it is done.');
       }
     };
 
@@ -424,7 +420,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const steps = STEPS(), at = Math.min(b.stage || 0, steps.length - 1);
       const sx = $('#s3Step', root); if (sx) sx.textContent = `${at + 1}/${steps.length}`;
       const sn = $('#s3StepName', root); if (sn) sn.textContent = steps[at];
-      const kw = $('#s3Kb', root); if (kw) kw.textContent = b.chars ? ` · ${kb(b.chars)} ${T('of code written', '代码已写出')}` : '';
+      const kw = $('#s3Kb', root); if (kw) kw.textContent = b.chars ? ` · ${kb(b.chars)} of code written` : '';
       const n = fill(b);
       $$('.s3-bar', root).forEach(bar => [...bar.children].forEach((c, i) => { c.className = i < n ? 'f' : i === n ? 'n' : ''; }));
     };
@@ -444,13 +440,13 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     }
     const drawVersions = () => {
       const vs = st.project?.versions || [], box = $('#crVer', root);
-      box.innerHTML = vs.map((v, i) => { const nf = fileCount(v); return `<button type="button" class="s3-v ${i === st.cur ? 'on' : ''} ${v.model === 'tune' ? 'tuned' : ''}" data-goto="${i}" title="${esc((v.prompt || '').slice(0, 80))}${nf ? esc(' · ' + T(`${nf} files`, `${nf} 个文件`)) : ''}" aria-pressed="${i === st.cur}">v${i + 1}${nf ? `<small>${nf}</small>` : ''}</button>`; }).join('')
-        + (vs.length > 1 ? `<span class="s3-vx">${T('tap a version to go back', '点版本号回到那一版')}</span>` : '');
+      box.innerHTML = vs.map((v, i) => { const nf = fileCount(v); return `<button type="button" class="s3-v ${i === st.cur ? 'on' : ''} ${v.model === 'tune' ? 'tuned' : ''}" data-goto="${i}" title="${esc((v.prompt || '').slice(0, 80))}${nf ? esc(' · ' + `${nf} files`) : ''}" aria-pressed="${i === st.cur}">v${i + 1}${nf ? `<small>${nf}</small>` : ''}</button>`; }).join('')
+        + (vs.length > 1 ? `<span class="s3-vx">tap a version to go back</span>` : '');
       const on = $('.s3-v.on', box); if (on) box.scrollLeft = on.offsetLeft - box.clientWidth / 2;
       $$('.s3-tools .s3-ic', root).forEach(b => { b.disabled = !vs.length; });
       drawPub(); drawDownload();
     };
-    const drawPub = () => { const b = $('#crPub', root); if (!b) return; b.hidden = !cloud; b.disabled = !ver(); b.textContent = st.project?.gameStatus === 'hidden' ? T('Taken down', '已下架') : st.project?.gameId ? T('Published', '已发布') : T('Publish', '发布'); b.classList.toggle('done', !!st.project?.gameId); };
+    const drawPub = () => { const b = $('#crPub', root); if (!b) return; b.hidden = !cloud; b.disabled = !ver(); b.textContent = st.project?.gameStatus === 'hidden' ? 'Taken down' : st.project?.gameId ? 'Published' : 'Publish'; b.classList.toggle('done', !!st.project?.gameId); };
     const device = () => { const s = st.project?.setup || ''; return /Platform: Phone(;|$)/.test(s) ? (/Landscape/.test(s) ? 'landscape' : 'portrait') : 'full'; };
     const drawFrame = () => {
       const v = ver(); hideErr(); st.frameAt = Date.now();
@@ -475,7 +471,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // model (st.fixModel), and the menu says so.
     const pick = () => st.model;
     const curModel = () => st.models.find(x => x.id === pick());
-    const modelName = id => { const m = st.models.find(x => x.id === (OLD_IDS[id] || id)) || (st.fixModel?.id === id ? st.fixModel : null); return m ? (m.id === 'auto' ? T('Auto', '自动') : m.name || m.label || id) : ''; };
+    const modelName = id => { const m = st.models.find(x => x.id === (OLD_IDS[id] || id)) || (st.fixModel?.id === id ? st.fixModel : null); return m ? (m.id === 'auto' ? 'Auto' : m.name || m.label || id) : ''; };
     // A new game costs the chosen model's fixed price (server: models.ts PRICES). That one is a real price, so it is shown.
     const fixedPrice = (kind = 'auto') => (kind === 'new' || (kind === 'auto' && !ver())) ? (curModel()?.newGame || st.credit.newGame?.[pick()] || 0) : 0;
     const freePlan = () => !!fixedPrice('new') && pick() !== 'mock';
@@ -498,19 +494,19 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const drawPrice = () => {
       const v = ver(), f = $('#crFine', root);
       const ot = v && overtimeNext() ? cloud.user.overtimeLeft : 0, lc = lastCost();
-      f.innerHTML = ot ? T(`Out of credits: <b>${ot}</b> free small changes left today`, `credits 用完了：今天还有 <b>${ot}</b> 次免费小修改`)
-        : lc ? T(`last change <b>${lc}</b> credits`, `上次修改 <b>${lc}</b> credits`) : '';
+      f.innerHTML = ot ? `Out of credits: <b>${ot}</b> free small changes left today`
+        : lc ? `last change <b>${lc}</b> credits` : '';
       $('#crSend', root).classList.toggle('ready', !!input.value.trim() && !st.busy);
     };
-    const drawTitle = () => { $('#crTitle', root).textContent = st.project?.title || T('New game', '新游戏'); };
+    const drawTitle = () => { $('#crTitle', root).textContent = st.project?.title || 'New game'; };
     const drawDrawers = () => { $('#crHist', root).classList.toggle('open', !!st.hist); $('#crHistBtn', root).setAttribute('aria-expanded', !!st.hist); drawTune(); };
     const drawAll = () => { drawTitle(); drawAcct(); drawMsgs(); drawVersions(); drawFrame(); drawPrice(); drawDrawers(); drawAssetBtn(); };
-    const assetLabel = () => { const n = st.project?.assets?.length || 0; return n ? T(`Your assets (${n})`, `你的素材（${n}）`) : T('Use my own images and sounds', '用我自己的图片和音效'); };
+    const assetLabel = () => { const n = st.project?.assets?.length || 0; return n ? `Your assets (${n})` : 'Use my own images and sounds'; };
     // the version before the one that broke (and before the fixes made on top of it), to go back to
     const backTo = () => { const vs = st.project?.versions || []; let k = st.cur; while (k > 0 && /^Fix: /.test(vs[k]?.prompt || '')) k--; return k - 1; };
     const showErr = m => {
-      st.err = m; $('#crErrText', root).textContent = (st.fixStreak >= st.credit.freeFixes ? T('Automatic fixes did not solve this. ', '自动修复没能解决这个问题。') : '') + m;
-      const b = $('#crBackBtn', root), k = backTo(); b.hidden = k < 0; b.dataset.v = k; if (k >= 0) b.textContent = T(`Back to v${k + 1}`, `回到 v${k + 1}`);
+      st.err = m; $('#crErrText', root).textContent = (st.fixStreak >= st.credit.freeFixes ? 'Automatic fixes did not solve this. ' : '') + m;
+      const b = $('#crBackBtn', root), k = backTo(); b.hidden = k < 0; b.dataset.v = k; if (k >= 0) b.textContent = `Back to v${k + 1}`;
       $('#crErr', root).hidden = false;
     };
     // Errors fix themselves: when a version the AI just made crashes while it loads, the studio asks the AI to fix it right
@@ -565,17 +561,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       btn.hidden = !items.length; btn.setAttribute('aria-pressed', !!(st.tune && items.length));
       $('#crTuneD', root).classList.toggle('open', !!(st.tune && items.length));
       if (!items.length) { box.innerHTML = ''; return; }
-      box.innerHTML = '<p class="s3-hnote">' + T('These come from the game’s own settings. Changes apply right away, cost nothing and are saved as a new version.', '这些来自游戏自己的设置。拖动马上生效，不花 credits，会存成一个新版本。') + '</p>' + items.map(it => {
+      box.innerHTML = '<p class="s3-hnote">' + 'These come from the game’s own settings. Changes apply right away, cost nothing and are saved as a new version.' + '</p>' + items.map(it => {
         const id = 'tn-' + it.key;
         const changed = it.key in base && base[it.key] !== it.value;
-        const label = '<span class="cr-th"><span class="cr-tn" data-noi18n>' + esc(cap(it.note || it.key)) + '</span>' + (it.note ? '<code class="cr-tk" data-noi18n>' + esc(it.key) + '</code>' : '') + (changed ? '<button type="button" class="s3-lnk cr-treset" data-tune-reset="' + esc(it.key) + '" data-v="' + esc(String(base[it.key])) + '">' + T('Reset', '恢复') + '</button>' : '') + '</span>';
+        const label = '<span class="cr-th"><span class="cr-tn">' + esc(cap(it.note || it.key)) + '</span>' + (it.note ? '<code class="cr-tk">' + esc(it.key) + '</code>' : '') + (changed ? '<button type="button" class="s3-lnk cr-treset" data-tune-reset="' + esc(it.key) + '" data-v="' + esc(String(base[it.key])) + '">' + 'Reset' + '</button>' : '') + '</span>';
         if (it.type === 'color') return '<label class="cr-ti" for="' + id + '">' + label + '<input id="' + id + '" type="color" data-tune="' + esc(it.key) + '" value="' + esc(hex6(it.value)) + '"></label>';
         if (it.type === 'bool') return '<label class="cr-ti" for="' + id + '">' + label + '<input id="' + id + '" type="checkbox" data-tune="' + esc(it.key) + '"' + (it.value ? ' checked' : '') + '></label>';
         const v0 = it.value, max = v0 === 0 ? 10 : Math.abs(v0) * 3, min = v0 < 0 ? -max : 0;
         const step = Number.isInteger(v0) && Math.abs(v0) >= 10 ? 1 : +(Math.abs(v0 || 1) / 100).toPrecision(2);
-        return '<label class="cr-ti" for="' + id + '">' + label + '<span class="cr-tr"><input id="' + id + '" type="range" data-tune="' + esc(it.key) + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v0 + '"><output data-noi18n>' + v0 + '</output></span></label>';
+        return '<label class="cr-ti" for="' + id + '">' + label + '<span class="cr-tr"><input id="' + id + '" type="range" data-tune="' + esc(it.key) + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v0 + '"><output>' + v0 + '</output></span></label>';
       }).join('');
-      host.apply?.(box);
     };
     let tuneT = 0;
     $('#crTune', root).addEventListener('click', e => {
@@ -596,9 +591,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (html === v.html) return;
         if (v.model === 'tune' && st.cur === p.versions.length - 1) { v.html = html; v.dirty = true; }   // keep tweaking the same tuned version
         else {
-          p.versions.push({ html, summary: '', prompt: T('Tuned', '调参'), at: Date.now(), model: 'tune', credits: 0 });
+          p.versions.push({ html, summary: '', prompt: 'Tuned', at: Date.now(), model: 'tune', credits: 0 });
           st.cur = p.versions.length - 1;
-          p.messages.push({ role: 'ai', text: T('Tuned values with the panel (0 credits).', '用调参面板改了数值（不花 credits）。'), v: st.cur, credits: 0 });
+          p.messages.push({ role: 'ai', text: 'Tuned values with the panel (0 credits).', v: st.cur, credits: 0 });
           drawMsgs();
         }
         drawVersions(); drawFrame(); save();
@@ -645,7 +640,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const save = async () => {
       const p = st.project; if (!p?.versions.length && !p?.messages.length && !p?.assets?.length) return;
       p.updated = Date.now();
-      try { await DB.put(strip(p)); } catch { host.toast(T('Could not save in this browser', '无法保存在这个浏览器里')); }
+      try { await DB.put(strip(p)); } catch { host.toast('Could not save in this browser'); }
       dispatchEvent(new CustomEvent('gamie:projects'));
       drawAcct();
       sync(p);
@@ -670,7 +665,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     async function moveLocal() {
       const local = (await DB.all()).filter(p => !p.cloud && p.versions?.length);
       for (const p of local) await sync(p);
-      if (local.length) host.toast(T(`Saved ${local.length} game${local.length > 1 ? 's' : ''} from this browser to your account`, `已把这个浏览器里的 ${local.length} 个游戏存进账号`));
+      if (local.length) host.toast(`Saved ${local.length} game${local.length > 1 ? 's' : ''} from this browser to your account`);
     }
     const drawProjects = async () => {
       const box = $('#crProjects', root);
@@ -678,10 +673,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       let remote = [];
       if (cloud?.user) { try { remote = (await cloud.getJSON('/api/projects')).projects; } catch {} }
       st.list = [...remote.map(p => ({ ...p, remote: true })), ...local.map(p => ({ id: p.id, title: p.title, updated: p.updated, versions: p.versions.length, local: true }))].sort((a, b) => b.updated - a.updated);
-      box.innerHTML = `<button type="button" class="cr-pi-new" data-act="new">${icon('plus')}${T('New game', '新游戏')}</button>` + (st.list.length
-        ? st.list.map(p => `<div class="cr-pi ${p.id === st.project?.id ? 'on' : ''}"><button data-open="${esc(p.id)}"><b data-noi18n>${esc(p.title || 'Untitled game')}</b><span>${p.versions} ${T(p.versions === 1 ? 'version' : 'versions', '个版本')} · ${new Date(p.updated).toLocaleDateString()}${p.game_id ? ` · ${T('published', '已发布')}` : ''}${p.local && cloud?.user ? ` · ${T('this browser', '本浏览器')}` : ''}</span></button><button class="cr-x" data-del="${esc(p.id)}" aria-label="Delete ${esc(p.title || 'Untitled game')}">×</button></div>`).join('')
-        : `<p class="muted small">${cloud?.user ? T('Your games are saved to your account.', '你的游戏会保存在账号里。') : T('Games you make are kept in this browser. Sign in to keep them in your account.', '游戏保存在这个浏览器里。登录后可以存进账号。')}</p>`);
-      host.apply?.(box);
+      box.innerHTML = `<button type="button" class="cr-pi-new" data-act="new">${icon('plus')}New game</button>` + (st.list.length
+        ? st.list.map(p => `<div class="cr-pi ${p.id === st.project?.id ? 'on' : ''}"><button data-open="${esc(p.id)}"><b>${esc(p.title || 'Untitled game')}</b><span>${p.versions} ${p.versions === 1 ? 'version' : 'versions'} · ${new Date(p.updated).toLocaleDateString()}${p.game_id ? ` · published` : ''}${p.local && cloud?.user ? ` · this browser` : ''}</span></button><button class="cr-x" data-del="${esc(p.id)}" aria-label="Delete ${esc(p.title || 'Untitled game')}">×</button></div>`).join('')
+        : `<p class="muted small">${cloud?.user ? 'Your games are saved to your account.' : 'Games you make are kept in this browser. Sign in to keep them in your account.'}</p>`);
     };
 
     // ---------- first-run wizard: one choice per screen, then an AI plan (3 questions + art direction) before any code ----------
@@ -706,73 +700,73 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     // A 3D plan's asset slots (engine M2, worker/src/plan.ts AssetSlot): what the game will load or build, each with a size
     // and a fallback shape. Chips show what each one is; the sizes and sources fold away so the card stays short.
-    const SLOT_KIND = { character: ['Character', '角色'], model: ['Model', '模型'], texture: ['Texture', '贴图'], sound: ['Sound', '音效'] };
+    const SLOT_KIND = { character: ['Character'], model: ['Model'], texture: ['Texture'], sound: ['Sound'] };
     const slotCard = slots => {
       if (!slots?.length) return '';
       const col = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#888888';
       const num = n => Number.isFinite(+n) ? String(+(+n).toFixed(2)) : '?';
-      return `<div class="cr-card-sec">${T('3D assets', '3D 素材')} · ${slots.length}</div>
-        <div class="cr-card-chips cr-slots">${slots.map(a => `<span><i style="background:${col(a.fallback?.color)}"></i><b data-noi18n>${esc(a.purpose || a.id)}</b></span>`).join('')}</div>
-        <details class="cr-slot-more"><summary>${T('Sizes and where each comes from', '尺寸和来源')}</summary><ul class="cr-slot-list">${slots.map(a => {
+      return `<div class="cr-card-sec">3D assets · ${slots.length}</div>
+        <div class="cr-card-chips cr-slots">${slots.map(a => `<span><i style="background:${col(a.fallback?.color)}"></i><b>${esc(a.purpose || a.id)}</b></span>`).join('')}</div>
+        <details class="cr-slot-more"><summary>Sizes and where each comes from</summary><ul class="cr-slot-list">${slots.map(a => {
           const k = SLOT_KIND[a.kind] || [a.kind || '', a.kind || ''];
-          return `<li><i style="background:${col(a.fallback?.color)}"></i><span><b data-noi18n>${esc(a.purpose || a.id)}</b><small>${T(k[0], k[1])} · ${a.route === 'library' ? T('free model kit', '免费模型库') : T('built in code', '用代码搭')} · <span data-noi18n>${num(a.bounds?.w)} × ${num(a.bounds?.h)} × ${num(a.bounds?.d)} m</span></small></span><code data-noi18n>${esc(a.id)}</code></li>`;
-        }).join('')}</ul><p class="cr-slot-note">${T('If a model can’t load, the game uses a simple shape in this colour instead.', '模型加载不了时，游戏会用这个颜色的简单形状代替。')}</p></details>`;
+          return `<li><i style="background:${col(a.fallback?.color)}"></i><span><b>${esc(a.purpose || a.id)}</b><small>${k[0]} · ${a.route === 'library' ? 'free model kit' : 'built in code'} · <span>${num(a.bounds?.w)} × ${num(a.bounds?.h)} × ${num(a.bounds?.d)} m</span></small></span><code>${esc(a.id)}</code></li>`;
+        }).join('')}</ul><p class="cr-slot-note">If a model can’t load, the game uses a simple shape in this colour instead.</p></details>`;
     };
     // ---------- the game card (prototype p9 "See the card"): the plan with every choice already made; tap a row to change it ----------
     const cardRow = (k, label, value, alts) => `<div class="s3-row${alts ? ' pick' : ''}"${alts ? ' role="button" tabindex="0" aria-expanded="false" data-row' : ''}>
-        <span class="s3-rl">${label}</span><span class="s3-rv" data-noi18n>${esc(value)}</span>${alts ? `<span class="s3-sw">${T('Change', '换')}${icon('chev')}</span>
-        <span class="s3-alts">${alts.map(([v, t, on]) => `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${!!on}" data-pick="${k}:${v}" data-noi18n>${esc(t)}</button>`).join('')}</span>` : ''}</div>`;
+        <span class="s3-rl">${label}</span><span class="s3-rv">${esc(value)}</span>${alts ? `<span class="s3-sw">Change${icon('chev')}</span>
+        <span class="s3-alts">${alts.map(([v, t, on]) => `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${!!on}" data-pick="${k}:${v}">${esc(t)}</button>`).join('')}</span>` : ''}</div>`;
     const cardHTML = () => {
       const w = st.wiz, p = w.plan, style = w.style > -1 ? p.styles[w.style] : null, price = +fixedPrice('new') || 0;
-      const bal = cloud?.user?.balance, left = price && typeof bal === 'number' && bal >= price ? T(`You’ll have ${bal - price} left.`, `做完还剩 ${bal - price}。`) : '';
+      const bal = cloud?.user?.balance, left = price && typeof bal === 'number' && bal >= price ? `You’ll have ${bal - price} left.` : '';
       const pk = platKey(w);
       const rows = [
-        p.win ? cardRow('', T('Win', '赢'), p.win) : '',
-        ...p.questions.map((q, i) => { const cur = w.answers[i] ?? q.recommended; return cardRow(`q${i}`, q.topic || T('Choice', '选择'), q.options[cur], q.options.map((o, j) => [j, o, j === cur])); }),
-        cardRow('setup', T('On', '平台'), `${platName(w)} · ${modeName(w)}`, [...PLAT().map(([v, t]) => [v, t, v === pk]), ...MODES().map(([v, t, sub]) => [v, `${t}: ${sub}`, v === w.mode])]),
+        p.win ? cardRow('', 'Win', p.win) : '',
+        ...p.questions.map((q, i) => { const cur = w.answers[i] ?? q.recommended; return cardRow(`q${i}`, q.topic || 'Choice', q.options[cur], q.options.map((o, j) => [j, o, j === cur])); }),
+        cardRow('setup', 'On', `${platName(w)} · ${modeName(w)}`, [...PLAT().map(([v, t]) => [v, t, v === pk]), ...MODES().map(([v, t, sub]) => [v, `${t}: ${sub}`, v === w.mode])]),
       ].join('');
       return `<div class="s3-card">
         <div class="s3-art"><span class="s3-art-crew">${crew()}</span>
-          <div class="s3-name" data-noi18n>${esc(p.title)}</div>${p.genre || style ? `<div class="s3-tags" data-noi18n>${[p.genre, style?.name].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</div>
+          <div class="s3-name">${esc(p.title)}</div>${p.genre || style ? `<div class="s3-tags">${[p.genre, style?.name].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</div>
         <div class="s3-body">
-          <div class="s3-body-h"><p class="s3-sum" data-noi18n>${esc(p.summary)}</p><button type="button" class="s3-lnk" data-wiz-edit>${T('Edit the idea', '改想法')}</button></div>
+          <div class="s3-body-h"><p class="s3-sum">${esc(p.summary)}</p><button type="button" class="s3-lnk" data-wiz-edit>Edit the idea</button></div>
           ${rows}
-          ${p.styles?.length ? `<div class="s3-row s3-lookrow"><span class="s3-rl">${T('Look', '画风')}</span><div class="s3-looks">${p.styles.map((x, k) => `<button type="button" class="s3-look ${k === w.style ? 'on' : ''}" data-style="${k}" aria-pressed="${k === w.style}" data-noi18n>${esc(x.name)}</button>`).join('')}</div></div>
-            ${style?.description ? `<p class="s3-lookd" data-noi18n>${esc(style.description)}</p>` : ''}` : ''}
+          ${p.styles?.length ? `<div class="s3-row s3-lookrow"><span class="s3-rl">Look</span><div class="s3-looks">${p.styles.map((x, k) => `<button type="button" class="s3-look ${k === w.style ? 'on' : ''}" data-style="${k}" aria-pressed="${k === w.style}">${esc(x.name)}</button>`).join('')}</div></div>
+            ${style?.description ? `<p class="s3-lookd">${esc(style.description)}</p>` : ''}` : ''}
           ${slotCard(p.assets)}
           <div class="s3-own">${refHTML(w.ref, 'wiz')}<button type="button" class="s3-lnk" data-act="assets">${icon('assets')}<span class="cr-acount">${assetLabel()}</span></button></div>
           ${errLine(w)}
-          <div class="s3-go-row"><small>${T('Credits are only used if the game gets made.', '做成了才扣 credits。')}${left ? `<br>${left}` : ''}</small><span data-mslot></span>
-            <button type="button" class="s3-go big" data-wiz-build><span>${T('Build it', '开始制作')}</span>${price ? `<span class="s3-cost">${price} credits</span>` : ''}</button></div>
+          <div class="s3-go-row"><small>Credits are only used if the game gets made.${left ? `<br>${left}` : ''}</small><span data-mslot></span>
+            <button type="button" class="s3-go big" data-wiz-build><span>Build it</span>${price ? `<span class="s3-cost">${price} credits</span>` : ''}</button></div>
         </div>
       </div>`;
     };
     // while the AI plans (10–30 s): the same card, with the crew member at work
     const planningHTML = () => `<div class="s3-card s3-planning" role="status">
         <div class="s3-art"><span class="s3-art-crew">${crew('work')}</span></div>
-        <div class="s3-body"><b class="s3-plan-h">${T('Planning your game', '正在规划你的游戏')}</b>
-          <p class="s3-quote" data-noi18n>${esc(st.wiz.idea)}</p>${cells(0, 'run')}<p class="s3-hnote">${T('Usually 10 to 30 seconds. Next you get a card with every choice made; change anything, then build.', '通常 10 到 30 秒。接着会出一张选好的游戏卡，想改哪里点哪里，然后开始制作。')}</p></div>
+        <div class="s3-body"><b class="s3-plan-h">Planning your game</b>
+          <p class="s3-quote">${esc(st.wiz.idea)}</p>${cells(0, 'run')}<p class="s3-hnote">Usually 10 to 30 seconds. Next you get a card with every choice made; change anything, then build.</p></div>
       </div>`;
     // the first screen: one box and one button (a genre, an image or a template are optional)
     // the wizard's error line; when the model can't run, a link that opens the model menu
-    const errLine = w => w.err ? `<p class="s3-err-line">${esc(w.err)}${w.errModels ? ` <button type="button" class="s3-lnk" data-act="models">${T('Pick another model', '换一个模型')}</button>` : ''}</p>` : '';
+    const errLine = w => w.err ? `<p class="s3-err-line">${esc(w.err)}${w.errModels ? ` <button type="button" class="s3-lnk" data-act="models">Pick another model</button>` : ''}</p>` : '';
     const startHTML = () => {
       const w = st.wiz, ready = st.models.length > 0, hideAt = 5, gi = (host.genres || []).findIndex(g => g.id === w.genre);
-      const ph = [T('A one-button runner where you jump to the beat…', '比如：跟着节拍跳跃的单键跑酷……'), T('A cozy farming game where crops grow while you sleep…', '比如：睡一觉庄稼就长大的悠闲农场……'), T('A top-down shooter where every enemy you beat drops a new gun…', '比如：每打倒一个敌人就掉一把新枪的俯视射击……')][Math.floor(Date.now() / 60000) % 3];
+      const ph = ['A one-button runner where you jump to the beat…', 'A cozy farming game where crops grow while you sleep…', 'A top-down shooter where every enemy you beat drops a new gun…'][Math.floor(Date.now() / 60000) % 3];
       return `<div class="s3-start">
-        <h1 class="s3-h">${T('What do you want to make?', '你想做个什么游戏？')}</h1>
+        <h1 class="s3-h">What do you want to make?</h1>
         <div class="s3-idea">
-          <textarea id="crIdea" rows="3" maxlength="4000" placeholder="${ph}" aria-label="${T('Your game idea', '你的游戏想法')}">${esc(w.idea)}</textarea>
+          <textarea id="crIdea" rows="3" maxlength="4000" placeholder="${ph}" aria-label="Your game idea">${esc(w.idea)}</textarea>
           <div class="s3-idea-row">${refHTML(w.ref, 'wiz')}
-            ${tool('attach-wiz', 'image', w.ref ? T('Change the image', '换一张图') : T('Add a reference image', '添加参考图'), 'data-attach="wiz"')}
+            ${tool('attach-wiz', 'image', w.ref ? 'Change the image' : 'Add a reference image', 'data-attach="wiz"')}
             ${tool('assets', 'assets', assetLabel())}
             <span class="s3-sp"></span><span data-mslot></span>
-            <button type="button" class="s3-go" data-wiz-start ${ready ? '' : 'disabled'}>${T('Plan it', '开始规划')}${freePlan() ? `<small>${T('free', '免费')}</small>` : ''}</button>
+            <button type="button" class="s3-go" data-wiz-start ${ready ? '' : 'disabled'}>Plan it${freePlan() ? `<small>free</small>` : ''}</button>
           </div>
         </div>
         ${errLine(w)}
-        ${ready ? '' : `<p class="s3-err-line">${T('The studio server is offline.', '工作室服务器没有连上。')}</p>`}
-        ${host.genres?.length ? `<div class="s3-genres${gi >= hideAt ? ' all' : ''}" role="group" aria-label="${T('Start from a genre', '从一个类型开始')}">${host.genres.map((g, i) => `<button type="button" class="s3-gen ${w.genre === g.id ? 'on' : ''}${i >= hideAt ? ' s3-gx' : ''}" data-genre="${g.id}" style="--c:${CREW_COL[GENRE_CREW[g.id] || 'gamie']}">${crew('', GENRE_CREW[g.id] || 'gamie')}<span>${esc(T(g.name[0], g.name[1]).replace(/^3D\s*(.)/, (_, c) => c.toUpperCase()))}</span></button>`).join('')}${host.genres.length > hideAt ? `<button type="button" class="s3-gen s3-more" data-act="genres">${T('More', '更多')}${icon('chev')}</button>` : ''}</div>` : ''}
+        ${ready ? '' : `<p class="s3-err-line">The studio server is offline.</p>`}
+        ${host.genres?.length ? `<div class="s3-genres${gi >= hideAt ? ' all' : ''}" role="group" aria-label="Start from a genre">${host.genres.map((g, i) => `<button type="button" class="s3-gen ${w.genre === g.id ? 'on' : ''}${i >= hideAt ? ' s3-gx' : ''}" data-genre="${g.id}" style="--c:${CREW_COL[GENRE_CREW[g.id] || 'gamie']}">${crew('', GENRE_CREW[g.id] || 'gamie')}<span>${esc(g.name[0].replace(/^3D\s*(.)/, (_, c) => c.toUpperCase()))}</span></button>`).join('')}${host.genres.length > hideAt ? `<button type="button" class="s3-gen s3-more" data-act="genres">More${icon('chev')}</button>` : ''}</div>` : ''}
         ${tplGrid()}
       </div>`;
     };
@@ -780,8 +774,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const tplGrid = () => {
       const list = (host.recipes || []).filter(r => r.cover).slice(0, 4);
       if (!list.length) return '';
-      return `<div class="cr-tpl-head s3-tpl-head"><div><b>${T('Or start from a template', '或者从模板开始')}</b><span>${T('A finished game you can play and change right away. Free.', '一款做好的游戏，马上能玩、能改。免费。')}</span></div><a class="s3-lnk" href="#/games">${T('See all templates', '看全部模板')}</a></div>
-        <div class="cr-tpl">${list.map(r => `<button class="cr-tpl-card" data-recipe="${esc(r.id)}"><span class="cr-tpl-img"><img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async"></span><b data-noi18n>${esc(r.title)}</b>${r.genre ? `<span>${esc(r.genre)}</span>` : ''}</button>`).join('')}</div>`;
+      return `<div class="cr-tpl-head s3-tpl-head"><div><b>Or start from a template</b><span>A finished game you can play and change right away. Free.</span></div><a class="s3-lnk" href="#/games">See all templates</a></div>
+        <div class="cr-tpl">${list.map(r => `<button class="cr-tpl-card" data-recipe="${esc(r.id)}"><span class="cr-tpl-img"><img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async"></span><b>${esc(r.title)}</b>${r.genre ? `<span>${esc(r.genre)}</span>` : ''}</button>`).join('')}</div>`;
     };
 
     // the real cost of the latest paid change in this project, shown for reference (it is not a quote)
@@ -790,10 +784,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     async function canSpend(n, what, fixed = 0) {
       const m = curModel();
       if (m && m.id !== 'mock' && !cloud?.user) {
-        if (!cloud || !(await cloud.signIn(T('Sign in to use AI models. New accounts get free credits to try them.', '登录后才能使用 AI 模型。新账号送免费 credits。')))) return false;
+        if (!cloud || !(await cloud.signIn('Sign in to use AI models. New accounts get free credits to try them.'))) return false;
       }
       if (n && cloud?.user) {
-        if (cloud.user.balance < n) { await cloud.topUp(fixed ? { need: fixed, title: st.project?.title || '' } : (ver() && st.credit.overtimeDay && m.id !== 'mock' ? T(`You have ${cloud.user.balance} credits and have used today's ${st.credit.overtimeDay} free small changes. Top up to keep going, or come back tomorrow.`, `你还有 ${cloud.user.balance} credits，今天的 ${st.credit.overtimeDay} 次免费小修改也用完了。充值后继续，或者明天再来。`) : T(`You have ${cloud.user.balance} credits, which is likely not enough for this.`, `你还有 ${cloud.user.balance} credits，可能不够这一步。`))); return !!cloud.user && cloud.user.balance >= n; }
+        if (cloud.user.balance < n) { await cloud.topUp(fixed ? { need: fixed, title: st.project?.title || '' } : (ver() && st.credit.overtimeDay && m.id !== 'mock' ? `You have ${cloud.user.balance} credits and have used today's ${st.credit.overtimeDay} free small changes. Top up to keep going, or come back tomorrow.` : `You have ${cloud.user.balance} credits, which is likely not enough for this.`)); return !!cloud.user && cloud.user.balance >= n; }
         return cloud.confirmSpend(n, what, lastCost(), fixed);
       }
       return true;
@@ -804,8 +798,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       w.idea = idea;
       // a real model needs an account, so signing in comes here (the plan itself is free); the idea stays in the box
       const m = curModel('plan');
-      if (m && m.id !== 'mock' && !cloud?.user && cloud && !(await cloud.signIn(T('Sign in to plan your game', '登录后开始规划你的游戏'), { title: idea.slice(0, 80), note: T('Your idea is kept', '你的想法已保留') }))) return;
-      if (!(await canSpend(estimate('plan'), T('Plan the game', '规划游戏')))) return;
+      if (m && m.id !== 'mock' && !cloud?.user && cloud && !(await cloud.signIn('Sign in to plan your game', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
+      if (!(await canSpend(estimate('plan'), 'Plan the game'))) return;
       // planning is free, but only worth doing if the game itself can be paid for
       const need = freePlan() ? fixedPrice('new') : 0;
       if (need && cloud?.user && cloud.user.balance < need) { await cloud.topUp({ need }); if (!cloud.user || cloud.user.balance < need) return; }
@@ -821,7 +815,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         host.track('create/plan', pick('plan'), true);
       } catch (e) {
         cloud?.setBalance(e.data?.balance);
-        w.err = e.status === 402 ? T('Not enough credits for this. Top up to continue.', 'credits 不够了，充值后继续。') : e.status === 0 ? T('Could not reach Gamie Create. Is the local server running?', '连不上 Gamie Create，本地服务器开着吗？') : MODEL_CODES.includes(e.data?.code) ? unavailText(e.data, true) : host.tr(e.message);
+        w.err = e.status === 402 ? 'Not enough credits for this. Top up to continue.' : e.status === 0 ? 'Could not reach Gamie Create. Is the local server running?' : MODEL_CODES.includes(e.data?.code) ? unavailText(e.data, true) : e.message;
         w.step = 'idea';
         w.errModels = MODEL_CODES.includes(e.data?.code);
         if (w.errModels) markOut(e.data);
@@ -838,7 +832,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       p.plan = planText(w);
       p.setup = setupText(w);
       // the choices not taken become change ideas in the dock ("Difficulty: More orbs at once")
-      p.ideas = (w.plan.questions || []).flatMap((q, i) => (q.options || []).filter((_, j) => j !== (w.answers[i] ?? q.recommended)).map(o => ({ t: `${q.topic ? q.topic + T(': ', '：') : ''}${o}`.slice(0, 56), p: `${q.topic ? q.topic + T(': ', '：') : ''}${o}` }))).slice(0, 6);
+      p.ideas = (w.plan.questions || []).flatMap((q, i) => (q.options || []).filter((_, j) => j !== (w.answers[i] ?? q.recommended)).map(o => ({ t: `${q.topic ? q.topic + ': ' : ''}${o}`.slice(0, 56), p: `${q.topic ? q.topic + ': ' : ''}${o}` }))).slice(0, 6);
       generate(idea, { image: w.ref });
     }
 
@@ -846,7 +840,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     async function topUpAndContinue() {
       if (!cloud) return;
       const before = cloud.user?.balance ?? 0;
-      await cloud.topUp(T('Top up to continue this step. Your game is kept as it is.', '充值后继续这一步，游戏会保持原样。'));
+      await cloud.topUp('Top up to continue this step. Your game is kept as it is.');
       if (st.lastReq && !st.busy && (cloud.user?.balance ?? 0) > before) generate(st.lastReq.prompt, { error: st.lastReq.error, retry: true, image: st.lastReq.image });
     }
     // ---------- generation ----------
@@ -854,7 +848,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (st.busy) return;
       const freeFix = !!error && freeFixOk();
       const n = freeFix ? 0 : estimate(error ? 'fix' : 'auto');
-      if ((error || !overtimeNext()) && !(await canSpend(n, ver() ? T('Change the game', '修改游戏') : T('Make the game', '生成游戏'), error ? 0 : fixedPrice()))) return;
+      if ((error || !overtimeNext()) && !(await canSpend(n, ver() ? 'Change the game' : 'Make the game', error ? 0 : fixedPrice()))) return;
       onStart?.();
       st.lastReq = { prompt, error, image };
       if (image && image === st.attach) { st.attach = null; drawAtt(); }
@@ -863,11 +857,11 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const base = ver();
       if (retry) { const last = p.messages[p.messages.length - 1]; if (last?.role === 'error') p.messages.pop(); }
       else {
-        p.messages.push({ role: 'user', text: error ? `${auto ? T('Found an error while the game loaded. Fixing it: ', '游戏加载时出错了，正在修复：') : T('Fix this error: ', '修复错误：')}${error}` : prompt, ...(image ? { img: image.thumb } : {}) });
+        p.messages.push({ role: 'user', text: error ? `${auto ? 'Found an error while the game loaded. Fixing it: ' : 'Fix this error: '}${error}` : prompt, ...(image ? { img: image.thumb } : {}) });
         // thumbnails live in the saved chat (200 KB at most): keep only the latest 8
         p.messages.filter(m => m.img).slice(0, -8).forEach(m => { delete m.img; m.hadImg = true; });
       }
-      st.busy = { status: T('Connecting to the model', '正在连接模型'), ctl: new AbortController(), chars: 0, stage: 0, t0: Date.now() };
+      st.busy = { status: 'Connecting to the model', ctl: new AbortController(), chars: 0, stage: 0, t0: Date.now() };
       drawTitle(); drawMsgs(); setView('chat');
       $('#crSend', root).disabled = true;
       save();   // keep the request even if the page is closed before the game comes back
@@ -876,14 +870,14 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const meta = { prompt, error: error || null, model: pick(error ? 'fix' : base ? 'edit' : 'new') };
       let out = { done: null, failed: '', status: 200, failData: null };
       try {
-        if (cloud?.user) { await sync(p); if (!p.cloud) throw Object.assign(new Error(st.syncErr || T('Could not save the project to your account.', '无法把项目存进账号。')), { status: 0 }); }
+        if (cloud?.user) { await sync(p); if (!p.cloud) throw Object.assign(new Error(st.syncErr || 'Could not save the project to your account.'), { status: 0 }); }
         const files = base && fileCount(base) ? await filesOf(p, st.cur) : null;
-        if (base && fileCount(base) && !files) throw Object.assign(new Error(T('Could not load this version’s files. Try again.', '读不到这个版本的文件，请再试一次。')), { status: 0 });
+        if (base && fileCount(base) && !files) throw Object.assign(new Error('Could not load this version’s files. Try again.'), { status: 0 });
         const body = { model: meta.model, prompt: error ? 'Fix the error so the game runs.' : prompt, ...(files ? { files } : { html: base?.html }), error, history, plan: p.plan, setup: p.setup, projectId: cloud?.user ? p.id : undefined, image: image?.data, assets: (p.assets || []).map(({ name, kind, w, h, dur }) => ({ name, kind, w, h, dur })) };
         const r = await apiReq('/api/generate', { method: 'POST', body, signal: st.busy.ctl.signal });
         if (!r.ok || !r.body) { const j = await r.json().catch(() => ({})); out.status = r.status; out.failData = j; out.failed = j.error || `Request failed (${r.status})`; }
         else out = await follow(p, r, meta);
-      } catch (e) { out = { done: null, status: e.status ?? 0, failData: e.data, failed: e.abort || e.name === 'AbortError' ? 'Stopped.' : (e.status ? e.message : T('Could not reach Gamie Create. Is the local server running?', '连不上 Gamie Create，本地服务器开着吗？')) }; }
+      } catch (e) { out = { done: null, status: e.status ?? 0, failData: e.data, failed: e.abort || e.name === 'AbortError' ? 'Stopped.' : (e.status ? e.message : 'Could not reach Gamie Create. Is the local server running?') }; }
       finishGen(p, out, meta);
     }
 
@@ -930,8 +924,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const b = st.busy, out = { done: null, failed: '', status: 200, failData: null };
       const onEv = ev => {
         if (ev.t === 'job') { b.job = ev.id; jobs.set(p.id, { ...meta, job: ev.id, at: jobs.get(p.id)?.at || Date.now() }); }
-        if (ev.t === 'resume') { b.chars = ev.chars || 0; if (ev.knowledge) { b.know = (ev.knowledge.titles || []).filter((_, k) => ev.knowledge.ids?.[k] !== 'core'); drawBuild(); } if (ev.status && ev.phase !== 'queued') { b.stage = Math.max(b.stage || 0, stageOf(ev.status), ev.part === 'logic' && !ver() ? 2 : 0); setStatus(host.tr(ev.status)); } const z = $('#crSize', root); if (z && b.chars) z.textContent = kb(b.chars); }
-        if (ev.t === 'status') { b.stage = Math.max(b.stage || 0, stageOf(ev.msg)); setStatus(host.tr(ev.msg)); }
+        if (ev.t === 'resume') { b.chars = ev.chars || 0; if (ev.knowledge) { b.know = (ev.knowledge.titles || []).filter((_, k) => ev.knowledge.ids?.[k] !== 'core'); drawBuild(); } if (ev.status && ev.phase !== 'queued') { b.stage = Math.max(b.stage || 0, stageOf(ev.status), ev.part === 'logic' && !ver() ? 2 : 0); setStatus(ev.status); } const z = $('#crSize', root); if (z && b.chars) z.textContent = kb(b.chars); }
+        if (ev.t === 'status') { b.stage = Math.max(b.stage || 0, stageOf(ev.msg)); setStatus(ev.msg); }
         if (ev.t === 'part' && ev.p === 'logic' && !ver()) { b.stage = Math.max(b.stage || 0, 2); updBuild(); }
         if (ev.t === 'knowledge') { b.know = (ev.titles || []).filter((_, k) => ev.ids?.[k] !== 'core'); drawBuild(); }
         if (ev.t === 'delta') { b.chars += ev.n ?? ev.text?.length ?? 0; const z = $('#crSize', root); if (z) z.textContent = kb(b.chars); updBuild(); }
@@ -944,22 +938,22 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (out.done || out.failed || b.ctl.signal.aborted || !b.job || tries >= 30) break;
         if (Date.now() - (jobs.get(p.id)?.at || Date.now()) > 16 * 60_000) break;   // generations end within 15 minutes
         tries++;
-        setStatus(navigator.onLine === false ? T('You’re offline. Your game is still being made; waiting for the connection…', '网络断了。游戏还在服务器上继续做，等网络恢复…') : T('Connection lost. Reconnecting…', '连接断了，正在重新连接…'));
+        setStatus(navigator.onLine === false ? 'You’re offline. Your game is still being made; waiting for the connection…' : 'Connection lost. Reconnecting…');
         await sleep(Math.min(1000 * tries, 5000));
         if (b.ctl.signal.aborted) break;
         r = null;
-        try { r = await apiReq(`/api/generate/${b.job}/events`, { signal: b.ctl.signal }); if (!r.ok) { if ([401, 403, 404].includes(r.status)) { out.status = r.status; out.failed = host.tr((await r.json().catch(() => ({}))).error || 'That generation has finished and its result is no longer kept. Try again.'); break; } r = null; } else tries = 0; }
+        try { r = await apiReq(`/api/generate/${b.job}/events`, { signal: b.ctl.signal }); if (!r.ok) { if ([401, 403, 404].includes(r.status)) { out.status = r.status; out.failed = ((await r.json().catch(() => ({}))).error || 'That generation has finished and its result is no longer kept. Try again.'); break; } r = null; } else tries = 0; }
         catch (e) { if ([401, 403, 404].includes(e.status)) { out.status = e.status; out.failed = e.message; break; } if (e.abort || e.name === 'AbortError') break; }
       }
       if (b.ctl.signal.aborted && !out.done) { out.failed = 'Stopped.'; out.done = null; }
       // still running on the server: keep the job so "Check again" (or reopening the project) picks it up, never a second paid run
-      if (!out.done && !out.failed) { out.pending = true; out.failed = T('Lost the connection. Your game is still being made on the server.', '连接断了。游戏还在服务器上继续做。'); }
+      if (!out.done && !out.failed) { out.pending = true; out.failed = 'Lost the connection. Your game is still being made on the server.'; }
       else jobs.set(p.id, null);
       return out;
     }
     // A job that was still running when this page closed: show it as in progress and pick it up.
     async function resumeJob(p, j) {
-      st.busy = { status: T('Picking up where you left off', '正在接着上次的生成'), ctl: new AbortController(), chars: 0, stage: 1, job: j.job, t0: j.at };
+      st.busy = { status: 'Picking up where you left off', ctl: new AbortController(), chars: 0, stage: 1, job: j.job, t0: j.at };
       drawMsgs(); setView('chat'); $('#crSend', root).disabled = true;
       const out = await follow(p, null, j);
       if (st.project !== p) { st.busy = null; return; }   // switched to another project meanwhile; the job is remembered
@@ -968,7 +962,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     function finishGen(p, { done, failed, status, failData, pending }, { prompt, error, model }) {
       const t0 = st.busy?.t0;
       st.busy = null; $('#crSend', root).disabled = false;
-      if (failed !== 'Stopped.') notifyDone(done ? T('Your game is ready', '你的游戏做好了') : T('The generation did not work', '这次生成没有成功'), done?.summary || failed || '');
+      if (failed !== 'Stopped.') notifyDone(done ? 'Your game is ready' : 'The generation did not work', done?.summary || failed || '');
       cloud?.setBalance((done || failData)?.balance);
       if (done) {
         p.versions.push({ html: done.html, ...(done.files ? { files: done.files, fileList: listOf(done.files) } : {}), summary: done.summary, prompt: error ? 'Fix: ' + error.slice(0, 60) : prompt, at: Date.now(), model: done.model, credits: done.credits, costUsd: done.costUsd, usage: done.usage, mode: done.mode });
@@ -982,22 +976,22 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         const first = !error && !p.versions.slice(0, -1).some(v => v.model && v.model !== 'recipe' && v.model !== 'tune');
         if (first) { p.messages.push({ role: 'tip' }); st.ready = { secs: t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 0, credits: done.credits || 0, v: st.cur }; }
         else if (error && st.readyAfterFix) { const r = st.readyAfterFix; st.ready = { ...r, secs: r.secs + (t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 0), credits: r.credits + (done.credits || 0), v: st.cur }; }
-        else dispatchEvent(new CustomEvent('gamie:hud', { detail: { text: T('GAME READY!', '游戏做好了！'), icon: 'star', burst: true } }));
+        else dispatchEvent(new CustomEvent('gamie:hud', { detail: { text: 'GAME READY!', icon: 'star', burst: true } }));
         st.readyAfterFix = null;
         host.track('create/generate', model, true);
         drawMsgs(); drawVersions(); drawFrame(); drawPrice(); drawTune();
       } else {
         if (error) st.fixStreak--;
         st.readyAfterFix = null;
-        const msg = status === 402 ? T('Not enough credits for this. Top up to continue.', 'credits 不够了，充值后继续。') : status === 401 ? T('Sign in to continue.', '请先登录。') : host.tr(failed || 'Something went wrong while generating.');
+        const msg = status === 402 ? 'Not enough credits for this. Top up to continue.' : status === 401 ? 'Sign in to continue.' : (failed || 'Something went wrong while generating.');
         const capped = failData?.capped;   // the site-wide daily limit (worker/src/spend.ts): retrying today won't help; a trial account can top up
         // Out of credits (before the run, or the change didn't fit what the account has): nothing is lost, the last version stays
         // as it was, and "Top up and continue" sends the same request again once credits are added (like Lovable's pause/resume).
         const short = status === 402 || /Top up and try again\.$/.test(failed || '');
         const mcode = MODEL_CODES.includes(failData?.code);
         if (mcode) markOut(failData);
-        p.messages.push({ role: 'error', models: mcode, text: (mcode ? unavailText(failData, true) : msg) + (failData?.refunded ? ' ' + T('Your credits were refunded.', '已退还 credits。') : '') + (short && p.versions.length ? ' ' + T('Your game is unchanged.', '游戏没有被改动。') : ''), retry: !pending && !capped && !short && failed !== 'Stopped.' && status !== 401, pending: !!pending, resume: short, topup: capped === 'trial', signin: status === 401 });
-        if (error && !capped && st.fixStreak >= st.credit.freeFixes) p.messages.push({ role: 'error', text: host.tr('Automatic fixes did not solve it. Describe what you see going wrong, or open an earlier version.') });
+        p.messages.push({ role: 'error', models: mcode, text: (mcode ? unavailText(failData, true) : msg) + (failData?.refunded ? ' ' + 'Your credits were refunded.' : '') + (short && p.versions.length ? ' ' + 'Your game is unchanged.' : ''), retry: !pending && !capped && !short && failed !== 'Stopped.' && status !== 401, pending: !!pending, resume: short, topup: capped === 'trial', signin: status === 401 });
+        if (error && !capped && st.fixStreak >= st.credit.freeFixes) p.messages.push({ role: 'error', text: 'Automatic fixes did not solve it. Describe what you see going wrong, or open an earlier version.' });
         drawMsgs(); drawPrice();
         if (short) topUpAndContinue();
       }
@@ -1019,7 +1013,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const f = document.createElement('iframe');
       f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
       f.setAttribute('allow', 'autoplay');
-      f.title = T('Game test', '游戏测试');
+      f.title = 'Game test';
       f.style.cssText = `width:${W}px;height:${H}px;transform:scale(${k});transform-origin:0 0;border:0;display:block;pointer-events:none;margin-left:${Math.max(0, Math.round(((holder.clientWidth || 380) - W * k) / 2))}px`;
       f.srcdoc = withProbe(withAssets(html, st.project));
       const errors = [], waiters = {};
@@ -1058,11 +1052,11 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         const listens = (b?.types || []).some(t => /^(key|pointer|mouse|touch|click)/.test(t));
         const moved = a?.look?.sig && b?.look?.sig ? a.look.sig.reduce((s, v, i) => s + Math.abs(v - b.look.sig[i]), 0) / a.look.sig.length : 0;
         const checks = [
-          { id: 'runs', ok: !!b, blocking: true, label: b ? T('Starts and keeps running', '能启动并持续运行') : T('The game stopped responding', '游戏没有响应') },
-          { id: 'errors', ok: !errors.length && !(b?.errs), blocking: true, label: errors.length || b?.errs ? T('Errors while running', '运行时出错') : T('No errors while running', '运行时没有报错'), detail: errors[0] },
-          { id: 'screen', ok: !blank(b), blocking: true, label: blank(b) ? T('Blank screen after starting', '开始后画面是空白的') : T('Something is on screen', '画面正常显示') },
-          { id: 'loop', ok: !b || (b.frames - (a?.frames || 0)) > 15 || !b.canvas, blocking: false, label: !b || (b.frames - (a?.frames || 0)) > 15 || !b.canvas ? T('Animation is running', '动画在运行') : T('No animation running (fine for turn-based games)', '没有动画在运行（回合制游戏可以忽略）') },
-          { id: 'input', ok: listens, blocking: false, label: listens ? (moved > 2 ? T('Reacts to keyboard, mouse or touch', '会响应键盘、鼠标或触屏') : T('Listens to keyboard, mouse or touch', '监听了键盘、鼠标或触屏')) : T('No keyboard, mouse or touch controls found', '没有找到键盘、鼠标或触屏操作') },
+          { id: 'runs', ok: !!b, blocking: true, label: b ? 'Starts and keeps running' : 'The game stopped responding' },
+          { id: 'errors', ok: !errors.length && !(b?.errs), blocking: true, label: errors.length || b?.errs ? 'Errors while running' : 'No errors while running', detail: errors[0] },
+          { id: 'screen', ok: !blank(b), blocking: true, label: blank(b) ? 'Blank screen after starting' : 'Something is on screen' },
+          { id: 'loop', ok: !b || (b.frames - (a?.frames || 0)) > 15 || !b.canvas, blocking: false, label: !b || (b.frames - (a?.frames || 0)) > 15 || !b.canvas ? 'Animation is running' : 'No animation running (fine for turn-based games)' },
+          { id: 'input', ok: listens, blocking: false, label: listens ? (moved > 2 ? 'Reacts to keyboard, mouse or touch' : 'Listens to keyboard, mouse or touch') : 'No keyboard, mouse or touch controls found' },
         ];
         const cover = (!blank(b) && b?.shot) || (!blank(a) && a?.shot) || null;
         const pass = checks.every(c => c.ok || !c.blocking);
@@ -1092,85 +1086,74 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         return { format: 'gamie-probe/1', engine: '', started: ok('runs'), ready: true, loadMs: null, errors: (result?.errors || []).slice(0, 20), drawCalls: 0, triangles: 0, assets: [], origins: d.origins || [], touchTargets: [], viewport: d.vw, ...(ok('screen') ? {} : { blank: 0 }) };
       });
     }
-    // what each check finding means, in Chinese (the server's messages are English)
-    const CHECK_ZH = {
-      'asset-missing': '有个模型没加载出来，游戏里显示成了方块。', errors: '测试时游戏报错了。', 'load-slow': '游戏加载太慢。',
-      'draw-calls': '绘制调用太多，手机上可能会卡。', triangles: '画面里的三角面太多，手机上可能会卡。', blank: '游戏画面是一片纯色，什么都没画出来。',
-      'engine-mixed': '游戏加载了不止一个引擎版本。', 'engine-unpinned': '游戏要固定加载一个引擎版本。', 'import-origin': '游戏从 Gamie 不允许的网站加载东西。',
-      'importmap-broken': 'import map 不是有效的 JSON。', localstorage: '发布后的游戏在沙盒里运行，localStorage 会出错；要改用 game.platform.save / load。',
-      'no-runtime': '游戏还没试玩过。', 'not-a-game': '这看起来不是能玩的游戏文件。', 'not-started': '游戏没有启动。',
-      'origin-blocked': '试玩时游戏从 Gamie 不允许的网站加载了东西。', 'postmessage-any': '不要用 postMessage 发给 "*"。', redirect: '游戏不能跳转到别的页面。',
-      'touch-small': '有个按钮太小，手机上不好点。', 'url-origin': '代码里有允许范围以外的地址，游戏加载它时会被拦下。',
-      'asset-source': '有素材不是来自 Gamie 素材库，授权情况不明。', 'asset-unused': '有模型加载了但没放进游戏。', 'asset-not-drawn': '有模型放进了游戏，但测试时没出现在画面上。',
-    };
-    const checkText = f => host.zh ? (CHECK_ZH[f.code] || f.message) : f.message;
+    const checkText = f => f.message;
 
     // A multi-file version downloads as a zip from the account (GET .../versions/:n/zip: its files plus a README with the
     // engine version and licences). Unsaved versions are saved first.
     async function downloadZip() {
       const p = st.project, n = st.cur; if (!p || !cloud) return;
-      if (!cloud.user && !(await cloud.signIn(T('Sign in to download this game’s files.', '登录后可以下载这款游戏的文件。')))) return;
+      if (!cloud.user && !(await cloud.signIn('Sign in to download this game’s files.'))) return;
       await sync(p);
-      if (!p.cloud || n >= (p.synced || 0)) { host.toast(st.syncErr || T('Could not save the project to your account.', '无法把项目存进账号。')); return; }
+      if (!p.cloud || n >= (p.synced || 0)) { host.toast(st.syncErr || 'Could not save the project to your account.'); return; }
       try {
         const r = await cloud.req(`/api/projects/${p.id}/versions/${n}/zip`);
         const name = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `${slug(p.title)}-v${n + 1}.zip`;
         const u = URL.createObjectURL(await r.blob()), l = document.createElement('a'); l.href = u; l.download = name; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000);
         host.track('create/download', 'zip', true);
-      } catch (e) { host.toast(host.tr(e.message)); }
+      } catch (e) { host.toast(e.message); }
     }
     // the download button says what it will give: the game as one HTML file, or a zip of a multi-file version
-    function drawDownload() { const b = $('[data-act="download"]', root); if (!b) return; const t = fileCount(ver()) ? T('Download .zip', '下载 .zip') : T('Download HTML', '下载 HTML'); b.dataset.tip = t; b.setAttribute('aria-label', t); }
+    function drawDownload() { const b = $('[data-act="download"]', root); if (!b) return; const t = fileCount(ver()) ? 'Download .zip' : 'Download HTML'; b.dataset.tip = t; b.setAttribute('aria-label', t); }
 
     // ---------- publishing ----------
     async function publishDialog() {
       const p = st.project, v = ver(); if (!p || !v) return;
       if (!cloud) return;
-      if (!cloud.user && !(await cloud.signIn(T('Sign in to publish your game and get a link to share.', '登录后可以发布游戏，拿到分享链接。')))) return;
+      if (!cloud.user && !(await cloud.signIn('Sign in to publish your game and get a link to share.'))) return;
       await sync(p);
-      if (!p.cloud) { host.toast(st.syncErr || T('Could not save the project to your account.', '无法把项目存进账号。')); return; }
+      if (!p.cloud) { host.toast(st.syncErr || 'Could not save the project to your account.'); return; }
       if (p.gameStatus === 'hidden' || cloud.user?.blocked) {
-        cloud.dialog(`<h2>${p.gameStatus === 'hidden' ? T('This game was taken down', '这款游戏已被下架') : T('Publishing is turned off for your account', '你的账号暂时不能发布游戏')}</h2>
+        cloud.dialog(`<h2>${p.gameStatus === 'hidden' ? 'This game was taken down' : 'Publishing is turned off for your account'}</h2>
           <p class="pbd-p">${p.gameStatus === 'hidden'
-            ? T('A Gamie moderator hid this game after reports, so it can’t be published again. You can keep working on it here, or start a new game.', 'Gamie 审核员根据举报下架了这款游戏，它不能再发布。你可以继续在这里修改，或者做一款新游戏。')
-            : T('A Gamie moderator blocked this account from publishing. Your projects are still here.', 'Gamie 审核员禁止了这个账号发布游戏。你的项目都还在。')}</p>`);
+            ? 'A Gamie moderator hid this game after reports, so it can’t be published again. You can keep working on it here, or start a new game.'
+            : 'A Gamie moderator blocked this account from publishing. Your projects are still here.'}</p>`);
         return;
       }
       let test = null, result = null, cover = null;
       const done = cloud.dialog(`
-        <h2>${p.gameId ? T('Update your published game', '更新已发布的游戏') : T('Publish your game', '发布你的游戏')}</h2>
-        <p class="pbd-p">${T(`Publishes version ${st.cur + 1}. Anyone with the link can play it, and it shows up in Play under Made on Gamie. Your chat stays private.`, `发布第 ${st.cur + 1} 版。有链接的人都能玩，也会出现在“游戏”的“在 Gamie 制作”里。对话内容不会公开。`)}</p>
-        ${(p.assets || []).some(x => x.bad) ? `<p class="pbd-warn">${T('Some assets couldn’t be saved to your account, so the published game won’t have them: ', '有些素材没能存进账号，发布的游戏里不会有它们：')}<b data-noi18n>${(p.assets || []).filter(x => x.bad).map(x => esc(x.name)).join(', ')}</b></p>` : ''}
+        <h2>${p.gameId ? 'Update your published game' : 'Publish your game'}</h2>
+        <p class="pbd-p">${`Publishes version ${st.cur + 1}. Anyone with the link can play it, and it shows up in Play under Made on Gamie. Your chat stays private.`}</p>
+        ${(p.assets || []).some(x => x.bad) ? `<p class="pbd-warn">Some assets couldn’t be saved to your account, so the published game won’t have them: <b>${(p.assets || []).filter(x => x.bad).map(x => esc(x.name)).join(', ')}</b></p>` : ''}
         <div class="pbd-grid"><div class="pbd-colA">
-        <div class="pbd-test"><div class="pbd-tf" id="pbdTF"></div><div class="pbd-checks-box" id="pbdChecks"><p class="pbd-run">${T('Playing your game like a first-time player…', '正在像新玩家一样试玩你的游戏…')}</p></div></div>
-        <div class="pbd-fixbar" id="pbdFixbar" hidden><button class="btn btn-sm btn-accent" data-fixit>${T('Ask AI to fix it', '让 AI 修复')}</button><button class="link" data-retest>${T('Test again', '重新测试')}</button></div>
+        <div class="pbd-test"><div class="pbd-tf" id="pbdTF"></div><div class="pbd-checks-box" id="pbdChecks"><p class="pbd-run">Playing your game like a first-time player…</p></div></div>
+        <div class="pbd-fixbar" id="pbdFixbar" hidden><button class="btn btn-sm btn-accent" data-fixit>Ask AI to fix it</button><button class="link" data-retest>Test again</button></div>
         </div><div class="pbd-colB">
-        <div class="pbd-cover" id="pbdCover" hidden><img alt="${T('Cover', '封面')}"><div><b>${T('Cover', '封面')}</b><span>${T('Taken from your game. Shown on its card in Play.', '从游戏画面截取，显示在“游戏”页的卡片上。')}</span><button class="link" data-retake>${T('Take it again', '重新截取')}</button></div></div>
+        <div class="pbd-cover" id="pbdCover" hidden><img alt="Cover"><div><b>Cover</b><span>Taken from your game. Shown on its card in Play.</span><button class="link" data-retake>Take it again</button></div></div>
         <form class="pbd-form" id="pbdPub">
-          <label class="pbd-l" for="pbdT">${T('Title', '标题')}</label>
+          <label class="pbd-l" for="pbdT">Title</label>
           <input id="pbdT" maxlength="60" required value="${esc(p.title || '')}">
-          <label class="pbd-l" for="pbdD">${T('One line about it (optional)', '一句话介绍（可选）')}</label>
+          <label class="pbd-l" for="pbdD">One line about it (optional)</label>
           <input id="pbdD" maxlength="300" value="${esc(p.description || '')}">
-          <button class="btn btn-accent" type="submit" disabled>${T('Testing…', '测试中…')}</button>
+          <button class="btn btn-accent" type="submit" disabled>Testing…</button>
         </form>
         </div></div>
         <div class="pbd-done" id="pbdDone" hidden></div>
-        ${p.gameId ? `<button class="link" data-unpub>${T('Unpublish', '取消发布')}</button>` : ''}
+        ${p.gameId ? `<button class="link" data-unpub>Unpublish</button>` : ''}
         <p class="pbd-err" id="pbdErr" role="alert"></p>
-        <p class="pbd-fine">${T('Only publish games you made and have the right to share. No copies of other games or characters.', '只发布你自己做的、有权分享的游戏。不要复制别人的游戏或角色。')}</p>`,
+        <p class="pbd-fine">Only publish games you made and have the right to share. No copies of other games or characters.</p>`,
       (box, close) => {
         const btn = box.querySelector('#pbdPub button');
         const setCover = c => { cover = c; const cv = box.querySelector('#pbdCover'); cv.hidden = !c; if (!c) return; let im = cv.querySelector('img'); if (!im) { im = document.createElement('img'); cv.querySelector('.pbd-clip')?.replaceWith(im); } im.src = c; };
         const runTest = async () => {
           test?.stop();
-          btn.disabled = true; btn.textContent = T('Testing…', '测试中…');
+          btn.disabled = true; btn.textContent = 'Testing…';
           box.querySelector('#pbdFixbar').hidden = true;
-          box.querySelector('#pbdChecks').innerHTML = `<p class="pbd-run">${T('Playing your game like a first-time player…', '正在像新玩家一样试玩你的游戏…')}</p>`;
-          test = playtest(v.html, box.querySelector('#pbdTF'), { onWait: () => { const li = box.querySelector('#pbdChecks .pbd-run'); if (li) li.textContent = T('Loading the 3D engine and models…', '正在加载 3D 引擎和模型…'); } });
+          box.querySelector('#pbdChecks').innerHTML = `<p class="pbd-run">Playing your game like a first-time player…</p>`;
+          test = playtest(v.html, box.querySelector('#pbdTF'), { onWait: () => { const li = box.querySelector('#pbdChecks .pbd-run'); if (li) li.textContent = 'Loading the 3D engine and models…'; } });
           result = await test.run;
           if (!box.isConnected) return;
           const nBad = result.checks.filter(c => !c.ok).length, nAll = result.checks.length;
-          box.querySelector('#pbdChecks').innerHTML = `<details class="pbd-sum ${nBad ? (result.pass ? 'warn' : 'bad') : 'ok'}"${nBad ? ' open' : ''}><summary><span>${nBad ? (result.pass ? '!' : '✕') : '✓'}</span>${nBad ? T(`${nBad} of ${nAll} automatic checks need a look`, `${nAll} 项自动检查里有 ${nBad} 项要看一下`) : T(`Passed all ${nAll} automatic checks`, `${nAll} 项自动检查全部通过`)}</summary><ul class="pbd-checks">${result.checks.map(c => `<li class="${c.ok ? 'ok' : c.blocking ? 'bad' : 'warn'}"><span>${c.ok ? '✓' : c.blocking ? '✕' : '!'}</span><div>${esc(c.label)}${c.detail ? `<small data-noi18n>${esc(c.detail.slice(0, 160))}</small>` : ''}</div></li>`).join('')}</ul></details>`;
+          box.querySelector('#pbdChecks').innerHTML = `<details class="pbd-sum ${nBad ? (result.pass ? 'warn' : 'bad') : 'ok'}"${nBad ? ' open' : ''}><summary><span>${nBad ? (result.pass ? '!' : '✕') : '✓'}</span>${nBad ? `${nBad} of ${nAll} automatic checks need a look` : `Passed all ${nAll} automatic checks`}</summary><ul class="pbd-checks">${result.checks.map(c => `<li class="${c.ok ? 'ok' : c.blocking ? 'bad' : 'warn'}"><span>${c.ok ? '✓' : c.blocking ? '✕' : '!'}</span><div>${esc(c.label)}${c.detail ? `<small>${esc(c.detail.slice(0, 160))}</small>` : ''}</div></li>`).join('')}</ul></details>`;
           setCover(result.cover);
           result.clip.then(c => {
             const cv = box.querySelector('#pbdCover'); if (!c || !box.isConnected || cv.hidden) return;
@@ -1181,7 +1164,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           if (result.pass && result.shots) screenReview(result.shots);
           machineReview();
           btn.disabled = !result.pass;
-          btn.textContent = result.pass ? (p.gameId ? T('Update', '更新') : T('Publish', '发布')) : T('Fix the problems above to publish', '修好上面的问题才能发布');
+          btn.textContent = result.pass ? (p.gameId ? 'Update' : 'Publish') : 'Fix the problems above to publish';
           host.track('create/playtest', result.pass ? 'pass' : 'fail', true);
         };
         // Screenshot review (worker /api/review, HANDOFF B6): after the checks pass, a model that never sees the code looks at
@@ -1190,7 +1173,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         let reviewN = 0;
         const screenReview = async shots => {
           const n = ++reviewN, list = box.querySelector('#pbdChecks');
-          const row = document.createElement('p'); row.className = 'pbd-review'; row.textContent = T('AI is looking at the screenshots…', 'AI 正在看截图，核对是不是你要的游戏…');
+          const row = document.createElement('p'); row.className = 'pbd-review'; row.textContent = 'AI is looking at the screenshots…';
           list.append(row);
           let j = null;
           try {
@@ -1201,9 +1184,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           if (n !== reviewN || !box.isConnected) return;
           const v = j?.review;
           if (!v) { row.remove(); return; }
-          if (v.pass) { row.className = 'pbd-review ok'; row.innerHTML = `<span>✓</span>${T('The screenshots match the game you asked for', '截图和你要的游戏对得上')}`; return; }
+          if (v.pass) { row.className = 'pbd-review ok'; row.innerHTML = `<span>✓</span>The screenshots match the game you asked for`; return; }
           row.className = 'pbd-review warn';
-          row.innerHTML = `<span>!</span><span>${T('AI looked at the screenshots and thinks something is missing', 'AI 看了截图，觉得还缺点东西')}${v.missing.length ? `${T(': ', '：')}<b data-noi18n>${esc(v.missing.join(T('; ', '；')))}</b>` : ''}<br><button type="button" class="link" data-revfix>${T('Ask AI to add it (free)', '让 AI 补上（免费）')}</button></span>`;
+          row.innerHTML = `<span>!</span><span>AI looked at the screenshots and thinks something is missing${v.missing.length ? `: <b>${esc(v.missing.join('; '))}</b>` : ''}<br><button type="button" class="link" data-revfix>Ask AI to add it (free)</button></span>`;
           row.querySelector('[data-revfix]').addEventListener('click', () => {
             close(null);
             generate('', { error: `Automatic screenshot review: the screen doesn't match the request yet.${v.missing.length ? ` Missing or wrong: ${v.missing.join('; ')}.` : ''} ${v.fix}`.trim() });
@@ -1213,7 +1196,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         let checkN = 0;
         const machineReview = async () => {
           const n = ++checkN, list = box.querySelector('#pbdChecks'), at = st.cur;
-          const row = document.createElement('p'); row.className = 'pbd-review pbd-mcheck'; row.textContent = T('Running the pre-publish check…', '正在做发布前检查…');
+          const row = document.createElement('p'); row.className = 'pbd-review pbd-mcheck'; row.textContent = 'Running the pre-publish check…';
           list.append(row);
           let j = null;
           try {
@@ -1224,15 +1207,15 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           const vd = j?.verdict;
           if (!vd) { row.remove(); return; }
           const notes = vd.warnings || [], probs = vd.problems || [];
-          const list2 = fs => { const c = new Map(); for (const f of fs) { const t = checkText(f); c.set(t, (c.get(t) || 0) + 1); } return `<b data-noi18n>${esc([...c].slice(0, 4).map(([t, k]) => (k > 1 ? t + T(` (×${k})`, `（×${k}）`) : t)).join(T(' ', '')))}</b>`; };
+          const list2 = fs => { const c = new Map(); for (const f of fs) { const t = checkText(f); c.set(t, (c.get(t) || 0) + 1); } return `<b>${esc([...c].slice(0, 4).map(([t, k]) => (k > 1 ? t + ` (×${k})` : t)).join(' '))}</b>`; };
           host.track('create/check', vd.pass ? 'pass' : 'fail', true);
           if (vd.pass) {
             row.className = 'pbd-review pbd-mcheck ok';
-            row.innerHTML = `<span>✓</span><span>${T('Pre-publish check passed', '发布前检查通过')}${notes.length ? `<br><small>${T(`${notes.length} note${notes.length > 1 ? 's' : ''}: `, `${notes.length} 条提示：`)}${list2(notes)}</small>` : ''}</span>`;
+            row.innerHTML = `<span>✓</span><span>Pre-publish check passed${notes.length ? `<br><small>${`${notes.length} note${notes.length > 1 ? 's' : ''}: `}${list2(notes)}</small>` : ''}</span>`;
             return;
           }
           row.className = 'pbd-review pbd-mcheck warn';
-          row.innerHTML = `<span>!</span><span>${T(`The pre-publish check found ${probs.length} problem${probs.length > 1 ? 's' : ''}`, `发布前检查发现 ${probs.length} 个问题`)}${T(': ', '：')}${list2(probs)}<br><button type="button" class="link" data-chkfix>${T('Ask AI to fix it', '让 AI 修复')}</button></span>`;
+          row.innerHTML = `<span>!</span><span>${`The pre-publish check found ${probs.length} problem${probs.length > 1 ? 's' : ''}`}: ${list2(probs)}<br><button type="button" class="link" data-chkfix>Ask AI to fix it</button></span>`;
           row.querySelector('[data-chkfix]').addEventListener('click', () => {
             close(null);
             generate('', { error: `Pre-publish check: ${probs.map(f => f.message + (f.detail ? ` (${f.detail})` : '')).join(' ')}`.slice(0, 1500) });
@@ -1240,7 +1223,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         };
         runTest();
         box.querySelector('[data-retest]').addEventListener('click', runTest);
-        box.querySelector('[data-retake]').addEventListener('click', async () => { const c = await test?.shoot(); if (c) setCover(c); else host.toast(T('Could not take a picture of the game', '截取不到游戏画面')); });
+        box.querySelector('[data-retake]').addEventListener('click', async () => { const c = await test?.shoot(); if (c) setCover(c); else host.toast('Could not take a picture of the game'); });
         box.querySelector('[data-fixit]').addEventListener('click', () => {
           const bad = result?.checks.find(c => !c.ok && c.blocking);
           const msg = bad?.id === 'errors' && result.errors[0] ? result.errors[0]
@@ -1252,7 +1235,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           const d = box.querySelector('#pbdDone'); d.hidden = false;
           // the link to send is the share page (worker /s/<id>: the game's own preview card, then its page); phones share it
           const link = host.shareLink ? host.shareLink(gid) : url;
-          d.innerHTML = `<b>${T('Live', '已上线')}</b><div class="cmd"><code data-noi18n>${esc(link)}</code><button class="copy" data-cp>${host.canShare?.() ? T('Share', '分享') : T('Copy', '复制')}</button></div><div class="pbd-acts"><a class="btn" href="#/m/${esc(gid)}">${T('Open the game page', '打开游戏页')}</a><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${T('Play full screen', '全屏玩')}</a></div>`;
+          d.innerHTML = `<b>Live</b><div class="cmd"><code>${esc(link)}</code><button class="copy" data-cp>${host.canShare?.() ? 'Share' : 'Copy'}</button></div><div class="pbd-acts"><a class="btn" href="#/m/${esc(gid)}">Open the game page</a><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Play full screen</a></div>`;
           d.querySelector('[data-cp]').addEventListener('click', () => { if (host.share) host.share({ id: gid, title: p.title }, 'publish'); else { host.copy?.(url); cloud?.req('/api/metrics/share', { method: 'POST' }).catch(() => {}); } });
           d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => close(true)));
         };
@@ -1273,7 +1256,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           } catch (x) { box.querySelector('#pbdErr').textContent = x.message; btn.disabled = false; }
         });
         box.querySelector('[data-unpub]')?.addEventListener('click', async () => {
-          try { await cloud.req(`/api/projects/${p.id}/unpublish`, { method: 'POST' }); p.gameId = null; save(); drawPub(); host.toast(T('Unpublished', '已取消发布')); close(true); }
+          try { await cloud.req(`/api/projects/${p.id}/unpublish`, { method: 'POST' }); p.gameId = null; save(); drawPub(); host.toast('Unpublished'); close(true); }
           catch (x) { box.querySelector('#pbdErr').textContent = x.message; }
         });
       });
@@ -1285,14 +1268,14 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     function ledgerDialog() { cloud?.ledger(); }
 
     // ---------- reference images: one per request, shrunk in the browser; the model sees it with that request only ----------
-    const refHTML = (r, slot) => r ? `<span class="cr-ref"><img src="${r.thumb}" alt="${T('Reference image', '参考图')}"><button type="button" class="cr-ref-x" data-ref-x="${slot}" aria-label="${T('Remove the reference image', '移除参考图')}">${icon('x')}</button></span>` : '';
-    const drawAtt = () => { const a = $('#crAtt', root); if (!a) return; a.hidden = !st.attach; a.innerHTML = st.attach ? refHTML(st.attach, 'chat') + `<span class="cr-ref-hint">${T('Sent with your next message', '会随下一条消息发送')}</span>` : ''; drawPrice(); };
+    const refHTML = (r, slot) => r ? `<span class="cr-ref"><img src="${r.thumb}" alt="Reference image"><button type="button" class="cr-ref-x" data-ref-x="${slot}" aria-label="Remove the reference image">${icon('x')}</button></span>` : '';
+    const drawAtt = () => { const a = $('#crAtt', root); if (!a) return; a.hidden = !st.attach; a.innerHTML = st.attach ? refHTML(st.attach, 'chat') + `<span class="cr-ref-hint">Sent with your next message</span>` : ''; drawPrice(); };
     async function shrinkImage(file) {
-      if (!file || !/^image\//.test(file.type)) throw new Error(T('Pick an image file (PNG, JPEG, WebP or GIF).', '请选择图片文件（PNG、JPEG、WebP 或 GIF）。'));
-      if (file.size > 25e6) throw new Error(T('That image is too big. Pick one under 25 MB.', '这张图太大了，请选 25 MB 以内的。'));
+      if (!file || !/^image\//.test(file.type)) throw new Error('Pick an image file (PNG, JPEG, WebP or GIF).');
+      if (file.size > 25e6) throw new Error('That image is too big. Pick one under 25 MB.');
       const url = URL.createObjectURL(file);
       try {
-        const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error(T('Could not read that image. Try a PNG or JPEG.', '读不了这张图，换成 PNG 或 JPEG 试试。'))); i.src = url; });
+        const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error('Could not read that image. Try a PNG or JPEG.')); i.src = url; });
         const draw = (max, q) => {
           const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
@@ -1326,7 +1309,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     root.insertAdjacentHTML('beforeend', '<div class="cr-amodal" id="crAssets" hidden></div>');
     const aBox = $('#crAssets', root), aFile = $('#crAssetFile', root);
     const readURL = blob => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => bad(r.error); r.readAsDataURL(blob); });
-    const loadImg = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error(T('Could not read that image.', '读不了这张图。'))); i.src = src; });
+    const loadImg = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error('Could not read that image.')); i.src = src; });
     const audioLen = src => new Promise(ok => { const a = new Audio(); const t = setTimeout(() => ok(null), 4000); a.onloadedmetadata = () => { clearTimeout(t); ok(Number.isFinite(a.duration) ? Math.round(a.duration * 10) / 10 : null); }; a.onerror = () => { clearTimeout(t); ok(null); }; a.preload = 'metadata'; a.src = src; });
     // images and sounds without a size or length (e.g. from a remix) are measured here, for the model's asset list
     async function measureAssets(p) {
@@ -1344,9 +1327,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // Images over 1024 px or 1 MB are shrunk (PNG keeps transparency); small files are kept as they are, so GIFs stay animated.
     async function makeAsset(file, p) {
       const img = /^image\/(png|jpeg|webp|gif)$/.test(file.type), snd = /\.(mp3|ogg|wav|m4a)$/i.test(file.name) || /^audio\/(mpeg|mp3|ogg|wav|x-wav|wave|mp4|x-m4a|m4a)$/.test(file.type);
-      if (!img && !snd) throw new Error(T('Upload an image (PNG, JPEG, WebP, GIF) or a sound (MP3, OGG, WAV, M4A).', '请上传图片（PNG、JPEG、WebP、GIF）或音效（MP3、OGG、WAV、M4A）。'));
+      if (!img && !snd) throw new Error('Upload an image (PNG, JPEG, WebP, GIF) or a sound (MP3, OGG, WAV, M4A).');
       if (snd) {
-        if (file.size > A_MAX) throw new Error(T('Sounds can be at most 1 MB. Try a shorter clip or an MP3.', '音效最大 1 MB，换短一点的或 MP3 试试。'));
+        if (file.size > A_MAX) throw new Error('Sounds can be at most 1 MB. Try a shorter clip or an MP3.');
         const mime = { mp3: 'audio/mpeg', ogg: 'audio/ogg', wav: 'audio/wav', m4a: 'audio/mp4' }[(file.name.match(/\.(mp3|ogg|wav|m4a)$/i) || [])[1]?.toLowerCase()] || file.type;
         const data = (await readURL(file)).replace(/^data:[^;]*;/, `data:${mime};`);
         return { name: nameFor(file, p), kind: 'audio', mime, size: file.size, dur: await audioLen(data), data };
@@ -1364,7 +1347,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           data = c.toDataURL(alpha ? 'image/png' : 'image/jpeg', 0.88);
           if (aBytes({ data }) <= A_MAX) break;
         }
-        if (aBytes({ data }) > A_MAX) throw new Error(T('That image is too detailed to fit in 1 MB. Try a smaller one.', '这张图压到 1 MB 以内还是太大，换一张小一点的。'));
+        if (aBytes({ data }) > A_MAX) throw new Error('That image is too detailed to fit in 1 MB. Try a smaller one.');
       }
       return { name: nameFor(file, p), kind: 'image', mime: data.slice(5, data.indexOf(';')), size: aBytes({ data }), w, h, data };
     }
@@ -1372,9 +1355,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const p = st.project || (st.project = newProject());
       p.assets ||= [];
       for (const f of [...files]) {
-        if (p.assets.length >= A_COUNT) { host.toast(T(`A project can have at most ${A_COUNT} assets.`, `每个项目最多 ${A_COUNT} 个素材。`)); break; }
+        if (p.assets.length >= A_COUNT) { host.toast(`A project can have at most ${A_COUNT} assets.`); break; }
         let a; try { a = await makeAsset(f, p); } catch (e) { host.toast(`${f.name}: ${e.message}`); continue; }
-        if (p.assets.reduce((t, x) => t + aBytes(x), 0) + a.size > A_TOTAL) { host.toast(T('This project\'s assets would go over 4 MB. Delete some first.', '这个项目的素材会超过 4 MB，先删掉一些。')); break; }
+        if (p.assets.reduce((t, x) => t + aBytes(x), 0) + a.size > A_TOTAL) { host.toast('This project\'s assets would go over 4 MB. Delete some first.'); break; }
         p.assets.push(a);
       }
       drawAssets(); assetsChanged();
@@ -1390,8 +1373,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     }
     function renameAsset(old, to) {
       const p = st.project, a = p?.assets.find(x => x.name === old); if (!a || old === to) return;
-      if (!A_NAME.test(to)) { host.toast(T('Names use a–z, 0–9 and _, start with a letter and are at most 24 characters.', '名字只能用 a–z、0–9 和 _，以字母开头，最多 24 个字符。')); drawAssets(); return; }
-      if (p.assets.some(x => x.name === to)) { host.toast(T('Another asset already has that name.', '已经有素材用了这个名字。')); drawAssets(); return; }
+      if (!A_NAME.test(to)) { host.toast('Names use a–z, 0–9 and _, start with a letter and are at most 24 characters.'); drawAssets(); return; }
+      if (p.assets.some(x => x.name === to)) { host.toast('Another asset already has that name.'); drawAssets(); return; }
       if (a.up) (p.assetsGone ||= []).push(old);
       a.name = to; a.up = false; delete a.bad;
       drawAssets(); assetsChanged();
@@ -1400,16 +1383,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (aBox.hidden) return;
       const list = st.project?.assets || [], used = list.reduce((t, a) => t + aBytes(a), 0);
       aBox.innerHTML = `<div class="cr-asheet" role="dialog" aria-modal="true" aria-labelledby="crAssetsH">
-        <div class="cr-ahead"><div><h2 id="crAssetsH">${T('Assets', '素材')}</h2><p>${T('Your own images and sounds for this game. The AI uses them by name: write @name in a message to ask for one.', '这个游戏专用的图片和音效。AI 按名字使用它们：在消息里写 @名字 就能点名要用哪个。')}</p></div><button class="cr-tb" data-a-close aria-label="${T('Close', '关闭')}">${icon('x')}</button></div>
-        <button class="cr-adrop" data-a-upload>${icon('upload')}<b>${T('Upload images or sounds', '上传图片或音效')}</b><span>${T('PNG, JPEG, WebP, GIF, MP3, OGG, WAV, M4A · up to 1 MB each · or drop files here', 'PNG、JPEG、WebP、GIF、MP3、OGG、WAV、M4A · 每个最大 1 MB · 也可以把文件拖到这里')}</span></button>
-        <div class="cr-ameter"><span>${T(`${list.length} of ${A_COUNT} assets`, `${list.length} / ${A_COUNT} 个素材`)}</span><span>${kbs(used)} / 4 MB</span><i style="--p:${Math.min(100, used / A_TOTAL * 100).toFixed(1)}%"></i></div>
+        <div class="cr-ahead"><div><h2 id="crAssetsH">Assets</h2><p>Your own images and sounds for this game. The AI uses them by name: write @name in a message to ask for one.</p></div><button class="cr-tb" data-a-close aria-label="Close">${icon('x')}</button></div>
+        <button class="cr-adrop" data-a-upload>${icon('upload')}<b>Upload images or sounds</b><span>PNG, JPEG, WebP, GIF, MP3, OGG, WAV, M4A · up to 1 MB each · or drop files here</span></button>
+        <div class="cr-ameter"><span>${`${list.length} of ${A_COUNT} assets`}</span><span>${kbs(used)} / 4 MB</span><i style="--p:${Math.min(100, used / A_TOTAL * 100).toFixed(1)}%"></i></div>
         ${list.length ? `<div class="cr-agrid">${list.map(a => `<div class="cr-acard${a.bad ? ' bad' : ''}">
-          ${a.kind === 'image' ? `<div class="cr-aprev"><img src="${esc(a.data)}" alt=""></div>` : `<button class="cr-aprev snd" data-a-play="${esc(a.name)}" aria-label="${T('Play', '播放')} ${esc(a.name)}">${icon('play')}</button>`}
-          <input class="cr-aname" value="${esc(a.name)}" data-a-name="${esc(a.name)}" aria-label="${T('Asset name', '素材名字')}" maxlength="24" spellcheck="false" autocomplete="off">
-          <span class="cr-ameta">${a.kind === 'image' ? `${a.w && a.h ? `${a.w}×${a.h} · ` : ''}${kbs(aBytes(a))}` : `${a.dur ? `${a.dur} s · ` : ''}${kbs(aBytes(a))}`}${a.bad ? ` · <em>${T('not saved to your account', '没有存进账号')}</em>` : ''}</span>
-          <div class="cr-aacts"><button class="link" data-a-use="${esc(a.name)}">${T('Use in chat', '在对话里用')}</button><button class="cr-ax" data-a-del="${esc(a.name)}" aria-label="${T('Delete', '删除')} ${esc(a.name)}">${icon('x')}</button></div>
-        </div>`).join('')}</div>` : `<p class="cr-aempty">${T('No assets yet. Upload a character, a background, a coin or a jump sound, then ask the AI to use it.', '还没有素材。上传一个角色、背景、金币或跳跃音效，然后让 AI 用上它。')}</p>`}
-        <p class="cr-anote">${T('Only upload images and sounds you made or have the right to use. They are included when you download or publish the game. Renaming an asset doesn’t change game code that already uses the old name.', '只上传你自己做的或有权使用的图片和音效。下载和发布游戏时会一起带上。改名不会自动改掉游戏代码里用到的旧名字。')}</p>
+          ${a.kind === 'image' ? `<div class="cr-aprev"><img src="${esc(a.data)}" alt=""></div>` : `<button class="cr-aprev snd" data-a-play="${esc(a.name)}" aria-label="Play ${esc(a.name)}">${icon('play')}</button>`}
+          <input class="cr-aname" value="${esc(a.name)}" data-a-name="${esc(a.name)}" aria-label="Asset name" maxlength="24" spellcheck="false" autocomplete="off">
+          <span class="cr-ameta">${a.kind === 'image' ? `${a.w && a.h ? `${a.w}×${a.h} · ` : ''}${kbs(aBytes(a))}` : `${a.dur ? `${a.dur} s · ` : ''}${kbs(aBytes(a))}`}${a.bad ? ` · <em>not saved to your account</em>` : ''}</span>
+          <div class="cr-aacts"><button class="link" data-a-use="${esc(a.name)}">Use in chat</button><button class="cr-ax" data-a-del="${esc(a.name)}" aria-label="Delete ${esc(a.name)}">${icon('x')}</button></div>
+        </div>`).join('')}</div>` : `<p class="cr-aempty">No assets yet. Upload a character, a background, a coin or a jump sound, then ask the AI to use it.</p>`}
+        <p class="cr-anote">Only upload images and sounds you made or have the right to use. They are included when you download or publish the game. Renaming an asset doesn’t change game code that already uses the old name.</p>
       </div>`;
     }
     // while open the panel sits on <body> (like the site's other dialogs), above the phone's bottom bar
@@ -1420,7 +1403,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (e.target === aBox || e.target.closest('[data-a-close]')) return closeAssets();
       if (e.target.closest('[data-a-upload]')) return aFile.click();
       const d = e.target.closest('[data-a-del]'); if (d) return removeAsset(d.dataset.aDel);
-      const pl = e.target.closest('[data-a-play]'); if (pl) { const a = st.project?.assets.find(x => x.name === pl.dataset.aPlay); if (a) { aAudio?.pause(); aAudio = new Audio(a.data); aAudio.play().catch(() => host.toast(T('This browser can\'t play that sound.', '这个浏览器播放不了这个音效。'))); } return; }
+      const pl = e.target.closest('[data-a-play]'); if (pl) { const a = st.project?.assets.find(x => x.name === pl.dataset.aPlay); if (a) { aAudio?.pause(); aAudio = new Audio(a.data); aAudio.play().catch(() => host.toast('This browser can\'t play that sound.')); } return; }
       const u = e.target.closest('[data-a-use]'); if (u) {
         closeAssets(); if (isWiz()) { const box = $('#crIdea', root); if (box) { box.value = (box.value.trim() + ' @' + u.dataset.aUse + ' ').trimStart(); box.focus(); } return; }
         input.value = (input.value.trim() + ' @' + u.dataset.aUse + ' ').trimStart(); input.focus(); return;
@@ -1458,15 +1441,14 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         return { data: c.toDataURL('image/jpeg', 0.85), thumb: t.toDataURL('image/jpeg', 0.6) };
       } catch { return null; }
     }
-    const spotNote = (s, shot) => T(`(I pointed at a spot about ${s.x}% from the left and ${s.y}% from the top of the game screen${shot ? '; it is circled in yellow in the attached screenshot' : ''}.)`,
-      `（我指的位置在游戏画面从左数约 ${s.x}%、从上数约 ${s.y}% 的地方${shot ? '，截图里用黄圈标出来了' : ''}。）`);
+    const spotNote = (s, shot) => `(I pointed at a spot about ${s.x}% from the left and ${s.y}% from the top of the game screen${shot ? '; it is circled in yellow in the attached screenshot' : ''}.)`;
     const setPoint = on => { st.point = !!on && !!ver(); $('#crPoint', root).hidden = !st.point; $('#crPointBtn', root).setAttribute('aria-pressed', st.point); };
     const drawSpot = () => {
       const s = st.spot, chip = $('#crSpot', root), pin = $('#crPin', root);
       chip.hidden = pin.hidden = !s;
-      input.placeholder = s ? T('What should change there?', '那里要怎么改？') : T('Make it harder, add a boss…', '难一点、加一个 Boss……');
+      input.placeholder = s ? 'What should change there?' : 'Make it harder, add a boss…';
       if (!s) { chip.innerHTML = ''; return; }
-      chip.innerHTML = `<i aria-hidden="true"></i>${T('Spot', '位置')}<button type="button" data-act="spot-x" aria-label="${T('Remove the spot', '去掉这个位置')}">${icon('x')}</button>`;
+      chip.innerHTML = `<i aria-hidden="true"></i>Spot<button type="button" data-act="spot-x" aria-label="Remove the spot">${icon('x')}</button>`;
       const f = $('iframe', frameBox), wr = $('#crFrameWrap', root).getBoundingClientRect(), r = f?.getBoundingClientRect();
       if (r) { pin.style.left = (r.left - wr.left + r.width * s.x / 100) + 'px'; pin.style.top = (r.top - wr.top + r.height * s.y / 100) + 'px'; }
     };
@@ -1492,27 +1474,27 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // what each maker's mark looks like on a row (a letter on its colour; no logos copied)
     const MAKER = { OpenAI: ['O', '#10a37f'], MiniMax: ['M', '#e5484d'], 'Moonshot AI': ['K', '#3e63dd'], Gamie: ['G', '#ff5a1f'] };
     const mark = m => { const [l, c] = MAKER[m.maker] || [(m.maker || m.name || '?').slice(0, 1).toUpperCase(), '#6e6e78']; return `<i class="s3-mk" style="--mk:${c}" aria-hidden="true">${esc(l)}</i>`; };
-    const traits = m => (host.zh ? m.traitsZh : '') || m.traits || m.note || '';
-    const mName = m => (m.id === 'mock' ? T('Demo', '演示') : m.id === 'auto' ? T('Auto', '自动') : m.name || m.label);
+    const traits = m => m.traits || m.note || '';
+    const mName = m => (m.id === 'mock' ? 'Demo' : m.id === 'auto' ? 'Auto' : m.name || m.label);
     const drawModel = () => {
       const b = $('#crModel', root); if (!b) return;
       const m = curModel();
-      b.querySelector('.s3-mname').textContent = m ? mName(m) : T('Offline', '离线');
+      b.querySelector('.s3-mname').textContent = m ? mName(m) : 'Offline';
       b.disabled = !st.models.length;
     };
     const drawMenu = () => {
       const box = $('#crMMenu', root);
       const rows = st.models.map(m => {
         const on = m.id === st.model, off = m.available === false;
-        const price = m.newGame ? `<b>${m.newGame}</b><small>credits</small>` : m.id === 'mock' ? `<b class="free">${T('Free', '免费')}</b>` : '';
+        const price = m.newGame ? `<b>${m.newGame}</b><small>credits</small>` : m.id === 'mock' ? `<b class="free">Free</b>` : '';
         return `<button type="button" class="s3-mrow${on ? ' on' : ''}" role="option" aria-selected="${on}" ${off ? 'aria-disabled="true"' : ''} data-model="${esc(m.id)}">${mark(m)}
-          <span class="s3-mt"><span class="s3-mn"><b data-noi18n>${esc(mName(m))}</b>${m.default ? `<em>${T('Recommended', '推荐')}</em>` : ''}</span>
-          <span class="s3-md"><span data-noi18n>${esc(m.maker || '')}</span>${m.maker ? ' · ' : ''}<span data-noi18n>${esc(traits(m))}</span></span></span>
-          <span class="s3-mp">${off ? `<span class="s3-moff">${T('Unavailable', '暂不可用')}</span>` : price}</span>${on ? icon('check') : ''}</button>`;
+          <span class="s3-mt"><span class="s3-mn"><b>${esc(mName(m))}</b>${m.default ? `<em>Recommended</em>` : ''}</span>
+          <span class="s3-md"><span>${esc(m.maker || '')}</span>${m.maker ? ' · ' : ''}<span>${esc(traits(m))}</span></span></span>
+          <span class="s3-mp">${off ? `<span class="s3-moff">Unavailable</span>` : price}</span>${on ? icon('check') : ''}</button>`;
       }).join('');
-      box.innerHTML = `<div class="s3-mh"><b>${T('AI model', 'AI 模型')}</b><span>${T('Price of a new game. Changes cost what they use.', '价格是做一款新游戏的价钱。修改按实际用量收。')}</span></div>
-        <div class="s3-mlist" role="listbox" aria-label="${T('AI model', 'AI 模型')}">${rows}</div>
-        ${st.fixModel ? `<p class="s3-mf">${T(`Free fixes and screenshot checks use <span data-noi18n>${esc(st.fixModel.name)}</span>.`, `免费修复和截图检查用 <span data-noi18n>${esc(st.fixModel.name)}</span>。`)}</p>` : ''}`;
+      box.innerHTML = `<div class="s3-mh"><b>AI model</b><span>Price of a new game. Changes cost what they use.</span></div>
+        <div class="s3-mlist" role="listbox" aria-label="AI model">${rows}</div>
+        ${st.fixModel ? `<p class="s3-mf">${`Free fixes and screenshot checks use <span>${esc(st.fixModel.name)}</span>.`}</p>` : ''}`;
     };
     const placeMenu = () => {
       const box = $('#crMMenu', root), b = $('#crModel', root);
@@ -1527,7 +1509,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     function openMenu() {
       if (!st.models.length) return;
-      drawMenu(); host.apply?.($('#crMMenu', root));
+      drawMenu(); 
       $('#crMMenu', root).hidden = false; $('#crMBack', root).hidden = false; $('#crModel', root)?.setAttribute('aria-expanded', 'true');
       placeMenu();
       ($('.s3-mrow.on', root) || $('.s3-mrow', root))?.focus({ preventScroll: true });
@@ -1560,7 +1542,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // A Gamie template becomes version 1 of a new project (0 credits): from the start screen's cards or the templates page
     async function fromRecipe(id) {
       const r = (host.recipes || []).find(x => x.id === id); if (!r) return false;
-      try { const html = await (await fetch(r.src)).text(); st.project = newProject(); st.project.title = r.title; st.project.versions.push({ html, summary: `Started from the Gamie template ${r.title}.`, prompt: `Template: ${r.title}`, at: Date.now(), model: 'recipe', credits: 0 }); st.project.messages.push({ role: 'ai', text: `${T('Started from the Gamie template ', '从 Gamie 模板开始：')}${r.title}`, v: 0 }); st.cur = 0; st.ready = null; drawAll(); save(); return true; } catch { host.toast(T('Could not load that template', '无法加载这个模板')); return false; }
+      try { const html = await (await fetch(r.src)).text(); st.project = newProject(); st.project.title = r.title; st.project.versions.push({ html, summary: `Started from the Gamie template ${r.title}.`, prompt: `Template: ${r.title}`, at: Date.now(), model: 'recipe', credits: 0 }); st.project.messages.push({ role: 'ai', text: `Started from the Gamie template ${r.title}`, v: 0 }); st.cur = 0; st.ready = null; drawAll(); save(); return true; } catch { host.toast('Could not load that template'); return false; }
     }
     root.addEventListener('click', async e => {
       if (e.target.closest('#crModel')) { $('#crMMenu', root).hidden ? openMenu() : closeMenu(); return; }
@@ -1571,7 +1553,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const rx = e.target.closest('[data-ref-x]'); if (rx) { if (rx.dataset.refX === 'wiz') { st.wiz.ref = null; drawMsgs(); } else { st.attach = null; drawAtt(); } return; }
       // a genre fills in its written prompt and picks its crew member; the person can edit it before planning
       const gn = e.target.closest('[data-genre]');
-      if (gn) { const g = host.genres.find(x => x.id === gn.dataset.genre), box = $('#crIdea', root); if (g && box) { st.wiz.genre = g.id; st.wiz.orientation = g.orient || st.wiz.orientation; box.value = T(g.prompt[0], g.prompt[1]); drawView(); host.track('create/genre', g.id, true); } return; }
+      if (gn) { const g = host.genres.find(x => x.id === gn.dataset.genre), box = $('#crIdea', root); if (g && box) { st.wiz.genre = g.id; st.wiz.orientation = g.orient || st.wiz.orientation; box.value = g.prompt[0]; drawView(); host.track('create/genre', g.id, true); } return; }
       // change ideas only fill the chat box; nothing is sent until the person sends it
       const tr = e.target.closest('[data-try]'); if (tr) { input.value = tr.dataset.try; grow(); drawPrice(); input.focus(); return; }
       // first-game rating: counted on the server (counts only), remembered in the chat so it's asked once
@@ -1599,10 +1581,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (e.target.closest('[data-wiz-start]')) { startPlanning(); return; }
       if (e.target.closest('[data-wiz-edit]')) { st.wiz.step = 'idea'; st.wiz.err = ''; drawMsgs(); return; }
       if (e.target.closest('[data-wiz-build]')) { buildFromWizard(); return; }
-      const rc = e.target.closest('[data-recipe]'); if (rc) { if (st.busy) { host.toast(T('Wait for the current generation to finish, or stop it first.', '先等这次生成结束，或者先停止它。')); return; } await fromRecipe(rc.dataset.recipe); return; }
+      const rc = e.target.closest('[data-recipe]'); if (rc) { if (st.busy) { host.toast('Wait for the current generation to finish, or stop it first.'); return; } await fromRecipe(rc.dataset.recipe); return; }
       const g = e.target.closest('[data-goto]'); if (g) { st.cur = +g.dataset.goto; st.fixStreak = 0; st.fresh = -1; st.fixCheck = -1; st.ready = null; ensureHtml().then(() => { drawMsgs(); drawVersions(); drawFrame(); drawPrice(); drawTune(); }); return; }
       const op = e.target.closest('[data-open]'); if (op) {
-        if (st.busy) { host.toast(T('Wait for the current generation to finish, or stop it first.', '先等这次生成结束，或者先停止它。')); return; }   // the running generation belongs to this project; switching would lose its result
+        if (st.busy) { host.toast('Wait for the current generation to finish, or stop it first.'); return; }   // the running generation belongs to this project; switching would lose its result
         const item = st.list.find(x => x.id === op.dataset.open);
         $('#crProjects', root).hidden = true; $('#crProjBtn', root).setAttribute('aria-expanded', 'false');
         st.ready = null; st.spot = null; drawSpot();
@@ -1611,8 +1593,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         return;
       }
       const dl = e.target.closest('[data-del]'); if (dl) {
-        if (st.busy) { host.toast(T('Wait for the current generation to finish, or stop it first.', '先等这次生成结束，或者先停止它。')); return; }
-        if (dl.dataset.confirm !== '1') { dl.dataset.confirm = '1'; dl.textContent = T('Delete?', '删除?'); return; }
+        if (st.busy) { host.toast('Wait for the current generation to finish, or stop it first.'); return; }
+        if (dl.dataset.confirm !== '1') { dl.dataset.confirm = '1'; dl.textContent = 'Delete?'; return; }
         const item = st.list.find(x => x.id === dl.dataset.del);
         if (item?.remote) { try { await cloud.req(`/api/projects/${item.id}`, { method: 'DELETE' }); } catch (x) { host.toast(x.message); return; } }
         await DB.del(dl.dataset.del);
@@ -1623,7 +1605,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (e.target.closest('#crProjBtn')) { const box = $('#crProjects', root), on = box.hidden; box.hidden = !on; e.target.closest('#crProjBtn').setAttribute('aria-expanded', on); if (on) drawProjects(); return; }
       const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
       if (a === 'new') { if (st.busy) return; $('#crProjects', root).hidden = true; st.project = null; st.cur = -1; st.wiz = newWiz(); st.attach = null; st.ready = null; st.spot = null; st.hist = st.tune = false; setPoint(false); drawAtt(); drawSpot(); drawAll(); }
-      if (a === 'resume') { const p = st.project, j = p && jobs.get(p.id); if (j && !st.busy) { p.messages = p.messages.filter(m => !m.pending); resumeJob(p, j); } else host.toast(T('That generation is no longer running. Try again.', '那次生成已经不在运行了，请再试一次。')); return; }
+      if (a === 'resume') { const p = st.project, j = p && jobs.get(p.id); if (j && !st.busy) { p.messages = p.messages.filter(m => !m.pending); resumeJob(p, j); } else host.toast('That generation is no longer running. Try again.'); return; }
       if (a === 'topup-resume') { topUpAndContinue(); return; }
       if (a === 'models') { openMenu(); return; }
       // after a reload there is no request in memory: the first thing asked in this project is sent again
@@ -1670,11 +1652,11 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       // the game reported a score through the Gamie SDK: once published, it goes on the game's leaderboard
       if (f && e.source === f.contentWindow && e.data && (e.data.__pbGame === 'gameOver' || e.data.__pbGame === 'score') && typeof e.data.score === 'number' && Date.now() - (st.scoreAt || 0) > 4000) {
         st.scoreAt = Date.now();
-        host.toast(host.zh ? `排行榜已接通：游戏上报了 ${e.data.score} 分。发布后会进入这款游戏的排行榜。` : `Leaderboard works: the game reported a score of ${e.data.score}. Once published, scores go on its leaderboard.`);
+        host.toast(`Leaderboard works: the game reported a score of ${e.data.score}. Once published, scores go on its leaderboard.`);
       }
       // achievements and share (game.platform, engine v1.2): the studio says they work; the game page answers them for real
-      if (f && e.source === f.contentWindow && e.data?.__pbGame === 'achievement' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(e.data.id || '')) host.toast(T(`Achievement unlocked: ${e.data.id.replace(/-/g, ' ')}. Once published, players see this too.`, `解锁成就：${e.data.id.replace(/-/g, ' ')}。发布后玩家也会看到。`));
-      if (f && e.source === f.contentWindow && e.data?.__pbGame === 'share' && Date.now() - (st.shareAt || 0) > 4000) { st.shareAt = Date.now(); host.toast(T('Sharing works: once published, this opens the share sheet with the game’s link.', '分享已接通：发布后，这里会打开分享面板，带上游戏链接。')); }
+      if (f && e.source === f.contentWindow && e.data?.__pbGame === 'achievement' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(e.data.id || '')) host.toast(`Achievement unlocked: ${e.data.id.replace(/-/g, ' ')}. Once published, players see this too.`);
+      if (f && e.source === f.contentWindow && e.data?.__pbGame === 'share' && Date.now() - (st.shareAt || 0) > 4000) { st.shareAt = Date.now(); host.toast('Sharing works: once published, this opens the share sheet with the game’s link.'); }
     };
     addEventListener('message', onMsg);
 
@@ -1694,26 +1676,25 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         // the model picked last time, else the recommended one, else the first that can run (the demo model locally)
         st.model = (usable(want) ? want : usable(dflt) ? dflt : st.models.find(usable) || st.models[0]).id;
         // the saved pick can't run right now: say so, rather than quietly using another one
-        if (want && !usable(want)) host.toast(T(`${want.name} is unavailable right now, so the menu is on ${modelName(st.model)}. You can change it.`, `${want.name} 现在用不了，菜单先选了 ${modelName(st.model)}，可以换。`));
+        if (want && !usable(want)) host.toast(`${want.name} is unavailable right now, so the menu is on ${modelName(st.model)}. You can change it.`);
       }
       drawModel();
       drawAcct();
       // a game started from a prompt box (home, #/create): straight to planning when it is free, so the next screen is the card
       let seed = null; try { seed = JSON.parse(sessionStorage.getItem('pb-create-seed') || 'null'); sessionStorage.removeItem('pb-create-seed'); } catch {}
       // "Start with this template" on the templates page (#/game/<id>)
-      if (seed?.recipe && await fromRecipe(String(seed.recipe))) { host.apply?.(root); return; }
+      if (seed?.recipe && await fromRecipe(String(seed.recipe))) {  return; }
       if (seed?.idea && st.models.length) {
         st.project = null; st.cur = -1;
         st.wiz = { ...newWiz(), platform: seed.platform || 'both', orientation: seed.platform === 'computer' ? '' : (seed.orientation || 'landscape'), mode: seed.mode || 'arcade', genre: GENRE_CREW[seed.genre] ? seed.genre : '', idea: String(seed.idea).slice(0, 4000), step: 'idea', ...(seed.ref?.data && seed.ref?.thumb ? { ref: { data: String(seed.ref.data), thumb: String(seed.ref.thumb) } } : {}) };
-        drawAll(); host.apply?.(root);
+        drawAll(); 
         if (!estimate('plan')) startPlanning();
         return;
       }
-      if (host.open && cloud?.user) { try { await openCloud(host.open); host.apply?.(root); return; } catch (e) { host.toast(e.message); } }
+      if (host.open && cloud?.user) { try { await openCloud(host.open);  return; } catch (e) { host.toast(e.message); } }
       let first = null;
       if (cloud?.user) { try { const r = (await cloud.getJSON('/api/projects')).projects; if (r[0]) first = await openCloud(r[0].id).catch(() => null); } catch {} }
       if (!first) { const list = (await DB.all()).filter(p => !cloud?.user || !p.cloud).sort((a, b) => b.updated - a.updated); const want = host.open && list.find(p => p.id === host.open); if (want || list[0]) open(want || list[0]); else drawAll(); }
-      host.apply?.(root);
     })();
   }
 

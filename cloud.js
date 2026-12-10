@@ -6,8 +6,7 @@
   let inst = null;
   window.PB_CLOUD = { init(o) { return inst || (inst = make(o)); } };
 
-  function make({ api, esc, toast, zh, apply, tr }) {
-    const T = (en, cn) => (zh ? cn : en);
+  function make({ api, esc, toast }) {
     // links to the legal pages open in a new tab, so a dialog in progress isn't lost
     const legal = (route, text) => `<a class="link" href="${location.pathname}#/${route}" target="_blank" rel="noopener">${text}</a>`;
     let tok = null; try { tok = localStorage.getItem('pb-session'); } catch {}
@@ -19,9 +18,9 @@
       let r;
       try {
         r = await fetch(api + path, { method, signal, headers: { ...(body ? { 'Content-Type': 'application/json' } : raw ? { 'Content-Type': raw.type || 'application/octet-stream' } : {}), ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: body ? JSON.stringify(body) : raw || undefined });
-      } catch (e) { const err = new Error(e.name === 'AbortError' ? 'Stopped.' : T('Can’t reach Gamie. Check your connection.', '连不上 Gamie，检查一下网络。')); err.status = 0; err.abort = e.name === 'AbortError'; throw err; }
+      } catch (e) { const err = new Error(e.name === 'AbortError' ? 'Stopped.' : 'Can’t reach Gamie. Check your connection.'); err.status = 0; err.abort = e.name === 'AbortError'; throw err; }
       if (r.status === 401 && tok && path !== '/api/me') { setToken(null); st.user = null; emit(); }
-      if (!r.ok) { const j = await r.json().catch(() => ({})); const err = new Error(tr ? tr(j.error || `Request failed (${r.status})`) : (j.error || `Request failed (${r.status})`)); err.status = r.status; err.data = j; throw err; }
+      if (!r.ok) { const j = await r.json().catch(() => ({})); const err = new Error((j.error || `Request failed (${r.status})`)); err.status = r.status; err.data = j; throw err; }
       return r;
     }
     const getJSON = async (path, o) => (await req(path, o)).json();
@@ -46,17 +45,17 @@
         try { id = decodeURIComponent(id); } catch {}   // ?paid=%E0 must not break sign-in (L21)
         const drop = q => q.replace(/([?&])paid=[^&#]*&?/, (m, sep) => (m.endsWith('&') ? sep : '')).replace(/[?&]$/, '');
         try { history.replaceState(history.state, '', location.pathname + drop(location.search) + drop(location.hash)); } catch {}
-        if (!st.user) toast?.(T('Payment received. Sign in with the account you paid from to see your credits.', '已收到付款。用付款时的账号登录就能看到 credits。'));
+        if (!st.user) toast?.('Payment received. Sign in with the account you paid from to see your credits.');
         else (async () => {   // runs on its own so sign-in and the studio don't wait on it
           // Credits come from Stripe's webhook (about 40 s live), not from this redirect: watch the ledger for this checkout's top-up.
-          toast?.(T('Payment received. Your credits are on their way…', '已收到付款，credits 正在到账…'));
+          toast?.('Payment received. Your credits are on their way…');
           let got = null;
           for (const end = Date.now() + 120000; id && !got && Date.now() < end;) {
             await new Promise(r => setTimeout(r, 4000));
             try { got = ((await getJSON('/api/me/ledger')).entries || []).find(e => e.kind === 'topup' && e.ref === id); } catch {}
           }
           if (got) { await refresh(); paid(+got.delta || 0); }
-          else toast?.(T('Your credits are still on their way and should arrive within a few minutes. If they don\'t, contact us.', 'credits 还在路上，几分钟内会到账。没到就联系我们。'));
+          else toast?.('Your credits are still on their way and should arrive within a few minutes. If they don\'t, contact us.');
         })();
       }
       return st.health;
@@ -70,13 +69,13 @@
       lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     };
     const coin = px => (window.GamieArcade && GamieArcade.has('coin') ? GamieArcade.url('coin', px) : 'assets/v6/coin.webp');
-    const num = n => Number(n || 0).toLocaleString(zh ? 'zh-CN' : 'en-US');
-    const K = (en, cn) => `<span class="pbd-k">${T(en, cn)}</span>`;
+    const num = n => Number(n || 0).toLocaleString('en-US');
+    const K = t => `<span class="pbd-k">${t}</span>`;
     function dialog(html, onMount, opts = {}) {
       return new Promise(resolve => {
         const box = document.createElement('div');
         box.className = 'pbd'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-        box.innerHTML = `<div class="pbd-scrim" data-pbd-close></div><div class="pbd-card${opts.wide ? ' wide' : ''}">${opts.noX ? '' : `<button class="pbd-x" data-pbd-close aria-label="${T('Close', '关闭')}">×</button>`}${html}</div>`;
+        box.innerHTML = `<div class="pbd-scrim" data-pbd-close></div><div class="pbd-card${opts.wide ? ' wide' : ''}">${opts.noX ? '' : `<button class="pbd-x" data-pbd-close aria-label="Close">×</button>`}${html}</div>`;
         const prev = document.activeElement;
         const close = v => { if (!box.isConnected) return; box.remove(); removeEventListener('keydown', onKey); removeEventListener('hashchange', onNav); try { prev?.focus(); } catch {} resolve(v); };
         const onKey = e => {
@@ -95,13 +94,12 @@
         box.addEventListener('click', e => { if (e.target.closest('[data-pbd-close]')) close(null); });
         addEventListener('keydown', onKey);
         document.body.append(box);
-        apply?.(box);
         onMount?.(box, close);
         setTimeout(() => (box.querySelector('[data-autofocus]') || box.querySelector('input:not([type=checkbox]),textarea,.pbd-go,button.btn-accent') || box.querySelector('.pbd-card button'))?.focus(), 40);
       });
     }
     // swap what an open dialog shows (sign-in → code → welcome) without closing it
-    const swap = (box, html) => { const c = box.querySelector('.pbd-card'); [...c.children].forEach(n => { if (!n.matches('.pbd-x')) n.remove(); }); c.insertAdjacentHTML('beforeend', html); apply?.(c); };
+    const swap = (box, html) => { const c = box.querySelector('.pbd-card'); [...c.children].forEach(n => { if (!n.matches('.pbd-x')) n.remove(); }); c.insertAdjacentHTML('beforeend', html);  };
     const credit = () => st.health?.credit || {};
     const newGamePrice = () => { const g = credit().newGame || {}; return g.standard || Object.values(g)[0] || 0; };
 
@@ -110,29 +108,29 @@
     async function signIn(reason, ctx) {
       await st.ready;
       const a = st.health?.auth || {};
-      if (!st.health) { toast?.(T('Can’t reach Gamie. Check your connection.', '连不上 Gamie，检查一下网络。')); return null; }
+      if (!st.health) { toast?.('Can’t reach Gamie. Check your connection.'); return null; }
       const trial = +credit().trial || 0, ng = newGamePrice();
-      const free = trial ? (ng && trial >= ng ? T(`New accounts get ${num(trial)} free credits, enough for ${Math.floor(trial / ng)} new game${Math.floor(trial / ng) === 1 ? '' : 's'}.`, `新账号送 ${num(trial)} credits，够做 ${Math.floor(trial / ng)} 款新游戏。`) : T(`New accounts get ${num(trial)} free credits.`, `新账号送 ${num(trial)} credits。`)) : '';
-      const legalLine = T(`By continuing you agree to the ${legal('terms', 'Terms')} and ${legal('privacy', 'Privacy Policy')}. 13 or older.`, `继续即表示你同意${legal('terms', '服务条款')}和${legal('privacy', '隐私政策')}。需年满 13 岁。`);
-      const emailStep = (val = '') => `${K('SIGN IN', '登录')}<h2>${esc(reason || T('Sign in to Gamie', '登录 Gamie'))}</h2>
-        ${ctx?.title ? `<div class="pbd-ctx">${ctx.img ? `<img src="${esc(ctx.img)}" alt="">` : ''}<div><b data-noi18n>${esc(ctx.title)}</b><span class="ok">${esc(ctx.note || T('Your plan is saved', '你的方案已保存'))}</span></div></div>` : ''}
-        ${a.email ? `<form class="pbd-form" data-step="email"><label class="pbd-l" for="pbdEmail">${T('Email', '邮箱')}</label>
+      const free = trial ? (ng && trial >= ng ? `New accounts get ${num(trial)} free credits, enough for ${Math.floor(trial / ng)} new game${Math.floor(trial / ng) === 1 ? '' : 's'}.` : `New accounts get ${num(trial)} free credits.`) : '';
+      const legalLine = `By continuing you agree to the ${legal('terms', 'Terms')} and ${legal('privacy', 'Privacy Policy')}. 13 or older.`;
+      const emailStep = (val = '') => `${K('SIGN IN')}<h2>${esc(reason || 'Sign in to Gamie')}</h2>
+        ${ctx?.title ? `<div class="pbd-ctx">${ctx.img ? `<img src="${esc(ctx.img)}" alt="">` : ''}<div><b>${esc(ctx.title)}</b><span class="ok">${esc(ctx.note || 'Your plan is saved')}</span></div></div>` : ''}
+        ${a.email ? `<form class="pbd-form" data-step="email"><label class="pbd-l" for="pbdEmail">Email</label>
           <input id="pbdEmail" type="email" autocomplete="email" required placeholder="you@example.com" value="${esc(val)}">
-          <button class="pbd-go" type="submit">${T('Email me a code', '发验证码')}</button></form>` : `<p class="pbd-p">${T('Sign-in is not set up on this server yet.', '这个服务器还没有开通登录。')}</p>`}
-        ${a.dev ? `<div class="pbd-dev"><span>${T('Local development', '本地开发')}</span><button class="btn btn-sm" type="button" data-dev>${T('Quick dev sign-in', '开发者快速登录')}</button></div>` : ''}
+          <button class="pbd-go" type="submit">Email me a code</button></form>` : `<p class="pbd-p">Sign-in is not set up on this server yet.</p>`}
+        ${a.dev ? `<div class="pbd-dev"><span>Local development</span><button class="btn btn-sm" type="button" data-dev>Quick dev sign-in</button></div>` : ''}
         <p class="pbd-err" id="pbdErr" role="alert"></p>
         <p class="pbd-fine">${free ? free + ' ' : ''}${legalLine}</p>`;
-      const codeStep = email => `${K('CHECK YOUR EMAIL', '查收邮件')}<h2>${T('Enter the code', '输入验证码')}</h2>
-        <p class="pbd-p">${T(`We sent 6 digits to <b data-noi18n>${esc(email)}</b>.`, `6 位验证码已发到 <b data-noi18n>${esc(email)}</b>。`)}</p>
-        <div class="pbd-otp" id="pbdOtp" role="group" aria-label="${T('6-digit code', '6 位验证码')}">${[1, 2, 3, 4, 5, 6].map(i => `<input inputmode="numeric" maxlength="1" autocomplete="${i === 1 ? 'one-time-code' : 'off'}" aria-label="${T(`Digit ${i}`, `第 ${i} 位`)}">`).join('')}</div>
+      const codeStep = email => `${K('CHECK YOUR EMAIL')}<h2>Enter the code</h2>
+        <p class="pbd-p">${`We sent 6 digits to <b>${esc(email)}</b>.`}</p>
+        <div class="pbd-otp" id="pbdOtp" role="group" aria-label="6-digit code">${[1, 2, 3, 4, 5, 6].map(i => `<input inputmode="numeric" maxlength="1" autocomplete="${i === 1 ? 'one-time-code' : 'off'}" aria-label="${`Digit ${i}`}">`).join('')}</div>
         <p class="pbd-msg" id="pbdMsg" role="status"></p>
-        <div class="pbd-row2"><span id="pbdResend"></span><button class="pbd-lnk" type="button" data-again>${T('Use a different email', '换一个邮箱')}</button></div>`;
+        <div class="pbd-row2"><span id="pbdResend"></span><button class="pbd-lnk" type="button" data-again>Use a different email</button></div>`;
       const welcome = (u, created) => {
-        const got = created ? +u.balance || 0 : 0, go = reason ? T('Continue', '继续') : T("Let's go", '开始吧');
-        return got > 0 ? `<div class="pbd-reward"><img class="pbd-coin" src="${coin(8)}" alt="" width="64" height="64">${K('PLAYER 1 JOINED', '玩家 1 加入')}<h2>+${num(got)} credits</h2>
-            <p class="pbd-p">${ng && got >= ng ? T(`Enough for ${Math.floor(got / ng)} new game${Math.floor(got / ng) === 1 ? '' : 's'}. Credits never expire.`, `够做 ${Math.floor(got / ng)} 款新游戏。credits 不会过期。`) : T('Credits never expire.', 'credits 不会过期。')}</p></div>
+        const got = created ? +u.balance || 0 : 0, go = reason ? 'Continue' : "Let's go";
+        return got > 0 ? `<div class="pbd-reward"><img class="pbd-coin" src="${coin(8)}" alt="" width="64" height="64">${K('PLAYER 1 JOINED')}<h2>+${num(got)} credits</h2>
+            <p class="pbd-p">${ng && got >= ng ? `Enough for ${Math.floor(got / ng)} new game${Math.floor(got / ng) === 1 ? '' : 's'}. Credits never expire.` : 'Credits never expire.'}</p></div>
             <button class="pbd-go" type="button" data-ok data-autofocus>${go}</button>`
-          : `<div class="pbd-reward">${K('PLAYER 1 JOINED', '玩家 1 加入')}<h2>${T('Welcome!', '欢迎！')}</h2><p class="pbd-p">${T('This inbox or network already got today’s free credits. You can top up any time.', '这个邮箱或网络今天已经领过免费 credits，随时可以充值。')}</p></div>
+          : `<div class="pbd-reward">${K('PLAYER 1 JOINED')}<h2>Welcome!</h2><p class="pbd-p">This inbox or network already got today’s free credits. You can top up any time.</p></div>
             <button class="pbd-go" type="button" data-ok data-autofocus>${go}</button>`;
       };
       let user = null;
@@ -141,26 +139,26 @@
         const err = m => { const e = box.querySelector('#pbdErr'); if (e) e.textContent = m || ''; };
         const done = j => {
           setToken(j.token); st.user = j.user; user = j.user; emit(); clearInterval(timer);
-          if (!j.created) { toast?.(T('Signed in', '已登录')); close(st.user); return; }
+          if (!j.created) { toast?.('Signed in'); close(st.user); return; }
           swap(box, welcome(j.user, true)); box.querySelector('[data-ok]').addEventListener('click', () => close(st.user)); box.querySelector('[data-ok]').focus();
         };
         const resend = () => {
           let t = 45; const el = () => box.querySelector('#pbdResend');
-          const tick = () => { const r = el(); if (!r) return clearInterval(timer); if (t > 0) r.textContent = T(`Resend in 0:${String(t).padStart(2, '0')}`, `${t} 秒后可重发`); else { clearInterval(timer); r.innerHTML = `<button class="pbd-lnk" type="button" data-resend>${T('Resend code', '重发验证码')}</button>`; } t--; };
+          const tick = () => { const r = el(); if (!r) return clearInterval(timer); if (t > 0) r.textContent = `Resend in 0:${String(t).padStart(2, '0')}`; else { clearInterval(timer); r.innerHTML = `<button class="pbd-lnk" type="button" data-resend>Resend code</button>`; } t--; };
           clearInterval(timer); tick(); timer = setInterval(tick, 1000);
         };
         const toCode = devCode => {
           swap(box, codeStep(email)); resend();
           const otp = box.querySelector('#pbdOtp'), ins = [...otp.querySelectorAll('input')], msg = box.querySelector('#pbdMsg');
           const say = (m, bad) => { msg.textContent = m; msg.classList.toggle('bad', !!bad); };
-          say(devCode ? T(`Dev mode: your code is ${devCode}`, `开发模式：验证码是 ${devCode}`) : T('Signs you in as soon as all 6 are in.', '6 位填满就自动登录。'));
+          say(devCode ? `Dev mode: your code is ${devCode}` : 'Signs you in as soon as all 6 are in.');
           const check = async () => {
             const v = ins.map(x => x.value).join(''); if (v.length < 6) return;
-            ins.forEach(x => { x.disabled = true; }); say(T('Signing in…', '正在登录…'));
+            ins.forEach(x => { x.disabled = true; }); say('Signing in…');
             try { done(await getJSON('/api/auth/email/verify', { method: 'POST', body: { email, code: v } })); }
             catch (x) {
               ins.forEach(i => { i.disabled = false; i.value = ''; }); otp.classList.remove('bad'); void otp.offsetWidth; otp.classList.add('bad');
-              say(x.message || T("That code didn't match. Check the newest email.", '验证码不对，看一下最新的那封邮件。'), true); ins[0].focus();
+              say(x.message || "That code didn't match. Check the newest email.", true); ins[0].focus();
             }
           };
           ins.forEach((el, i) => {
@@ -178,7 +176,7 @@
         box.addEventListener('submit', e => { if (!e.target.matches('[data-step="email"]')) return; e.preventDefault(); email = box.querySelector('#pbdEmail').value.trim(); start(e.target.querySelector('button')); });
         box.addEventListener('click', async e => {
           if (e.target.closest('[data-again]')) { clearInterval(timer); swap(box, emailStep(email)); box.querySelector('#pbdEmail')?.focus(); return; }
-          if (e.target.closest('[data-resend]')) { const b = e.target.closest('[data-resend]'); b.disabled = true; try { await getJSON('/api/auth/email/start', { method: 'POST', body: { email } }); resend(); toast?.(T('New code sent', '已重新发送')); } catch (x) { b.disabled = false; toast?.(x.message); } return; }
+          if (e.target.closest('[data-resend]')) { const b = e.target.closest('[data-resend]'); b.disabled = true; try { await getJSON('/api/auth/email/start', { method: 'POST', body: { email } }); resend(); toast?.('New code sent'); } catch (x) { b.disabled = false; toast?.(x.message); } return; }
           if (e.target.closest('[data-dev]')) { try { done(await getJSON('/api/auth/dev', { method: 'POST', body: { name: 'Dev' } })); } catch (x) { err(x.message); } }
         });
       });
@@ -186,42 +184,42 @@
     }
 
     // Credit packs: three cards, the middle one picked; the bonus and "about N new games" come from the server's numbers.
-    const money = (cents, cur) => new Intl.NumberFormat(zh ? 'zh-CN' : 'en-US', { style: 'currency', currency: String(cur || 'usd').toUpperCase(), maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+    const money = (cents, cur) => new Intl.NumberFormat('en-US', { style: 'currency', currency: String(cur || 'usd').toUpperCase(), maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
     const packsHTML = (packs, on) => {
       const base = packs.length ? packs[0].credits / packs[0].cents : 0, ng = newGamePrice();
-      return `<div class="pbd-packs" role="radiogroup" aria-label="${T('Credit packs', 'credits 套餐')}">${packs.map((p, i) => {
+      return `<div class="pbd-packs" role="radiogroup" aria-label="Credit packs">${packs.map((p, i) => {
         const bonus = base ? Math.round(((p.credits / p.cents) / base - 1) * 100) : 0, games = ng ? Math.floor(p.credits / ng) : 0;
-        return `<button type="button" class="pbd-pack${i === on ? ' on' : ''}" role="radio" aria-checked="${i === on}" data-pack="${i}">${bonus > 0 ? `<span class="pbd-bonus">${T(`+${bonus}% bonus`, `多送 ${bonus}%`)}</span>` : ''}<b>${num(p.credits)}</b><span class="u">credits</span><em>${money(p.cents, p.currency)}</em>${games ? `<small>${T(`≈ ${games} new games`, `约 ${games} 款新游戏`)}</small>` : ''}</button>`;
+        return `<button type="button" class="pbd-pack${i === on ? ' on' : ''}" role="radio" aria-checked="${i === on}" data-pack="${i}">${bonus > 0 ? `<span class="pbd-bonus">${`+${bonus}% bonus`}</span>` : ''}<b>${num(p.credits)}</b><span class="u">credits</span><em>${money(p.cents, p.currency)}</em>${games ? `<small>${`≈ ${games} new games`}</small>` : ''}</button>`;
       }).join('')}</div>`;
     };
     // Top up. opts: a reason string (old callers), or { reason, need, title } when a step needs more than the balance.
     async function topUp(opts) {
       await st.ready;
       const o = typeof opts === 'string' ? { reason: opts } : (opts || {});
-      if (!st.user && !(await signIn(T('Sign in to buy credits', '登录后购买 credits')))) return null;
+      if (!st.user && !(await signIn('Sign in to buy credits'))) return null;
       const b = st.health?.billing || { packs: [] }, packs = b.packs || [];
       let on = Math.min(1, packs.length - 1);
       const have = st.user.balance || 0, need = +o.need || 0, short = need > have ? need - have : 0;
       const ot = credit().overtimeDay;
       const head = short
-        ? `${K('TOP UP', '充值')}<h2>${T(`${num(short)} more to build this`, `还差 ${num(short)} credits`)}</h2>
-          <div class="pbd-need"><div class="bar"><i style="width:${Math.max(4, Math.min(100, Math.round(have / need * 100)))}%"></i></div><div class="lab"><span>${T('You have', '你有')} <b>${num(have)}</b></span><span>${o.title ? `<span data-noi18n>${esc(o.title)}</span> ${T('needs', '需要')}` : T('This needs', '这一步需要')} <b>${num(need)}</b></span></div></div>`
-        : `${K('TOP UP', '充值')}<h2>${T('Get credits', '购买 credits')}</h2>${o.reason ? `<p class="pbd-p">${esc(o.reason)}</p>` : ''}<div class="pbd-bal">${T('You have', '你有')} <b>${num(have)}</b> credits</div>`;
+        ? `${K('TOP UP')}<h2>${`${num(short)} more to build this`}</h2>
+          <div class="pbd-need"><div class="bar"><i style="width:${Math.max(4, Math.min(100, Math.round(have / need * 100)))}%"></i></div><div class="lab"><span>You have <b>${num(have)}</b></span><span>${o.title ? `<span>${esc(o.title)}</span> needs` : 'This needs'} <b>${num(need)}</b></span></div></div>`
+        : `${K('TOP UP')}<h2>Get credits</h2>${o.reason ? `<p class="pbd-p">${esc(o.reason)}</p>` : ''}<div class="pbd-bal">You have <b>${num(have)}</b> credits</div>`;
       const payable = b.test || b.stripe;
       return dialog(`${head}${packsHTML(packs, on)}
-        ${payable ? `<button class="pbd-go" type="button" data-pay>${T(`Pay ${money(packs[on].cents, packs[on].currency)}`, `支付 ${money(packs[on].cents, packs[on].currency)}`)}</button><div class="pbd-secure">${ic.lock}${b.test ? T('Test mode: no payment is taken', '测试模式：不会扣款') : T('Secure checkout by Stripe', '由 Stripe 安全支付')}</div>` : `<p class="pbd-note">${T('Payments are not set up on this server yet.', '这个服务器还没有开通付款。')}</p>`}
+        ${payable ? `<button class="pbd-go" type="button" data-pay>${`Pay ${money(packs[on].cents, packs[on].currency)}`}</button><div class="pbd-secure">${ic.lock}${b.test ? 'Test mode: no payment is taken' : 'Secure checkout by Stripe'}</div>` : `<p class="pbd-note">Payments are not set up on this server yet.</p>`}
         <p class="pbd-err" id="pbdErr" role="alert"></p>
-        <p class="pbd-fine">${T('Credits never expire. If a build fails, you don’t pay.', 'credits 不会过期。做不出来不扣钱。')}${short && ot ? ' ' + T(`Small changes to saved games stay free, ${ot} a day, even at 0.`, `余额为 0 时，已保存的游戏每天仍有 ${ot} 次免费小修改。`) : ''} ${T(`Credits have no cash value; see the ${legal('terms', 'Terms')} and ${legal('terms/credits', 'refunds')}.`, `credits 没有现金价值，见${legal('terms', '服务条款')}和${legal('terms/credits', '退款说明')}。`)}</p>`,
+        <p class="pbd-fine">Credits never expire. If a build fails, you don’t pay.${short && ot ? ' ' + `Small changes to saved games stay free, ${ot} a day, even at 0.` : ''} ${`Credits have no cash value; see the ${legal('terms', 'Terms')} and ${legal('terms/credits', 'refunds')}.`}</p>`,
       (box, close) => {
         const pay = box.querySelector('[data-pay]');
         box.querySelector('.pbd-packs').addEventListener('click', e => {
           const p = e.target.closest('[data-pack]'); if (!p) return;
           on = +p.dataset.pack;
           box.querySelectorAll('[data-pack]').forEach((x, i) => { x.classList.toggle('on', i === on); x.setAttribute('aria-checked', i === on); });
-          if (pay) pay.textContent = T(`Pay ${money(packs[on].cents, packs[on].currency)}`, `支付 ${money(packs[on].cents, packs[on].currency)}`);
+          if (pay) pay.textContent = `Pay ${money(packs[on].cents, packs[on].currency)}`;
         });
         pay?.addEventListener('click', async () => {
-          pay.disabled = true; const label = pay.textContent; pay.textContent = b.test ? T('Adding credits…', '正在加 credits…') : T('Opening Stripe…', '正在打开 Stripe…');
+          pay.disabled = true; const label = pay.textContent; pay.textContent = b.test ? 'Adding credits…' : 'Opening Stripe…';
           try {
             const j = await getJSON('/api/billing/checkout', { method: 'POST', body: { pack: packs[on].id, returnUrl: location.href } });
             if (j.url) { location.href = j.url; return; }
@@ -233,9 +231,9 @@
     }
     // credits arrived (test mode right away, Stripe once the webhook lands)
     function paid(n) {
-      return dialog(`<div class="pbd-reward"><img class="pbd-coin" src="${coin(8)}" alt="" width="64" height="64">${K('CREDITS ADDED', 'credits 到账')}<h2>+${num(n)}</h2>
-        <p class="pbd-p">${T(`You now have ${num(st.user?.balance)} credits.`, `你现在有 ${num(st.user?.balance)} credits。`)}</p></div>
-        <button class="pbd-go" type="button" data-pbd-close data-autofocus>${T('Back to it', '继续')}</button>`, null, { noX: true });
+      return dialog(`<div class="pbd-reward"><img class="pbd-coin" src="${coin(8)}" alt="" width="64" height="64">${K('CREDITS ADDED')}<h2>+${num(n)}</h2>
+        <p class="pbd-p">${`You now have ${num(st.user?.balance)} credits.`}</p></div>
+        <button class="pbd-go" type="button" data-pbd-close data-autofocus>Back to it</button>`, null, { noX: true });
     }
 
     // Before spending: how credits work, once (or every time, if the person keeps "ask before spending" on).
@@ -244,17 +242,17 @@
     async function confirmSpend(n, what, last = 0, fixed = 0) {
       if (!n || !askOn()) return true;
       const c = credit(), ff = c.freeFixes || 0;
-      const r = await dialog(`${K(fixed ? 'BEFORE YOU BUILD' : 'BEFORE YOUR CHANGE', fixed ? '开做之前' : '修改之前')}<h2>${T('How credits work', 'credits 怎么算')}</h2>
-        ${what ? `<p class="pbd-p" data-noi18n>${esc(what)}</p>` : ''}
+      const r = await dialog(`${K(fixed ? 'BEFORE YOU BUILD' : 'BEFORE YOUR CHANGE')}<h2>How credits work</h2>
+        ${what ? `<p class="pbd-p">${esc(what)}</p>` : ''}
         <div class="pbd-price">
-          <div class="${fixed ? 'on' : ''}"><i>＋</i>${T('A new game', '一款新游戏')}<b>${fixed ? T(`${num(fixed)}, fixed`, `固定 ${num(fixed)}`) : T('fixed price', '固定价格')}</b></div>
-          <div class="${fixed ? '' : 'on'}"><i>✎</i>${T('A change', '一次修改')}<b>${T('what it uses', '按实际用量')}</b></div>
-          <div><i>↺</i>${T('A build that fails', '生成失败')}<b class="free">${T('refunded', '退还')}</b></div>
-          ${ff ? `<div><i>⚑</i>${T('Fixing an error the game hit', '修复游戏报错')}<b class="free">${T(`free, first ${ff} tries`, `前 ${ff} 次免费`)}</b></div>` : ''}
+          <div class="${fixed ? 'on' : ''}"><i>＋</i>A new game<b>${fixed ? `${num(fixed)}, fixed` : 'fixed price'}</b></div>
+          <div class="${fixed ? '' : 'on'}"><i>✎</i>A change<b>what it uses</b></div>
+          <div><i>↺</i>A build that fails<b class="free">refunded</b></div>
+          ${ff ? `<div><i>⚑</i>Fixing an error the game hit<b class="free">${`free, first ${ff} tries`}</b></div>` : ''}
         </div>
-        <p class="pbd-fine">${fixed ? T(`However much work it takes, a new game costs ${num(fixed)}.`, `不管实际用了多少，一款新游戏都是 ${num(fixed)}。`) : T('You see what a change cost right after it’s done.', '改完马上能看到这次实际花了多少。')}${!fixed && last ? ' ' + T(`Your last change here used ${num(last)}.`, `这个项目上一次修改用了 ${num(last)}。`) : ''} ${T('Balance', '余额')}: <b>${num(st.user?.balance)}</b></p>
-        <label class="pbd-chk"><input type="checkbox" id="pbdNoAsk"> ${T("Don't show this again", '以后不再提示')}</label>
-        <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>${fixed ? T(`Build it · ${num(fixed)}`, `开做 · ${num(fixed)}`) : T('Make the change', '修改')}</button><button class="btn" type="button" data-pbd-close>${T('Cancel', '取消')}</button></div>`,
+        <p class="pbd-fine">${fixed ? `However much work it takes, a new game costs ${num(fixed)}.` : 'You see what a change cost right after it’s done.'}${!fixed && last ? ' ' + `Your last change here used ${num(last)}.` : ''} Balance: <b>${num(st.user?.balance)}</b></p>
+        <label class="pbd-chk"><input type="checkbox" id="pbdNoAsk"> Don't show this again</label>
+        <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>${fixed ? `Build it · ${num(fixed)}` : 'Make the change'}</button><button class="btn" type="button" data-pbd-close>Cancel</button></div>`,
       (box, close) => box.querySelector('[data-ok]').addEventListener('click', () => {
         if (box.querySelector('#pbdNoAsk').checked) { try { localStorage.setItem(askKey, '0'); } catch {} }
         close(true);
@@ -265,21 +263,21 @@
     // Credit history: balance, the "ask before spending" switch, and the ledger grouped by day.
     async function ledger() {
       await st.ready;
-      if (!st.user && !(await signIn(T('Sign in to see your credits', '登录后查看 credits')))) return;
+      if (!st.user && !(await signIn('Sign in to see your credits'))) return;
       let rows = [];
       try { rows = (await getJSON('/api/me/ledger')).entries || []; } catch (e) { toast?.(e.message); return; }
-      const KIND = { trial: ['★', T('Welcome credits', '新账号赠送')], topup: ['', T('Top-up', '充值')], charge: ['✎', T('Generation', '生成')], refund: ['↺', T('Refund', '退款')], adjust: ['±', T('Adjustment', '调整')] };
-      const day = t => { const d = new Date(t), n = new Date(), y = new Date(n - 864e5); return d.toDateString() === n.toDateString() ? T('Today', '今天') : d.toDateString() === y.toDateString() ? T('Yesterday', '昨天') : d.toLocaleDateString(zh ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', year: d.getFullYear() === n.getFullYear() ? undefined : 'numeric' }); };
+      const KIND = { trial: ['★', 'Welcome credits'], topup: ['', 'Top-up'], charge: ['✎', 'Generation'], refund: ['↺', 'Refund'], adjust: ['±', 'Adjustment'] };
+      const day = t => { const d = new Date(t), n = new Date(), y = new Date(n - 864e5); return d.toDateString() === n.toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: d.getFullYear() === n.getFullYear() ? undefined : 'numeric' }); };
       let last = '';
       const list = rows.map(r => {
         const [i, name] = KIND[r.kind] || ['·', r.kind], h = day(r.created), head = h !== last ? `<h4>${h}</h4>` : ''; last = h;
-        const what = r.title ? `${name} · <span data-noi18n>${esc(r.title)}</span>` : name;
-        return `${head}<div class="r"><i>${i || `<img src="${coin(2)}" alt="">`}</i><div><b>${what}</b><span>${new Date(r.created).toLocaleTimeString(zh ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' })}</span></div><em class="${r.delta > 0 ? 'up' : ''}">${r.delta > 0 ? '+' : '−'}${num(Math.abs(r.delta))}</em></div>`;
+        const what = r.title ? `${name} · <span>${esc(r.title)}</span>` : name;
+        return `${head}<div class="r"><i>${i || `<img src="${coin(2)}" alt="">`}</i><div><b>${what}</b><span>${new Date(r.created).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span></div><em class="${r.delta > 0 ? 'up' : ''}">${r.delta > 0 ? '+' : '−'}${num(Math.abs(r.delta))}</em></div>`;
       }).join('');
-      return dialog(`${K('CREDITS', 'CREDITS')}
-        <div class="pbd-big"><div><b>${num(st.user.balance)}</b><span>${T('credits · never expire', 'credits · 不会过期')}</span></div><button class="btn btn-sm" type="button" data-topup>${T('Top up', '充值')}</button></div>
-        <div class="pbd-sw"><div>${T('Ask before spending', '花之前先问我')}<small>${T('Shows how credits work before each change', '每次修改前先说明怎么扣费')}</small></div><button type="button" class="pbd-tog${askOn() ? ' on' : ''}" role="switch" aria-checked="${askOn()}" data-ask aria-label="${T('Ask before spending', '花之前先问我')}"></button></div>
-        <div class="pbd-led">${list || `<p class="pbd-p">${T('Nothing yet.', '还没有记录。')}</p>`}</div>`,
+      return dialog(`${K('CREDITS')}
+        <div class="pbd-big"><div><b>${num(st.user.balance)}</b><span>credits · never expire</span></div><button class="btn btn-sm" type="button" data-topup>Top up</button></div>
+        <div class="pbd-sw"><div>Ask before spending<small>Shows how credits work before each change</small></div><button type="button" class="pbd-tog${askOn() ? ' on' : ''}" role="switch" aria-checked="${askOn()}" data-ask aria-label="Ask before spending"></button></div>
+        <div class="pbd-led">${list || `<p class="pbd-p">Nothing yet.</p>`}</div>`,
       (box, close) => {
         box.querySelector('[data-ask]').addEventListener('click', e => { const b = e.currentTarget, v = !b.classList.contains('on'); b.classList.toggle('on', v); b.setAttribute('aria-checked', v); try { localStorage.setItem(askKey, v ? '1' : '0'); } catch {} });
         box.querySelector('[data-topup]').addEventListener('click', () => { close(null); topUp(); });
@@ -291,18 +289,18 @@
       await st.ready;
       if (!st.user && !(await signIn())) return null;
       const cur = st.user.name || '';
-      return dialog(`${K('PROFILE', '个人资料')}<h2>${T('Your name', '你的名字')}</h2><p class="pbd-p">${T('Shown on games you publish and on leaderboards. Your email is never shown.', '会显示在你发布的游戏和排行榜上。你的邮箱不会公开。')}</p>
-        <form class="pbd-form" id="nmForm"><label class="pbd-l" for="nmIn">${T('Display name', '显示名')} <span class="pbd-cnt" id="nmCnt">${cur.length} / 30</span></label><input id="nmIn" maxlength="30" minlength="2" required value="${esc(cur)}" autocomplete="nickname">
-          <div class="pbd-pv"><img src="brand/gamie-mark.svg?v=5" alt="" width="28" height="28"><span><b>${T('Your game', '你的游戏')}</b><br>${T('by', '作者')} <span id="nmPv" data-noi18n>${esc(cur || 'Player')}</span></span></div>
+      return dialog(`${K('PROFILE')}<h2>Your name</h2><p class="pbd-p">Shown on games you publish and on leaderboards. Your email is never shown.</p>
+        <form class="pbd-form" id="nmForm"><label class="pbd-l" for="nmIn">Display name <span class="pbd-cnt" id="nmCnt">${cur.length} / 30</span></label><input id="nmIn" maxlength="30" minlength="2" required value="${esc(cur)}" autocomplete="nickname">
+          <div class="pbd-pv"><img src="brand/gamie-mark.svg?v=5" alt="" width="28" height="28"><span><b>Your game</b><br>by <span id="nmPv">${esc(cur || 'Player')}</span></span></div>
           <p class="pbd-err" id="nmErr" role="alert"></p>
-          <div class="pbd-acts"><button class="pbd-go" type="submit">${T('Save', '保存')}</button><button class="btn" type="button" data-pbd-close>${T('Cancel', '取消')}</button></div></form>`,
+          <div class="pbd-acts"><button class="pbd-go" type="submit">Save</button><button class="btn" type="button" data-pbd-close>Cancel</button></div></form>`,
       (box, close) => {
         const inp = box.querySelector('#nmIn');
         setTimeout(() => { inp.focus(); inp.select(); }, 50);
         inp.addEventListener('input', () => { box.querySelector('#nmCnt').textContent = `${inp.value.length} / 30`; box.querySelector('#nmPv').textContent = inp.value.trim() || 'Player'; });
         box.querySelector('#nmForm').addEventListener('submit', async e => {
           e.preventDefault(); box.querySelector('#nmErr').textContent = '';
-          try { await getJSON('/api/me', { method: 'PATCH', body: { name: inp.value } }); await refresh(); toast?.(T('Name saved', '名字已保存')); close(true); }
+          try { await getJSON('/api/me', { method: 'PATCH', body: { name: inp.value } }); await refresh(); toast?.('Name saved'); close(true); }
           catch (x) { box.querySelector('#nmErr').textContent = x.message; }
         });
       });
@@ -310,32 +308,32 @@
 
     // Personal access tokens (worker/src/tokens.ts) for the Gamie MCP's publish_game: a coding agent (Claude Code, Codex,
     // Cursor) publishes games to this account with one. A token can only publish and list games, and is shown once.
-    const copyText = t => { try { navigator.clipboard.writeText(t).then(() => toast?.(T('Copied', '已复制')), () => {}); } catch {} };
+    const copyText = t => { try { navigator.clipboard.writeText(t).then(() => toast?.('Copied'), () => {}); } catch {} };
     async function tokens() {
       await st.ready;
-      if (!st.user && !(await signIn(T('Sign in to make an access token for your coding agent.', '登录后可以给你的编程 agent 生成访问令牌。')))) return;
-      const when = t => t ? new Date(t).toLocaleDateString(zh ? 'zh-CN' : 'en-US') : T('never', '从未');
+      if (!st.user && !(await signIn('Sign in to make an access token for your coding agent.'))) return;
+      const when = t => t ? new Date(t).toLocaleDateString('en-US') : 'never';
       // the live server is the MCP's default; a local or preview server has to be named
       const cfg = tk => JSON.stringify({ mcpServers: { gamie: { command: 'npx', args: ['-y', 'github:rexgu9911/playbook-mcp'], env: { GAMIE_TOKEN: tk, ...(api === 'https://api.gamie.io' ? {} : { GAMIE_CREATE_API: api }) } } } }, null, 2);
-      return dialog(`${K('CODING AGENTS', '编程 AGENT')}<h2>${T('Access tokens', '访问令牌')}</h2>
-        <p class="pbd-p">${T('Let your coding agent publish games to your Gamie account: the Gamie MCP has a publish_game tool. A token can only publish and list your games. It can’t spend credits or change your account, and you can revoke it anytime.', '让你的编程 agent 把游戏发布到你的 Gamie 账号：Gamie MCP 有一个 publish_game 工具。令牌只能发布和列出你的游戏，不能花 credits，也不能改账号，随时可以撤销。')}</p>
-        <form class="pbd-form pbd-tk-new" id="tkNew"><label class="pbd-l" for="tkName">${T('Name', '名称')}</label><div class="pbd-row"><input id="tkName" maxlength="40" placeholder="${T('e.g. Claude Code on my laptop', '比如：笔记本上的 Claude Code')}"><button class="btn btn-accent" type="submit">${T('Make a token', '生成令牌')}</button></div></form>
+      return dialog(`${K('CODING AGENTS')}<h2>Access tokens</h2>
+        <p class="pbd-p">Let your coding agent publish games to your Gamie account: the Gamie MCP has a publish_game tool. A token can only publish and list your games. It can’t spend credits or change your account, and you can revoke it anytime.</p>
+        <form class="pbd-form pbd-tk-new" id="tkNew"><label class="pbd-l" for="tkName">Name</label><div class="pbd-row"><input id="tkName" maxlength="40" placeholder="e.g. Claude Code on my laptop"><button class="btn btn-accent" type="submit">Make a token</button></div></form>
         <div id="tkOnce" hidden></div>
         <div class="pbd-led" id="tkList"></div>
         <p class="pbd-err" id="tkErr" role="alert"></p>
-        <p class="pbd-fine">${T('Setup and examples: ', '安装和示例：')}<a class="link" href="${location.pathname}#/mcp" target="_blank" rel="noopener">${T('Gamie MCP', 'Gamie MCP')}</a></p>`,
+        <p class="pbd-fine">Setup and examples: <a class="link" href="${location.pathname}#/mcp" target="_blank" rel="noopener">Gamie MCP</a></p>`,
       box => {
         const err = m => { box.querySelector('#tkErr').textContent = m || ''; };
         const draw = async () => {
           let rows = []; try { rows = (await getJSON('/api/me/tokens')).tokens || []; } catch (e) { err(e.message); }
-          box.querySelector('#tkList').innerHTML = rows.length ? rows.map(r => `<div><span><b data-noi18n>${esc(r.name)}</b><small><code data-noi18n>${esc(r.prefix)}…</code> · ${T('made', '创建于')} ${when(r.created)} · ${T('last used', '上次使用')} ${when(r.lastUsed)}</small></span><button class="link" data-revoke="${esc(r.id)}">${T('Revoke', '撤销')}</button></div>`).join('') : `<p class="muted small">${T('No tokens yet.', '还没有令牌。')}</p>`;
+          box.querySelector('#tkList').innerHTML = rows.length ? rows.map(r => `<div><span><b>${esc(r.name)}</b><small><code>${esc(r.prefix)}…</code> · made ${when(r.created)} · last used ${when(r.lastUsed)}</small></span><button class="link" data-revoke="${esc(r.id)}">Revoke</button></div>`).join('') : `<p class="muted small">No tokens yet.</p>`;
         };
         box.querySelector('#tkNew').addEventListener('submit', async e => {
           e.preventDefault(); err('');
           try {
             const j = await getJSON('/api/me/tokens', { method: 'POST', body: { name: box.querySelector('#tkName').value.trim() } });
             const once = box.querySelector('#tkOnce'); once.hidden = false;
-            once.innerHTML = `<div class="pbd-once"><b>${T('Copy it now. It is shown only once.', '现在就复制，它只显示这一次。')}</b><div class="cmd"><code data-noi18n>${esc(j.token)}</code><button class="copy" data-cp="tok">${T('Copy', '复制')}</button></div><span>${T('Add it to your MCP client’s config (never paste it into a chat):', '把它加进 MCP 客户端的配置里（不要贴进对话）：')}</span><pre data-noi18n>${esc(cfg(j.token))}</pre><button class="link" data-cp="cfg">${T('Copy the config', '复制配置')}</button></div>`;
+            once.innerHTML = `<div class="pbd-once"><b>Copy it now. It is shown only once.</b><div class="cmd"><code>${esc(j.token)}</code><button class="copy" data-cp="tok">Copy</button></div><span>Add it to your MCP client’s config (never paste it into a chat):</span><pre>${esc(cfg(j.token))}</pre><button class="link" data-cp="cfg">Copy the config</button></div>`;
             once.querySelector('[data-cp="tok"]').addEventListener('click', () => copyText(j.token));
             once.querySelector('[data-cp="cfg"]').addEventListener('click', () => copyText(cfg(j.token)));
             box.querySelector('#tkName').value = ''; draw();
@@ -343,7 +341,7 @@
         });
         box.querySelector('#tkList').addEventListener('click', async e => {
           const b = e.target.closest('[data-revoke]'); if (!b) return;
-          if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = T('Revoke?', '确定撤销？'); return; }
+          if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Revoke?'; return; }
           try { await req(`/api/me/tokens/${b.dataset.revoke}`, { method: 'DELETE' }); draw(); } catch (x) { err(x.message); }
         });
         draw();
@@ -374,7 +372,7 @@
 
     async function signOut() {
       try { await req('/api/auth/signout', { method: 'POST' }); } catch {}
-      setToken(null); st.user = null; await forgetLocal(); emit(); toast?.(T('Signed out', '已退出'));
+      setToken(null); st.user = null; await forgetLocal(); emit(); toast?.('Signed out');
     }
 
     return {

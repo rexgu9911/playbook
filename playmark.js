@@ -1,5 +1,5 @@
 // Gamie playable wordmark (2026-12-03, prototype p26). Loaded on demand by app.js for the home page.
-// mount(host, hint, { zh, calm }) draws the logo into host and the controls hint into hint; returns { destroy, cheer }.
+// mount(host, hint, { calm }) draws the logo into host and the controls hint into hint; returns { destroy, cheer }.
 // Needs window.GamieArcade (arcade.js) for the pixel mascot and coin sprites.
 // ---------- the logo you can play ----------
 // The real wordmark (the i is the joystick). Every letter is drawn N+1 times: grey copies behind it make a 3D block whose
@@ -8,7 +8,7 @@
 // space to jump, drop into the i's pit and hop out, grab the coins. Left alone, the little one plays by itself.
 export function mount(host, hint, opt = {}) {
   if (!host || !window.GamieArcade) return null;
-  const ZH = !!opt.zh, CALM = !!opt.calm, T = (en, zh) => (ZH ? zh : en);
+  const CALM = !!opt.calm;
   const $ = s => host.querySelector(s);
   const NS = 'http://www.w3.org/2000/svg';
   const LET = {
@@ -65,7 +65,7 @@ export function mount(host, hint, opt = {}) {
   const fx = [];
   const puff = (x, y, col, n) => { for (let i = 0; i < n; i++) { const el = document.createElementNS(NS, 'rect'); el.setAttribute('width', 2); el.setAttribute('height', 2); el.setAttribute('fill', col); fxG.appendChild(el); const a = Math.random() * 6.28, v = .6 + Math.random() * 1.6; fx.push({ el, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, t: 0 }); } };
   const TOUCH = matchMedia('(pointer: coarse)').matches;
-  const setHint = () => { hint.innerHTML = coins ? `${T('COINS', '金币')} <b>× ${coins}</b>` : TOUCH ? T('DRAG THE <b>JOYSTICK</b> · TAP THE BALL TO JUMP', '拖动<b>摇杆</b> · 点一下球起跳') : T('DRAG THE <b>JOYSTICK</b> · <span class="k">←</span><span class="k">→</span> · <span class="k">SPACE</span>', '拖动<b>摇杆</b> · <span class="k">←</span><span class="k">→</span> 移动 · <span class="k">空格</span> 跳'); };
+  const setHint = () => { hint.innerHTML = coins ? `COINS <b>× ${coins}</b>` : TOUCH ? 'DRAG THE <b>JOYSTICK</b> · TAP THE BALL TO JUMP' : 'DRAG THE <b>JOYSTICK</b> · <span class="k">←</span><span class="k">→</span> · <span class="k">SPACE</span>'; };
   setHint();
   const now = () => performance.now();
   let last = now(), seen = true, t = 0;

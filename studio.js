@@ -2,7 +2,7 @@
 // Loaded on demand by app.js for #/studio. Everything a person makes here is theirs (CC0-style: no strings).
 //   PB_STUDIO.mountSfx(root, host)      sound effects: presets, sliders, WAV export, copy-paste game code
 //   PB_STUDIO.mountSprites(root, host)  pixel sprites: seeded generator, animation frames, PNG sheet + manifest
-// host = { esc, toast, track, apply }  (apply = Chinese interface pass on new DOM)
+// host = { esc, toast, track }
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -158,7 +158,7 @@ ${playbookSfx.toString()}
     const remember = () => {
       recent.unshift({ p: { ...p }, name }); recent.length = Math.min(recent.length, 8);
       $('#sxRecent', root).innerHTML = recent.map((r, i) => `<button class="chip" data-recent="${i}">${esc(r.name)}</button>`).join('');
-      host.apply?.($('#sxRecent', root));
+      
     };
     const set = (np, nm) => { p = tidy(np); if (nm) name = nm; sync(); play(); remember(); };
     root.addEventListener('click', e => {
@@ -180,7 +180,7 @@ ${playbookSfx.toString()}
     });
     root.addEventListener('change', e => { if (e.target.dataset.k) { play(); } if (e.target === nameIn) name = fileName(nameIn.value); });
     sync();
-    host.apply?.(root);
+    
   }
 
   // ======================= pixel sprites =======================
@@ -330,7 +330,7 @@ const ${m.name.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/^[^
     });
     $('#spPal', root).addEventListener('change', e => { st.pal = e.target.value; batch(); });
     batch();
-    host.apply?.(root);
+    
   }
 
 
@@ -459,7 +459,7 @@ const ${m.name.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/^[^
     $('#muName', root).addEventListener('change', e => { st.name = fileName(e.target.value); });
     const watch = setInterval(() => { if (!root.isConnected) { stop(); clearInterval(watch); } }, 500);   // stop the loop when you leave the page
     build();
-    host.apply?.(root);
+    
   }
 
   // ======================= asset pack =======================
@@ -559,8 +559,8 @@ Tell your coding agent: "Use the assets in this folder. playbook-assets.js shows
       const list = pack.get();
       root.innerHTML = `<div class="pk-head"><div><h2>Your asset pack</h2><p>${list.length ? 'Saved in this browser. Download it as one zip: files, a manifest and code to load them.' : 'Add sounds and sprites with "Add to pack". They stay in this browser until you download them as one zip.'}</p></div>
         ${list.length ? `<div class="sx-row"><button class="btn btn-accent" data-pk="zip">Download pack (.zip)</button><button class="btn" data-pk="clear">Clear</button></div>` : ''}</div>
-        ${list.length ? `<ul class="pk-list">${list.map((it, i) => `<li><span class="pk-kind">${{ sfx: 'Sound', music: 'Music', sprite: 'Sprite' }[it.kind] || it.kind}</span><b data-noi18n>${esc(it.name)}</b><button class="pk-x" data-pk-rm="${i}" aria-label="Remove ${esc(it.name)}">×</button></li>`).join('')}</ul>` : ''}`;
-      host.apply?.(root);
+        ${list.length ? `<ul class="pk-list">${list.map((it, i) => `<li><span class="pk-kind">${{ sfx: 'Sound', music: 'Music', sprite: 'Sprite' }[it.kind] || it.kind}</span><b>${esc(it.name)}</b><button class="pk-x" data-pk-rm="${i}" aria-label="Remove ${esc(it.name)}">×</button></li>`).join('')}</ul>` : ''}`;
+      
     };
     root.addEventListener('click', async e => {
       const rm = e.target.closest('[data-pk-rm]'); if (rm) { const l = pack.get(); l.splice(+rm.dataset.pkRm, 1); pack.set(l); return; }

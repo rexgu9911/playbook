@@ -1222,7 +1222,7 @@ html[lang="zh-CN"] .tag, html[lang="zh-CN"] .chip.hot { letter-spacing: .04em; }
   .adm-cover.off { display: none; }
   .adm-log li { grid-template-columns: minmax(0, 1fr) auto; }
   .adm-log .adm-when { grid-area: 1 / 1; } .adm-log b { grid-area: 1 / 2; text-align: right; }
-  .adm-log li > span[data-noi18n]:not(.adm-who) { grid-area: 2 / 1; } .adm-log .adm-who { grid-area: 2 / 2; text-align: right; }
+  .adm-log .adm-tgt { grid-area: 2 / 1; } .adm-log .adm-who { grid-area: 2 / 2; text-align: right; }
   .adm-log em { grid-area: 3 / 1 / 4 / 3; }
 }
 
