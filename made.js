@@ -24,7 +24,7 @@ window.PB_MADE = [
   "platform": "both",
   "mode": "arcade",
   "model": "Claude Opus 5.5",
-  "v": 1
+  "v": 2
  },
  {
   "id": "neon-fare",
@@ -47,7 +47,7 @@ window.PB_MADE = [
   "platform": "both",
   "mode": "arcade",
   "model": "Claude Opus 5.5",
-  "v": 1
+  "v": 2
  },
  {
   "id": "yard-siege",
@@ -70,7 +70,7 @@ window.PB_MADE = [
   "platform": "computer",
   "mode": "arcade",
   "model": "Claude Opus 5.5",
-  "v": 1
+  "v": 2
  },
  {
   "id": "neon-lanes",

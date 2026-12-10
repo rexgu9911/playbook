@@ -562,7 +562,7 @@
       const m = demos.find(x => x.id === id) || demos[0]; if (!m) return;
       $('#inNow').textContent = m.title;
       $('#inScreen').innerHTML = play
-        ? `<iframe src="made/${m.id}.html?v=${m.v || 1}" title="${esc(m.title)}" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`
+        ? `<iframe src="made/${m.id}.html?v=${m.v || 1}" title="${esc(m.title)}" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`
         : `<button class="in-start" data-start="${m.id}"><img src="made/covers/${m.id}-art.webp" alt=""><span>${PIX('play', 4)}PRESS START</span></button>`;
       $('#inReceipt').innerHTML = `
         <span class="in-k">THE PROMPT</span>
@@ -1280,7 +1280,7 @@
       track(`made-play/${m.id}`, '', true); played(key);
       const th = $('#gxTh');
       th.classList.add('playing');
-      th.innerHTML = `<iframe id="game" src="made/${m.id}.html?v=${m.v || 1}" title="${esc(m.title)}" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`;
+      th.innerHTML = `<iframe id="game" src="made/${m.id}.html?v=${m.v || 1}" title="${esc(m.title)}" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`;
       const f = $('#game'); f.focus();
       $('#gxActs').insertAdjacentHTML('beforeend', gxIc('data-gxredo', icon.redo, 'Restart') + gxIc('data-gxfull', icon.full, 'Full screen'));
       $('[data-gxredo]').onclick = () => { f.src = f.src; f.focus(); };

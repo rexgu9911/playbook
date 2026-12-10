@@ -106,7 +106,8 @@ document.addEventListener('click', ev => {
     return;
   }
   const p = ev.target.closest('[data-load]'); if (p) {
-    const f = document.createElement('iframe'); f.src = p.dataset.load; f.title = p.dataset.title; f.allow = 'autoplay; fullscreen; gamepad';
+    const f = document.createElement('iframe'); f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');   // like published games: an opaque origin
+    f.src = p.dataset.load; f.title = p.dataset.title; f.allow = 'autoplay; fullscreen; gamepad';
     f.setAttribute('allowfullscreen', ''); p.replaceWith(f); f.focus();
   }
 });
