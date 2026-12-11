@@ -1967,10 +1967,8 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
    game card, the asset list) and the ending. Orange stays the one action: Approve / Play. ===== */
 .s3b-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; width: 100%; padding: 14px 16px; border-radius: var(--rad-panel); background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line); }
 .s3b-entry-t { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body); color: #fff; }
-.s3b-entry-d, .s3b-entry-p { grid-column: 1; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }
-.s3b-entry-p { font-family: var(--mono); color: var(--g11); }
+.s3b-entry-d { grid-column: 1; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }
 .s3b-entry .s3-btn { grid-column: 2; grid-row: 1 / span 3; }
-.s3b-entry-err { grid-column: 1 / -1; text-align: left; }
 .s3b-beta { padding: 3px 6px; border-radius: var(--rad-tag); background: var(--k-s3); font: 500 var(--fs-small)/1 var(--mono); color: var(--g11); }
 .s3b { display: grid; gap: 16px; width: min(560px, 100%); }
 .s3b .empty { margin: 0; }
@@ -2028,4 +2026,20 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
   .s3b-src { justify-items: start; text-align: left; }
   .s3b-steps li { padding: 6px 8px; gap: 8px; }
   .s3b-end .s3-acts .s3-go { flex: 1 0 100%; }
+}
+
+/* Standard / Ultra switch on the start screen's idea box (2026-12-11; Ultra = big mode, beta accounts only) */
+.s3b-mode { display: inline-flex; gap: 2px; margin-left: 4px; padding: 3px; border-radius: var(--rad-btn); background: var(--k-s2); box-shadow: inset 0 0 0 1px var(--k-line-2); }
+.s3b-mode button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: var(--rad-tag); background: transparent; color: var(--g10); font: 500 var(--fs-small)/1 var(--body); cursor: pointer; transition: background .12s, color .12s; }
+.s3b-mode button:hover { color: #fff; }
+.s3b-mode button.on { background: var(--k-s4); color: #fff; }
+.s3b-mode .s3b-beta { padding: 2px 5px; font-size: 10px; }
+.s3b-hint { display: grid; gap: 4px; width: 100%; margin-top: -4px; padding: 0 14px; }
+.s3b-hint p { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }
+.s3b-hint b { font-weight: 600; color: #fff; }
+.s3b-hint .s3-err-line { font-size: var(--fs-small); text-align: left; }
+@media (max-width: 640px) {
+  .s3-idea-row:has(> .s3b-mode) { flex-wrap: wrap; }
+  .s3b-mode { order: -1; flex: 1 0 100%; margin: 0 0 6px; }
+  .s3b-mode button { flex: 1; }
 }

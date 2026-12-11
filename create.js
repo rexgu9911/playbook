@@ -692,7 +692,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // answers 404 while BIG_MODE is off; starting answers 403 for accounts outside the beta). The build is remembered in this
     // browser ('pb-build': id, project, credits held, title) so leaving the page and coming back picks it up again.
     const BIG_KEY = 'pb-build', BIG_END = ['delivered', 'delivered_with_warnings', 'stopped', 'failed', 'expired'];
-    const big = { ok: null, est: null, estFor: '', view: null, show: false, busy: false, err: '', t: 0, ans: [], style: 0, gate: '', sig: '', seq: 0, seen: false };
+    const big = { ok: null, est: null, estFor: '', view: null, show: false, busy: false, err: '', t: 0, ans: [], style: 0, gate: '', sig: '', seq: 0, seen: false, mode: 'standard' };
     const bigSaved = () => { try { const v = JSON.parse(localStorage.getItem(BIG_KEY) || 'null'); return v && /^b_[a-z0-9]{6,40}$/.test(v.id || '') && (!v.user || !cloud?.user || v.user === cloud.user.id) ? v : null; } catch { return null; } };   // another account's build stays hidden (and remembered)
     const bigSave = v => { try { v ? localStorage.setItem(BIG_KEY, JSON.stringify(v)) : localStorage.removeItem(BIG_KEY); } catch {} };
     const bigEnded = v => BIG_END.includes(v?.status);
@@ -720,23 +720,41 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       }
       if (key === big.estFor) drawBigEntry();
     }
+    // Standard / Ultra (2026-12-11, after HolyMolly's "Build mode"): Ultra shows only to accounts the server lets build
+    const bigOn = () => !!(cloud?.user && big.ok && big.est);
+    const ultra = () => big.mode === 'ultra' && bigOn();
+    const bigModeHTML = () => bigOn() ? `<span class="s3b-mode" id="bigMode" role="group" aria-label="Build mode">${[['standard', 'Standard'], ['ultra', 'Ultra']].map(([k, n]) => {
+        const on = k === 'ultra' ? ultra() : !ultra();
+        return `<button type="button" data-bmode="${k}" class="${on ? 'on' : ''}" aria-pressed="${on}">${n}${k === 'ultra' ? '<span class="s3b-beta">Beta</span>' : ''}</button>`;
+      }).join('')}</span>` : '<span id="bigMode" hidden></span>';
+    // the idea box's button: Standard plans (free when the server says so); Ultra builds, with its usual cost on it
+    const goHTML = () => {
+      if (!ultra()) return `Plan it${freePlan() ? '<small>free</small>' : ''}`;
+      const e = big.est;
+      return `Build it${e.free ? '<small>free</small>' : e.unavail ? '' : `<small>≈${bigNum(e.expect)}</small>`}`;
+    };
+    const goOff = () => !st.models.length || (ultra() && (big.busy || !!big.est.unavail));
+    // under the box: a build already under way, or what the picked mode does
     const bigEntryHTML = () => {
       const s = bigSaved();
-      if (s && cloud?.user) return `<div class="s3b-entry" id="bigEntry"><span class="s3b-entry-t"><b>Big game</b><span class="s3b-beta">Beta</span></span>
-          <span class="s3b-entry-d">${esc(s.title || 'Your big game')} ${big.view && bigEnded(big.view) ? 'has ended. See how it went.' : 'is still being built, or waiting for you.'}</span><button type="button" class="s3-btn" data-big="show">Open it</button></div>`;
+      if (s && cloud?.user) return `<div class="s3b-entry" id="bigEntry"><span class="s3b-entry-t"><b>Ultra</b><span class="s3b-beta">Beta</span></span>
+          <span class="s3b-entry-d">${esc(s.title || 'Your game')} ${big.view && bigEnded(big.view) ? 'has ended. See how it went.' : 'is still being built, or waiting for you.'}</span><button type="button" class="s3-btn" data-big="show">Open it</button></div>`;
+      if (!bigOn()) return '<div id="bigEntry" hidden></div>';
       const e = big.est;
-      if (!e) return '<div id="bigEntry" hidden></div>';
-      return `<div class="s3b-entry" id="bigEntry">
-          <span class="s3b-entry-t"><b>Big game</b><span class="s3b-beta">Beta</span></span>
-          <span class="s3b-entry-d">A larger 3D game, made in steps. You approve the design and the asset list, then it writes, tests and fixes the game on our server.</span>
-          ${e.unavail ? `<span class="s3b-entry-d">${esc(e.unavail)}</span>` : `<span class="s3b-entry-p">${e.free ? 'Free with the demo model' : `About ${bigNum(e.expect)} credits, at most ${bigNum(e.max)}`}</span>`}
-          <button type="button" class="s3-btn" data-big="start" ${big.busy || e.unavail ? 'disabled' : ''}>Build a big game</button>
-          ${big.err ? `<p class="s3-err-line s3b-entry-err">${esc(big.err)}</p>` : ''}
-        </div>`;
+      return `<div class="s3b-hint" id="bigEntry">${ultra()
+          ? `<p><b>Ultra</b> · A larger, more detailed 3D game, built and tested in stages. You approve the design and the asset list along the way.${e.free ? '' : e.unavail ? '' : ` Usually about ${bigNum(e.expect)} credits, at most ${bigNum(e.max)}.`}</p>${e.unavail ? `<p class="s3-err-line">${esc(e.unavail)}</p>` : ''}`
+          : '<p><b>Standard</b> · A complete game in one pass. You review the plan first.</p>'}
+        ${big.err ? `<p class="s3-err-line">${esc(big.err)}</p>` : ''}</div>`;
     };
-    const drawBigEntry = () => { const el = $('#bigEntry', root); if (el) el.outerHTML = bigEntryHTML(); };
+    const drawBigEntry = () => {
+      const el = $('#bigEntry', root); if (el) el.outerHTML = bigEntryHTML();
+      const m = $('#bigMode', root); if (m) m.outerHTML = bigModeHTML();
+      const g = $('[data-wiz-start]', root); if (g) { g.innerHTML = goHTML(); g.disabled = goOff(); }
+    };
+    // the idea box's button and Enter: plan a Standard game, or start an Ultra build
+    const goStart = () => ultra() ? bigStart() : startPlanning();
     // before starting: what it usually costs, the most, and what is held while it runs (DESIGN.md: see the price before spending)
-    const bigConfirm = e => cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>Build a big game</h2>
+    const bigConfirm = e => cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>Build with Ultra</h2>
         <p class="pbd-p">First it writes a design and waits for you to approve it, then the asset list. After that it writes, test-plays and fixes the game on our server.</p>
         <div class="pbd-price">
           <div><i>≈</i>Usually<b>about ${bigNum(e.expect)}</b></div>
@@ -752,7 +770,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!idea) { $('#crIdea', root)?.focus(); return; }
       w.idea = idea;
       if (!cloud) return;
-      if (!cloud.user && !(await cloud.signIn('Sign in to build a big game', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
+      if (!cloud.user && !(await cloud.signIn('Sign in to build with Ultra', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
       await bigEstimate();
       const e = big.est;
       if (!e) { if (big.ok !== false) { big.err = 'Can’t get the price right now. Try again.'; drawBigEntry(); } return; }
@@ -771,7 +789,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       } catch (x) {
         if (x.status === 403) { big.ok = false; big.est = null; }
         big.err = x.status === 402 ? 'Not enough credits to hold for this build. Top up to start it.'
-          : x.status === 403 ? 'Big games aren’t open for your account yet.'
+          : x.status === 403 ? 'Ultra isn’t open for your account yet.'
           : x.status === 0 ? 'Can’t reach Gamie. Check your connection.'
           : MODEL_CODES.includes(x.data?.code) ? unavailText(x.data) : x.message;
         if (x.status === 402) cloud.topUp({ need: e.hold });
@@ -787,7 +805,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         const r = ((await cloud.getJSON('/api/build')).builds || []).find(b => b.running && /^b_[a-z0-9]{6,40}$/.test(b.id || ''));
         if (!r) return false;
         const idea = String(r.idea || '');
-        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: idea.replace(/\s+/g, ' ').slice(0, 60) || 'Your big game', idea, at: +r.created || Date.now() });
+        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: idea.replace(/\s+/g, ' ').slice(0, 60) || 'Your game', idea, at: +r.created || Date.now() });
         big.view = null; big.gate = ''; big.sig = '';
         return true;
       } catch { return false; }
@@ -815,8 +833,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (v.waiting && v.waiting !== big.gate) { big.ans = (v.design?.plan?.questions || []).map(q => q.recommended ?? 0); big.style = 0; big.err = ''; }
         big.gate = v.waiting || '';
         if (v.design?.plan?.title && v.design.plan.title !== s.title) bigSave({ ...s, title: v.design.plan.title });
-        if (was && v.waiting && !was.waiting) notifyDone('Your big game needs you', v.waiting === 'design' ? 'Approve the design to go on.' : 'Approve the asset list to go on.');
-        if (was && bigEnded(v) && !bigEnded(was)) notifyDone(v.delivered ? 'Your big game is ready' : 'Your big game has ended', bigSaved()?.title || '');
+        if (was && v.waiting && !was.waiting) notifyDone('Your Ultra build needs you', v.waiting === 'design' ? 'Approve the design to go on.' : 'Approve the asset list to go on.');
+        if (was && bigEnded(v) && !bigEnded(was)) notifyDone(v.delivered ? 'Your game is ready' : 'Your Ultra build has ended', bigSaved()?.title || '');
         if (bigEnded(v) && v.settled && !(was && bigEnded(was) && was.settled)) cloud.refresh().catch(() => {});   // what was charged or given back
         big.view = v;
       }
@@ -844,12 +862,12 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     const bigHTML = () => {
       const v = big.view;
-      if (!v) return `<div class="s3b-root s3b"><div class="empty is-loading"><b>Loading your big game…</b>${PX3}</div></div>`;
+      if (!v) return `<div class="s3b-root s3b"><div class="empty is-loading"><b>Loading your Ultra build…</b>${PX3}</div></div>`;
       if (v.waiting === 'design' && v.design?.plan) return bigDesignHTML(v);
       if (v.waiting === 'manifest' && v.assets) return bigAssetsHTML(v);
       return bigEnded(v) ? bigEndHTML(v) : bigRunHTML(v);
     };
-    const bigHead = (v, state) => `<div class="s3-mini"><span class="s3-mini-art glow">${crew(state)}</span><div><b>${esc(bigSaved()?.title || 'Your big game')}</b><span>Big game · Beta${modelName(v.model) ? ` · ${esc(modelName(v.model))}` : ''}</span></div></div>`;
+    const bigHead = (v, state) => `<div class="s3-mini"><span class="s3-mini-art glow">${crew(state)}</span><div><b>${esc(bigSaved()?.title || 'Your game')}</b><span>Ultra · Beta${modelName(v.model) ? ` · ${esc(modelName(v.model))}` : ''}</span></div></div>`;
     const waitLine = v => v.waitUntil ? `<span class="s3b-until">Waits for you until ${esc(new Date(v.waitUntil).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</span>` : '';
     const bigNow = v => {
       if (v.stopping) return 'Stopping after this step';
@@ -891,7 +909,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         ...(p.questions || []).map((q, i) => { const cur = big.ans[i] ?? q.recommended ?? 0; return cardRow(`bq${i}`, esc(q.topic || 'Choice'), q.options[cur], q.options.map((o, j) => [j, o, j === cur])); })].join('');
       return `<div class="s3b-root s3-card s3b-card">
         <div class="s3-art"><span class="s3-art-crew">${crew()}</span>
-          <div class="s3-name">${esc(p.title)}</div><div class="s3-tags">${['Big game', p.genre, style?.name].filter(Boolean).map(esc).join(' · ')}</div></div>
+          <div class="s3-name">${esc(p.title)}</div><div class="s3-tags">${['Ultra', p.genre, style?.name].filter(Boolean).map(esc).join(' · ')}</div></div>
         <div class="s3-body">
           <div class="s3b-gate"><span class="s3b-k">Approve 1 of 2 · the design</span>${waitLine(v)}</div>
           <p class="s3-sum">${esc(p.summary)}</p>
@@ -943,13 +961,13 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     const bigEndHTML = v => {
       const o = v.outcome || {}, got = !!v.delivered, warn = (o.warnings || []).filter(Boolean);
-      const head = { delivered: 'Your big game is ready', delivered_with_warnings: 'Ready, with a few known problems', stopped: got ? 'Stopped. Here’s the best version so far' : 'Stopped before a version was ready',
+      const head = { delivered: 'Your game is ready', delivered_with_warnings: 'Ready, with a few known problems', stopped: got ? 'Stopped. Here’s the best version so far' : 'Stopped before a version was ready',
         failed: 'This build didn’t work', expired: 'This build stopped waiting for you' }[v.status] || 'This build has ended';
       const why = v.status === 'failed' || v.status === 'expired' ? BIG_WHY[o.reason] || (/_failed$/.test(o.reason || '') ? `The ${bigStepName(o.reason.replace(/_failed$/, '')).toLowerCase()} step kept failing.` : '') : '';
       const n = got ? v.delivered.projectVersion + 1 : 0;
       return `<div class="s3b-root s3b s3b-end ${v.status === 'delivered' ? 'win' : ''}">
         ${v.status === 'delivered' ? `<span class="s3-ready-crew glow">${crew('done')}</span><span class="s3-clear">STAGE CLEAR</span>` : `<span class="s3-fail-art">${crew(got ? 'done' : '')}</span>`}
-        <h3>${esc(bigSaved()?.title || 'Your big game')}</h3>
+        <h3>${esc(bigSaved()?.title || 'Your game')}</h3>
         <p class="s3b-headline">${esc(head)}</p>
         ${why ? `<p class="s3b-why">${esc(why)}</p>` : ''}
         ${warn.length ? `<div class="s3b-warn"><b>Known problems</b><ul>${warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small>Ask for fixes in the studio, like any change.</small></div>` : ''}
@@ -1074,13 +1092,13 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           <div class="s3-idea-row">${refHTML(w.ref, 'wiz')}
             ${tool('attach-wiz', 'image', w.ref ? 'Change the image' : 'Add a reference image', 'data-attach="wiz"')}
             ${tool('assets', 'assets', assetLabel())}
-            <span class="s3-sp"></span><span data-mslot></span>
-            <button type="button" class="s3-go" data-wiz-start ${ready ? '' : 'disabled'}>Plan it${freePlan() ? `<small>free</small>` : ''}</button>
+            ${bigModeHTML()}<span class="s3-sp"></span><span data-mslot></span>
+            <button type="button" class="s3-go" data-wiz-start ${goOff() ? 'disabled' : ''}>${goHTML()}</button>
           </div>
         </div>
+        ${bigEntryHTML()}
         ${errLine(w)}
         ${ready ? '' : `<p class="s3-err-line">The studio server is offline.</p>`}
-        ${bigEntryHTML()}
         ${host.genres?.length ? `<div class="s3-genres${gi >= hideAt ? ' all' : ''}" role="group" aria-label="Start from a genre">${host.genres.map((g, i) => `<button type="button" class="s3-gen ${w.genre === g.id ? 'on' : ''}${i >= hideAt ? ' s3-gx' : ''}" data-genre="${g.id}" style="--c:${CREW_COL[GENRE_CREW[g.id] || 'gamie']}">${crew('', GENRE_CREW[g.id] || 'gamie')}<span>${esc(g.name[0].replace(/^3D\s*(.)/, (_, c) => c.toUpperCase()))}</span></button>`).join('')}${host.genres.length > hideAt ? `<button type="button" class="s3-gen s3-more" data-act="genres">More${icon('chev')}</button>` : ''}</div>` : ''}
         ${tplGrid()}
       </div>`;
@@ -1850,7 +1868,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     });
     root.addEventListener('change', e => { if (e.target.matches('[data-ask]')) cloud?.setAsk(e.target.checked); });
     root.addEventListener('keydown', e => {
-      if (e.target.id === 'crIdea' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); startPlanning(); return; }
+      if (e.target.id === 'crIdea' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); goStart(); return; }
       const row = e.target.closest?.('[data-row]'); if (row && (e.key === 'Enter' || e.key === ' ') && e.target === row) { e.preventDefault(); row.click(); return; }
       if (e.key === 'Escape') { if (st.point) setPoint(false); else if (st.hist || st.tune) { st.hist = st.tune = false; drawDrawers(); } closeAdd(); }
     });
@@ -1893,6 +1911,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         else if (bg === 'new' || bg === 'again') bigLeave(bg === 'again');
         return;
       }
+      const bm = e.target.closest('[data-bmode]'); if (bm) { big.mode = bm.dataset.bmode === 'ultra' ? 'ultra' : 'standard'; big.err = ''; drawBigEntry(); return; }
       const bs = e.target.closest('[data-bstyle]'); if (bs) { big.style = +bs.dataset.bstyle; drawBig(true); return; }
       const bp = e.target.closest('[data-pick^="bq"]'); if (bp) { const [k, v] = bp.dataset.pick.split(':'); big.ans[+k.slice(2)] = +v; drawBig(true); return; }
       // the card: open a row to see the other choices, pick one, pick a look, build
@@ -1906,7 +1925,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       }
       const row = e.target.closest('[data-row]'); if (row) { const on = !row.classList.contains('open'); $$('[data-row].open', root).forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); }); row.classList.toggle('open', on); row.setAttribute('aria-expanded', on); return; }
       const ws = e.target.closest('[data-style]'); if (ws) { st.wiz.style = +ws.dataset.style; drawView(); return; }
-      if (e.target.closest('[data-wiz-start]')) { startPlanning(); return; }
+      if (e.target.closest('[data-wiz-start]')) { goStart(); return; }
       if (e.target.closest('[data-wiz-edit]')) { st.wiz.step = 'idea'; st.wiz.err = ''; drawMsgs(); return; }
       if (e.target.closest('[data-wiz-build]')) { buildFromWizard(); return; }
       const rc = e.target.closest('[data-recipe]'); if (rc) { if (st.busy) { host.toast('Wait for the current generation to finish, or stop it first.'); return; } await fromRecipe(rc.dataset.recipe); return; }
