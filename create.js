@@ -41,6 +41,7 @@ addEventListener('error',function(e){s((e.message||'Script error')+(e.lineno?' (
 addEventListener('unhandledrejection',function(e){var r=e.reason;s('Unhandled promise rejection: '+(r&&r.message||r))});
 var ce=console.error;console.error=function(){s([].slice.call(arguments).join(' '));return ce.apply(console,arguments)};
 var raf=window.requestAnimationFrame;window.requestAnimationFrame=function(cb){return raf.call(window,function(t){frames++;cb(t)})};
+var up=0,ft=setInterval(function(){if(document.readyState!=='complete'||document.querySelector('.gm-load'))return;up++;var c=document.querySelector('canvas');if(frames>2||(!c&&up>1)||up>10){clearInterval(ft);try{P.postMessage({__pbGame:'first'},'*')}catch(e){}}},300);
 var ael=EventTarget.prototype.addEventListener;EventTarget.prototype.addEventListener=function(t,f,o){types[t]=1;return ael.call(this,t,f,o)};
 function big(){var b=null,a=0;[].forEach.call(document.querySelectorAll('canvas'),function(c){var r=c.getBoundingClientRect(),x=r.width*r.height;if(x>a){a=x;b=c}});return b}
 function snap(w){var c=big();if(!c||!c.width||!c.height)return null;var o=document.createElement('canvas'),k=Math.min(1,w/c.width);o.width=Math.max(1,Math.round(c.width*k));o.height=Math.max(1,Math.round(c.height*k));try{o.getContext('2d').drawImage(c,0,0,o.width,o.height)}catch(e){return null}return o}
@@ -167,15 +168,15 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
                 ${tool('download', 'download', 'Download HTML')}
                 ${tool('full', 'full', 'Full screen')}
               </div>
+              <div class="s3-load" id="crLoad" hidden><span class="s3-load-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Loading the game…</span></div>
               <div class="s3-point" id="crPoint" hidden><span>Click the part of the game you want to change</span></div>
               <span class="s3-pin" id="crPin" hidden aria-hidden="true"></span>
               <div class="s3-ready" id="crReady" hidden></div>
-              <div class="s3-rate" id="crRate" hidden></div>
               <div class="cr-err s3-err" id="crErr" hidden><span id="crErrText"></span><button class="s3-btn" data-act="fix" id="crFixBtn">Fix it</button><button class="s3-btn ghost" data-act="back" id="crBackBtn" hidden></button><button class="s3-ic sm" data-act="dismiss" aria-label="Dismiss">${icon('x')}</button></div>
             </div>
           </div>
           <div class="s3-dock" id="crDock">
-            <div class="s3-meta"><div class="s3-vers" id="crVer" aria-label="Versions"></div><span class="s3-fine" id="crFine"></span></div>
+            <div class="s3-meta"><div class="s3-vers" id="crVer" aria-label="Versions"></div><div class="s3-rate" id="crRate" hidden></div><span class="s3-fine" id="crFine"></span></div>
             <div class="s3-work" id="crBuild" hidden></div>
             <div class="s3-note" id="crNote" hidden></div>
             <div class="s3-chips" id="crChips"></div>
@@ -460,13 +461,20 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       $('iframe', frameBox)?.remove();
       frameBox.dataset.device = st.phoneView ? 'portrait' : device();
       $('[data-act="phone"]', root)?.setAttribute('aria-pressed', !!st.phoneView);
-      if (!v) return;
+      if (!v) { const l0 = $('#crLoad', root); if (l0) l0.hidden = true; clearTimeout(st.loadT); return; }
       const f = document.createElement('iframe');
       f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
       f.setAttribute('allow', 'autoplay; gamepad; accelerometer');
       f.title = st.project.title || 'Game';
       f.srcdoc = withProbe(withAssets(v.html, st.project));
       frameBox.append(f);
+      // the frame stays empty while the page, the engine and its models load (10-20 s for a 3D game): say so until the
+      // probe reports the first drawn frame
+      // (the frame's own load event plus 4 s lifts it too, for a game the probe can't judge, and 15 s is the limit;
+      // nothing is shown over the code view)
+      const ld = $('#crLoad', root); clearTimeout(st.loadT);
+      const lift = () => { if (ld) ld.hidden = true; clearTimeout(st.loadT); };
+      if (ld) { ld.hidden = frameBox.hidden; st.loadT = setTimeout(lift, 15000); f.addEventListener('load', () => { if ($('iframe', frameBox) === f) { clearTimeout(st.loadT); st.loadT = setTimeout(lift, 4000); } }, { once: true }); }
       $('#crCode', root).textContent = v.html;
       if (!st.ready) setTimeout(() => { try { f.focus(); } catch {} }, 300);
     };
@@ -1050,7 +1058,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         <span class="s3-alts">${alts.map(([v, t, on]) => `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${!!on}" data-pick="${k}:${v}">${esc(t)}</button>`).join('')}</span>` : ''}</div>`;
     const cardHTML = () => {
       const w = st.wiz, p = w.plan, style = w.style > -1 ? p.styles[w.style] : null, price = +fixedPrice('new') || 0;
-      const bal = cloud?.user?.balance, left = price && typeof bal === 'number' && bal >= price ? `You’ll have ${bal - price} left.` : '';
+      const bal = cloud?.user?.balance, left = price && typeof bal === 'number' && bal >= price ? `You’ll have ${bal - price} left.` : price && typeof bal === 'number' ? `You have ${bal}. A new game costs ${price}.` : '';
       const pk = platKey(w);
       const rows = [
         p.win ? cardRow('', 'Win', p.win) : '',
@@ -1133,9 +1141,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const m = curModel('plan');
       if (m && m.id !== 'mock' && !cloud?.user && cloud && !(await cloud.signIn('Sign in to plan your game', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
       if (!(await canSpend(estimate('plan'), 'Plan the game'))) return;
-      // planning is free, but only worth doing if the game itself can be paid for
-      const need = freePlan() ? fixedPrice('new') : 0;
-      if (need && cloud?.user && cloud.user.balance < need) { await cloud.topUp({ need }); if (!cloud.user || cloud.user.balance < need) return; }
+      // planning is free and never waits for credits (walkthrough 2026-12-11: the top-up dialog used to open here, before
+      // the person had seen anything); the card says what is missing and Build asks for the top-up
       w.err = ''; w.errModels = false; w.step = 'planning'; w.t0 = Date.now(); drawMsgs();
       try {
         const j = cloud ? await cloud.getJSON('/api/plan', { method: 'POST', body: { model: pick('plan'), idea, setup: setupText(w), image: w.ref?.data } })
@@ -1971,7 +1978,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (a === 'phone') { st.phoneView = !st.phoneView; drawFrame(); if (st.spot) drawSpot(); return; }
       if (a === 'restart') drawFrame();
       if (a === 'assets') { closeAdd(); openAssets(); return; }
-      if (a === 'code') { const c = $('#crCode', root), on = c.hidden; c.hidden = !on; frameBox.hidden = on; e.target.closest('button').setAttribute('aria-pressed', on); }
+      if (a === 'code') { const c = $('#crCode', root), on = c.hidden; c.hidden = !on; frameBox.hidden = on; if (on) { const ld = $('#crLoad', root); if (ld) ld.hidden = true; } e.target.closest('button').setAttribute('aria-pressed', on); }
       if (a === 'full') { const el = $('#crFrameWrap', root); (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
       if (a === 'download' && fileCount(ver())) { downloadZip(); return; }
       if (a === 'download') { const v = ver(); if (!v) return; const b = new Blob([withAssets(v.html, st.project)], { type: 'text/html' }), u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = `${slug(st.project.title)}-v${st.cur + 1}.html`; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); host.track('create/download', '', true); }
@@ -1993,6 +2000,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const onMsg = e => {
       const f = $('iframe', frameBox);
       if (!root.isConnected) return removeEventListener('message', onMsg);
+      if (f && e.source === f.contentWindow && e.data && (e.data.__pbGame === 'first' || typeof e.data.__pbErr === 'string')) { const ld = $('#crLoad', root); if (ld) ld.hidden = true; clearTimeout(st.loadT); }
       if (f && e.source === f.contentWindow && e.data && typeof e.data.__pbErr === 'string' && !st.err) onGameErr(e.data.__pbErr);
       // the game saves progress through the Gamie SDK: in the studio, saves last until the page is reloaded
       if (f && e.source === f.contentWindow && e.data && e.data.__pbGame === 'save' && typeof e.data.data === 'string') st.save = e.data.data;

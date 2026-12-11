@@ -1091,7 +1091,7 @@ a.gx-pick:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
 .s3 .cr-bal i { background: var(--k-s4); color: #fff; }
 
 /* the stage: the view (start / card / wait) or the game with its dock */
-.s3-stage { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; overflow: hidden; background: radial-gradient(60% 55% at 50% 42%, #141418, var(--g1) 75%); }
+.s3-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; min-height: 0; overflow: hidden; overflow: clip; background: radial-gradient(60% 55% at 50% 42%, #141418, var(--g1) 75%); }
 .s3-view { grid-row: 1 / -1; display: grid; place-items: center; min-height: 0; padding: 24px; overflow: auto; }
 .s3-play, .s3-dock { display: none; }
 .s3[data-mode="play"] .s3-view { display: none; }
@@ -1225,7 +1225,21 @@ html[lang^="zh"] .s3-ready h3 { font: 800 clamp(28px, 3.4vw, 42px)/1.1 var(--bod
 .s3-confetti i { position: absolute; top: -10px; width: 7px; height: 7px; animation: s3Fall 2.6s steps(14) infinite; }
 @keyframes s3Fall { to { transform: translateY(110vh); } }
 /* the rating, once, after a while of playing */
-.s3-rate { position: absolute; left: 50%; top: 14px; z-index: 6; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 6px 6px 6px 14px; border-radius: var(--rad-card); background: rgba(24,24,28,.96); box-shadow: inset 0 0 0 1px var(--k-line-2), var(--k-lift); font-size: var(--fs-small); color: var(--g11); white-space: nowrap; animation: s3Drop .4s var(--k-bounce); }
+.s3-load { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 12px; background: #0d0d10; color: var(--g11); font-size: var(--fs-small); border-radius: inherit; }
+.s3-load[hidden] { display: none; }
+.s3-load-dots { display: flex; gap: 6px; }
+.s3-load-dots i { width: 8px; height: 8px; background: var(--k-hud); animation: s3Dot 1s steps(2) infinite; }
+.s3-load-dots i:nth-child(2) { animation-delay: .2s; }
+.s3-load-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes s3Dot { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .s3-load-dots i { animation: none; } }
+.s3-rate[hidden] { display: none; }
+.s3-meta .s3-rate { flex: none; max-width: none; padding: 0; background: none; box-shadow: none; animation: none; }
+.s3-meta .s3-stars button, .s3-meta .s3-rate .s3-ic, .s3-meta .s3-rate .s3-btn { height: 26px; }
+.s3-meta .s3-stars button { width: 26px; }
+.s3-meta:has(.s3-rate:not([hidden])) .s3-fine { display: none; }
+@media (max-width: 560px) { .s3-meta:has(.s3-rate:not([hidden])) .s3-vers { display: none; } }
+.s3-rate { justify-self: center; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 6px 6px 6px 14px; border-radius: var(--rad-card); background: rgba(24,24,28,.96); box-shadow: inset 0 0 0 1px var(--k-line-2), var(--k-lift); font-size: var(--fs-small); color: var(--g11); white-space: nowrap; animation: s3In .4s var(--k-bounce) both; }
 @keyframes s3Drop { from { transform: translate(-50%, -16px); opacity: 0; } }
 .s3-stars { display: flex; gap: 3px; }
 .s3-stars button { width: 28px; height: 28px; border: 0; border-radius: var(--rad-tag); background: var(--k-s3); color: var(--g9); font-size: var(--fs-body); }
