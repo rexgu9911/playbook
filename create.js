@@ -696,7 +696,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const bigSaved = () => { try { const v = JSON.parse(localStorage.getItem(BIG_KEY) || 'null'); return v && /^b_[a-z0-9]{6,40}$/.test(v.id || '') && (!v.user || !cloud?.user || v.user === cloud.user.id) ? v : null; } catch { return null; } };   // another account's build stays hidden (and remembered)
     const bigSave = v => { try { v ? localStorage.setItem(BIG_KEY, JSON.stringify(v)) : localStorage.removeItem(BIG_KEY); } catch {} };
     const bigEnded = v => BIG_END.includes(v?.status);
-    const bigModel = () => { const m = curModel(); return m?.id === 'auto' ? m.uses : m?.id; };   // the estimate takes the model Auto uses now
+    const bigModel = () => curModel()?.id;   // 'auto' too: the estimate prices the model Auto uses here now
     const bigNum = n => Number(n || 0).toLocaleString('en-US');
     const BIG_STEPS = [['plan', 'Design'], ['manifest', 'Asset list'], ['data', 'Level data'], ['code', 'Code'], ['test', 'Test play'], ['review', 'Screenshot review'], ['fix', 'Fixes'], ['deliver', 'Save to your project']];
     const BIG_MOD = { world: 'the world', player: 'the player', actors: 'the characters', ui: 'the screens and HUD', polish: 'the finishing touches' };
@@ -704,14 +704,21 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // what it costs on the picked model, before starting (credits only: expect, max, and the hold that is reserved)
     async function bigEstimate() {
       const id = bigModel(), key = `${cloud?.user?.id || ''}:${id || ''}`;
-      if (!cloud?.user || !id || big.ok === false) { big.est = null; big.estFor = key; drawBigEntry(); return; }
       if (big.estFor === key) return;
-      big.estFor = key;
+      big.estFor = key; big.ok = null; big.est = null;
+      if (!cloud?.user || !id) { drawBigEntry(); return; }   // signed out: nothing to show (only beta accounts may build)
       try {
         const j = await cloud.getJSON(`/api/build/estimate?model=${encodeURIComponent(id)}`);
-        big.ok = true; big.est = id === 'mock' ? { free: true } : j.credits;   // the demo model holds and charges nothing (routes.ts create)
-      } catch (e) { if (e.status === 404 || e.status === 403) big.ok = false; big.est = null; }
-      drawBigEntry();
+        // allowed: this account may start one (false outside the beta); available: this server can run builds
+        if (j.allowed === false || j.available === false) big.ok = false;
+        else { big.ok = true; big.est = j.model === 'mock' ? { free: true } : j.credits; }   // the demo model holds and charges nothing (routes.ts create)
+        // once big mode is known to be open: a build this browser doesn't know about (another device) shows here as "still being built"
+        if (big.ok && !bigSaved() && big.found !== cloud.user.id) { big.found = cloud.user.id; if (await bigFind()) { drawBigEntry(); bigPoll(); } }
+      } catch (e) {
+        if (e.status === 404 || e.status === 403) big.ok = false;   // big mode is off
+        else if (e.status === 503 && MODEL_CODES.includes(e.data?.code)) { big.ok = true; big.est = { unavail: unavailText({ ...e.data, model: e.data.model || id }) }; }
+      }
+      if (key === big.estFor) drawBigEntry();
     }
     const bigEntryHTML = () => {
       const s = bigSaved();
@@ -722,8 +729,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       return `<div class="s3b-entry" id="bigEntry">
           <span class="s3b-entry-t"><b>Big game</b><span class="s3b-beta">Beta</span></span>
           <span class="s3b-entry-d">A larger 3D game, made in steps. You approve the design and the asset list, then it writes, tests and fixes the game on our server.</span>
-          <span class="s3b-entry-p">${e.free ? 'Free with the demo model' : `About ${bigNum(e.expect)} credits, at most ${bigNum(e.max)}`}</span>
-          <button type="button" class="s3-btn" data-big="start" ${big.busy ? 'disabled' : ''}>Build a big game</button>
+          ${e.unavail ? `<span class="s3b-entry-d">${esc(e.unavail)}</span>` : `<span class="s3b-entry-p">${e.free ? 'Free with the demo model' : `About ${bigNum(e.expect)} credits, at most ${bigNum(e.max)}`}</span>`}
+          <button type="button" class="s3-btn" data-big="start" ${big.busy || e.unavail ? 'disabled' : ''}>Build a big game</button>
           ${big.err ? `<p class="s3-err-line s3b-entry-err">${esc(big.err)}</p>` : ''}
         </div>`;
     };
@@ -749,7 +756,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       await bigEstimate();
       const e = big.est;
       if (!e) { if (big.ok !== false) { big.err = 'Can’t get the price right now. Try again.'; drawBigEntry(); } return; }
-      if (big.busy) return;
+      if (big.busy || e.unavail) return;
       if (!e.free) {
         if ((cloud.user?.balance ?? 0) < e.hold) { await cloud.topUp({ need: e.hold }); if ((cloud.user?.balance ?? 0) < e.hold) return; }
         if (!(await bigConfirm(e))) return;
@@ -768,9 +775,22 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           : x.status === 0 ? 'Can’t reach Gamie. Check your connection.'
           : MODEL_CODES.includes(x.data?.code) ? unavailText(x.data) : x.message;
         if (x.status === 402) cloud.topUp({ need: e.hold });
+        if (x.status === 409 && await bigFind()) { big.err = ''; big.show = true; }   // the build already running (maybe from another device): show it
       }
       big.busy = false;
       if (big.show) { drawMsgs(); bigPoll(); } else drawBigEntry();
+    }
+    // a build this browser doesn't know about (started on another device, or this browser forgot it): the newest one still running
+    async function bigFind() {
+      if (!cloud?.user) return false;
+      try {
+        const r = ((await cloud.getJSON('/api/build')).builds || []).find(b => b.running && /^b_[a-z0-9]{6,40}$/.test(b.id || ''));
+        if (!r) return false;
+        const idea = String(r.idea || '');
+        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: idea.replace(/\s+/g, ' ').slice(0, 60) || 'Your big game', idea, at: +r.created || Date.now() });
+        big.view = null; big.gate = ''; big.sig = '';
+        return true;
+      } catch { return false; }
     }
     // Read the build every few seconds while it runs (every 15 s while it waits for the person), until it has ended and its
     // credits are settled. A build that is gone (cleaned up, or another account's) is forgotten.
@@ -811,6 +831,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       v.timeline = (v.timeline || []).map(t => ({ step: String(t.step), done: !!t.done, runs: n(t.runs), failed: n(t.failed) }));
       v.versions = (v.versions || []).map(x => ({ ...x, n: n(x.n), test: x.test ? { ...x.test, pass: n(x.test.pass), fail: n(x.test.fail), starts: !!x.test.starts } : null }));
       if (v.delivered) v.delivered = { ...v.delivered, projectVersion: n(v.delivered.projectVersion) };
+      const c = v.credits;
+      v.credits = c ? { held: n(c.held), charged: c.charged == null ? null : n(c.charged), refunded: c.refunded == null ? null : n(c.refunded) } : null;
       return v;
     };
     // redraw only when something the person can see changed, so an open "Change" row isn't closed by a poll
@@ -905,9 +927,15 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       deliver_blocked_by_owner: 'The game was made and tested, but it couldn’t be saved: the project was deleted or is full.', not_approved: 'It waits 24 hours for each approval, then stops.',
       time: 'It ran out of time before a version would start.', budget: 'It used its budget before a version would start.' };
     const bigMoney = v => {
-      const s = bigSaved() || {}, hold = +s.hold || 0, m = st.models.find(x => x.id === v.model);
+      const s = bigSaved() || {}, c = v.credits, hold = c?.held || +s.hold || 0;
       if (!v.settled) return `<p class="s3b-money">${PX3}Settling the credits…</p>`;
-      if (m?.id === 'mock' || v.model === 'mock') return '<p class="s3b-money">The demo model is free: nothing was charged.</p>';
+      if (v.model === 'mock') return '<p class="s3b-money">The demo model is free: nothing was charged.</p>';
+      const led = '<button type="button" class="s3-lnk" data-act="ledger">Credit history</button>';
+      if (c && c.charged != null) {   // the server's own numbers (charged never more than held; the rest refunded)
+        const back = c.refunded || 0;
+        return `<p class="s3b-money">${c.charged > 0 ? `This build used ${bigNum(c.charged)} of the ${bigNum(c.held)} credits held.${back ? ` The other ${bigNum(back)} went back to your balance.` : ''}`
+          : `Nothing was charged${back ? `: the ${bigNum(back)} credits held went back to your balance` : ''}.`} ${led}</p>`;
+      }
       const charged = ['delivered', 'delivered_with_warnings', 'stopped'].includes(v.status) || v.outcome?.reason === 'deliver_blocked_by_owner';
       return `<p class="s3b-money">${charged ? `You paid for what the build used${hold ? `, no more than the ${bigNum(hold)} credits held` : ''}. The rest went back to your balance.`
         : `Nothing was charged${hold ? `: the ${bigNum(hold)} credits held went back to your balance` : '. The credits held went back to your balance'}.`}
