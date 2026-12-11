@@ -1225,6 +1225,8 @@ html[lang^="zh"] .s3-ready h3 { font: 800 clamp(28px, 3.4vw, 42px)/1.1 var(--bod
 .s3-confetti i { position: absolute; top: -10px; width: 7px; height: 7px; animation: s3Fall 2.6s steps(14) infinite; }
 @keyframes s3Fall { to { transform: translateY(110vh); } }
 /* the rating, once, after a while of playing */
+/* the silent look at a new game (create.js lookOver): in the viewport so the frame keeps drawing, never seen or clicked */
+.s3-look { position: fixed; left: 0; bottom: 0; width: 380px; opacity: .01; pointer-events: none; z-index: 1; overflow: hidden; }
 .s3-load { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 12px; background: #0d0d10; color: var(--g11); font-size: var(--fs-small); border-radius: inherit; }
 .s3-load[hidden] { display: none; }
 .s3-load-dots { display: flex; gap: 6px; }

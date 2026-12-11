@@ -53,7 +53,7 @@ return{std:Math.sqrt(Math.max(0,sq/n-m*m)),cols:cols,detail:fn,sig:sig}}catch(e)
 function key(t,c,k,n){var e=new KeyboardEvent(t,{bubbles:true,cancelable:true,code:c,key:k});try{Object.defineProperty(e,'keyCode',{get:function(){return n}});Object.defineProperty(e,'which',{get:function(){return n}})}catch(x){}(document.activeElement||document.body).dispatchEvent(e)}
 function tap(el,x,y){['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'].forEach(function(t){var e;try{e=t.indexOf('touch')===0?new TouchEvent(t,{bubbles:true,cancelable:true,touches:t==='touchstart'?[new Touch({identifier:1,target:el,clientX:x,clientY:y})]:[],changedTouches:[new Touch({identifier:1,target:el,clientX:x,clientY:y})]}):t.indexOf('pointer')===0?new PointerEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:1,isPrimary:true,pointerType:'mouse'}):new MouseEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y})}catch(err){return}el.dispatchEvent(e)})}
 addEventListener('message',function(ev){var d=ev.data;if(!d||ev.source!==P||!d.__pbCmd)return;
-if(d.__pbCmd==='input'){try{window.focus()}catch(x){}
+if(d.__pbCmd==='input'){if(!d.quiet)try{window.focus()}catch(x){}
 var b=[].filter.call(document.querySelectorAll('button,[role=button]'),function(x){return /start|play|begin|go|开始|游戏/i.test(x.textContent||'')&&x.offsetParent})[0];if(b)b.click();
 var c=big()||document.body,r=c.getBoundingClientRect();tap(c,r.left+r.width/2,r.top+r.height/2);
 [['Space',' ',32],['Enter','Enter',13],['ArrowUp','ArrowUp',38],['KeyW','w',87]].forEach(function(k){key('keydown',k[0],k[1],k[2]);key('keyup',k[0],k[1],k[2])});
@@ -1197,7 +1197,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const base = ver();
       if (retry) { const last = p.messages[p.messages.length - 1]; if (last?.role === 'error') p.messages.pop(); }
       else {
-        p.messages.push({ role: 'user', text: error ? `${auto ? 'Found an error while the game loaded. Fixing it: ' : 'Fix this error: '}${error}` : prompt, ...(image ? { img: image.thumb } : {}) });
+        p.messages.push({ role: 'user', text: error ? `${auto === 'look' ? 'Checked the new game and found a problem. Fixing it: ' : auto ? 'Found an error while the game loaded. Fixing it: ' : 'Fix this error: '}${error}` : prompt, ...(image ? { img: image.thumb } : {}) });
         // thumbnails live in the saved chat (200 KB at most): keep only the latest 8
         p.messages.filter(m => m.img).slice(0, -8).forEach(m => { delete m.img; m.hadImg = true; });
       }
@@ -1308,7 +1308,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         p.versions.push({ html: done.html, ...(done.files ? { files: done.files, fileList: listOf(done.files) } : {}), summary: done.summary, prompt: error ? 'Fix: ' + error.slice(0, 60) : prompt, at: Date.now(), model: done.model, credits: done.credits, costUsd: done.costUsd, usage: done.usage, mode: done.mode });
         st.cur = p.versions.length - 1; st.fresh = st.cur; st.fixCheck = -1;
         { const v = st.cur; setTimeout(() => { if (st.project === p && st.cur === v && st.fresh === v && !st.err && !st.busy) host.funnel?.('playable'); }, 12500); }   // funnel: a game the AI made ran 12 s clean
-        if (error && model !== 'mock') { const v = st.fixCheck = st.cur; setTimeout(() => { if (st.fixCheck === v && st.cur === v) fixResult(true); }, 12500); }
+        if (error && model !== 'mock' && !/^Automatic /.test(error)) { const v = st.fixCheck = st.cur; setTimeout(() => { if (st.fixCheck === v && st.cur === v) fixResult(true); }, 12500); }
         if (done.free && error && cloud?.user) cloud.user.freeFixesLeft = Math.max(0, (cloud.user.freeFixesLeft || 1) - 1);
         if (done.overtime && cloud?.user) cloud.user.overtimeLeft = Math.max(0, (cloud.user.overtimeLeft || 1) - 1);
         p.messages.push({ role: 'ai', text: done.summary, v: st.cur, model: done.model, credits: done.credits, free: !!done.free, fixed: !!done.fixed, mode: done.mode, ...(done.changed?.length ? { changed: done.changed.slice(0, 40) } : {}), ...(done.overtime ? { overtime: true, left: cloud?.user?.overtimeLeft ?? 0 } : {}) });
@@ -1318,6 +1318,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         else if (error && st.readyAfterFix) { const r = st.readyAfterFix; st.ready = { ...r, secs: r.secs + (t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 0), credits: r.credits + (done.credits || 0), v: st.cur }; }
         else dispatchEvent(new CustomEvent('gamie:hud', { detail: { text: 'GAME READY!', icon: 'star', burst: true } }));
         st.readyAfterFix = null;
+        if (first && done.mode !== 'big') lookOver(p, st.cur);
         host.track('create/generate', model, true);
         drawMsgs(); drawVersions(); drawFrame(); drawPrice(); drawTune();
       } else {
@@ -1345,21 +1346,21 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // (window.__GAMIE_TEST__, engine/src/host.ts) has drawn a few frames AND its loading bar (.gm-load) is gone, instead of
     // calling a slow load a blank screen (the engine draws frames under the loading bar too: B1 eval 2026-12-08).
     const ENGINE_RX = /https:\/\/engine\.gamie\.io\/v\d/;
-    function playtest(html, holder, { onWait } = {}) {
+    function playtest(html, holder, { onWait, quiet } = {}) {
       const phone = /Platform: Phone/.test(st.project?.setup || '') && !/Landscape/.test(st.project?.setup || '');
       const W = phone ? 390 : 960, H = phone ? 844 : 600;
       const k = Math.min((holder.clientWidth || 380) / W, 230 / H);
       holder.innerHTML = ''; holder.style.height = Math.round(H * k) + 'px';
       const f = document.createElement('iframe');
       f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
-      f.setAttribute('allow', 'autoplay');
+      if (!quiet) f.setAttribute('allow', 'autoplay');   // the silent look after a new game (lookOver) makes no sound
       f.title = 'Game test';
       f.style.cssText = `width:${W}px;height:${H}px;transform:scale(${k});transform-origin:0 0;border:0;display:block;pointer-events:none;margin-left:${Math.max(0, Math.round(((holder.clientWidth || 380) - W * k) / 2))}px`;
-      f.srcdoc = withProbe(withAssets(html, st.project));
       const errors = [], waiters = {};
       const onM = e => { if (e.source !== f.contentWindow || !e.data) return; if (typeof e.data.__pbErr === 'string') errors.push(e.data.__pbErr); if (e.data.__pbProbe && waiters[e.data.__pbProbe]) waiters[e.data.__pbProbe](e.data); };
       addEventListener('message', onM);
-      holder.append(f);
+      holder.append(f); f.getBoundingClientRect();   // sized before the game loads (see lookOver)
+      f.srcdoc = withProbe(withAssets(html, st.project));
       const ask = (extra = {}, ms = 2500) => new Promise(res => {
         const id = Math.random().toString(36).slice(2);
         const t = setTimeout(() => { delete waiters[id]; res(null); }, ms);
@@ -1386,7 +1387,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           while (Date.now() < end) { const p = await ask({}, 1000); if ((p?.eng || 0) > 10) break; await sleep(400); }
         }
         const a = await ask({ shot: true });
-        try { f.contentWindow.postMessage({ __pbCmd: 'input' }, '*'); } catch {}
+        try { f.contentWindow.postMessage({ __pbCmd: 'input', quiet: !!quiet }, '*'); } catch {}   // quiet: the hidden frame must not take the keyboard from the game being played
         await sleep(1700);
         const b = await ask({ shot: true });
         const listens = (b?.types || []).some(t => /^(key|pointer|mouse|touch|click)/.test(t));
@@ -1400,9 +1401,46 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         ];
         const cover = (!blank(b) && b?.shot) || (!blank(a) && a?.shot) || null;
         const pass = checks.every(c => c.ok || !c.blocking);
-        return { checks, pass, cover, errors, shots: a?.shot && b?.shot && !blank(b) ? [a.shot, b.shot] : null, clip: pass && b?.canvas ? record() : Promise.resolve(null) };
+        return { checks, pass, cover, errors, shots: b?.shot && !blank(b) ? [a?.shot || b.shot, b.shot] : null, clip: pass && b?.canvas && !quiet ? record() : Promise.resolve(null) };
       })();
       return { run, shoot: async () => (await ask({ shot: true }))?.shot || null, stop: () => { removeEventListener('message', onM); f.remove(); } };
+    }
+
+    // One look at every new game (walkthrough 2026-12-11: a first version came out almost black and nothing noticed until
+    // publish). The same test-play as the publish dialog, silent and out of sight, then the screenshot review
+    // (worker /api/review). A blank screen, or a review that says this is not the game yet, goes back to the AI as a fix,
+    // only while fixes are free (freeFixOk), once per new game. Errors are left to onGameErr, which sees them in the real frame.
+    // A game with no canvas (cards, text adventures drawn with HTML) has no screenshot to send, so it only gets the blank check.
+    async function lookOver(p, v) {
+      const html = p.versions[v]?.html; if (!html || document.hidden) return;   // a hidden page draws no frames: every game would look blank
+      const live = () => st.project === p && st.cur === v && p.versions.length - 1 === v && !st.busy && !st.err && root.isConnected && !document.querySelector('#pbdChecks');
+      // start once the studio has finished drawing the new version: a frame that loads while the page is still busy can start
+      // with no size, and a game that sizes its canvas once (from innerWidth) then stays empty
+      await sleep(600); if (!live() || document.hidden) return;
+      let hid = false; const onVis = () => { if (document.hidden) hid = true; }; document.addEventListener('visibilitychange', onVis);
+      const hold = document.createElement('div'); hold.className = 's3-look'; hold.setAttribute('aria-hidden', 'true'); hold.inert = true; document.body.append(hold);   // on the body: inside the studio a view change can leave it with no size while the game loads
+      const t = playtest(html, hold, { quiet: true });
+      let r = null; try { r = await t.run; } catch {} finally { t.stop(); hold.remove(); document.removeEventListener('visibilitychange', onVis); }
+      if (!r || hid || document.hidden || !live()) return;
+      let why = '', looked = false;
+      const bad = r.checks.find(c => !c.ok && c.blocking);
+      if (bad) { if (bad.id !== 'screen') return; looked = true; why = 'Automatic check: the screen stays blank after the game starts. Make sure the game draws its start screen and the playfield, with the player and the main objects clearly visible against the background.'; }
+      else if (r.shots && (cloud?.user || curModel()?.id === 'mock')) {
+        let j = null;
+        try {
+          const res = await apiReq('/api/review', { method: 'POST', signal: AbortSignal.timeout?.(25000), body: { model: pick('fix'), idea: (p.plan || '').match(/^Idea: (.*)$/m)?.[1] || p.title || '', plan: p.plan || '', setup: p.setup || '', shots: r.shots, projectId: cloud?.user ? p.id : undefined } });
+          j = res.ok ? await res.json().catch(() => null) : null;
+        } catch {}
+        const rv = j?.review;
+        if (rv) { looked = true; if (p.versions[v]) p.versions[v].review = rv; }   // the publish dialog reuses it for this version
+        // only a clear miss (score 1–2) is fixed without asking; a 3 ("recognisable, with a gap") is left for the publish dialog to offer
+        if (rv && !rv.pass && rv.score <= 2) why = `Automatic screenshot review: the screen doesn't match the request yet. ${rv.fix || ''}${rv.missing?.length ? ` Missing or wrong: ${rv.missing.join('; ')}.` : ''}`.trim();
+      }
+      host.track('create/look', !looked ? 'skip' : why ? 'fix' : 'ok', true);
+      if (!why || !live() || !freeFixOk()) return;
+      if (st.ready) { st.readyAfterFix = st.ready; st.ready = null; drawReady(); }
+      st.fresh = -1;
+      generate('', { error: why, auto: 'look' });
     }
 
     // Pre-publish machine check (worker drafts.ts, R0): after the test-play the engine's own report (__GAMIE_TEST__.report(),
@@ -1515,8 +1553,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           const n = ++reviewN, list = box.querySelector('#pbdChecks');
           const row = document.createElement('p'); row.className = 'pbd-review'; row.textContent = 'AI is looking at the screenshots…';
           list.append(row);
-          let j = null;
-          try {
+          let j = ver()?.review ? { review: ver().review } : null;   // the look after generation already reviewed this version
+          if (!j) try {
             const r = await apiReq('/api/review', { method: 'POST', body: { model: pick('fix'), idea: (p.plan || '').match(/^Idea: (.*)$/m)?.[1] || p.title || '', plan: p.plan || '', setup: p.setup || '', shots, projectId: cloud?.user ? p.id : undefined } });
             j = await r.json().catch(() => null);
             if (!r.ok) j = null;
