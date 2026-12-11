@@ -1682,7 +1682,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 61, CLOUD_V = 15;
+  const CREATE_V = 62, CLOUD_V = 15;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;

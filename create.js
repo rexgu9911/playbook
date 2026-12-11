@@ -227,7 +227,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const ver = () => st.project?.versions[st.cur];
     const isWiz = () => { const p = st.project; return !p || (!p.messages.length && !p.versions.length); };
     // which screen owns the stage: start → planning → card (before any project), then wait → play (or fail)
-    const modeOf = () => isWiz() ? (st.wiz.step === 'planning' ? 'planning' : st.wiz.plan && st.wiz.step === 'card' ? 'card' : 'start')
+    const modeOf = () => big.show && bigSaved() ? 'big' : isWiz() ? (st.wiz.step === 'planning' ? 'planning' : st.wiz.plan && st.wiz.step === 'card' ? 'card' : 'start')
       : ver() ? 'play' : st.busy ? 'wait' : 'fail';
     // The genre crew member for this game (DESIGN.md v6 §3): the home's genre choice, else words in the plan or the idea.
     const GENRE_CREW = { racing: 'racer', driving: 'cabby', shooter: 'ops', platformer: 'hopper', puzzle: 'blocks', rhythm: 'beat' };
@@ -307,10 +307,12 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       app.style.setProperty('--crew', CREW_COL[crewOf()]); app.style.setProperty('--c', glowOf());
       const ml = $('.s3-model', root); if (ml && view.contains(ml)) $('#crMSlot', root).append(ml);
       if (m === 'play') { view.innerHTML = ''; return; }
+      if (m === 'big') { drawBig(was !== 'big'); return; }   // big mode (R2) draws itself, and only when what it shows changed
       if (m === 'wait' && was === 'wait' && $('.s3-wait', view)) { updBuild(); return; }   // keep the mini game running
       view.innerHTML = m === 'start' ? startHTML() : m === 'planning' ? planningHTML() : m === 'card' ? cardHTML() : m === 'wait' ? waitHTML() : failHTML();
       const slot = $('[data-mslot]', view); if (slot && ml) slot.append(ml);
       if (m === 'wait') updBuild();
+      if (m === 'start') bigEstimate();
       const box = $('#crIdea', root);
       if (box && (had || was !== 'start')) setTimeout(() => { box.focus({ preventScroll: true }); box.setSelectionRange(box.value.length, box.value.length); }, 30);
     };
@@ -320,6 +322,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // the real time since this run started, on the waiting room and the dock's progress line
     const tick = setInterval(() => {
       if (!root.isConnected) { clearInterval(tick); return; }
+      $$('[data-since]', root).forEach(el => { el.textContent = mmss(Math.max(0, Math.floor((Date.now() - +el.dataset.since) / 1000))); });   // big mode
       const t0 = st.busy?.t0; if (!t0) return;
       $$('[data-elapsed]', root).forEach(el => { el.textContent = mmss(Math.max(0, Math.floor((Date.now() - t0) / 1000))); });
     }, 1000);
@@ -683,6 +686,284 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         : `<p class="muted small">${cloud?.user ? 'Your games are saved to your account.' : 'Games you make are kept in this browser. Sign in to keep them in your account.'}</p>`);
     };
 
+    // ---------- big mode (R2): a larger 3D game built in steps on the server (worker/src/build, reports/2026-12-10-r2) ----------
+    // plan → [the person approves the design] → asset list → [approves it] → data → 5 code modules → test play → screenshot
+    // review → up to 3 fix rounds → a new version of the project. The entry shows only where the server offers it (the estimate
+    // answers 404 while BIG_MODE is off; starting answers 403 for accounts outside the beta). The build is remembered in this
+    // browser ('pb-build': id, project, credits held, title) so leaving the page and coming back picks it up again.
+    const BIG_KEY = 'pb-build', BIG_END = ['delivered', 'delivered_with_warnings', 'stopped', 'failed', 'expired'];
+    const big = { ok: null, est: null, estFor: '', view: null, show: false, busy: false, err: '', t: 0, ans: [], style: 0, gate: '', sig: '', seq: 0, seen: false };
+    const bigSaved = () => { try { const v = JSON.parse(localStorage.getItem(BIG_KEY) || 'null'); return v && /^b_[a-z0-9]{6,40}$/.test(v.id || '') && (!v.user || !cloud?.user || v.user === cloud.user.id) ? v : null; } catch { return null; } };   // another account's build stays hidden (and remembered)
+    const bigSave = v => { try { v ? localStorage.setItem(BIG_KEY, JSON.stringify(v)) : localStorage.removeItem(BIG_KEY); } catch {} };
+    const bigEnded = v => BIG_END.includes(v?.status);
+    const bigModel = () => { const m = curModel(); return m?.id === 'auto' ? m.uses : m?.id; };   // the estimate takes the model Auto uses now
+    const bigNum = n => Number(n || 0).toLocaleString('en-US');
+    const BIG_STEPS = [['plan', 'Design'], ['manifest', 'Asset list'], ['data', 'Level data'], ['code', 'Code'], ['test', 'Test play'], ['review', 'Screenshot review'], ['fix', 'Fixes'], ['deliver', 'Save to your project']];
+    const BIG_MOD = { world: 'the world', player: 'the player', actors: 'the characters', ui: 'the screens and HUD', polish: 'the finishing touches' };
+    const bigStepName = k => (BIG_STEPS.find(x => x[0] === k) || [, k])[1];
+    // what it costs on the picked model, before starting (credits only: expect, max, and the hold that is reserved)
+    async function bigEstimate() {
+      const id = bigModel(), key = `${cloud?.user?.id || ''}:${id || ''}`;
+      if (!cloud?.user || !id || big.ok === false) { big.est = null; big.estFor = key; drawBigEntry(); return; }
+      if (big.estFor === key) return;
+      big.estFor = key;
+      try {
+        const j = await cloud.getJSON(`/api/build/estimate?model=${encodeURIComponent(id)}`);
+        big.ok = true; big.est = id === 'mock' ? { free: true } : j.credits;   // the demo model holds and charges nothing (routes.ts create)
+      } catch (e) { if (e.status === 404 || e.status === 403) big.ok = false; big.est = null; }
+      drawBigEntry();
+    }
+    const bigEntryHTML = () => {
+      const s = bigSaved();
+      if (s && cloud?.user) return `<div class="s3b-entry" id="bigEntry"><span class="s3b-entry-t"><b>Big game</b><span class="s3b-beta">Beta</span></span>
+          <span class="s3b-entry-d">${esc(s.title || 'Your big game')} ${big.view && bigEnded(big.view) ? 'has ended. See how it went.' : 'is still being built, or waiting for you.'}</span><button type="button" class="s3-btn" data-big="show">Open it</button></div>`;
+      const e = big.est;
+      if (!e) return '<div id="bigEntry" hidden></div>';
+      return `<div class="s3b-entry" id="bigEntry">
+          <span class="s3b-entry-t"><b>Big game</b><span class="s3b-beta">Beta</span></span>
+          <span class="s3b-entry-d">A larger 3D game, made in steps. You approve the design and the asset list, then it writes, tests and fixes the game on our server.</span>
+          <span class="s3b-entry-p">${e.free ? 'Free with the demo model' : `About ${bigNum(e.expect)} credits, at most ${bigNum(e.max)}`}</span>
+          <button type="button" class="s3-btn" data-big="start" ${big.busy ? 'disabled' : ''}>Build a big game</button>
+          ${big.err ? `<p class="s3-err-line s3b-entry-err">${esc(big.err)}</p>` : ''}
+        </div>`;
+    };
+    const drawBigEntry = () => { const el = $('#bigEntry', root); if (el) el.outerHTML = bigEntryHTML(); };
+    // before starting: what it usually costs, the most, and what is held while it runs (DESIGN.md: see the price before spending)
+    const bigConfirm = e => cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>Build a big game</h2>
+        <p class="pbd-p">First it writes a design and waits for you to approve it, then the asset list. After that it writes, test-plays and fixes the game on our server.</p>
+        <div class="pbd-price">
+          <div><i>≈</i>Usually<b>about ${bigNum(e.expect)}</b></div>
+          <div><i>↑</i>At most<b>about ${bigNum(e.max)}</b></div>
+          <div class="on"><i>‖</i>Held while it builds<b>${bigNum(e.hold)}</b></div>
+          <div><i>↺</i>If no version of the game starts<b class="free">refunded</b></div>
+        </div>
+        <p class="pbd-fine">You pay for what the build uses, never more than the credits held. The rest goes back to your balance when it ends. Balance: <b>${bigNum(cloud.user?.balance)}</b></p>
+        <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>Start · holds ${bigNum(e.hold)}</button><button class="btn" type="button" data-pbd-close>Cancel</button></div>`,
+      (box, close) => box.querySelector('[data-ok]').addEventListener('click', () => close(true))).then(Boolean);
+    async function bigStart() {
+      const w = st.wiz, idea = ($('#crIdea', root)?.value ?? w.idea ?? '').trim();
+      if (!idea) { $('#crIdea', root)?.focus(); return; }
+      w.idea = idea;
+      if (!cloud) return;
+      if (!cloud.user && !(await cloud.signIn('Sign in to build a big game', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
+      await bigEstimate();
+      const e = big.est;
+      if (!e) { if (big.ok !== false) { big.err = 'Can’t get the price right now. Try again.'; drawBigEntry(); } return; }
+      if (big.busy) return;
+      if (!e.free) {
+        if ((cloud.user?.balance ?? 0) < e.hold) { await cloud.topUp({ need: e.hold }); if ((cloud.user?.balance ?? 0) < e.hold) return; }
+        if (!(await bigConfirm(e))) return;
+      }
+      big.busy = true; big.err = ''; drawBigEntry();
+      try {
+        const j = await cloud.getJSON('/api/build', { method: 'POST', body: { model: pick(), idea, setup: setupText(w) } });
+        bigSave({ id: j.id, user: cloud.user?.id || '', project: j.project, hold: j.credits?.hold || 0, title: idea.replace(/\s+/g, ' ').slice(0, 60), idea: idea.slice(0, 4000), at: Date.now() });
+        cloud.refresh().catch(() => {});   // the balance after the hold
+        host.track('create/big', pick(), true);
+        big.view = null; big.show = true; big.gate = ''; big.sig = '';
+      } catch (x) {
+        if (x.status === 403) { big.ok = false; big.est = null; }
+        big.err = x.status === 402 ? 'Not enough credits to hold for this build. Top up to start it.'
+          : x.status === 403 ? 'Big games aren’t open for your account yet.'
+          : x.status === 0 ? 'Can’t reach Gamie. Check your connection.'
+          : MODEL_CODES.includes(x.data?.code) ? unavailText(x.data) : x.message;
+        if (x.status === 402) cloud.topUp({ need: e.hold });
+      }
+      big.busy = false;
+      if (big.show) { drawMsgs(); bigPoll(); } else drawBigEntry();
+    }
+    // Read the build every few seconds while it runs (every 15 s while it waits for the person), until it has ended and its
+    // credits are settled. A build that is gone (cleaned up, or another account's) is forgotten.
+    async function bigPoll() {
+      clearTimeout(big.t);
+      const s = bigSaved(); if (!root.isConnected || !s) return;
+      // signed out: the build stays remembered here (it goes on, and comes back on the next sign-in)
+      if (!cloud?.user) { if (big.show) { big.show = false; big.view = null; drawMsgs(); } return; }
+      const seq = ++big.seq;   // a poll started later (an approval, Stop) wins over one already in flight
+      let v = null;
+      try { v = bigClean(await cloud.getJSON(`/api/build/${s.id}`)); big.net = false; }
+      catch (e) {
+        if (seq !== big.seq) return;
+        if (e.status === 401) { big.show = false; big.view = null; drawMsgs(); return; }
+        if (e.status === 404) { bigSave(null); big.view = null; big.show = false; drawMsgs(); return; }
+        big.net = true;
+      }
+      if (seq !== big.seq) return;
+      if (v) {
+        const was = big.view;
+        // a new approval: its choices start on the plan's recommendations and the first art direction
+        if (v.waiting && v.waiting !== big.gate) { big.ans = (v.design?.plan?.questions || []).map(q => q.recommended ?? 0); big.style = 0; big.err = ''; }
+        big.gate = v.waiting || '';
+        if (v.design?.plan?.title && v.design.plan.title !== s.title) bigSave({ ...s, title: v.design.plan.title });
+        if (was && v.waiting && !was.waiting) notifyDone('Your big game needs you', v.waiting === 'design' ? 'Approve the design to go on.' : 'Approve the asset list to go on.');
+        if (was && bigEnded(v) && !bigEnded(was)) notifyDone(v.delivered ? 'Your big game is ready' : 'Your big game has ended', bigSaved()?.title || '');
+        if (bigEnded(v) && v.settled && !(was && bigEnded(was) && was.settled)) cloud.refresh().catch(() => {});   // what was charged or given back
+        big.view = v;
+      }
+      drawBig();
+      const now = big.view; if (!now || (bigEnded(now) && now.settled)) return;
+      big.t = setTimeout(bigPoll, big.net ? 10000 : now.status === 'waiting_user' ? 15000 : 3000);
+    }
+    // the counts the view prints, as numbers (they come from our API; this keeps the templates from printing anything else)
+    const bigClean = v => {
+      const n = (x, d = 0) => Number.isFinite(+x) ? +x : d;
+      v.modules = { done: n(v.modules?.done), of: n(v.modules?.of, 5) }; v.fixRound = n(v.fixRound); v.fixMax = n(v.fixMax, 3); v.created = n(v.created, Date.now());
+      v.timeline = (v.timeline || []).map(t => ({ step: String(t.step), done: !!t.done, runs: n(t.runs), failed: n(t.failed) }));
+      v.versions = (v.versions || []).map(x => ({ ...x, n: n(x.n), test: x.test ? { ...x.test, pass: n(x.test.pass), fail: n(x.test.fail), starts: !!x.test.starts } : null }));
+      if (v.delivered) v.delivered = { ...v.delivered, projectVersion: n(v.delivered.projectVersion) };
+      return v;
+    };
+    // redraw only when something the person can see changed, so an open "Change" row isn't closed by a poll
+    const drawBig = (force) => {
+      if (modeOf() !== 'big') { drawBigEntry(); return; }
+      const v = big.view, sig = JSON.stringify([v, big.busy, big.err, big.ans, big.style, big.net]);
+      if (!force && sig === big.sig && $('.s3b-root', view)) return;
+      big.sig = sig; view.innerHTML = bigHTML(); if (v && bigEnded(v) && v.settled) big.seen = true;
+    };
+    const bigHTML = () => {
+      const v = big.view;
+      if (!v) return `<div class="s3b-root s3b"><div class="empty is-loading"><b>Loading your big game…</b>${PX3}</div></div>`;
+      if (v.waiting === 'design' && v.design?.plan) return bigDesignHTML(v);
+      if (v.waiting === 'manifest' && v.assets) return bigAssetsHTML(v);
+      return bigEnded(v) ? bigEndHTML(v) : bigRunHTML(v);
+    };
+    const bigHead = (v, state) => `<div class="s3-mini"><span class="s3-mini-art glow">${crew(state)}</span><div><b>${esc(bigSaved()?.title || 'Your big game')}</b><span>Big game · Beta${modelName(v.model) ? ` · ${esc(modelName(v.model))}` : ''}</span></div></div>`;
+    const waitLine = v => v.waitUntil ? `<span class="s3b-until">Waits for you until ${esc(new Date(v.waitUntil).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</span>` : '';
+    const bigNow = v => {
+      if (v.stopping) return 'Stopping after this step';
+      const m = v.modules || { done: 0, of: 5 };
+      return { plan: 'Writing the design', manifest: 'Picking a model for each asset', data: 'Writing the level data', code: `Writing ${BIG_MOD[v.module] || 'the code'} (${Math.min(m.done + 1, m.of)} of ${m.of})`,
+        test: 'Test-playing it on our server', review: 'Checking screenshots against the design', fix: `Fixing what the test found · round ${Math.min(v.fixRound + 1, v.fixMax)} of ${v.fixMax}`,
+        deliver: 'Saving it to your project' }[v.step] || 'Getting the next step ready';
+    };
+    // one line per step: done, under way (the brand's three blocks), or still to come; real counts only
+    const bigSteps = v => `<ol class="s3b-steps">${BIG_STEPS.map(([k, name]) => {
+        const t = (v.timeline || []).find(x => x.step === k) || {}, cur = v.step === k;
+        if (k === 'fix' && !t.runs && !cur) return `<li class="opt"><i></i><span>${name}</span><small>only if the test finds problems</small></li>`;
+        const m = v.modules || { done: 0, of: 5 };
+        const note = k === 'code' ? `${m.done} of ${m.of} parts` : k === 'fix' ? `round ${cur ? Math.min(v.fixRound + 1, v.fixMax) : v.fixRound} of ${v.fixMax}`
+          : (k === 'test' || k === 'review') && t.runs > 1 ? `${t.runs} runs` : (k === 'plan' || k === 'manifest') && t.done && !cur ? 'approved' : '';
+        const state = cur ? 'cur' : t.done ? 'done' : '';
+        return `<li class="${state}">${cur ? PX3 : '<i></i>'}<span>${name}</span><small>${[note, t.failed ? 'trying again' : ''].filter(Boolean).join(' · ')}</small></li>`;
+      }).join('')}</ol>`;
+    // the newest tried version: does it start, how many checks passed (the build's own tries, not the project's versions)
+    const bigTry = v => {
+      const x = [...(v.versions || [])].reverse().find(y => y.test);
+      if (!x) return '';
+      const t = x.test, r = x.review;
+      return `<p class="s3b-try"><b>Try ${x.n}</b>${t.starts ? 'starts' : 'doesn’t start'} · ${t.pass} ${t.pass === 1 ? 'check' : 'checks'} passed${t.fail ? `, ${t.fail} failed` : ''}${r ? r.pass ? ' · screenshots match the design' : ' · screenshots don’t match the design yet' : ''}</p>`;
+    };
+    const bigRunHTML = v => `<div class="s3b-root s3b" role="status">
+        ${bigHead(v, 'work')}
+        <div class="s3b-now">${PX3}<span>${esc(bigNow(v))}</span><span class="s3-time" data-since="${+v.created || Date.now()}">0:00</span></div>
+        ${big.net ? `<p class="s3-err-line s3b-l">Can’t reach Gamie right now. The build keeps going; this page tries again.</p>` : ''}
+        ${bigSteps(v)}
+        ${bigTry(v)}
+        <div class="s3-acts">${notifyBtn()}${v.stopping ? '' : `<button type="button" class="s3-lnk" data-big="stop">Stop</button>`}</div>
+        <p class="s3-leave">You can leave this page. The build keeps going on our server and waits for you here.</p>
+      </div>`;
+    // approval 1: the design, on the studio's game card (pick an answer for each question and an art direction)
+    const bigDesignHTML = v => {
+      const p = v.design.plan, style = p.styles?.[big.style];
+      const rows = [p.win ? cardRow('', 'Win', p.win) : '', p.lose ? cardRow('', 'Lose', p.lose) : '',
+        ...(p.questions || []).map((q, i) => { const cur = big.ans[i] ?? q.recommended ?? 0; return cardRow(`bq${i}`, esc(q.topic || 'Choice'), q.options[cur], q.options.map((o, j) => [j, o, j === cur])); })].join('');
+      return `<div class="s3b-root s3-card s3b-card">
+        <div class="s3-art"><span class="s3-art-crew">${crew()}</span>
+          <div class="s3-name">${esc(p.title)}</div><div class="s3-tags">${['Big game', p.genre, style?.name].filter(Boolean).map(esc).join(' · ')}</div></div>
+        <div class="s3-body">
+          <div class="s3b-gate"><span class="s3b-k">Approve 1 of 2 · the design</span>${waitLine(v)}</div>
+          <p class="s3-sum">${esc(p.summary)}</p>
+          ${rows}
+          ${p.styles?.length ? `<div class="s3-row s3-lookrow"><span class="s3-rl">Look</span><div class="s3-looks">${p.styles.slice(0, 3).map((x, k) => `<button type="button" class="s3-look ${k === big.style ? 'on' : ''}" data-bstyle="${k}" aria-pressed="${k === big.style}">${esc(x.name)}</button>`).join('')}</div></div>
+            ${style?.description ? `<p class="s3-lookd">${esc(style.description)}</p>` : ''}` : ''}
+          ${slotCard(p.assets)}
+          ${big.err ? `<p class="s3-err-line s3b-l">${esc(big.err)}</p>` : ''}
+          <div class="s3-go-row"><small>Change any row first. Next it picks a model for each asset and asks you again.</small>
+            <button type="button" class="s3-lnk" data-big="stop">Cancel</button>
+            <button type="button" class="s3-go big" data-big="design" ${big.busy ? 'disabled' : ''}><span>Approve the design</span></button></div>
+        </div>
+      </div>`;
+    };
+    // approval 2: the asset list (every model the game loads and where it comes from)
+    const bigAssetsHTML = v => {
+      const slots = v.assets.slots || [], num = n => Number.isFinite(+n) ? String(+(+n).toFixed(2)) : '?';
+      return `<div class="s3b-root s3b s3b-panel">
+        ${bigHead(v)}
+        <div class="s3b-gate"><span class="s3b-k">Approve 2 of 2 · the asset list</span>${waitLine(v)}</div>
+        <p class="s3b-sub">${slots.length ? `${slots.length} ${slots.length === 1 ? 'asset' : 'assets'}: what each one is, its size, and where it comes from.` : 'This game builds everything in code: no models to load.'}</p>
+        ${slots.length ? `<ul class="s3b-slots">${slots.map(a => `<li><span><b>${esc(a.purpose || a.id)}</b><small>${esc((SLOT_KIND[a.kind] || [a.kind || 'Asset'])[0])} · ${(a.size || []).map(num).join(' × ')} m</small></span>
+            <span class="s3b-src">${a.route === 'library' && a.file ? `<em>Free model kit</em><code>${esc(a.file)}</code>` : a.route === 'library' ? '<em>Free model kit</em><code>no match: a simple shape</code>' : '<em>Built in code</em>'}</span></li>`).join('')}</ul>
+          <p class="cr-slot-note">If a model can’t load, the game uses a simple shape in its place.</p>` : ''}
+        ${big.err ? `<p class="s3-err-line s3b-l">${esc(big.err)}</p>` : ''}
+        <div class="s3-go-row"><small>Then it writes, test-plays and fixes the game. You can leave this page while it works.</small>
+          <button type="button" class="s3-lnk" data-big="stop">Cancel</button>
+          <button type="button" class="s3-go big" data-big="manifest" ${big.busy ? 'disabled' : ''}><span>Approve and build</span></button></div>
+      </div>`;
+    };
+    // the ending: a new version to play (maybe with known problems), or why there is none; what happened to the credits held
+    const BIG_WHY = { no_playable_version: 'No version of the game would start, even after the fixes.', deliver_failed: 'The game was made, but saving it to your project failed.',
+      deliver_blocked_by_owner: 'The game was made and tested, but it couldn’t be saved: the project was deleted or is full.', not_approved: 'It waits 24 hours for each approval, then stops.',
+      time: 'It ran out of time before a version would start.', budget: 'It used its budget before a version would start.' };
+    const bigMoney = v => {
+      const s = bigSaved() || {}, hold = +s.hold || 0, m = st.models.find(x => x.id === v.model);
+      if (!v.settled) return `<p class="s3b-money">${PX3}Settling the credits…</p>`;
+      if (m?.id === 'mock' || v.model === 'mock') return '<p class="s3b-money">The demo model is free: nothing was charged.</p>';
+      const charged = ['delivered', 'delivered_with_warnings', 'stopped'].includes(v.status) || v.outcome?.reason === 'deliver_blocked_by_owner';
+      return `<p class="s3b-money">${charged ? `You paid for what the build used${hold ? `, no more than the ${bigNum(hold)} credits held` : ''}. The rest went back to your balance.`
+        : `Nothing was charged${hold ? `: the ${bigNum(hold)} credits held went back to your balance` : '. The credits held went back to your balance'}.`}
+        <button type="button" class="s3-lnk" data-act="ledger">Credit history</button></p>`;
+    };
+    const bigEndHTML = v => {
+      const o = v.outcome || {}, got = !!v.delivered, warn = (o.warnings || []).filter(Boolean);
+      const head = { delivered: 'Your big game is ready', delivered_with_warnings: 'Ready, with a few known problems', stopped: got ? 'Stopped. Here’s the best version so far' : 'Stopped before a version was ready',
+        failed: 'This build didn’t work', expired: 'This build stopped waiting for you' }[v.status] || 'This build has ended';
+      const why = v.status === 'failed' || v.status === 'expired' ? BIG_WHY[o.reason] || (/_failed$/.test(o.reason || '') ? `The ${bigStepName(o.reason.replace(/_failed$/, '')).toLowerCase()} step kept failing.` : '') : '';
+      const n = got ? v.delivered.projectVersion + 1 : 0;
+      return `<div class="s3b-root s3b s3b-end ${v.status === 'delivered' ? 'win' : ''}">
+        ${v.status === 'delivered' ? `<span class="s3-ready-crew glow">${crew('done')}</span><span class="s3-clear">STAGE CLEAR</span>` : `<span class="s3-fail-art">${crew(got ? 'done' : '')}</span>`}
+        <h3>${esc(bigSaved()?.title || 'Your big game')}</h3>
+        <p class="s3b-headline">${esc(head)}</p>
+        ${why ? `<p class="s3b-why">${esc(why)}</p>` : ''}
+        ${warn.length ? `<div class="s3b-warn"><b>Known problems</b><ul>${warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small>Ask for fixes in the studio, like any change.</small></div>` : ''}
+        ${bigMoney(v)}
+        <div class="s3-acts">${got ? `<button type="button" class="s3-go big" data-big="open">${icon('play')}<span>Play v${n}</span></button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`
+          : `<button type="button" class="s3-go" data-big="again">Try again</button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`}</div>
+      </div>`;
+    };
+    async function bigApprove(gate) {
+      const v = big.view; if (!v || big.busy) return;
+      const body = gate === 'design' ? { gate, sha: v.plan?.sha, answers: big.ans, style: big.style } : { gate, sha: v.manifest?.sha };
+      big.busy = true; big.err = ''; drawBig(true);
+      try { await cloud.getJSON(`/api/build/${v.id}/approve`, { method: 'POST', body }); }
+      catch (e) { big.err = e.status === 409 ? 'This changed since you opened it. Here’s the latest; look it over again.' : e.message; }
+      big.busy = false; bigPoll();
+    }
+    async function bigStop() {
+      const v = big.view; if (!v || bigEnded(v)) return;
+      const waiting = v.status === 'waiting_user';
+      const ok = await cloud.dialog(`<span class="pbd-k">STOP</span><h2>${waiting ? 'Cancel this build?' : 'Stop this build?'}</h2>
+          <p class="pbd-p">${waiting ? 'It ends now, before any code is written.' : 'The step under way finishes first. Then you get the best version made so far, if one starts.'}</p>
+          <p class="pbd-fine">${v.model === 'mock' ? 'The demo model is free: nothing is charged.' : 'You pay for what it has used up to then, never more than the credits held. The rest goes back to your balance.'}</p>
+          <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>${waiting ? 'Cancel the build' : 'Stop'}</button><button class="btn" type="button" data-pbd-close>Keep going</button></div>`,
+        (box, close) => box.querySelector('[data-ok]').addEventListener('click', () => close(true)));
+      if (!ok) return;
+      try { await cloud.getJSON(`/api/build/${v.id}/stop`, { method: 'POST' }); } catch (e) { host.toast(e.message); }
+      bigPoll();
+    }
+    // the delivered version opens in the studio like any other (the build wrote it into the project on the server)
+    async function bigOpen() {
+      const v = big.view; if (!v?.delivered) return;
+      clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.seen = false;
+      try { await openCloud(v.project); const k = v.delivered.projectVersion; if (st.project.versions[k]) { st.cur = k; await ensureHtml(); drawAll(); } }
+      catch (e) { host.toast(e.message); drawAll(); }
+    }
+    function bigLeave(again) {
+      const s = bigSaved();
+      clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.err = ''; big.estFor = ''; big.seen = false;
+      st.project = null; st.cur = -1; st.wiz = { ...newWiz(), idea: again ? s?.idea || '' : '' }; st.ready = null;
+      drawAll();
+    }
+
     // ---------- first-run wizard: one choice per screen, then an AI plan (3 questions + art direction) before any code ----------
     const WIZ = {
       platform: { title: 'Where will people play it?', opts: [['phone', 'Phone', 'Touch controls, one or two thumbs.'], ['computer', 'Computer', 'Keyboard and mouse.'], ['both', 'Phone and computer', 'Works with touch and with a keyboard.']] },
@@ -727,7 +1008,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const pk = platKey(w);
       const rows = [
         p.win ? cardRow('', 'Win', p.win) : '',
-        ...p.questions.map((q, i) => { const cur = w.answers[i] ?? q.recommended; return cardRow(`q${i}`, q.topic || 'Choice', q.options[cur], q.options.map((o, j) => [j, o, j === cur])); }),
+        ...p.questions.map((q, i) => { const cur = w.answers[i] ?? q.recommended; return cardRow(`q${i}`, esc(q.topic || 'Choice'), q.options[cur], q.options.map((o, j) => [j, o, j === cur])); }),
         cardRow('setup', 'On', `${platName(w)} · ${modeName(w)}`, [...PLAT().map(([v, t]) => [v, t, v === pk]), ...MODES().map(([v, t, sub]) => [v, `${t}: ${sub}`, v === w.mode])]),
       ].join('');
       return `<div class="s3-card">
@@ -771,6 +1052,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         </div>
         ${errLine(w)}
         ${ready ? '' : `<p class="s3-err-line">The studio server is offline.</p>`}
+        ${bigEntryHTML()}
         ${host.genres?.length ? `<div class="s3-genres${gi >= hideAt ? ' all' : ''}" role="group" aria-label="Start from a genre">${host.genres.map((g, i) => `<button type="button" class="s3-gen ${w.genre === g.id ? 'on' : ''}${i >= hideAt ? ' s3-gx' : ''}" data-genre="${g.id}" style="--c:${CREW_COL[GENRE_CREW[g.id] || 'gamie']}">${crew('', GENRE_CREW[g.id] || 'gamie')}<span>${esc(g.name[0].replace(/^3D\s*(.)/, (_, c) => c.toUpperCase()))}</span></button>`).join('')}${host.genres.length > hideAt ? `<button type="button" class="s3-gen s3-more" data-act="genres">More${icon('chev')}</button>` : ''}</div>` : ''}
         ${tplGrid()}
       </div>`;
@@ -1572,6 +1854,19 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         clearTimeout(st.shareT); st.shareT = setTimeout(() => { st.share = null; drawRate(); }, 15000);
         return;
       }
+      // big mode (R2): start, the two approvals (with the design card's picks), stop, and the ending's buttons
+      const bg = e.target.closest('[data-big]')?.dataset.big;
+      if (bg) {
+        if (bg === 'start') bigStart();
+        else if (bg === 'show') { if (st.busy) { host.toast('Wait for the current generation to finish, or stop it first.'); return; } big.show = true; big.sig = ''; drawMsgs(); bigPoll(); }
+        else if (bg === 'design' || bg === 'manifest') bigApprove(bg);
+        else if (bg === 'stop') bigStop();
+        else if (bg === 'open') bigOpen();
+        else if (bg === 'new' || bg === 'again') bigLeave(bg === 'again');
+        return;
+      }
+      const bs = e.target.closest('[data-bstyle]'); if (bs) { big.style = +bs.dataset.bstyle; drawBig(true); return; }
+      const bp = e.target.closest('[data-pick^="bq"]'); if (bp) { const [k, v] = bp.dataset.pick.split(':'); big.ans[+k.slice(2)] = +v; drawBig(true); return; }
       // the card: open a row to see the other choices, pick one, pick a look, build
       const pk = e.target.closest('[data-pick]');
       if (pk) {
@@ -1591,6 +1886,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const op = e.target.closest('[data-open]'); if (op) {
         if (st.busy) { host.toast('Wait for the current generation to finish, or stop it first.'); return; }   // the running generation belongs to this project; switching would lose its result
         const item = st.list.find(x => x.id === op.dataset.open);
+        big.show = false;
         $('#crProjects', root).hidden = true; $('#crProjBtn', root).setAttribute('aria-expanded', 'false');
         st.ready = null; st.spot = null; drawSpot();
         if (item?.remote) { try { await openCloud(item.id); } catch (x) { host.toast(x.message); } }
@@ -1609,7 +1905,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!e.target.closest('.cr-projects') && !e.target.closest('#crProjBtn')) { $('#crProjects', root).hidden = true; $('#crProjBtn', root).setAttribute('aria-expanded', 'false'); }
       if (e.target.closest('#crProjBtn')) { const box = $('#crProjects', root), on = box.hidden; box.hidden = !on; e.target.closest('#crProjBtn').setAttribute('aria-expanded', on); if (on) drawProjects(); return; }
       const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
-      if (a === 'new') { if (st.busy) return; $('#crProjects', root).hidden = true; st.project = null; st.cur = -1; st.wiz = newWiz(); st.attach = null; st.ready = null; st.spot = null; st.hist = st.tune = false; setPoint(false); drawAtt(); drawSpot(); drawAll(); }
+      if (a === 'new') { if (st.busy) return; big.show = false; if (big.seen) { clearTimeout(big.t); bigSave(null); big.view = null; big.seen = false; } $('#crProjects', root).hidden = true; st.project = null; st.cur = -1; st.wiz = newWiz(); st.attach = null; st.ready = null; st.spot = null; st.hist = st.tune = false; setPoint(false); drawAtt(); drawSpot(); drawAll(); }
       if (a === 'resume') { const p = st.project, j = p && jobs.get(p.id); if (j && !st.busy) { p.messages = p.messages.filter(m => !m.pending); resumeJob(p, j); } else host.toast('That generation is no longer running. Try again.'); return; }
       if (a === 'topup-resume') { topUpAndContinue(); return; }
       if (a === 'models') { openMenu(); return; }
@@ -1696,6 +1992,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (!estimate('plan')) startPlanning();
         return;
       }
+      // a big-mode build started in this browser (still running, waiting for the person, or ended unseen) comes back first
+      if (!host.open && cloud?.user && bigSaved()) { big.show = true; drawMsgs(); await bigPoll(); if (big.show) return; }
+      else if (cloud?.user && bigSaved()) bigPoll();   // in the background: the start screen's entry says whether it has ended
       if (host.open && cloud?.user) { try { await openCloud(host.open);  return; } catch (e) { host.toast(e.message); } }
       let first = null;
       if (cloud?.user) { try { const r = (await cloud.getJSON('/api/projects')).projects; if (r[0]) first = await openCloud(r[0].id).catch(() => null); } catch {} }

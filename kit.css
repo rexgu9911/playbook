@@ -1962,3 +1962,70 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
 .adm-claim dd { margin: 0; color: var(--g12); overflow-wrap: anywhere; }
 .pbd-form select { width: 100%; height: 46px; padding: 0 12px; border: 0; border-radius: var(--rad-btn); background: #111113; color: #fff; font: inherit; font-size: var(--fs-body); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); outline: none; }
 .pbd-form select:focus-visible { box-shadow: inset 0 0 0 1px rgba(255,255,255,.24), 0 0 0 3px rgba(255,255,255,.08); }
+/* ===== Big mode (R2, 2026-12-11): a larger 3D game built in steps on the server (create.js "big mode").
+   Entry under the idea box, the progress view (steps, current module, fix rounds), the two approvals (the design on the
+   game card, the asset list) and the ending. Orange stays the one action: Approve / Play. ===== */
+.s3b-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; width: 100%; padding: 14px 16px; border-radius: var(--rad-panel); background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line); }
+.s3b-entry-t { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body); color: #fff; }
+.s3b-entry-d, .s3b-entry-p { grid-column: 1; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }
+.s3b-entry-p { font-family: var(--mono); color: var(--g11); }
+.s3b-entry .s3-btn { grid-column: 2; grid-row: 1 / span 3; }
+.s3b-entry-err { grid-column: 1 / -1; text-align: left; }
+.s3b-beta { padding: 3px 6px; border-radius: var(--rad-tag); background: var(--k-s3); font: 500 var(--fs-small)/1 var(--mono); color: var(--g11); }
+.s3b { display: grid; gap: 16px; width: min(560px, 100%); }
+.s3b .empty { margin: 0; }
+.s3b-now { display: flex; align-items: center; gap: 10px; font-size: var(--fs-body-l); line-height: 1.4; color: #fff; }
+.s3b-now > span:nth-child(2) { flex: 1; min-width: 0; }
+.s3b-now .s3-time { font: 500 var(--fs-small)/1 var(--mono); color: var(--g10); }
+.s3b-steps { display: grid; gap: 2px; margin: 0; padding: 6px; list-style: none; border-radius: var(--rad-panel); background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line); }
+.s3b-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 38px; padding: 6px 10px; border-radius: var(--rad-btn); font-size: var(--fs-body); color: var(--g10); }
+.s3b-steps li > i { justify-self: center; width: 8px; height: 8px; box-shadow: inset 0 0 0 1.5px var(--k-line-3); }
+.s3b-steps li.done { color: var(--g12); }
+.s3b-steps li.done > i { background: var(--g12); box-shadow: none; }
+.s3b-steps li.cur { background: var(--k-s2); color: #fff; font-weight: 600; }
+.s3b-steps li.cur .px3 { justify-self: center; }
+.s3b-steps li.opt { color: var(--g9); }
+.s3b-steps li.opt > i { box-shadow: inset 0 0 0 1px var(--k-line-2); }
+.s3b-steps small { font: 500 var(--fs-small)/1.3 var(--mono); color: var(--g10); font-weight: 500; text-align: right; }
+.s3b-try { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--g11); }
+.s3b-try b { font-weight: 600; color: #fff; }
+.s3b-l { text-align: left; }
+.s3b-gate { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 12px 6px; }
+.s3b-k { font: 500 var(--fs-small)/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--g11); }
+.s3b-until { font-size: var(--fs-small); color: var(--g10); }
+.s3b-card .s3-go-row .s3-lnk { flex: none; }
+.s3b-panel { width: min(720px, 100%); padding: 20px; border-radius: var(--rad-panel); background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line-2), var(--k-lift); animation: s3In .35s var(--k-ease) both; }
+.s3b-panel .s3b-gate { margin: 0; }
+.s3b-panel .s3-go-row { margin-top: 0; padding: 16px 0 0; }
+.s3b-panel .cr-slot-note { margin: -6px 0 0; color: var(--g10); }
+.s3b-sub { margin: -8px 0 0; font-size: var(--fs-body); line-height: 1.5; color: var(--g11); }
+.s3b-slots { display: grid; margin: 0; padding: 0; list-style: none; }
+.s3b-slots li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 6px 16px; padding: 11px 2px; border-top: 1px solid var(--k-line); }
+.s3b-slots li:last-child { border-bottom: 1px solid var(--k-line); }
+.s3b-slots li > span { display: grid; gap: 3px; min-width: 0; }
+.s3b-slots b { font-size: var(--fs-body); font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+.s3b-slots small { font-size: var(--fs-small); color: var(--g10); }
+.s3b-src { justify-items: end; text-align: right; }
+.s3b-src em { font-style: normal; font-size: var(--fs-small); color: var(--g11); }
+.s3b-src code { font: 500 var(--fs-small)/1.3 var(--mono); color: var(--g10); overflow-wrap: anywhere; }
+.s3b-end { justify-items: center; gap: 12px; text-align: center; animation: s3In .35s var(--k-ease) both; }
+.s3b-end .s3-fail-art .crew { width: 72px; }
+.s3b-end h3 { max-width: 18ch; margin: 0; font: 900 clamp(26px, 3.2vw, 40px)/1 var(--body); letter-spacing: -.025em; text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
+.s3b-headline { margin: -4px 0 0; font-size: var(--fs-body-l); color: var(--g12); }
+.s3b-why { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--g11); }
+.s3b-warn { display: grid; gap: 8px; width: 100%; padding: 14px 16px; border-radius: var(--rad-card); background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line-2); text-align: left; }
+.s3b-warn b { font: 500 var(--fs-small)/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--g11); }
+.s3b-warn ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; font-size: var(--fs-body); line-height: 1.45; color: var(--g12); }
+.s3b-warn small { font-size: var(--fs-small); color: var(--g10); }
+.s3b-money { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; max-width: 46ch; margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }
+.s3b-end .s3-acts { justify-content: center; margin-top: 4px; }
+@media (max-width: 860px) {
+  .s3b-entry { grid-template-columns: 1fr; padding: 14px; }
+  .s3b-entry .s3-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
+  .s3b-panel { padding: 16px 14px; }
+  .s3b-panel .s3-go-row { margin: 4px -14px -16px; padding: 14px 14px 16px; }
+  .s3b-slots li { grid-template-columns: 1fr; }
+  .s3b-src { justify-items: start; text-align: left; }
+  .s3b-steps li { padding: 6px 8px; gap: 8px; }
+  .s3b-end .s3-acts .s3-go { flex: 1 0 100%; }
+}
