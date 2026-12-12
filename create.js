@@ -335,6 +335,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           <div class="s3-prog"><div class="s3-prog-h"><span class="s3-now">${PX3}<span id="s3Now">${esc(b?.status || '')}</span></span><span class="s3-time" data-elapsed>${b?.t0 ? mmss(Math.max(0, Math.floor((Date.now() - b.t0) / 1000))) : '0:00'}</span></div>
             ${cells(fill(b))}
             <small class="s3-steps"><b id="s3Step"></b><span id="s3StepName"></span><span id="s3Kb"></span></small></div>
+          <div class="s3-pics" id="s3Art" hidden></div>
           <div class="s3-acts">${notifyBtn()}<button type="button" class="s3-lnk" data-act="stop" title="Free until the model starts writing. After that, a new game costs its price and a change costs what it has used.">Stop</button></div>
           <p class="s3-leave">You can leave this page. Your game keeps being made and waits for you here.</p>
         </div>
@@ -421,8 +422,20 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       }
     };
 
+    // The pictures painted for this game (makeArt), shown in the waiting room as soon as they exist: the person sees
+    // what their game will look like while the code is still being written.
+    const artName = n => n.replace(/_/g, ' ');
+    const drawArt = () => {
+      const box = $('#s3Art', root); if (!box) return;
+      const made = (st.project?.assets || []).filter(a => a.made && a.kind === 'image' && IMG_RE.test(a.data || ''));
+      const key = made.map(a => a.name).join(',');
+      if (box.dataset.k === key) return;
+      box.dataset.k = key; box.hidden = !made.length;
+      box.innerHTML = made.length ? `<span class="s3-pics-h">Art painted for your game</span><div class="s3-pics-g">${made.map(a => `<figure><img src="${a.data}" alt="${esc(artName(a.name))}" loading="lazy"><figcaption>${esc(artName(a.name))}</figcaption></figure>`).join('')}</div>` : '';
+    };
     const updBuild = () => {
       const b = st.busy; if (!b) return;
+      drawArt();
       $$('#crStatus2, #s3Now', root).forEach(el => { el.textContent = b.status; });
       const z2 = $('#crSize2', root); if (z2) z2.textContent = b.chars ? kb(b.chars) : '';
       const steps = STEPS(), at = Math.min(b.stage || 0, steps.length - 1);
@@ -1061,18 +1074,21 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const bal = cloud?.user?.balance, left = price && typeof bal === 'number' && bal >= price ? `You’ll have ${bal - price} left.` : price && typeof bal === 'number' ? `You have ${bal}. A new game costs ${price}.` : '';
       const pk = platKey(w);
       const rows = [
-        p.win ? cardRow('', 'Win', p.win) : '',
+        p.win ? cardRow('', 'How you win', p.win) : '',
         ...p.questions.map((q, i) => { const cur = w.answers[i] ?? q.recommended; return cardRow(`q${i}`, esc(q.topic || 'Choice'), q.options[cur], q.options.map((o, j) => [j, o, j === cur])); }),
-        cardRow('setup', 'On', `${platName(w)} · ${modeName(w)}`, [...PLAT().map(([v, t]) => [v, t, v === pk]), ...MODES().map(([v, t, sub]) => [v, `${t}: ${sub}`, v === w.mode])]),
+        cardRow('setup', 'Plays on', `${platName(w)} · ${modeName(w)}`, [...PLAT().map(([v, t]) => [v, t, v === pk]), ...MODES().map(([v, t, sub]) => [v, `${t}: ${sub}`, v === w.mode])]),
       ].join('');
+      const topics = [p.win ? 'How you win' : '', ...p.questions.map(q => q.topic || 'Choice'), 'Plays on'].filter(Boolean).join(' · ');
       return `<div class="s3-card">
         <div class="s3-art"><span class="s3-art-crew">${crew()}</span>
           <div class="s3-name">${esc(p.title)}</div>${p.genre || style ? `<div class="s3-tags">${[p.genre, style?.name].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</div>
         <div class="s3-body">
           <div class="s3-body-h"><p class="s3-sum">${esc(p.summary)}</p><button type="button" class="s3-lnk" data-wiz-edit>Edit the idea</button></div>
-          ${rows}
-          ${p.styles?.length ? `<div class="s3-row s3-lookrow"><span class="s3-rl">Look</span><div class="s3-looks">${p.styles.map((x, k) => `<button type="button" class="s3-look ${k === w.style ? 'on' : ''}" data-style="${k}" aria-pressed="${k === w.style}">${esc(x.name)}</button>`).join('')}</div></div>
+          ${p.styles?.length ? `<div class="s3-row s3-lookrow"><span class="s3-rl">Art style</span><div class="s3-looks">${p.styles.map((x, k) => `<button type="button" class="s3-look ${k === w.style ? 'on' : ''}" data-style="${k}" aria-pressed="${k === w.style}">${esc(x.name)}</button>`).join('')}</div></div>
             ${style?.description ? `<p class="s3-lookd">${esc(style.description)}</p>` : ''}` : ''}
+          <p class="s3-allset">The rest is already chosen for you. Build it now, or adjust the details first.</p>
+          <div class="s3-adj${w.more ? ' open' : ''}"><button type="button" class="s3-adj-t" data-more aria-expanded="${!!w.more}"><b>Adjust details</b><span class="s3-adj-s">${esc(topics)}</span>${icon('chev')}</button>
+            <div class="s3-adj-b">${rows}</div></div>
           ${slotCard(p.assets)}
           <div class="s3-own">${refHTML(w.ref, 'wiz')}<button type="button" class="s3-lnk" data-act="assets">${icon('assets')}<span class="cr-acount">${assetLabel()}</span></button></div>
           ${errLine(w)}
@@ -1210,6 +1226,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (lines.length > 1) p.plan = `${p.plan}\n\n${text}`.slice(0, 5000);
         p.art = true;
         assetsChanged();
+        setStatus('Building the game with its new art');
       } catch (e) { if (e?.name === 'AbortError' || e?.abort) throw e; }
     }
     async function generate(prompt, { error, retry, image, onStart, auto, prepare } = {}) {
@@ -1447,7 +1464,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       // with no size, and a game that sizes its canvas once (from innerWidth) then stays empty
       await sleep(600); if (!live() || document.hidden) return;
       let hid = false; const onVis = () => { if (document.hidden) hid = true; }; document.addEventListener('visibilitychange', onVis);
-      const hold = document.createElement('div'); hold.className = 's3-look'; hold.setAttribute('aria-hidden', 'true'); hold.inert = true; document.body.append(hold);   // on the body: inside the studio a view change can leave it with no size while the game loads
+      const hold = document.createElement('div'); hold.className = 's3-peek'; hold.setAttribute('aria-hidden', 'true'); hold.inert = true; document.body.append(hold);   // on the body: inside the studio a view change can leave it with no size while the game loads
       const t = playtest(html, hold, { quiet: true });
       let r = null; try { r = await t.run; } catch {} finally { t.stop(); hold.remove(); document.removeEventListener('visibilitychange', onVis); }
       if (!r || hid || document.hidden || !live()) return;
@@ -1997,6 +2014,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const bs = e.target.closest('[data-bstyle]'); if (bs) { big.style = +bs.dataset.bstyle; drawBig(true); return; }
       const bp = e.target.closest('[data-pick^="bq"]'); if (bp) { const [k, v] = bp.dataset.pick.split(':'); big.ans[+k.slice(2)] = +v; drawBig(true); return; }
       // the card: open a row to see the other choices, pick one, pick a look, build
+      const mo = e.target.closest('[data-more]'); if (mo) { const on = st.wiz.more = !st.wiz.more; mo.parentElement.classList.toggle('open', on); mo.setAttribute('aria-expanded', on); return; }
       const pk = e.target.closest('[data-pick]');
       if (pk) {
         const w = st.wiz, [k, v] = pk.dataset.pick.split(':');
