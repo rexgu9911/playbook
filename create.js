@@ -1173,7 +1173,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       p.setup = setupText(w);
       // the choices not taken become change ideas in the dock ("Difficulty: More orbs at once")
       p.ideas = (w.plan.questions || []).flatMap((q, i) => (q.options || []).filter((_, j) => j !== (w.answers[i] ?? q.recommended)).map(o => ({ t: `${q.topic ? q.topic + ': ' : ''}${o}`.slice(0, 56), p: `${q.topic ? q.topic + ': ' : ''}${o}` }))).slice(0, 6);
-      generate(idea, { image: w.ref });
+      // a 2D game gets its own pictures first, when the server makes them (a 3D plan has asset slots and uses the kit)
+      generate(idea, { image: w.ref, prepare: st.art && !w.plan.assets?.length ? p => makeArt(p, idea) : null });
     }
 
     // Open the top-up dialog; if credits were added, send the request that ran out again (it asks before spending as usual).
@@ -1184,7 +1185,34 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (st.lastReq && !st.busy && (cloud.user?.balance ?? 0) > before) generate(st.lastReq.prompt, { error: st.lastReq.error, retry: true, image: st.lastReq.image });
     }
     // ---------- generation ----------
-    async function generate(prompt, { error, retry, image, onStart, auto } = {}) {
+    // Game art (worker/src/art.ts, POST /api/art): pictures made for a new 2D game right before its first build. They join
+    // the project's assets, like uploads (the game reaches them through PB_ASSETS), and the plan text gains a line per
+    // picture, so every later change knows them too. Free to the person. If it fails or is unavailable the game is drawn
+    // in code, as before: a build never waits on art it can't get.
+    async function makeArt(p, idea) {
+      if (p.art || (p.assets || []).some(a => a.made)) return;   // once per project
+      setStatus('Painting the game’s art');
+      try {
+        const j = await apiReq('/api/art', { method: 'POST', body: { model: pick('new'), idea, plan: p.plan, setup: p.setup, projectId: cloud?.user ? p.id : undefined }, signal: st.busy.ctl.signal }).then(r => (r.ok ? r.json() : null));
+        if (!j?.assets?.length || !st.busy) return;
+        p.assets ||= [];
+        const kept = [];
+        for (const a of j.assets) {
+          if (!A_NAME.test(a.name) || a.kind !== 'image' || !/^data:image\/(webp|png);base64,/.test(a.data || '')) continue;
+          if (p.assets.some(x => x.name === a.name) || p.assets.length >= A_COUNT || aBytes(a) > A_MAX) continue;
+          if (p.assets.reduce((t, x) => t + aBytes(x), 0) + aBytes(a) > A_TOTAL) continue;
+          p.assets.push({ name: a.name, kind: 'image', mime: a.mime, size: aBytes(a), w: a.w, h: a.h, data: a.data, made: true });
+          kept.push(a.name);
+        }
+        if (!kept.length) return;
+        // the server's lines for the pictures that were kept (one "- name: ..." line each, under its heading)
+        const lines = String(j.artText || '').split('\n'), text = [lines[0], ...lines.slice(1).filter(l => kept.some(n => l.startsWith(`- ${n}:`)))].join('\n');
+        if (lines.length > 1) p.plan = `${p.plan}\n\n${text}`.slice(0, 5000);
+        p.art = true;
+        assetsChanged();
+      } catch (e) { if (e?.name === 'AbortError' || e?.abort) throw e; }
+    }
+    async function generate(prompt, { error, retry, image, onStart, auto, prepare } = {}) {
       if (st.busy) return;
       const freeFix = !!error && freeFixOk();
       const n = freeFix ? 0 : estimate(error ? 'fix' : 'auto');
@@ -1210,6 +1238,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const meta = { prompt, error: error || null, model: pick(error ? 'fix' : base ? 'edit' : 'new') };
       let out = { done: null, failed: '', status: 200, failData: null };
       try {
+        if (prepare) await prepare(p);
         if (cloud?.user) { await sync(p); if (!p.cloud) throw Object.assign(new Error(st.syncErr || 'Could not save the project to your account.'), { status: 0 }); }
         const files = base && fileCount(base) ? await filesOf(p, st.cur) : null;
         if (base && fileCount(base) && !files) throw Object.assign(new Error('Could not load this version’s files. Try again.'), { status: 0 });
@@ -1742,11 +1771,18 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     }
     const assetsChanged = () => { drawFrame(); save(); drawAssetBtn(); root.querySelectorAll('.cr-acount').forEach(el => { el.textContent = assetLabel(); }); };
     const drawAssetBtn = () => { const b = $('[data-act="assets"]', root); if (b) b.dataset.count = st.project?.assets?.length || ''; };
+    // A made picture's line in the plan text ("- name: ...", added by makeArt) follows the asset: gone when it is deleted,
+    // renamed when it is renamed, so a build is never told about a picture that isn't there.
+    function artLine(p, name, to) {
+      if (!p?.plan || !p.plan.includes(`\n- ${name}: `)) return;
+      p.plan = p.plan.split('\n').map(l => (l.startsWith(`- ${name}: `) ? (to ? `- ${to}: ${l.slice(name.length + 4)}` : null) : l)).filter(l => l !== null).join('\n');
+    }
     function removeAsset(name) {
       const p = st.project; if (!p) return;
       const a = p.assets.find(x => x.name === name); if (!a) return;
       p.assets = p.assets.filter(x => x !== a);
       if (a.up) (p.assetsGone ||= []).push(name);
+      artLine(p, name, null);
       drawAssets(); assetsChanged();
     }
     function renameAsset(old, to) {
@@ -1754,6 +1790,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!A_NAME.test(to)) { host.toast('Names use a–z, 0–9 and _, start with a letter and are at most 24 characters.'); drawAssets(); return; }
       if (p.assets.some(x => x.name === to)) { host.toast('Another asset already has that name.'); drawAssets(); return; }
       if (a.up) (p.assetsGone ||= []).push(old);
+      artLine(p, old, to);
       a.name = to; a.up = false; delete a.bad;
       drawAssets(); assetsChanged();
     }
@@ -2059,7 +2096,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       drawAcct();
       let h = null;
       try { h = cloud ? await cloud.ready : await (await fetch(`${host.api}/api/health`)).json(); } catch {}
-      st.models = h?.models || []; st.real = !!h?.real; st.fixModel = h?.fixModel || null; if (h?.credit) st.credit = { ...st.credit, ...h.credit };
+      st.models = h?.models || []; st.real = !!h?.real; st.fixModel = h?.fixModel || null; st.art = h?.art === true; if (h?.credit) st.credit = { ...st.credit, ...h.credit };
       if (!st.models.length) {
         $('#crSend', root).disabled = true;
       } else {
