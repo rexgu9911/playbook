@@ -671,7 +671,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           if (!done) missed.push(live.schema[k].label || k);
         }
         if (missed.length === moved.length) { host.toast('This game doesn’t keep these settings where they can be saved. Ask for the change in the box instead.'); return; }
-        if (!html && !(p.cloud && cloud?.user)) { host.toast('Sign in to save these settings.'); return; }   // only the account can rebuild the page
+        if (!html && !(p.cloud && cloud?.user)) { host.toast(cloud?.user ? 'Save this game to your account first, then save the settings.' : 'Sign in to save these settings.'); return; }   // only the account can rebuild the page
         p.versions.push({ html, ...(nf ? { files: nf, fileList: listOf(nf) } : {}), ...(html ? {} : { lazy: true }), summary: '', prompt: 'Tuned', at: Date.now(), model: 'tune', credits: 0 });
         const idx = p.versions.length - 1;
         p.messages.push({ role: 'ai', text: `Saved the tuned settings (0 credits)${missed.length ? `. Not saved: ${missed.join(', ')}` : ''}.`, v: idx, credits: 0 });
@@ -679,6 +679,12 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         await save();
         if (!html) {
           await st.sync;
+          if (p.agentWait && !((p.synced || 0) > idx)) {   // an Ultra run is on this game: kept, saved (and its page built) after the run
+            const nv = p.versions[idx]; if (nv) { nv.html = v.html; nv.lazy = true; }
+            await DB.put(strip(p)).catch(() => {});
+            if (st.project === p) { drawMsgs(); drawVersions(); drawFrame(); }
+            return;
+          }
           if (!((p.synced || 0) > idx)) {   // not uploaded, so no page to fetch: take the version back
             p.versions.splice(idx, 1); p.messages = p.messages.filter(m => m.v !== idx);
             if (st.project === p) st.cur = p.versions.length - 1;
@@ -732,10 +738,23 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const strip = p => ({ ...p, versions: p.versions.map(({ dirty, ...v }) => v) });
 
     // Upload whatever the account doesn't have yet: the project itself, new versions, a re-tuned latest version, the chat.
+    const waitT = new Map();
     function sync(p) {
       if (!cloud?.user || !p || (!p.versions.length && !p.messages.length && !p.assets?.length)) return st.sync;
       st.sync = st.sync.then(async () => {
         try {
+          if (p.agentWait && p.cloud) {
+            const j = await cloud.getJSON(`/api/projects/${p.id}?lazy=1`), n0 = p.synced || 0, extra = j.versions.slice(n0).map(fromAccount);
+            if (extra.length) {
+              const k = extra.length;
+              p.versions = [...p.versions.slice(0, n0), ...extra, ...p.versions.slice(n0)];
+              p.messages = p.messages.map(m => Number.isInteger(m.v) && m.v >= n0 ? { ...m, v: m.v + k } : m);
+              p.synced = n0 + k;
+              if (st.project === p && st.cur >= n0) st.cur += k;
+              p.moved = true;
+            }
+            p.agentWait = false;
+          }
           if (!p.cloud) {
             const j = await cloud.getJSON('/api/projects', { method: 'POST', body: { id: p.id, title: p.title, plan: p.plan, setup: p.setup, messages: p.messages } });
             if (j.id !== p.id) { await DB.del(p.id); p.id = j.id; }
@@ -757,7 +776,15 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           await cloud.req(`/api/projects/${p.id}`, { method: 'PUT', body: { title: p.title, plan: p.plan, setup: p.setup, messages: p.messages } });
           await DB.put(strip(p));
           st.syncErr = ''; drawAcct();
+          if (p.moved) { p.moved = false; if (st.project === p) { drawMsgs(); drawVersions(); drawFrame(); } }   // the agent's versions came in first
+          if (st.project === p && ver()?.lazy && p.synced > st.cur) ensureHtml().then(() => { if (st.project === p) drawFrame(); });   // a page the account built
         } catch (e) {
+          if (e.status === 409 && e.data?.code === 'agent_running') {   // kept here; saved after the run (bigPoll, or the next save)
+            if (!p.agentWait) host.toast(e.message || 'An Ultra run is working on this game. It will be saved when the run ends.');
+            p.agentWait = true; st.syncErr = e.message; drawAcct(); DB.put(strip(p)).catch(() => {});
+            clearTimeout(waitT.get(p.id)); waitT.set(p.id, setTimeout(() => { waitT.delete(p.id); if (p.agentWait && root.isConnected) sync(p); }, 30000));   // asked again until the run has ended
+            return;
+          }
           if (e.status === 404 || e.status === 409) { p.cloud = false; p.synced = 0; (p.assets || []).forEach(a => { a.up = false; }); }   // gone or out of sync: re-create on the next save
           st.syncErr = e.message; drawAcct();
         }
@@ -779,15 +806,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       try { v.html = (await cloud.getJSON(`/api/projects/${p.id}/versions/${i}`)).html || ''; delete v.lazy; DB.put(strip(p)).catch(() => {}); }
       catch (e) { host.toast(e.message); }
     }
-    const open = p => { st.attach = null; st.ready = null; drawAtt?.(); st.project = p; st.cur = p.versions.length - 1; st.fixStreak = 0; st.fresh = -1; st.fixCheck = -1; st.save = null; drawAll(); const j = jobs.get(p.id); if (j && !st.busy) resumeJob(p, j); };
+    const open = p => { big.mode = 'standard'; st.attach = null; st.ready = null; drawAtt?.(); st.project = p; st.cur = p.versions.length - 1; st.fixStreak = 0; st.fresh = -1; st.fixCheck = -1; st.save = null; drawAll(); const j = jobs.get(p.id); if (j && !st.busy) resumeJob(p, j); };
+    const fromAccount = v => ({ html: v.html ?? '', ...(v.html == null ? { lazy: true } : {}), ...(v.files?.length ? { fileList: v.files } : {}), prompt: v.prompt, summary: v.summary, model: v.model, mode: v.mode, credits: v.credits, at: v.created });
     async function openCloud(pid) {
       const j = await cloud.getJSON(`/api/projects/${pid}?lazy=1`);   // older versions come without their HTML (ensureHtml)
       const p = { id: j.project.id, title: j.project.title, plan: j.project.plan, setup: j.project.setup, messages: j.project.messages || [], gameId: j.project.gameId, gameStatus: j.project.gameStatus || null, remixOf: j.project.remixOf, created: j.project.created, updated: j.project.updated,
-        versions: j.versions.map(v => ({ html: v.html ?? '', ...(v.html == null ? { lazy: true } : {}), ...(v.files?.length ? { fileList: v.files } : {}), prompt: v.prompt, summary: v.summary, model: v.model, mode: v.mode, credits: v.credits, at: v.created })), cloud: true };
+        versions: j.versions.map(fromAccount), cloud: true };
       p.synced = p.versions.length;
       try { p.assets = (await cloud.getJSON(`/api/projects/${pid}/assets`)).assets.map(a => ({ ...a, up: true })); } catch { p.assets = []; }
       await measureAssets(p);
-      await DB.put(p); open(p); return p;
+      await DB.put(p); open(p); findChange(p.id); return p;
     }
     // Put browser projects into the account after signing in (once each).
     async function moveLocal() {
@@ -840,11 +868,18 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (big.estFor === key) return;
       big.estFor = key; big.ok = null; big.est = null;
       if (!cloud?.user || !id) { drawBigEntry(); return; }   // signed out: nothing to show (only beta accounts may build)
+      const off = k => { try { return sessionStorage.getItem(k) === '1'; } catch { return false; } }, setOff = k => { try { sessionStorage.setItem(k, '1'); } catch {} };
+      if (off('pb-agent-off') && off('pb-big-off')) { big.ok = false; drawBigEntry(); return; }
       try {
         let j;
         big.kind = 'agent';
-        try { j = await cloud.getJSON(`/api/agent-runs/estimate?model=${encodeURIComponent(id)}`); }
-        catch (e) { if (e.status !== 404) throw e; big.kind = 'build'; j = await cloud.getJSON(`/api/build/estimate?model=${encodeURIComponent(id)}`); }
+        try { if (off('pb-agent-off')) throw Object.assign(new Error('off'), { status: 404, known: true }); j = await cloud.getJSON(`/api/agent-runs/estimate?model=${encodeURIComponent(id)}`); }
+        catch (e) {
+          if (e.status !== 404) throw e;
+          if (!e.known) setOff('pb-agent-off');
+          big.kind = 'build';
+          try { j = await cloud.getJSON(`/api/build/estimate?model=${encodeURIComponent(id)}`); } catch (e2) { if (e2.status === 404) setOff('pb-big-off'); throw e2; }
+        }
         if (key !== big.estFor) return;
         // allowed: this account may start one (false outside the beta); available: this server can run builds
         if (big.kind === 'agent' && j.code === 'agent_model' && j.available !== false) { big.ok = true; big.est = { unavail: 'Ultra works with OpenAI’s models for now (GPT-6.2 Sol or Astra). Pick one of them.' }; }   // say why, don't hide Ultra
@@ -925,6 +960,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           ${e.expect ? `<div><i>≈</i>Usually<b>about ${bigNum(e.expect)}</b></div>` : ''}
           <div class="on"><i>‖</i>Held while it builds<b>${bigNum(e.hold)}</b></div>
           <div><i>↺</i>If it fails without a game<b class="free">refunded</b></div>
+          <div><i>■</i>If you stop it<b>pay for what it used</b></div>
         </div>
         <p class="pbd-fine">You pay for what the agent uses, never more than the credits held. The rest goes back to your balance when it ends. Balance: <b>${bigNum(cloud.user?.balance)}</b></p>
         <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>Start · holds ${bigNum(e.hold)}</button><button class="btn" type="button" data-pbd-close>Cancel</button></div>`,
@@ -941,10 +977,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       (box, close) => box.querySelector('[data-ok]').addEventListener('click', () => close(true))).then(Boolean);
     // chg: a change to the open game ({ text, project, title }) from the studio's box, instead of a new game from the start box
     async function bigStart(chg) {
+      if (big.asking || big.busy) return;
+      big.asking = true;
+      try { return await bigStart0(chg); } finally { big.asking = false; }
+    }
+    async function bigStart0(chg) {
       const w = st.wiz, idea = chg ? chg.text : ($('#crIdea', root)?.value ?? w.idea ?? '').trim();
       if (!idea) { (chg ? input : $('#crIdea', root))?.focus(); return; }
       if (!chg) w.idea = idea;
       if (!cloud) return;
+      if (cloud.user && bigSaved()) { host.toast('An Ultra build is still running. Here it is.'); big.show = true; big.sig = ''; drawMsgs(); bigPoll(); return; }   // one at a time
       if (!cloud.user && !(await cloud.signIn('Sign in to build with Ultra', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
       await bigEstimate();
       const e = big.est;
@@ -957,7 +999,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       }
       big.busy = true; big.err = ''; drawBigEntry();
       try {
-        const j = await cloud.getJSON(big.kind === 'agent' ? '/api/agent-runs' : '/api/build', { method: 'POST', body: chg ? { model: pick(), idea, project: chg.project } : { model: pick(), idea, setup: setupText(w) } });
+        const j = await cloud.getJSON(big.kind === 'agent' ? '/api/agent-runs' : '/api/build', { method: 'POST', body: { model: pick(), idea, ...(chg ? { project: chg.project } : { setup: setupText(w) }), ...(big.kind === 'agent' && e.hold > 0 ? { maxCredits: e.hold } : {}) } });
         bigSave({ id: j.id, user: cloud.user?.id || '', project: j.project, hold: j.credits?.hold || 0, title: chg ? chg.title : shortTitle(idea), idea: idea.slice(0, 4000), at: Date.now(), ...(chg ? { change: true } : {}) });
         if (chg) { input.value = ''; grow(); }
         cloud.refresh().catch(() => {});   // the balance after the hold
@@ -984,16 +1026,27 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           : ((await cloud.getJSON('/api/build')).builds || []).find(b => b.running && /^b_[a-z0-9]{6,40}$/.test(b.id || ''));
         if (!r) return false;
         const idea = String(r.idea || '');
-        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now() });
+        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now(), ...(r.change ? { change: true } : {}) });
         big.view = null; big.gate = ''; big.sig = '';
         return true;
       } catch { return false; }
+    }
+    // An Ultra change started elsewhere (another device, or this browser's storage cleared) still locks its game here
+    async function findChange(pid) {
+      if (!cloud?.user || bigSaved() || big.kind !== 'agent' || big.ok !== true) return;
+      try {
+        const r = ((await cloud.getJSON('/api/agent-runs')).runs || []).find(b => b.running && b.change && b.project === pid && /^a_[a-z0-9]{6,40}$/.test(b.id || ''));
+        if (!r || bigSaved() || st.project?.id !== pid) return;
+        const idea = String(r.idea || '');
+        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: st.project.title || shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now(), change: true });
+        big.view = null; big.gate = ''; big.sig = ''; bigPoll(); drawDockMode();
+      } catch {}
     }
     // Read the build every few seconds while it runs (every 15 s while it waits for the person), until it has ended and its
     // credits are settled. A build that is gone (cleaned up, or another account's) is forgotten.
     async function bigPoll() {
       clearTimeout(big.t);
-      const s = bigSaved(); if (!root.isConnected || !s) return;
+      const s = bigSaved(); if (!root.isConnected) { dropShots(); return; } if (!s) return;
       // signed out: the build stays remembered here (it goes on, and comes back on the next sign-in)
       if (!cloud?.user) { if (big.show) { big.show = false; big.view = null; drawMsgs(); } return; }
       const seq = ++big.seq;   // a poll started later (an approval, Stop) wins over one already in flight
@@ -1015,11 +1068,13 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (was && v.waiting && !was.waiting) notifyDone('Your Ultra build needs you', v.waiting === 'design' ? 'Approve the design to go on.' : 'Approve the asset list to go on.');
         if (was && bigEnded(v) && !bigEnded(was)) notifyDone(v.delivered ? 'Your game is ready' : 'Your Ultra build has ended', bigSaved()?.title || '');
         if (bigEnded(v) && v.settled && !(was && bigEnded(was) && was.settled)) cloud.refresh().catch(() => {});   // what was charged or given back
+        if (bigEnded(v) && v.settled && st.project?.agentWait && st.project.id === v.project) sync(st.project);   // what waited for the run is saved now
         big.view = v;
       }
-      drawBig();
+      try { drawBig(); } catch (e) { console.error(e); }   // a drawing error never stops the polling
       const now = big.view; if (!now || (bigEnded(now) && now.settled)) return;
-      big.t = setTimeout(bigPoll, big.net ? 10000 : now.status === 'waiting_user' ? 15000 : 3000);
+      if (bigEnded(now)) big.endAt ||= Date.now(); else big.endAt = 0;
+      big.t = setTimeout(bigPoll, big.net ? 10000 : now.status === 'waiting_user' ? 15000 : big.endAt && Date.now() - big.endAt > 300000 ? 60000 : 3000);
     }
     // the counts the view prints, as numbers (they come from our API; this keeps the templates from printing anything else)
     const bigClean = v => {
@@ -2137,19 +2192,19 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     $('#crForm', root).addEventListener('submit', async e => {
       e.preventDefault(); let t = input.value.trim(); if (!t) return input.focus(); if (st.busy) return;
       if (ultra() && big.kind === 'agent' && dockUltra()) {   // Ultra: the agent takes the change
-        if (big.busy || big.asking || changeLock()) return;
+        if (big.busy || big.asking || big.sending || changeLock()) return;
         if (bigSaved()) { host.toast('An Ultra build is still running. Here it is.'); big.show = true; big.sig = ''; drawMsgs(); bigPoll(); return; }   // one at a time
         if (big.est?.unavail) { host.toast(big.est.unavail); return; }
         if (st.attach || st.spot) { host.toast('Pictures and pointed spots work with Standard. Remove them, or switch to Standard.'); return; }
         const p = st.project;
         if (st.cur !== p.versions.length - 1) { host.toast(`Ultra changes the newest version. Open v${p.versions.length} first, or use Standard.`); return; }
-        big.asking = true;
+        big.sending = true;
         try {
           await save(); await st.sync;   // the agent starts from the newest version on the account
           if (st.project !== p) return;
           if ((p.synced || 0) < p.versions.length || p.versions.some(v => v.dirty)) { host.toast('Still saving this game to your account. Try again in a moment.'); return; }
           await bigStart({ text: t, project: p.id, title: p.title || shortTitle(t) });
-        } finally { big.asking = false; }
+        } finally { big.sending = false; }
         return;
       }
       let image = st.attach;

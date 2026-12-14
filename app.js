@@ -838,7 +838,10 @@
         if (!cloud) return; await cloud.ready; const u = cloud.user; if (!u || !$('#khMine')) return;
         drawMine(projects, u);
         // Ultra (the agent) shows only where the server has it open for this account (create.js asks the same, with the price)
-        cloud.getJSON('/api/agent-runs/estimate?model=auto').then(j => { const m = $('#hbMode'); if (m && j && j.allowed === true && j.available === true) m.hidden = false; }).catch(() => {});
+        // asked once per tab where it's off (create.js shares the 'pb-agent-off' mark): a 404 is a console error
+        let agentOff = false; try { agentOff = sessionStorage.getItem('pb-agent-off') === '1'; } catch {}
+        if (!agentOff) cloud.getJSON('/api/agent-runs/estimate?model=auto').then(j => { const m = $('#hbMode'); if (m && j && j.allowed === true && j.available === true) m.hidden = false; })
+          .catch(e => { if (e?.status === 404) try { sessionStorage.setItem('pb-agent-off', '1'); } catch {} });
       });
     });
   }
@@ -1686,7 +1689,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 69, CLOUD_V = 15;
+  const CREATE_V = 70, CLOUD_V = 15;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
