@@ -1026,7 +1026,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           : ((await cloud.getJSON('/api/build')).builds || []).find(b => b.running && /^b_[a-z0-9]{6,40}$/.test(b.id || ''));
         if (!r) return false;
         const idea = String(r.idea || '');
-        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now(), ...(r.change ? { change: true } : {}) });
+        dropShots(); bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now(), ...(r.change ? { change: true } : {}) });
         big.view = null; big.gate = ''; big.sig = '';
         return true;
       } catch { return false; }
@@ -1038,7 +1038,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         const r = ((await cloud.getJSON('/api/agent-runs')).runs || []).find(b => b.running && b.change && b.project === pid && /^a_[a-z0-9]{6,40}$/.test(b.id || ''));
         if (!r || bigSaved() || st.project?.id !== pid) return;
         const idea = String(r.idea || '');
-        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: st.project.title || shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now(), change: true });
+        dropShots(); bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: st.project.title || shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now(), change: true });
         big.view = null; big.gate = ''; big.sig = ''; bigPoll(); drawDockMode();
       } catch {}
     }
@@ -1098,6 +1098,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       $$('.s3a-grp', view).forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
       const log = $('.s3a-log', view); if (log) log.scrollTop = atEnd ? log.scrollHeight : top;   // reading back up: stay there
       $$('img[data-shot]', view).forEach(agentShot);
+      $$('img[data-draftimg]', view).forEach(img => fillDraft(img, 3));
     };
     const bigHTML = () => {
       const v = big.view;
@@ -1233,7 +1234,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const agentClean = v => {
       const n = (x, d = 0) => Number.isFinite(+x) ? +x : d, list = a => (Array.isArray(a) ? a : []).map(String).slice(0, 30);
       const o = v.outcome && typeof v.outcome === 'object' ? v.outcome : null, c = v.credits;
-      return { agent: true, change: Number.isInteger(v.change?.from) && v.change.from >= 0 ? { from: v.change.from } : null, id: String(v.id || ''), project: String(v.project || ''), model: v.model, status: String(v.status || ''), stopping: !!v.stopping, settled: !!v.settled,
+      return { agent: true, concept: !!v.concept, uiConcept: !!v.uiConcept, change: Number.isInteger(v.change?.from) && v.change.from >= 0 ? { from: v.change.from } : null, id: String(v.id || ''), project: String(v.project || ''), model: v.model, status: String(v.status || ''), stopping: !!v.stopping, settled: !!v.settled,
         used: { steps: n(v.used?.steps), runs: n(v.used?.runs) },
         events: (Array.isArray(v.events) ? v.events : []).map(e => ({ n: n(e.n), kind: String(e.kind || ''), say: String(e.say || ''), ok: e.ok !== false,
           shots: (Array.isArray(e.shots) ? e.shots : []).filter(x => SHOT_RE.test(x)) })),
@@ -1259,6 +1260,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         ${bigHead(v, 'work')}
         <div class="s3b-now">${PX3}<span>${v.stopping ? 'Stopping after this step' : v.change ? 'Making your change and test-playing it' : 'Building and test-playing your game'}</span><span class="s3-time" data-since="${+bigSaved()?.at || Date.now()}">0:00</span></div>
         ${big.net ? `<p class="s3-err-line s3b-l">Can’t reach Gamie right now. The build keeps going; this page tries again.</p>` : ''}
+        ${v.concept || v.uiConcept ? `<div class="s3a-draft"><span>Visual draft</span><div>${[['concept', v.concept, 'How the game will look'], ['concept_ui', v.uiConcept, 'Its menus and on-screen display']].filter(x => x[1]).map(([n, , t]) => `<button type="button" data-draft="${n}" aria-label="${t}: show it larger"><img data-draftimg="${n}" alt=""></button>`).join('')}</div></div>` : ''}
         <div class="s3a-log">${agentLog(v) || `<p class="s3a-say">Reading your idea…</p>`}</div>
         ${shot ? `<figure class="s3a-shot"><img data-shot="${shot}" alt="The newest test play"><figcaption>Newest test play</figcaption></figure>` : ''}
         <p class="s3b-try">${bigNum(v.used.steps)} ${v.used.steps === 1 ? 'step' : 'steps'} · ${bigNum(v.used.runs)} test ${v.used.runs === 1 ? 'play' : 'plays'}</p>
@@ -1285,7 +1287,34 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       }).catch(() => { if (big.shots.get(k) === p) big.shots.delete(k); });
       big.shots.set(k, p);
     }
-    const dropShots = () => { big.shots.forEach(u => { if (typeof u === 'string') URL.revokeObjectURL(u); }); big.shots.clear(); };
+    // the two concept pictures: fetched once per run (with the session), kept until the run is left
+    function agentDraft(name) {
+      const s = bigSaved(); if (!s || !isAgent(s.id) || !['concept', 'concept_ui'].includes(name)) return Promise.resolve(null);
+      big.drafts ||= new Map();
+      const k = `${s.id}/${name}`; if (big.drafts.has(k)) return big.drafts.get(k);
+      const p = cloud.req(`/api/agent-runs/${s.id}/assets/${name}`).then(r => r.blob()).then(b => {
+        if (big.drafts.get(k) !== p) return null;   // dropped meanwhile
+        const url = URL.createObjectURL(b); big.drafts.set(k, Promise.resolve(url)); return url;
+      }).catch(() => { if (big.drafts.get(k) === p) big.drafts.delete(k); return null; });   // not there yet: asked again on the next redraw
+      big.drafts.set(k, p); return p;
+    }
+    // a picture not there yet (or a failed fetch) is asked again a few times, without waiting for the next redraw
+    const fillDraft = (img, tries) => agentDraft(img.dataset.draftimg).then(u => {
+      if (!img.isConnected) return;
+      if (u) img.src = u; else if (tries > 0) setTimeout(() => fillDraft(img, tries - 1), 5000);
+    });
+    async function draftOpen(name) {
+      if (big.draftOpening) return;
+      big.draftOpening = true;
+      let u; try { u = await agentDraft(name); } finally { big.draftOpening = false; }
+      if (!u) { host.toast('That picture isn’t ready yet. Try again in a moment.'); return; }
+      cloud.dialog(`<span class="pbd-k">VISUAL DRAFT</span><h2>${name === 'concept' ? 'How the game will look' : 'Its menus and on-screen display'}</h2>
+        <p class="pbd-p">The agent drew this before writing the game, and builds toward it.</p><img class="s3a-big" src="${u}" alt="">`, null, { wide: true });
+    }
+    const dropShots = () => {
+      big.shots.forEach(u => { if (typeof u === 'string') URL.revokeObjectURL(u); }); big.shots.clear();
+      const d = big.drafts; big.drafts = new Map(); d?.forEach(p => p.then(u => { if (u) URL.revokeObjectURL(u); }));
+    };
     async function bigApprove(gate) {
       const v = big.view; if (!v || big.busy) return;
       const body = gate === 'design' ? { gate, sha: v.plan?.sha, answers: big.ans, style: big.style } : { gate, sha: v.manifest?.sha };
@@ -2311,6 +2340,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         return;
       }
       // big mode (R2): start, the two approvals (with the design card's picks), stop, and the ending's buttons
+      const dr = e.target.closest('[data-draft]'); if (dr) { draftOpen(dr.dataset.draft); return; }
       const bg = e.target.closest('[data-big]')?.dataset.big;
       if (bg) {
         if (bg === 'start') bigStart();

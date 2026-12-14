@@ -2121,3 +2121,13 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
   .hb-mode button, .s3-dmode .s3b-mode button { flex: 1; }
   .s3-dmode .s3b-mode { display: flex; width: 100%; }
 }
+
+/* Ultra: HolyMolly's "Visual draft" (screens/holymolly-05): the concept picture and the UI concept, small, side by side */
+.s3a-draft { display: grid; gap: 6px; }
+.s3a-draft > span { font: 500 var(--fs-small)/1.3 var(--mono); color: var(--g10); }
+.s3a-draft > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 360px; }
+.s3a-draft button { padding: 0; border: 0; border-radius: var(--rad-card); background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line-2); overflow: hidden; cursor: zoom-in; }
+.s3a-draft img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.s3a-draft img:not([src]) { visibility: hidden; }
+.s3a-draft button:focus-visible { outline: 0; box-shadow: 0 0 0 2px var(--g1), 0 0 0 4px rgba(255,255,255,.7); }
+.s3a-big { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--rad-card); background: var(--k-s1); margin-top: 12px; }
