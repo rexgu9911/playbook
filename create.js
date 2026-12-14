@@ -41,6 +41,7 @@ addEventListener('error',function(e){s((e.message||'Script error')+(e.lineno?' (
 addEventListener('unhandledrejection',function(e){var r=e.reason;s('Unhandled promise rejection: '+(r&&r.message||r))});
 var ce=console.error;console.error=function(){s([].slice.call(arguments).join(' '));return ce.apply(console,arguments)};
 var raf=window.requestAnimationFrame;window.requestAnimationFrame=function(cb){return raf.call(window,function(t){frames++;cb(t)})};
+var cs='';setInterval(function(){var g=window.__GAMIE_CONFIG__;if(!g||!g.schema)return;try{var j=JSON.stringify([g.schema,g.values]);if(j!==cs&&j.length<20000){var o=JSON.parse(j);P.postMessage({__pbGame:'config',schema:o[0],values:o[1]},'*');cs=j}}catch(e){}},500);
 var up=0,ft=setInterval(function(){if(document.readyState!=='complete'||document.querySelector('.gm-load'))return;up++;var c=document.querySelector('canvas');if(frames>2||(!c&&up>1)||up>10){clearInterval(ft);try{P.postMessage({__pbGame:'first'},'*')}catch(e){}}},300);
 var ael=EventTarget.prototype.addEventListener;EventTarget.prototype.addEventListener=function(t,f,o){types[t]=1;return ael.call(this,t,f,o)};
 function big(){var b=null,a=0;[].forEach.call(document.querySelectorAll('canvas'),function(c){var r=c.getBoundingClientRect(),x=r.width*r.height;if(x>a){a=x;b=c}});return b}
@@ -190,6 +191,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
                 <div class="s3-addm" id="crAddMenu" hidden><button type="button" data-attach="chat">${icon('image')}<span>Reference image for this change</span></button><button type="button" data-act="assets">${icon('assets')}<span class="cr-acount">Use my own images and sounds</span></button></div>
               </div>
               ${tool('tune', 'tune', 'Tune (free)', 'id="crTuneBtn" aria-pressed="false" hidden')}
+              <span class="s3-dmode" id="crDMode" hidden></span>
               <span class="s3-mslot" id="crMSlot"><span class="s3-model"><button type="button" class="s3-mbtn" id="crModel" aria-haspopup="listbox" aria-expanded="false" aria-controls="crMMenu" title="Choose the AI model">${icon('spark')}<span class="s3-mname">…</span>${icon('chev')}</button></span></span>
               <button class="s3-send" type="submit" id="crSend" aria-label="Send">${icon('send')}</button>
             </form>
@@ -470,7 +472,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const drawPub = () => { const b = $('#crPub', root); if (!b) return; b.hidden = !cloud; b.disabled = !ver(); b.textContent = st.project?.gameStatus === 'hidden' ? 'Taken down' : st.project?.gameId ? 'Published' : 'Publish'; b.classList.toggle('done', !!st.project?.gameId); };
     const device = () => { const s = st.project?.setup || ''; return /Platform: Phone(;|$)/.test(s) ? (/Landscape/.test(s) ? 'landscape' : 'portrait') : 'full'; };
     const drawFrame = () => {
-      const v = ver(); hideErr(); st.frameAt = Date.now();
+      const v = ver(); hideErr(); st.frameAt = Date.now(); if (st.live) { st.live = null; st.liveSig = ''; drawTune(); }
       $('iframe', frameBox)?.remove();
       frameBox.dataset.device = st.phoneView ? 'portrait' : device();
       $('[data-act="phone"]', root)?.setAttribute('aria-pressed', !!st.phoneView);
@@ -528,7 +530,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     const drawTitle = () => { $('#crTitle', root).textContent = st.project?.title || 'New game'; };
     const drawDrawers = () => { $('#crHist', root).classList.toggle('open', !!st.hist); $('#crHistBtn', root).setAttribute('aria-expanded', !!st.hist); drawTune(); };
-    const drawAll = () => { drawTitle(); drawAcct(); drawMsgs(); drawVersions(); drawFrame(); drawPrice(); drawDrawers(); drawAssetBtn(); };
+    const drawAll = () => { drawTitle(); drawAcct(); drawMsgs(); drawVersions(); drawFrame(); drawPrice(); drawDrawers(); drawAssetBtn(); drawDockMode(); };
     const assetLabel = () => { const n = st.project?.assets?.length || 0; return n ? `Your assets (${n})` : 'Use my own images and sounds'; };
     // the version before the one that broke (and before the fixes made on top of it), to go back to
     const backTo = () => { const vs = st.project?.versions || []; let k = st.cur; while (k > 0 && /^Fix: /.test(vs[k]?.prompt || '')) k--; return k - 1; };
@@ -586,8 +588,17 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       let bi = st.cur; while (bi > 0 && vs[bi]?.model === 'tune') bi--;
       const base = Object.fromEntries((vs[bi] && !fileCount(vs[bi]) ? parseConfig(vs[bi].html) : []).map(x => [x.key, x.value]));
       const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-      btn.hidden = !items.length; btn.setAttribute('aria-pressed', !!(st.tune && items.length));
-      $('#crTuneD', root).classList.toggle('open', !!(st.tune && items.length));
+      const live = !items.length && st.live ? Object.entries(st.live.schema) : [];
+      btn.hidden = !items.length && !live.length; btn.setAttribute('aria-pressed', !!(st.tune && !btn.hidden));
+      $('#crTuneD', root).classList.toggle('open', !!(st.tune && !btn.hidden));
+      if (live.length) {   // a game on the 2D runtime: its own settings, changed in the running game (not saved yet)
+        const dirty = liveMoved().length > 0 && !st.liveSaving;
+        box.innerHTML = '<p class="s3-hnote">These come from the game’s own settings. Changes apply right away and cost nothing. Save them to keep them as a new version.</p>' + live.map(([k, x]) => {
+          const id = 'tl-' + k, val = st.live.values[k] ?? x.value;
+          return `<label class="cr-ti" for="${id}"><span class="cr-th"><span class="cr-tn">${esc(x.label || k)}</span>${val !== x.value ? `<button type="button" class="s3-lnk cr-treset" data-live-reset="${esc(k)}">Reset</button>` : ''}</span><span class="cr-tr"><input id="${id}" type="range" data-live="${esc(k)}" min="${x.min}" max="${x.max}" step="${x.step}" value="${val}"><output>${val}</output></span></label>`;
+        }).join('') + `<div class="cr-tsave"><button type="button" class="s3-btn" data-live-save ${dirty && !st.busy ? '' : 'disabled'}>Save as a new version</button><small>0 credits</small></div>`;
+        return;
+      }
       if (!items.length) { box.innerHTML = ''; return; }
       box.innerHTML = '<p class="s3-hnote">' + 'These come from the game’s own settings. Changes apply right away, cost nothing and are saved as a new version.' + '</p>' + items.map(it => {
         const id = 'tn-' + it.key;
@@ -600,8 +611,94 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         return '<label class="cr-ti" for="' + id + '">' + label + '<span class="cr-tr"><input id="' + id + '" type="range" data-tune="' + esc(it.key) + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v0 + '"><output>' + v0 + '</output></span></label>';
       }).join('');
     };
+    // the running game's settings (2D runtime: window.__GAMIE_CONFIG__, reported by the probe; it takes {__pbHost:'config'})
+    const KEY_RE = /^[A-Za-z_$][\w$-]{0,40}$/, fin = x => typeof x === 'number' && Number.isFinite(x);
+    const liveClean = (schema, values) => {
+      const out = {};
+      for (const [k, x] of Object.entries(schema && typeof schema === 'object' ? schema : {}).slice(0, 24)) {
+        if (!KEY_RE.test(k) || !x || typeof x !== 'object' || !fin(x.value) || !fin(x.min) || !fin(x.max) || x.min >= x.max) continue;
+        out[k] = { value: x.value, min: x.min, max: x.max, step: fin(x.step) && x.step > 0 ? x.step : (x.max - x.min) / 100, label: typeof x.label === 'string' ? x.label.slice(0, 60) : '' };
+      }
+      const vals = {}; for (const k of Object.keys(out)) vals[k] = fin(values?.[k]) ? values[k] : out[k].value;
+      return Object.keys(out).length ? { schema: out, values: vals, touched: new Set() } : null;
+    };
+    const liveSet = (k, val, typing) => {
+      const f = $('iframe', frameBox); if (!f || !st.live?.schema[k]) return;
+      st.live.values[k] = val; st.liveAt = { k, t: Date.now() }; st.live.touched.add(k);
+      if (typing) {   // Reset appears or goes in place (the drawer isn't redrawn under the pointer)
+        const row = $(`[data-live="${CSS.escape(k)}"]`, root)?.closest('.cr-ti'), th = row && $('.cr-th', row), rb = th && $('[data-live-reset]', th);
+        if (th && val !== st.live.schema[k].value && !rb) th.insertAdjacentHTML('beforeend', `<button type="button" class="s3-lnk cr-treset" data-live-reset="${esc(k)}">Reset</button>`);
+        else if (rb && val === st.live.schema[k].value) rb.remove();
+        const sb = $('[data-live-save]', root); if (sb) sb.disabled = !!st.busy || !!st.liveSaving || !liveMoved().length;
+      }
+      try { f.contentWindow.postMessage({ __pbHost: 'config', set: { [k]: val } }, '*'); } catch {}
+      if (!typing) drawTune();
+    };
+    // Save: each number the person moved is written where the game declares it (`key: { value: N`, N being the declared
+    // default the runtime reports), in its own file and in the page the studio plays; the result is a new version like any
+    // other (0 credits). It is written only where exactly one such place holds that number; otherwise it is left and named.
+    const liveMoved = () => st.live ? [...st.live.touched].filter(k => st.live.schema[k] && st.live.values[k] !== st.live.schema[k].value) : [];
+    const numText = x => { const t = String(+(+x).toFixed(6)); return /^-?\d+(\.\d+)?$/.test(t) ? t : null; };
+    const patchNum = (text, k, from, to) => {
+      const re = new RegExp(`((?:^|[\\s{,])["']?${k.replace(/[$-]/g, '\\$&')}["']?\\s*:\\s*\\{\\s*value\\s*:\\s*)(-?(?:\\d+(?:\\.\\d+)?|\\.\\d+))(?=\\s*(?:[,}\\r\\n]|\\/[\\/*]))`, 'g');
+      const hits = [...text.matchAll(re)].filter(m => parseFloat(m[2]) === from);
+      if (hits.length !== 1) return { n: hits.length };
+      const at = hits[0].index + hits[0][1].length;
+      return { n: 1, text: text.slice(0, at) + to + text.slice(at + hits[0][2].length) };
+    };
+    async function liveSave() {
+      const p = st.project, v = ver(), live = st.live; if (!p || !v || !live || st.busy || st.liveSaving) return;
+      if (changeLock(p)) return;
+      const moved = liveMoved(); if (!moved.length) return;
+      st.liveSaving = true; drawTune();
+      try {
+        const files = fileCount(v) ? await filesOf(p, st.cur) : null;
+        if (st.project !== p || st.live !== live) return;   // another game or version opened meanwhile
+        if (fileCount(v) && !files) { host.toast('Couldn’t load this version’s files. Try again.'); return; }
+        let html = v.html; const nf = files ? { ...files } : null, missed = [];
+        for (const k of moved) {
+          const from = live.schema[k].value, to = numText(live.values[k]);
+          let done = false;
+          if (to != null && nf) {
+            const js = Object.keys(nf).filter(path => /\.m?js$/.test(path) && !/(^|\/)gamie2d\.js$/.test(path));   // the runtime is never edited
+            const res = js.map(path => [path, patchNum(nf[path], k, from, to)]), hit = res.filter(([, r]) => r.n);
+            if (hit.length === 1 && hit[0][1].n === 1) {
+              nf[hit[0][0]] = hit[0][1].text; done = true;
+              const h = html && patchNum(html, k, from, to);   // the played page: the same change, or the account rebuilds it
+              html = h?.text || '';
+            }
+          } else if (to != null) { const h = patchNum(html, k, from, to); if (h.text) { html = h.text; done = true; } }
+          if (!done) missed.push(live.schema[k].label || k);
+        }
+        if (missed.length === moved.length) { host.toast('This game doesn’t keep these settings where they can be saved. Ask for the change in the box instead.'); return; }
+        if (!html && !(p.cloud && cloud?.user)) { host.toast('Sign in to save these settings.'); return; }   // only the account can rebuild the page
+        p.versions.push({ html, ...(nf ? { files: nf, fileList: listOf(nf) } : {}), ...(html ? {} : { lazy: true }), summary: '', prompt: 'Tuned', at: Date.now(), model: 'tune', credits: 0 });
+        const idx = p.versions.length - 1;
+        p.messages.push({ role: 'ai', text: `Saved the tuned settings (0 credits)${missed.length ? `. Not saved: ${missed.join(', ')}` : ''}.`, v: idx, credits: 0 });
+        if (st.project === p) st.cur = idx;
+        await save();
+        if (!html) {
+          await st.sync;
+          if (!((p.synced || 0) > idx)) {   // not uploaded, so no page to fetch: take the version back
+            p.versions.splice(idx, 1); p.messages = p.messages.filter(m => m.v !== idx);
+            if (st.project === p) st.cur = p.versions.length - 1;
+            await DB.put(strip(p)).catch(() => {});
+            host.toast('Couldn’t save these settings to your account. Try again.');
+            if (st.project === p) { drawMsgs(); drawVersions(); drawFrame(); }
+            return;
+          }
+          await ensureHtml(p, idx);
+        }
+        if (st.project !== p) return;
+        drawMsgs(); drawVersions(); drawFrame();
+        host.toast(missed.length ? `Saved. Not saved: ${missed.join(', ')}` : 'Saved as a new version.');
+      } finally { st.liveSaving = false; if (st.project === p) drawTune(); }
+    }
     let tuneT = 0;
     $('#crTune', root).addEventListener('click', e => {
+      if (e.target.closest('[data-live-save]')) { e.preventDefault(); liveSave(); return; }
+      const lr = e.target.closest('[data-live-reset]');
+      if (lr) { e.preventDefault(); const k = lr.dataset.liveReset, x = st.live?.schema[k]; if (x) liveSet(k, x.value); return; }
       const b = e.target.closest('[data-tune-reset]'); if (!b) return;
       e.preventDefault();
       const el = $(`[data-tune="${CSS.escape(b.dataset.tuneReset)}"]`, root); if (!el) return;
@@ -609,12 +706,14 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       el.dispatchEvent(new Event('input', { bubbles: true })); b.remove();
     });
     $('#crTune', root).addEventListener('input', e => {
+      const lv = e.target.closest('[data-live]');
+      if (lv) { lv.nextElementSibling.textContent = lv.value; liveSet(lv.dataset.live, +lv.value, true); return; }
       const el = e.target.closest('[data-tune]'); if (!el) return;
       const val = el.type === 'checkbox' ? el.checked : el.type === 'color' ? el.value : +el.value;
       if (el.type === 'range') el.nextElementSibling.textContent = val;
       clearTimeout(tuneT);
       tuneT = setTimeout(() => {
-        const p = st.project, v = ver(); if (!p || !v) return;
+        const p = st.project, v = ver(); if (!p || !v || changeLock(p)) return;
         const html = setConfig(v.html, el.dataset.tune, val);
         if (html === v.html) return;
         if (v.model === 'tune' && st.cur === p.versions.length - 1) { v.html = html; v.dirty = true; }   // keep tweaking the same tuned version
@@ -713,29 +812,49 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // answers 404 while BIG_MODE is off; starting answers 403 for accounts outside the beta). The build is remembered in this
     // browser ('pb-build': id, project, credits held, title) so leaving the page and coming back picks it up again.
     const BIG_KEY = 'pb-build', BIG_END = ['delivered', 'delivered_with_warnings', 'stopped', 'failed', 'expired'];
-    const big = { ok: null, est: null, estFor: '', view: null, show: false, busy: false, err: '', t: 0, ans: [], style: 0, gate: '', sig: '', seq: 0, seen: false, mode: 'standard' };
-    const bigSaved = () => { try { const v = JSON.parse(localStorage.getItem(BIG_KEY) || 'null'); return v && /^b_[a-z0-9]{6,40}$/.test(v.id || '') && (!v.user || !cloud?.user || v.user === cloud.user.id) ? v : null; } catch { return null; } };   // another account's build stays hidden (and remembered)
+    const big = { kind: 'build', shots: new Map(), ok: null, est: null, estFor: '', view: null, show: false, busy: false, err: '', t: 0, ans: [], style: 0, gate: '', sig: '', seq: 0, seen: false, mode: 'standard' };
+    // 2026-12-14: Ultra runs the agent (worker/src/agent, AGENT-PLAN §0.1 "copy the competitors") wherever the server has agent
+    // mode open; the R2 build path stays as it was for servers that only have that. A run's id says which one it is.
+    const isAgent = id => /^a_/.test(id || ''), bigApi = id => isAgent(id) ? '/api/agent-runs' : '/api/build';
+    const SHOT_RE = /^t\d{1,3}-\d{1,2}-\d$/;
+    const bigSaved = () => { try { const v = JSON.parse(localStorage.getItem(BIG_KEY) || 'null'); return v && /^[ab]_[a-z0-9]{6,40}$/.test(v.id || '') && (!v.user || !cloud?.user || v.user === cloud.user.id) ? v : null; } catch { return null; } };   // another account's build stays hidden (and remembered)
     const bigSave = v => { try { v ? localStorage.setItem(BIG_KEY, JSON.stringify(v)) : localStorage.removeItem(BIG_KEY); } catch {} };
     const bigEnded = v => BIG_END.includes(v?.status);
     const bigModel = () => curModel()?.id;   // 'auto' too: the estimate prices the model Auto uses here now
     const bigNum = n => Number(n || 0).toLocaleString('en-US');
+    // the idea as a name until there is a real one (HolyMolly: "A 2D side-scrolling …"): one line, cut at a word
+    const shortTitle = t => { const x = String(t || '').replace(/\s+/g, ' ').trim(); if (x.length <= 40) return x; const c = x.slice(0, 40), cut = c.lastIndexOf(' ') > 20 ? c.lastIndexOf(' ') : 40; return c.slice(0, cut).replace(/[\s,.;:–-]+$/, '') + '…'; };
     const BIG_STEPS = [['plan', 'Design'], ['manifest', 'Asset list'], ['data', 'Level data'], ['code', 'Code'], ['test', 'Test play'], ['review', 'Screenshot review'], ['fix', 'Fixes'], ['deliver', 'Save to your project']];
     const BIG_MOD = { world: 'the world', player: 'the player', actors: 'the characters', ui: 'the screens and HUD', polish: 'the finishing touches' };
     const bigStepName = k => (BIG_STEPS.find(x => x[0] === k) || [, k])[1];
     // what it costs on the picked model, before starting (credits only: expect, max, and the hold that is reserved)
-    async function bigEstimate() {
+    // the same question asked again while it is still out waits for that answer (a game started from the home box asks at once)
+    function bigEstimate() {
+      const key = `${cloud?.user?.id || ''}:${bigModel() || ''}`;
+      if (big.estFor === key && big.estP && !(big.estErr && Date.now() - big.estErr > 10000)) return big.estP;
+      if (big.estFor === key && big.estErr) big.estFor = '';   // ask again
+      return (big.estP = bigEstimate0());
+    }
+    async function bigEstimate0() {
       const id = bigModel(), key = `${cloud?.user?.id || ''}:${id || ''}`;
       if (big.estFor === key) return;
       big.estFor = key; big.ok = null; big.est = null;
       if (!cloud?.user || !id) { drawBigEntry(); return; }   // signed out: nothing to show (only beta accounts may build)
       try {
-        const j = await cloud.getJSON(`/api/build/estimate?model=${encodeURIComponent(id)}`);
+        let j;
+        big.kind = 'agent';
+        try { j = await cloud.getJSON(`/api/agent-runs/estimate?model=${encodeURIComponent(id)}`); }
+        catch (e) { if (e.status !== 404) throw e; big.kind = 'build'; j = await cloud.getJSON(`/api/build/estimate?model=${encodeURIComponent(id)}`); }
+        if (key !== big.estFor) return;
         // allowed: this account may start one (false outside the beta); available: this server can run builds
-        if (j.allowed === false || j.available === false) big.ok = false;
+        if (big.kind === 'agent' && j.code === 'agent_model' && j.available !== false) { big.ok = true; big.est = { unavail: 'Ultra works with OpenAI’s models for now (GPT-6.2 Sol or Astra). Pick one of them.' }; }   // say why, don't hide Ultra
+        else if (j.allowed === false || j.available === false) big.ok = false;
         else { big.ok = true; big.est = j.model === 'mock' ? { free: true } : j.credits; }   // the demo model holds and charges nothing (routes.ts create)
         // once big mode is known to be open: a build this browser doesn't know about (another device) shows here as "still being built"
         if (big.ok && !bigSaved() && big.found !== cloud.user.id) { big.found = cloud.user.id; if (await bigFind()) { drawBigEntry(); bigPoll(); } }
+        big.estErr = 0;
       } catch (e) {
+        big.estErr = e.status === 404 || e.status === 403 || e.status === 503 ? 0 : Date.now();   // a network or server error: asked again later
         if (e.status === 404 || e.status === 403) big.ok = false;   // big mode is off
         else if (e.status === 503 && MODEL_CODES.includes(e.data?.code)) { big.ok = true; big.est = { unavail: unavailText({ ...e.data, model: e.data.model || id }) }; }
       }
@@ -752,7 +871,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const goHTML = () => {
       if (!ultra()) return `Plan it${freePlan() ? '<small>free</small>' : ''}`;
       const e = big.est;
-      return `Build it${e.free ? '<small>free</small>' : e.unavail ? '' : `<small>≈${bigNum(e.expect)}</small>`}`;
+      return `Build it${e.free ? '<small>free</small>' : e.unavail ? '' : e.expect ? `<small>≈${bigNum(e.expect)}</small>` : e.hold ? `<small>≤${bigNum(e.hold)}</small>` : ''}`;
     };
     const goOff = () => !st.models.length || (ultra() && (big.busy || !!big.est.unavail));
     // under the box: a build already under way, or what the picked mode does
@@ -762,12 +881,37 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           <span class="s3b-entry-d">${esc(s.title || 'Your game')} ${big.view && bigEnded(big.view) ? 'has ended. See how it went.' : 'is still being built, or waiting for you.'}</span><button type="button" class="s3-btn" data-big="show">Open it</button></div>`;
       if (!bigOn()) return '<div id="bigEntry" hidden></div>';
       const e = big.est;
-      return `<div class="s3b-hint" id="bigEntry">${ultra()
+      return `<div class="s3b-hint" id="bigEntry">${ultra() && big.kind === 'agent'
+          ? `<p><b>Ultra</b> · An AI agent writes the game, plays it in a test browser, fixes what it finds and tells you what it tested. It takes longer than Standard.${e.free || e.unavail ? '' : ` Holds at most ${bigNum(e.hold)} credits; you pay for what it uses.`}</p>${e.unavail ? `<p class="s3-err-line">${esc(e.unavail)}</p>` : ''}`
+          : ultra()
           ? `<p><b>Ultra</b> · A larger, more detailed 3D game, built and tested in stages. You approve the design and the asset list along the way.${e.free ? '' : e.unavail ? '' : ` Usually about ${bigNum(e.expect)} credits, at most ${bigNum(e.max)}.`}</p>${e.unavail ? `<p class="s3-err-line">${esc(e.unavail)}</p>` : ''}`
           : '<p><b>Standard</b> · A complete game in one pass. You review the plan first.</p>'}
         ${big.err ? `<p class="s3-err-line">${esc(big.err)}</p>` : ''}</div>`;
     };
+    const dockUltra = () => !!(st.project?.cloud && ver() && cloud?.user);
+    // true (and says so) when an Ultra change is working on this game: its result is saved as the next version on the server,
+    // so nothing here may add or rewrite versions meanwhile. Once it has delivered, its version opens first.
+    function changeLock(p = st.project) {
+      const s = bigSaved(); if (!s?.change || !p || s.project !== p.id) return false;
+      const v = big.view;
+      if (v && bigEnded(v) && v.settled) {
+        if (v.delivered) { host.toast('The agent finished your change. Here it is.'); bigOpen(); return true; }
+        clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; dropShots(); drawDockMode(); return false;   // nothing was added
+      }
+      host.toast('The agent is still changing this game. Wait for it to finish, or stop it.');
+      if (!big.show) { big.show = true; big.sig = ''; drawMsgs(); bigPoll(); }
+      return true;
+    }
+    const drawDockMode = () => {
+      const slot = $('#crDMode', root); if (!slot) return;
+      if (dockUltra() && big.estFor !== `${cloud.user.id}:${bigModel() || ''}`) bigEstimate();   // draws this again when it knows
+      const on = dockUltra() && bigOn() && big.kind === 'agent';
+      slot.innerHTML = on ? bigModeHTML().replace('id="bigMode"', 'id="crDModeIn"') : '';
+      slot.hidden = !on;
+      if (!st.spot) input.placeholder = on && ultra() ? 'Ask the agent for a change…' : 'Make it harder, add a boss…';
+    };
     const drawBigEntry = () => {
+      drawDockMode();
       const el = $('#bigEntry', root); if (el) el.outerHTML = bigEntryHTML();
       const m = $('#bigMode', root); if (m) m.outerHTML = bigModeHTML();
       const g = $('[data-wiz-start]', root); if (g) { g.innerHTML = goHTML(); g.disabled = goOff(); }
@@ -775,7 +919,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // the idea box's button and Enter: plan a Standard game, or start an Ultra build
     const goStart = () => ultra() ? bigStart() : startPlanning();
     // before starting: what it usually costs, the most, and what is held while it runs (DESIGN.md: see the price before spending)
-    const bigConfirm = e => cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>Build with Ultra</h2>
+    const bigConfirm = (e, chg) => big.kind === 'agent' ? cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>${chg ? 'Change it with Ultra' : 'Build with Ultra'}</h2>
+        <p class="pbd-p">${chg ? 'An AI agent makes your change, plays the game in a test browser, fixes what it finds and tells you what it tested. The result is a new version.' : 'An AI agent writes the game, plays it in a test browser, fixes what it finds and tells you what it tested.'} You can leave this page while it works.</p>
+        <div class="pbd-price">
+          ${e.expect ? `<div><i>≈</i>Usually<b>about ${bigNum(e.expect)}</b></div>` : ''}
+          <div class="on"><i>‖</i>Held while it builds<b>${bigNum(e.hold)}</b></div>
+          <div><i>↺</i>If it fails without a game<b class="free">refunded</b></div>
+        </div>
+        <p class="pbd-fine">You pay for what the agent uses, never more than the credits held. The rest goes back to your balance when it ends. Balance: <b>${bigNum(cloud.user?.balance)}</b></p>
+        <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>Start · holds ${bigNum(e.hold)}</button><button class="btn" type="button" data-pbd-close>Cancel</button></div>`,
+      (box, close) => box.querySelector('[data-ok]').addEventListener('click', () => close(true))).then(Boolean) : cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>Build with Ultra</h2>
         <p class="pbd-p">First it writes a design and waits for you to approve it, then the asset list. After that it writes, test-plays and fixes the game on our server.</p>
         <div class="pbd-price">
           <div><i>≈</i>Usually<b>about ${bigNum(e.expect)}</b></div>
@@ -786,26 +939,29 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         <p class="pbd-fine">You pay for what the build uses, never more than the credits held. The rest goes back to your balance when it ends. Balance: <b>${bigNum(cloud.user?.balance)}</b></p>
         <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>Start · holds ${bigNum(e.hold)}</button><button class="btn" type="button" data-pbd-close>Cancel</button></div>`,
       (box, close) => box.querySelector('[data-ok]').addEventListener('click', () => close(true))).then(Boolean);
-    async function bigStart() {
-      const w = st.wiz, idea = ($('#crIdea', root)?.value ?? w.idea ?? '').trim();
-      if (!idea) { $('#crIdea', root)?.focus(); return; }
-      w.idea = idea;
+    // chg: a change to the open game ({ text, project, title }) from the studio's box, instead of a new game from the start box
+    async function bigStart(chg) {
+      const w = st.wiz, idea = chg ? chg.text : ($('#crIdea', root)?.value ?? w.idea ?? '').trim();
+      if (!idea) { (chg ? input : $('#crIdea', root))?.focus(); return; }
+      if (!chg) w.idea = idea;
       if (!cloud) return;
       if (!cloud.user && !(await cloud.signIn('Sign in to build with Ultra', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
       await bigEstimate();
       const e = big.est;
       if (!e) { if (big.ok !== false) { big.err = 'Can’t get the price right now. Try again.'; drawBigEntry(); } return; }
-      if (big.busy || e.unavail) return;
+      if (big.busy) return;
+      if (e.unavail) { if (chg) host.toast(e.unavail); return; }
       if (!e.free) {
         if ((cloud.user?.balance ?? 0) < e.hold) { await cloud.topUp({ need: e.hold }); if ((cloud.user?.balance ?? 0) < e.hold) return; }
-        if (!(await bigConfirm(e))) return;
+        if (!(await bigConfirm(e, chg))) return;
       }
       big.busy = true; big.err = ''; drawBigEntry();
       try {
-        const j = await cloud.getJSON('/api/build', { method: 'POST', body: { model: pick(), idea, setup: setupText(w) } });
-        bigSave({ id: j.id, user: cloud.user?.id || '', project: j.project, hold: j.credits?.hold || 0, title: idea.replace(/\s+/g, ' ').slice(0, 60), idea: idea.slice(0, 4000), at: Date.now() });
+        const j = await cloud.getJSON(big.kind === 'agent' ? '/api/agent-runs' : '/api/build', { method: 'POST', body: chg ? { model: pick(), idea, project: chg.project } : { model: pick(), idea, setup: setupText(w) } });
+        bigSave({ id: j.id, user: cloud.user?.id || '', project: j.project, hold: j.credits?.hold || 0, title: chg ? chg.title : shortTitle(idea), idea: idea.slice(0, 4000), at: Date.now(), ...(chg ? { change: true } : {}) });
+        if (chg) { input.value = ''; grow(); }
         cloud.refresh().catch(() => {});   // the balance after the hold
-        host.track('create/big', pick(), true);
+        host.track(big.kind === 'agent' ? 'create/agent' : 'create/big', pick(), true);
         big.view = null; big.show = true; big.gate = ''; big.sig = '';
       } catch (x) {
         if (x.status === 403) { big.ok = false; big.est = null; }
@@ -817,16 +973,18 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (x.status === 409 && await bigFind()) { big.err = ''; big.show = true; }   // the build already running (maybe from another device): show it
       }
       big.busy = false;
+      if (chg && big.err) { host.toast(big.err); big.err = ''; }   // the start box's line isn't on screen
       if (big.show) { drawMsgs(); bigPoll(); } else drawBigEntry();
     }
     // a build this browser doesn't know about (started on another device, or this browser forgot it): the newest one still running
     async function bigFind() {
       if (!cloud?.user) return false;
       try {
-        const r = ((await cloud.getJSON('/api/build')).builds || []).find(b => b.running && /^b_[a-z0-9]{6,40}$/.test(b.id || ''));
+        const r = big.kind === 'agent' ? ((await cloud.getJSON('/api/agent-runs')).runs || []).find(b => b.running && /^a_[a-z0-9]{6,40}$/.test(b.id || ''))
+          : ((await cloud.getJSON('/api/build')).builds || []).find(b => b.running && /^b_[a-z0-9]{6,40}$/.test(b.id || ''));
         if (!r) return false;
         const idea = String(r.idea || '');
-        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: idea.replace(/\s+/g, ' ').slice(0, 60) || 'Your game', idea, at: +r.created || Date.now() });
+        bigSave({ id: r.id, user: cloud.user.id, project: r.project, hold: 0, title: shortTitle(idea) || 'Your game', idea, at: +r.created || Date.now() });
         big.view = null; big.gate = ''; big.sig = '';
         return true;
       } catch { return false; }
@@ -840,7 +998,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!cloud?.user) { if (big.show) { big.show = false; big.view = null; drawMsgs(); } return; }
       const seq = ++big.seq;   // a poll started later (an approval, Stop) wins over one already in flight
       let v = null;
-      try { v = bigClean(await cloud.getJSON(`/api/build/${s.id}`)); big.net = false; }
+      try { v = await cloud.getJSON(`${bigApi(s.id)}/${s.id}`); v = isAgent(s.id) ? agentClean(v) : bigClean(v); big.net = false; }
       catch (e) {
         if (seq !== big.seq) return;
         if (e.status === 401) { big.show = false; big.view = null; drawMsgs(); return; }
@@ -879,11 +1037,17 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (modeOf() !== 'big') { drawBigEntry(); return; }
       const v = big.view, sig = JSON.stringify([v, big.busy, big.err, big.ans, big.style, big.net]);
       if (!force && sig === big.sig && $('.s3b-root', view)) return;
+      const open = new Set($$('.s3a-grp[open]', view).map(d => d.dataset.k));   // a folded group the person opened stays open
+      const was = $('.s3a-log', view), top = was ? was.scrollTop : 0, atEnd = !was || was.scrollHeight - was.scrollTop - was.clientHeight < 40;
       big.sig = sig; view.innerHTML = bigHTML(); if (v && bigEnded(v) && v.settled) big.seen = true;
+      $$('.s3a-grp', view).forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
+      const log = $('.s3a-log', view); if (log) log.scrollTop = atEnd ? log.scrollHeight : top;   // reading back up: stay there
+      $$('img[data-shot]', view).forEach(agentShot);
     };
     const bigHTML = () => {
       const v = big.view;
       if (!v) return `<div class="s3b-root s3b"><div class="empty is-loading"><b>Loading your Ultra build…</b>${PX3}</div></div>`;
+      if (v.agent) return bigEnded(v) ? bigEndHTML(v) : agentRunHTML(v);
       if (v.waiting === 'design' && v.design?.plan) return bigDesignHTML(v);
       if (v.waiting === 'manifest' && v.assets) return bigAssetsHTML(v);
       return bigEnded(v) ? bigEndHTML(v) : bigRunHTML(v);
@@ -964,7 +1128,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // the ending: a new version to play (maybe with known problems), or why there is none; what happened to the credits held
     const BIG_WHY = { no_playable_version: 'No version of the game would start, even after the fixes.', deliver_failed: 'The game was made, but saving it to your project failed.',
       deliver_blocked_by_owner: 'The game was made and tested, but it couldn’t be saved: the project was deleted or is full.', not_approved: 'It waits 24 hours for each approval, then stops.',
-      time: 'It ran out of time before a version would start.', budget: 'It used its budget before a version would start.' };
+      time: 'It ran out of time before a version would start.', budget: 'It used its budget before a version would start.',
+      // agent runs (worker/src/agent/state.ts EndReason)
+      max_steps: 'It used all its steps before a game was ready.', max_time: 'It ran out of time before a game was ready.', model_error: 'The AI model kept failing.',
+      no_progress: 'The AI stopped working on the game.', no_game: 'No game was written.', no_change: 'The agent didn’t change anything, so there’s no new version.' };
     const bigMoney = v => {
       const s = bigSaved() || {}, c = v.credits, hold = c?.held || +s.hold || 0;
       if (!v.settled) return `<p class="s3b-money">${PX3}Settling the credits…</p>`;
@@ -982,21 +1149,88 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     const bigEndHTML = v => {
       const o = v.outcome || {}, got = !!v.delivered, warn = (o.warnings || []).filter(Boolean);
-      const head = { delivered: 'Your game is ready', delivered_with_warnings: 'Ready, with a few known problems', stopped: got ? 'Stopped. Here’s the best version so far' : 'Stopped before a version was ready',
+      const head = v.agent && o.blocked ? (v.change ? 'Your change was made but couldn’t be saved' : 'Your game was made but couldn’t be saved')
+        : v.change ? ({ delivered: 'Your change is ready', delivered_with_warnings: 'Changed, with a few known problems', stopped: got ? 'Stopped. Here’s the change so far' : 'Stopped before the change was ready',
+          failed: 'This change didn’t work' }[v.status] || 'This change has ended') : { delivered: 'Your game is ready', delivered_with_warnings: 'Ready, with a few known problems', stopped: got ? 'Stopped. Here’s the best version so far' : 'Stopped before a version was ready',
         failed: 'This build didn’t work', expired: 'This build stopped waiting for you' }[v.status] || 'This build has ended';
-      const why = v.status === 'failed' || v.status === 'expired' ? BIG_WHY[o.reason] || (/_failed$/.test(o.reason || '') ? `The ${bigStepName(o.reason.replace(/_failed$/, '')).toLowerCase()} step kept failing.` : '') : '';
+      const why = v.agent && o.blocked ? '' : v.status === 'failed' || v.status === 'expired' ? BIG_WHY[o.reason] || (/_failed$/.test(o.reason || '') ? `The ${bigStepName(o.reason.replace(/_failed$/, '')).toLowerCase()} step kept failing.` : '') : '';
+      // an agent run's warnings start with its end reason: shown once, as the reason line, when there is one
+      if (v.agent && why) { const i = warn.findIndex(x => /^(It used all its steps|It ran out of time|It reached its budget|The model kept failing|The model stopped using its tools|No game was written)/.test(x)); if (i >= 0) warn.splice(i, 1); }
       const n = got ? v.delivered.projectVersion + 1 : 0;
       return `<div class="s3b-root s3b s3b-end ${v.status === 'delivered' ? 'win' : ''}">
         ${v.status === 'delivered' ? `<span class="s3-ready-crew glow">${crew('done')}</span><span class="s3-clear">STAGE CLEAR</span>` : `<span class="s3-fail-art">${crew(got ? 'done' : '')}</span>`}
         <h3>${esc(bigSaved()?.title || 'Your game')}</h3>
         <p class="s3b-headline">${esc(head)}</p>
         ${why ? `<p class="s3b-why">${esc(why)}</p>` : ''}
+        ${v.agent && o.summary ? `<p class="s3b-why">${esc(o.summary)}</p>` : ''}
+        ${v.agent && (o.tested?.length || o.untested?.length) ? agentCover(o) : ''}
         ${warn.length ? `<div class="s3b-warn"><b>Known problems</b><ul>${warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small>Ask for fixes in the studio, like any change.</small></div>` : ''}
         ${bigMoney(v)}
-        <div class="s3-acts">${got ? `<button type="button" class="s3-go big" data-big="open">${icon('play')}<span>Play v${n}</span></button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`
+        <div class="s3-acts">${v.change ? (got ? `<button type="button" class="s3-go big" data-big="open">${icon('play')}<span>Play v${n}</span></button>` : `<button type="button" class="s3-go" data-big="back">Back to the game</button>`)
+          : got ? `<button type="button" class="s3-go big" data-big="open">${icon('play')}<span>Play v${n}</span></button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`
           : `<button type="button" class="s3-go" data-big="again">Try again</button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`}</div>
       </div>`;
     };
+    // ---------- Ultra on the agent (2026-12-14): the run as HolyMolly shows it (reports/competitor-teardown-2026-12-13,
+    // screens holymolly-06 / -08): what the agent says, the tool calls between folded into one line each ("… · 12 steps"),
+    // the newest test-play screenshot; at the end, Playground's summary and what was tested / not tested.
+    // The server's view (state.ts publicView + credits), kept to the fields shown, as numbers and strings.
+    const agentClean = v => {
+      const n = (x, d = 0) => Number.isFinite(+x) ? +x : d, list = a => (Array.isArray(a) ? a : []).map(String).slice(0, 30);
+      const o = v.outcome && typeof v.outcome === 'object' ? v.outcome : null, c = v.credits;
+      return { agent: true, change: Number.isInteger(v.change?.from) && v.change.from >= 0 ? { from: v.change.from } : null, id: String(v.id || ''), project: String(v.project || ''), model: v.model, status: String(v.status || ''), stopping: !!v.stopping, settled: !!v.settled,
+        used: { steps: n(v.used?.steps), runs: n(v.used?.runs) },
+        events: (Array.isArray(v.events) ? v.events : []).map(e => ({ n: n(e.n), kind: String(e.kind || ''), say: String(e.say || ''), ok: e.ok !== false,
+          shots: (Array.isArray(e.shots) ? e.shots : []).filter(x => SHOT_RE.test(x)) })),
+        outcome: { reason: String(o?.reason || ''), summary: String(o?.summary || ''), tested: list(o?.tested), untested: list(o?.untested), warnings: list(o?.warnings), testedVersion: !!o?.testedVersion, blocked: !!o?.blocked },
+        delivered: o && Number.isInteger(o.version) && o.version >= 0 ? { projectVersion: o.version } : null,
+        credits: c ? { held: n(c.held), charged: c.charged == null ? null : n(c.charged), refunded: c.refunded == null ? null : n(c.refunded) } : null };
+    };
+    const agentLog = v => {
+      const out = []; let grp = [];
+      const flush = () => {
+        if (!grp.length) return;
+        const bad = grp.filter(e => !e.ok).length;
+        out.push(`<details class="s3a-grp" data-k="${grp[0].n}"><summary>${esc(grp[grp.length - 1].say)}<span>${grp.length} ${grp.length === 1 ? 'step' : 'steps'}${bad ? ` · ${bad} didn’t work` : ''}</span></summary><ul>${grp.map(e => `<li class="${e.ok ? '' : 'bad'}">${esc(e.say)}</li>`).join('')}</ul></details>`);
+        grp = [];
+      };
+      for (const e of v.events) { if (e.kind === 'tool') grp.push(e); else if (e.kind === 'model' && e.say) { flush(); out.push(`<p class="s3a-say">${esc(e.say)}</p>`); } }
+      flush();
+      return out.slice(-14).join('');
+    };
+    const agentRunHTML = v => {
+      const shot = [...v.events].reverse().find(e => e.shots.length)?.shots.slice(-1)[0] || '';
+      return `<div class="s3b-root s3b s3a" role="status">
+        ${bigHead(v, 'work')}
+        <div class="s3b-now">${PX3}<span>${v.stopping ? 'Stopping after this step' : v.change ? 'Making your change and test-playing it' : 'Building and test-playing your game'}</span><span class="s3-time" data-since="${+bigSaved()?.at || Date.now()}">0:00</span></div>
+        ${big.net ? `<p class="s3-err-line s3b-l">Can’t reach Gamie right now. The build keeps going; this page tries again.</p>` : ''}
+        <div class="s3a-log">${agentLog(v) || `<p class="s3a-say">Reading your idea…</p>`}</div>
+        ${shot ? `<figure class="s3a-shot"><img data-shot="${shot}" alt="The newest test play"><figcaption>Newest test play</figcaption></figure>` : ''}
+        <p class="s3b-try">${bigNum(v.used.steps)} ${v.used.steps === 1 ? 'step' : 'steps'} · ${bigNum(v.used.runs)} test ${v.used.runs === 1 ? 'play' : 'plays'}</p>
+        <div class="s3-acts">${notifyBtn()}${v.stopping ? '' : `<button type="button" class="s3-lnk" data-big="stop">Stop</button>`}</div>
+        <p class="s3-leave">You can leave this page. The build keeps going on our server and waits for you here.</p>
+      </div>`;
+    };
+    const agentCover = o => `<div class="s3a-cov">
+        ${o.tested.length ? `<div><b>Tested</b><ul>${o.tested.map(x => `<li class="ok">${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        ${o.untested.length ? `<div><b>Not tested</b><ul>${o.untested.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        <small>${o.testedVersion ? 'This version was played in the test browser.' : 'This version wasn’t run in the test browser.'}</small></div>`;
+    // a screenshot is the owner's only (a bearer token), so it is fetched and shown from memory; one request per picture
+    function agentShot(img) {
+      const s = bigSaved(), name = img.dataset.shot; if (!s || !isAgent(s.id) || !SHOT_RE.test(name)) return;
+      const k = `${s.id}/${name}`, got = big.shots.get(k);
+      if (typeof got === 'string') { img.src = got; return; }
+      if (got) return;
+      const p = cloud.req(`/api/agent-runs/${s.id}/shots/${name}`).then(r => r.blob()).then(b => {
+        if (big.shots.get(k) !== p || bigSaved()?.id !== s.id) return;   // dropped meanwhile, or another run now
+        const url = URL.createObjectURL(b);
+        big.shots.forEach((u, kk) => { if (kk !== k && typeof u === 'string') { URL.revokeObjectURL(u); big.shots.delete(kk); } });   // only the newest is shown
+        big.shots.set(k, url);
+        $$(`img[data-shot="${name}"]`, view).forEach(el => { el.src = url; });
+      }).catch(() => { if (big.shots.get(k) === p) big.shots.delete(k); });
+      big.shots.set(k, p);
+    }
+    const dropShots = () => { big.shots.forEach(u => { if (typeof u === 'string') URL.revokeObjectURL(u); }); big.shots.clear(); };
     async function bigApprove(gate) {
       const v = big.view; if (!v || big.busy) return;
       const body = gate === 'design' ? { gate, sha: v.plan?.sha, answers: big.ans, style: big.style } : { gate, sha: v.manifest?.sha };
@@ -1009,24 +1243,30 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const v = big.view; if (!v || bigEnded(v)) return;
       const waiting = v.status === 'waiting_user';
       const ok = await cloud.dialog(`<span class="pbd-k">STOP</span><h2>${waiting ? 'Cancel this build?' : 'Stop this build?'}</h2>
-          <p class="pbd-p">${waiting ? 'It ends now, before any code is written.' : 'The step under way finishes first. Then you get the best version made so far, if one starts.'}</p>
+          <p class="pbd-p">${waiting ? 'It ends now, before any code is written.' : v.agent ? 'The step under way finishes first. Then you get the best version saved so far, if there is one.' : 'The step under way finishes first. Then you get the best version made so far, if one starts.'}</p>
           <p class="pbd-fine">${v.model === 'mock' ? 'The demo model is free: nothing is charged.' : 'You pay for what it has used up to then, never more than the credits held. The rest goes back to your balance.'}</p>
           <div class="pbd-acts"><button class="pbd-go" type="button" data-ok>${waiting ? 'Cancel the build' : 'Stop'}</button><button class="btn" type="button" data-pbd-close>Keep going</button></div>`,
         (box, close) => box.querySelector('[data-ok]').addEventListener('click', () => close(true)));
       if (!ok) return;
-      try { await cloud.getJSON(`/api/build/${v.id}/stop`, { method: 'POST' }); } catch (e) { host.toast(e.message); }
+      try { await cloud.getJSON(`${bigApi(v.id)}/${v.id}/stop`, { method: 'POST' }); } catch (e) { host.toast(e.message); }
       bigPoll();
     }
     // the delivered version opens in the studio like any other (the build wrote it into the project on the server)
     async function bigOpen() {
       const v = big.view; if (!v?.delivered) return;
-      clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.seen = false;
+      clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.seen = false; dropShots();
       try { await openCloud(v.project); const k = v.delivered.projectVersion; if (st.project.versions[k]) { st.cur = k; await ensureHtml(); drawAll(); } }
+      catch (e) { host.toast(e.message); drawAll(); }
+    }
+    async function bigBack() {
+      const v = big.view, s = bigSaved(); if (!v?.project) return;
+      clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.seen = false; dropShots();
+      try { await openCloud(v.project); input.value = s?.idea || ''; grow(); }
       catch (e) { host.toast(e.message); drawAll(); }
     }
     function bigLeave(again) {
       const s = bigSaved();
-      clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.err = ''; big.estFor = ''; big.seen = false;
+      clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.err = ''; big.estFor = ''; big.seen = false; dropShots();
       st.project = null; st.cur = -1; st.wiz = { ...newWiz(), idea: again ? s?.idea || '' : '' }; st.ready = null;
       drawAll();
     }
@@ -1230,7 +1470,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       } catch (e) { if (e?.name === 'AbortError' || e?.abort) throw e; }
     }
     async function generate(prompt, { error, retry, image, onStart, auto, prepare } = {}) {
-      if (st.busy) return;
+      if (st.busy || changeLock()) return;
       const freeFix = !!error && freeFixOk();
       const n = freeFix ? 0 : estimate(error ? 'fix' : 'auto');
       if ((error || !overtimeNext()) && !(await canSpend(n, ver() ? 'Change the game' : 'Make the game', error ? 0 : fixedPrice()))) return;
@@ -1896,6 +2136,22 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // ---------- events ----------
     $('#crForm', root).addEventListener('submit', async e => {
       e.preventDefault(); let t = input.value.trim(); if (!t) return input.focus(); if (st.busy) return;
+      if (ultra() && big.kind === 'agent' && dockUltra()) {   // Ultra: the agent takes the change
+        if (big.busy || big.asking || changeLock()) return;
+        if (bigSaved()) { host.toast('An Ultra build is still running. Here it is.'); big.show = true; big.sig = ''; drawMsgs(); bigPoll(); return; }   // one at a time
+        if (big.est?.unavail) { host.toast(big.est.unavail); return; }
+        if (st.attach || st.spot) { host.toast('Pictures and pointed spots work with Standard. Remove them, or switch to Standard.'); return; }
+        const p = st.project;
+        if (st.cur !== p.versions.length - 1) { host.toast(`Ultra changes the newest version. Open v${p.versions.length} first, or use Standard.`); return; }
+        big.asking = true;
+        try {
+          await save(); await st.sync;   // the agent starts from the newest version on the account
+          if (st.project !== p) return;
+          if ((p.synced || 0) < p.versions.length || p.versions.some(v => v.dirty)) { host.toast('Still saving this game to your account. Try again in a moment.'); return; }
+          await bigStart({ text: t, project: p.id, title: p.title || shortTitle(t) });
+        } finally { big.asking = false; }
+        return;
+      }
       let image = st.attach;
       if (st.spot) { const marked = image ? null : await markShot(st.spot); image = image || marked; t += '\n\n' + spotNote(st.spot, !!marked); }
       generate(t, { image, onStart: () => { input.value = ''; grow(); st.spot = null; drawSpot(); drawPrice(); } });
@@ -1956,7 +2212,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!m) return;
       if (m.available === false) { host.toast(unavailText({ model: id })); return; }
       st.model = id; try { localStorage.setItem('pb-create-model', id); } catch {}
-      closeMenu(true); drawModel(); drawPrice(); if (!ver()) drawMsgs();
+      closeMenu(true); drawModel(); drawPrice(); drawDockMode(); if (!ver()) drawMsgs();
     }
     addEventListener('resize', placeMenu);
     $('#crMMenu', root).addEventListener('keydown', e => {
@@ -2008,6 +2264,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         else if (bg === 'stop') bigStop();
         else if (bg === 'open') bigOpen();
         else if (bg === 'new' || bg === 'again') bigLeave(bg === 'again');
+        else if (bg === 'back') bigBack();
         return;
       }
       const bm = e.target.closest('[data-bmode]'); if (bm) { big.mode = bm.dataset.bmode === 'ultra' ? 'ultra' : 'standard'; big.err = ''; drawBigEntry(); return; }
@@ -2052,7 +2309,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!e.target.closest('.cr-projects') && !e.target.closest('#crProjBtn')) { $('#crProjects', root).hidden = true; $('#crProjBtn', root).setAttribute('aria-expanded', 'false'); }
       if (e.target.closest('#crProjBtn')) { const box = $('#crProjects', root), on = box.hidden; box.hidden = !on; e.target.closest('#crProjBtn').setAttribute('aria-expanded', on); if (on) drawProjects(); return; }
       const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
-      if (a === 'new') { if (st.busy) return; big.show = false; if (big.seen) { clearTimeout(big.t); bigSave(null); big.view = null; big.seen = false; } $('#crProjects', root).hidden = true; st.project = null; st.cur = -1; st.wiz = newWiz(); st.attach = null; st.ready = null; st.spot = null; st.hist = st.tune = false; setPoint(false); drawAtt(); drawSpot(); drawAll(); }
+      if (a === 'new') { if (st.busy) return; big.show = false; dropShots(); if (big.seen) { clearTimeout(big.t); bigSave(null); big.view = null; big.seen = false; } $('#crProjects', root).hidden = true; st.project = null; st.cur = -1; st.wiz = newWiz(); st.attach = null; st.ready = null; st.spot = null; st.hist = st.tune = false; setPoint(false); drawAtt(); drawSpot(); drawAll(); }
       if (a === 'resume') { const p = st.project, j = p && jobs.get(p.id); if (j && !st.busy) { p.messages = p.messages.filter(m => !m.pending); resumeJob(p, j); } else host.toast('That generation is no longer running. Try again.'); return; }
       if (a === 'topup-resume') { topUpAndContinue(); return; }
       if (a === 'models') { openMenu(); return; }
@@ -2093,6 +2350,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const onMsg = e => {
       const f = $('iframe', frameBox);
       if (!root.isConnected) return removeEventListener('message', onMsg);
+      if (f && e.source === f.contentWindow && e.data && e.data.__pbGame === 'config') {
+        const l = liveClean(e.data.schema, e.data.values), sig = JSON.stringify(l?.schema || null);
+        const fixed = (ver() && !fileCount(ver())) ? parseConfig(ver().html).length : 0;   // a CONFIG block: that panel is in use
+        if (sig !== st.liveSig) { st.liveSig = sig; st.live = l; if (!fixed) drawTune(); }
+        else if (l && !fixed) {
+          const busy = st.liveAt && Date.now() - st.liveAt.t < 800 ? st.liveAt.k : null;   // just moved: the game's echo may be a step behind
+          for (const [k, x] of Object.entries(l.values)) if (k !== busy) st.live.values[k] = x;
+          $$('[data-live]', root).forEach(el => { const k = el.dataset.live; if (k !== busy && document.activeElement !== el && k in l.values) { el.value = l.values[k]; el.nextElementSibling.textContent = el.value; } });
+        }
+      }
       if (f && e.source === f.contentWindow && e.data && (e.data.__pbGame === 'first' || typeof e.data.__pbErr === 'string')) { const ld = $('#crLoad', root); if (ld) ld.hidden = true; clearTimeout(st.loadT); }
       if (f && e.source === f.contentWindow && e.data && typeof e.data.__pbErr === 'string' && !st.err) onGameErr(e.data.__pbErr);
       // the game saves progress through the Gamie SDK: in the studio, saves last until the page is reloaded
@@ -2137,6 +2404,12 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         st.project = null; st.cur = -1;
         st.wiz = { ...newWiz(), platform: seed.platform || 'both', orientation: seed.platform === 'computer' ? '' : (seed.orientation || 'landscape'), mode: seed.mode || 'arcade', genre: GENRE_CREW[seed.genre] ? seed.genre : '', idea: String(seed.idea).slice(0, 4000), step: 'idea', ...(seed.ref?.data && seed.ref?.thumb ? { ref: { data: String(seed.ref.data), thumb: String(seed.ref.thumb) } } : {}) };
         drawAll(); 
+        if (seed.ultra && cloud?.user) {   // Ultra picked on the home box (app.js): the same start as this box's Ultra, price first
+          if (seed.ref) host.toast('Ultra starts from your words: the reference picture is used with Standard.');
+          big.mode = 'ultra'; await bigEstimate();
+          if (ultra()) { drawBigEntry(); bigStart(); } else drawBigEntry();   // closed or unavailable now: the start box says why
+          return;
+        }
         if (!estimate('plan')) startPlanning();
         return;
       }

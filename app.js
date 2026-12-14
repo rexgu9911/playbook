@@ -710,6 +710,7 @@
                 ${CREATE_API ? `<button type="button" class="hb-tool hb-add" data-attach aria-label="Add a reference image" title="Add a reference image: a sketch, a screenshot, a character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="hbFile" accept="image/png,image/jpeg,image/webp,image/gif,image/*" hidden>` : ''}
                 <button type="button" class="hb-tool hb-3d" data-3d aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>3D</span></button>
                 <button type="button" class="hb-tool" data-type aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><circle cx="16.75" cy="16.75" r="3.25"/></svg><span class="hb-lbl" id="hbType"></span></button>
+                ${CREATE_API ? `<span class="s3b-mode hb-mode" id="hbMode" role="group" aria-label="Build mode" hidden><button type="button" data-hmode="standard" class="on" aria-pressed="true">Standard</button><button type="button" data-hmode="ultra" aria-pressed="false">Ultra<span class="s3b-beta">Beta</span></button></span>` : ''}
                 <span class="hb-sp"></span>
                 <div class="hb-seg" role="radiogroup" aria-label="Plays on">
                   <button type="button" role="radio" aria-checked="false" data-plat="computer" title="Made for a computer: keyboard and mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>Desktop</span></button>
@@ -735,7 +736,7 @@
       </section>`;
 
     const form = $('#khMake'), idea = $('.hb-idea', form), send = $('.hb-send', form), menu = $('#hbMenu');
-    let orient = 'portrait', platform = 'both', genre = null, d3 = false, ref = null;
+    let orient = 'portrait', platform = 'both', genre = null, d3 = false, ref = null, ultra = false;
     // the arcade scene and the playable logo (both optional: the page works without them)
     if (window.GamieArcade) { const st = GamieArcade.stage($('.hb-scene canvas'), { typing: () => document.activeElement === idea, recolor: HB_SCENE }); heroStages.push(st); home.stage = st; }
     let mark = null;
@@ -772,6 +773,7 @@
       if (e.target.closest('[data-type]')) { e.stopPropagation(); openMenu(!menu.classList.contains('open')); return; }
       const m = e.target.closest('[data-genre]'); if (m) { setType(genres.find(g => g.id === m.dataset.genre)); openMenu(false); return; }
       if (e.target.closest('[data-3d]')) { set3d(!d3); return; }
+      const hm = e.target.closest('[data-hmode]'); if (hm) { ultra = hm.dataset.hmode === 'ultra'; $$('[data-hmode]', form).forEach(b => { const on = (b.dataset.hmode === 'ultra') === ultra; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); return; }
       const pl = e.target.closest('[data-plat]'); if (pl) { platform = pl.dataset.plat; $$('[data-plat]', form).forEach(b => b.setAttribute('aria-checked', b === pl)); return; }
       if (e.target.closest('[data-attach]')) { $('#hbFile').click(); return; }
       if (e.target.closest('[data-unref]')) { ref = null; drawRef(); idea.focus({ preventScroll: true }); }
@@ -785,7 +787,7 @@
       e.preventDefault();
       let v = idea.value.trim(); if (!v) { idea.focus(); form.classList.remove('kit-pulse'); void form.offsetWidth; form.classList.add('kit-pulse'); return; }
       if (d3 && !/\b3d\b|3D/i.test(v)) v += ' Make it 3D.';
-      const go = () => { if (!CREATE_API) { location.hash = '#/create'; return; } const seed = { platform, orientation: platform === 'computer' ? '' : orient, mode: 'arcade', genre: genre?.id || '', idea: v }; try { sessionStorage.setItem('pb-create-seed', JSON.stringify(ref ? { ...seed, ref } : seed)); } catch { try { sessionStorage.setItem('pb-create-seed', JSON.stringify(seed)); } catch {} } track('create/home-start', platform, true); location.hash = '#/create/studio'; };
+      const go = () => { if (!CREATE_API) { location.hash = '#/create'; return; } const seed = { platform, orientation: platform === 'computer' ? '' : orient, mode: 'arcade', genre: genre?.id || '', idea: v, ...(ultra && $('#hbMode') && !$('#hbMode').hidden ? { ultra: true } : {}) }; try { sessionStorage.setItem('pb-create-seed', JSON.stringify(ref ? { ...seed, ref } : seed)); } catch { try { sessionStorage.setItem('pb-create-seed', JSON.stringify(seed)); } catch {} } track('create/home-start', platform, true); location.hash = '#/create/studio'; };
       if (CALM) return go();
       hbLaunch(send, $('#hbMark')); home.stage?.jump?.(); setTimeout(() => mark?.cheer?.(), 380);
       setTimeout(go, 1050);
@@ -835,6 +837,8 @@
       loadCloud().then(async cloud => {
         if (!cloud) return; await cloud.ready; const u = cloud.user; if (!u || !$('#khMine')) return;
         drawMine(projects, u);
+        // Ultra (the agent) shows only where the server has it open for this account (create.js asks the same, with the price)
+        cloud.getJSON('/api/agent-runs/estimate?model=auto').then(j => { const m = $('#hbMode'); if (m && j && j.allowed === true && j.available === true) m.hidden = false; }).catch(() => {});
       });
     });
   }
@@ -1682,7 +1686,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 68, CLOUD_V = 15;
+  const CREATE_V = 69, CLOUD_V = 15;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
