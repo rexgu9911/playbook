@@ -856,9 +856,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // mode open; the R2 build path stays as it was for servers that only have that. A run's id says which one it is.
     const isAgent = id => /^a_/.test(id || ''), bigApi = id => isAgent(id) ? '/api/agent-runs' : '/api/build';
     const SHOT_RE = /^t\d{1,3}-\d{1,2}-\d$/;
-    // how long an agent run takes, not a promise: a new game from our own 2026-12-19 eval (reports/eval/2026-12-19-m3-sol-cache;
-    // the worker aims for 20 minutes, stops at 35); a change (and Keep improving) aims for about 10, stops at 17 (state.ts CHANGE_MS)
-    const AGENT_TIME = 'Usually 15–25 minutes', CHANGE_TIME = 'Usually 5–12 minutes';
+    // how long an agent run takes, not a promise: a new game from our own 2026-12-19 re-test with the 20-minute target
+    // (reports/eval/2026-12-19-m3-sol-time: 17.6–28.3 min, all five finished; the worker stops at 35); a change (and Keep
+    // improving) aims for about 10, stops at 17 (state.ts CHANGE_MS)
+    const AGENT_TIME = 'Usually 15–30 minutes', CHANGE_TIME = 'Usually 5–12 minutes';
     // "Keep improving" (Astrocade's next step): one more agent run on the newest version, with this fixed request
     const KEEP_TEXT = 'Keep improving this game: finish any untested requirements, fix what looks wrong against the concept, then polish.';
     const isKeep = s => s?.idea === KEEP_TEXT;
