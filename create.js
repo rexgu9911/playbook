@@ -1089,6 +1089,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         if (v.waiting && v.waiting !== big.gate) { big.ans = (v.design?.plan?.questions || []).map(q => q.recommended ?? 0); big.style = 0; big.err = ''; }
         big.gate = v.waiting || '';
         if (v.design?.plan?.title && v.design.plan.title !== s.title) bigSave({ ...s, title: v.design.plan.title });
+        // an Ultra game names itself when it's delivered (its page title): the run, the open project and the lists follow
+        if (v.agent && v.outcome?.name && v.outcome.name !== s.title) { bigSave({ ...s, title: v.outcome.name }); if (st.project?.id === v.project) { st.project.title = v.outcome.name; drawTitle(); } }
         if (was && v.waiting && !was.waiting) notifyDone('Your Ultra build needs you', v.waiting === 'design' ? 'Approve the design to go on.' : 'Approve the asset list to go on.');
         if (was && bigEnded(v) && !bigEnded(was)) { if (v.agent) agentDone(!!v.delivered, bigSaved()?.title); else notifyDone(v.delivered ? 'Your game is ready' : 'Your Ultra build has ended', bigSaved()?.title || ''); }
         if (bigEnded(v) && v.settled && !(was && bigEnded(was) && was.settled)) cloud.refresh().catch(() => {});   // what was charged or given back
@@ -1264,7 +1266,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         used: { steps: n(v.used?.steps), runs: n(v.used?.runs) },
         events: (Array.isArray(v.events) ? v.events : []).map(e => ({ n: n(e.n), kind: String(e.kind || ''), say: String(e.say || ''), ok: e.ok !== false,
           shots: (Array.isArray(e.shots) ? e.shots : []).filter(x => SHOT_RE.test(x)) })),
-        outcome: { reason: String(o?.reason || ''), summary: String(o?.summary || ''), tested: list(o?.tested), untested: list(o?.untested), warnings: list(o?.warnings), testedVersion: !!o?.testedVersion, blocked: !!o?.blocked },
+        outcome: { reason: String(o?.reason || ''), summary: String(o?.summary || ''), tested: list(o?.tested), untested: list(o?.untested), warnings: list(o?.warnings), testedVersion: !!o?.testedVersion, blocked: !!o?.blocked, name: typeof o?.name === 'string' ? o.name.slice(0, 60) : '' },
         delivered: o && Number.isInteger(o.version) && o.version >= 0 ? { projectVersion: o.version } : null,
         credits: c ? { held: n(c.held), charged: c.charged == null ? null : n(c.charged), refunded: c.refunded == null ? null : n(c.refunded) } : null };
     };
