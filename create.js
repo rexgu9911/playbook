@@ -411,6 +411,17 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       flash.timer = setInterval(() => { on = !on; document.title = on ? `● ${title}` : flash.title; }, 1000);
       try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: String(body).slice(0, 120), tag: 'gamie-generate' }); n.onclick = () => { window.focus(); n.close(); }; } } catch {}
     };
+    // An Ultra run's end (Playground's "New build is ready!"): while the page is in the background its tab title says so,
+    // whatever the switch says; the sound only when switched on; a system notification only where the person has already
+    // allowed them (only the switch asks, on its click) and hasn't switched it off. The title comes back on return.
+    const agentDone = (ok, name) => {
+      if (!document.hidden && document.hasFocus()) return;
+      stopFlash(); flash = { title: document.title, timer: 0 };
+      document.title = `${ok ? '✓ Ready' : 'Ended'} · ${String(name || 'Your game').slice(0, 60)}`;
+      if (notifyOn()) chime();
+      let off = false; try { off = localStorage.getItem(NOTIFY_KEY) === '0'; } catch {}
+      try { if (!off && 'Notification' in window && Notification.permission === 'granted') { const n = new Notification(ok ? 'Your game is ready' : 'Your Ultra build has ended', { body: String(name || '').slice(0, 120), tag: 'gamie-agent' }); n.onclick = () => { window.focus(); n.close(); }; } } catch {}
+    };
     document.addEventListener('visibilitychange', () => { if (!document.hidden) stopFlash(); });
     addEventListener('focus', stopFlash);
     const toggleNotify = async btn => {
@@ -420,7 +431,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (on) {
         try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch {}   // created on the click, so it may play later
         if ('Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch {} }
-        host.toast('We will flash this tab and play a sound when it is done.');
+        host.toast('Notification' in window && Notification.permission === 'granted' ? 'We’ll mark this tab, play a sound and send a notification when it’s done.' : 'We’ll mark this tab and play a sound when it’s done.');
       }
     };
 
@@ -845,6 +856,12 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // mode open; the R2 build path stays as it was for servers that only have that. A run's id says which one it is.
     const isAgent = id => /^a_/.test(id || ''), bigApi = id => isAgent(id) ? '/api/agent-runs' : '/api/build';
     const SHOT_RE = /^t\d{1,3}-\d{1,2}-\d$/;
+    // how long an agent run takes, not a promise: a new game from our own 2026-12-19 eval (reports/eval/2026-12-19-m3-sol-cache;
+    // the worker aims for 20 minutes, stops at 35); a change (and Keep improving) aims for about 10, stops at 17 (state.ts CHANGE_MS)
+    const AGENT_TIME = 'Usually 15–25 minutes', CHANGE_TIME = 'Usually 5–12 minutes';
+    // "Keep improving" (Astrocade's next step): one more agent run on the newest version, with this fixed request
+    const KEEP_TEXT = 'Keep improving this game: finish any untested requirements, fix what looks wrong against the concept, then polish.';
+    const isKeep = s => s?.idea === KEEP_TEXT;
     const bigSaved = () => { try { const v = JSON.parse(localStorage.getItem(BIG_KEY) || 'null'); return v && /^[ab]_[a-z0-9]{6,40}$/.test(v.id || '') && (!v.user || !cloud?.user || v.user === cloud.user.id) ? v : null; } catch { return null; } };   // another account's build stays hidden (and remembered)
     const bigSave = v => { try { v ? localStorage.setItem(BIG_KEY, JSON.stringify(v)) : localStorage.removeItem(BIG_KEY); } catch {} };
     const bigEnded = v => BIG_END.includes(v?.status);
@@ -917,7 +934,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!bigOn()) return '<div id="bigEntry" hidden></div>';
       const e = big.est;
       return `<div class="s3b-hint" id="bigEntry">${ultra() && big.kind === 'agent'
-          ? `<p><b>Ultra</b> · An AI agent writes the game, plays it in a test browser, fixes what it finds and tells you what it tested. It takes longer than Standard.${e.free || e.unavail ? '' : ` Holds at most ${bigNum(e.hold)} credits; you pay for what it uses.`}</p>${e.unavail ? `<p class="s3-err-line">${esc(e.unavail)}</p>` : ''}`
+          ? `<p><b>Ultra</b> · An AI agent writes the game, plays it in a test browser, fixes what it finds and tells you what it tested. ${AGENT_TIME}.${e.free || e.unavail ? '' : ` Holds at most ${bigNum(e.hold)} credits; you pay for what it uses.`}</p>${e.unavail ? `<p class="s3-err-line">${esc(e.unavail)}</p>` : ''}`
           : ultra()
           ? `<p><b>Ultra</b> · A larger, more detailed 3D game, built and tested in stages. You approve the design and the asset list along the way.${e.free ? '' : e.unavail ? '' : ` Usually about ${bigNum(e.expect)} credits, at most ${bigNum(e.max)}.`}</p>${e.unavail ? `<p class="s3-err-line">${esc(e.unavail)}</p>` : ''}`
           : '<p><b>Standard</b> · A complete game in one pass. You review the plan first.</p>'}
@@ -954,8 +971,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     // the idea box's button and Enter: plan a Standard game, or start an Ultra build
     const goStart = () => ultra() ? bigStart() : startPlanning();
     // before starting: what it usually costs, the most, and what is held while it runs (DESIGN.md: see the price before spending)
-    const bigConfirm = (e, chg) => big.kind === 'agent' ? cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>${chg ? 'Change it with Ultra' : 'Build with Ultra'}</h2>
-        <p class="pbd-p">${chg ? 'An AI agent makes your change, plays the game in a test browser, fixes what it finds and tells you what it tested. The result is a new version.' : 'An AI agent writes the game, plays it in a test browser, fixes what it finds and tells you what it tested.'} You can leave this page while it works.</p>
+    const bigConfirm = (e, chg) => big.kind === 'agent' ? cloud.dialog(`<span class="pbd-k">BEFORE YOU BUILD</span><h2>${chg?.keep ? 'Keep improving with Ultra' : chg ? 'Change it with Ultra' : 'Build with Ultra'}</h2>
+        <p class="pbd-p">${chg?.keep ? 'An AI agent plays your game in a test browser, finishes what wasn’t tested, fixes what looks wrong against your idea, then polishes it. The result is a new version; this one stays as it is.' : chg ? 'An AI agent makes your change, plays the game in a test browser, fixes what it finds and tells you what it tested. The result is a new version.' : 'An AI agent writes the game, plays it in a test browser, fixes what it finds and tells you what it tested.'} ${chg ? CHANGE_TIME : AGENT_TIME}; you can leave this page while it works.</p>
         <div class="pbd-price">
           ${e.expect ? `<div><i>≈</i>Usually<b>about ${bigNum(e.expect)}</b></div>` : ''}
           <div class="on"><i>‖</i>Held while it builds<b>${bigNum(e.hold)}</b></div>
@@ -986,12 +1003,17 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (!idea) { (chg ? input : $('#crIdea', root))?.focus(); return; }
       if (!chg) w.idea = idea;
       if (!cloud) return;
-      if (cloud.user && bigSaved()) { host.toast('An Ultra build is still running. Here it is.'); big.show = true; big.sig = ''; drawMsgs(); bigPoll(); return; }   // one at a time
+      if (cloud.user && bigSaved() && !(chg?.keep && bigSaved().id === chg.keep && big.view?.id === chg.keep && bigEnded(big.view) && big.view.settled)) { host.toast('An Ultra build is still running. Here it is.'); big.show = true; big.sig = ''; drawMsgs(); bigPoll(); return; }   // one at a time
       if (!cloud.user && !(await cloud.signIn('Sign in to build with Ultra', { title: idea.slice(0, 80), note: 'Your idea is kept' }))) return;
       await bigEstimate();
       const e = big.est;
-      if (!e) { if (big.ok !== false) { big.err = 'Can’t get the price right now. Try again.'; drawBigEntry(); } return; }
+      if (!e) {
+        if (chg?.keep) { host.toast(big.ok === false ? 'Ultra isn’t open for your account right now.' : 'Can’t get the price right now. Try again.'); big.sig = ''; drawBig(); }
+        else if (big.ok !== false) { big.err = 'Can’t get the price right now. Try again.'; drawBigEntry(); }
+        return;
+      }
       if (big.busy) return;
+      if (chg?.keep && (big.kind !== 'agent' || bigSaved()?.id !== chg.keep)) return;   // only the agent improves a game; and the run on screen is still the one ended
       if (e.unavail) { if (chg) host.toast(e.unavail); return; }
       if (!e.free) {
         if ((cloud.user?.balance ?? 0) < e.hold) { await cloud.topUp({ need: e.hold }); if ((cloud.user?.balance ?? 0) < e.hold) return; }
@@ -1000,8 +1022,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       big.busy = true; big.err = ''; drawBigEntry();
       try {
         const j = await cloud.getJSON(big.kind === 'agent' ? '/api/agent-runs' : '/api/build', { method: 'POST', body: { model: pick(), idea, ...(chg ? { project: chg.project } : { setup: setupText(w) }), ...(big.kind === 'agent' && e.hold > 0 ? { maxCredits: e.hold } : {}) } });
+        if (chg?.keep) { clearTimeout(big.t); dropShots(); big.seen = false; big.endAt = 0; }   // the ended run gives way to the new one (seen: "New game" would forget it)
         bigSave({ id: j.id, user: cloud.user?.id || '', project: j.project, hold: j.credits?.hold || 0, title: chg ? chg.title : shortTitle(idea), idea: idea.slice(0, 4000), at: Date.now(), ...(chg ? { change: true } : {}) });
-        if (chg) { input.value = ''; grow(); }
+        if (chg && !chg.keep) { input.value = ''; grow(); }
         cloud.refresh().catch(() => {});   // the balance after the hold
         host.track(big.kind === 'agent' ? 'create/agent' : 'create/big', pick(), true);
         big.view = null; big.show = true; big.gate = ''; big.sig = '';
@@ -1066,7 +1089,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         big.gate = v.waiting || '';
         if (v.design?.plan?.title && v.design.plan.title !== s.title) bigSave({ ...s, title: v.design.plan.title });
         if (was && v.waiting && !was.waiting) notifyDone('Your Ultra build needs you', v.waiting === 'design' ? 'Approve the design to go on.' : 'Approve the asset list to go on.');
-        if (was && bigEnded(v) && !bigEnded(was)) notifyDone(v.delivered ? 'Your game is ready' : 'Your Ultra build has ended', bigSaved()?.title || '');
+        if (was && bigEnded(v) && !bigEnded(was)) { if (v.agent) agentDone(!!v.delivered, bigSaved()?.title); else notifyDone(v.delivered ? 'Your game is ready' : 'Your Ultra build has ended', bigSaved()?.title || ''); }
         if (bigEnded(v) && v.settled && !(was && bigEnded(was) && was.settled)) cloud.refresh().catch(() => {});   // what was charged or given back
         if (bigEnded(v) && v.settled && st.project?.agentWait && st.project.id === v.project) sync(st.project);   // what waited for the run is saved now
         big.view = v;
@@ -1205,8 +1228,9 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     };
     const bigEndHTML = v => {
       const o = v.outcome || {}, got = !!v.delivered, warn = (o.warnings || []).filter(Boolean);
+      const keep = isKeep(bigSaved());
       const head = v.agent && o.blocked ? (v.change ? 'Your change was made but couldn’t be saved' : 'Your game was made but couldn’t be saved')
-        : v.change ? ({ delivered: 'Your change is ready', delivered_with_warnings: 'Changed, with a few known problems', stopped: got ? 'Stopped. Here’s the change so far' : 'Stopped before the change was ready',
+        : v.change ? ({ delivered: keep ? 'Your improved version is ready' : 'Your change is ready', delivered_with_warnings: 'Changed, with a few known problems', stopped: got ? 'Stopped. Here’s the change so far' : 'Stopped before the change was ready',
           failed: 'This change didn’t work' }[v.status] || 'This change has ended') : { delivered: 'Your game is ready', delivered_with_warnings: 'Ready, with a few known problems', stopped: got ? 'Stopped. Here’s the best version so far' : 'Stopped before a version was ready',
         failed: 'This build didn’t work', expired: 'This build stopped waiting for you' }[v.status] || 'This build has ended';
       const why = v.agent && o.blocked ? '' : v.status === 'failed' || v.status === 'expired' ? BIG_WHY[o.reason] || (/_failed$/.test(o.reason || '') ? `The ${bigStepName(o.reason.replace(/_failed$/, '')).toLowerCase()} step kept failing.` : '') : '';
@@ -1225,6 +1249,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         <div class="s3-acts">${v.change ? (got ? `<button type="button" class="s3-go big" data-big="open">${icon('play')}<span>Play v${n}</span></button>` : `<button type="button" class="s3-go" data-big="back">Back to the game</button>`)
           : got ? `<button type="button" class="s3-go big" data-big="open">${icon('play')}<span>Play v${n}</span></button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`
           : `<button type="button" class="s3-go" data-big="again">Try again</button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`}</div>
+        ${keepOK(v) ? `<div class="s3a-keep"><button type="button" class="s3-btn" data-big="keep">Keep improving</button><small>Optional. The agent takes another pass: finishes what wasn’t tested, fixes what looks wrong, then polishes. ${CHANGE_TIME}; you see the credits before it starts.</small></div>` : ''}
       </div>`;
     };
     // ---------- Ultra on the agent (2026-12-14): the run as HolyMolly shows it (reports/competitor-teardown-2026-12-13,
@@ -1258,14 +1283,15 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       const shot = [...v.events].reverse().find(e => e.shots.length)?.shots.slice(-1)[0] || '';
       return `<div class="s3b-root s3b s3a" role="status">
         ${bigHead(v, 'work')}
-        <div class="s3b-now">${PX3}<span>${v.stopping ? 'Stopping after this step' : v.change ? 'Making your change and test-playing it' : 'Building and test-playing your game'}</span><span class="s3-time" data-since="${+bigSaved()?.at || Date.now()}">0:00</span></div>
+        <div class="s3b-now">${PX3}<span>${v.stopping ? 'Stopping after this step' : isKeep(bigSaved()) ? 'Improving your game and test-playing it' : v.change ? 'Making your change and test-playing it' : 'Building and test-playing your game'}</span><span class="s3-time" data-since="${+bigSaved()?.at || Date.now()}">0:00</span></div>
+        <p class="s3a-est">${v.change ? CHANGE_TIME : AGENT_TIME}. You can leave this page: it keeps going on our server and waits for you here.</p>
         ${big.net ? `<p class="s3-err-line s3b-l">Can’t reach Gamie right now. The build keeps going; this page tries again.</p>` : ''}
         ${v.concept || v.uiConcept ? `<div class="s3a-draft"><span>Visual draft</span><div>${[['concept', v.concept, 'How the game will look'], ['concept_ui', v.uiConcept, 'Its menus and on-screen display']].filter(x => x[1]).map(([n, , t]) => `<button type="button" data-draft="${n}" aria-label="${t}: show it larger"><img data-draftimg="${n}" alt=""></button>`).join('')}</div></div>` : ''}
         <div class="s3a-log">${agentLog(v) || `<p class="s3a-say">Reading your idea…</p>`}</div>
         ${shot ? `<figure class="s3a-shot"><img data-shot="${shot}" alt="The newest test play"><figcaption>Newest test play</figcaption></figure>` : ''}
         <p class="s3b-try">${bigNum(v.used.steps)} ${v.used.steps === 1 ? 'step' : 'steps'} · ${bigNum(v.used.runs)} test ${v.used.runs === 1 ? 'play' : 'plays'}</p>
         <div class="s3-acts">${notifyBtn()}${v.stopping ? '' : `<button type="button" class="s3-lnk" data-big="stop">Stop</button>`}</div>
-        <p class="s3-leave">You can leave this page. The build keeps going on our server and waits for you here.</p>
+        <p class="s3-leave s3a-meanwhile">Meanwhile, <a href="#/discover" target="_blank" rel="noopener">play games in Discover</a>. It opens in a new tab; this tab’s title shows ✓ when your game is ready.</p>
       </div>`;
     };
     const agentCover = o => `<div class="s3a-cov">
@@ -1341,6 +1367,16 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       clearTimeout(big.t); bigSave(null); big.view = null; big.show = false; big.seen = false; dropShots();
       try { await openCloud(v.project); const k = v.delivered.projectVersion; if (st.project.versions[k]) { st.cur = k; await ensureHtml(); drawAll(); } }
       catch (e) { host.toast(e.message); drawAll(); }
+    }
+    // "Keep improving" shows on a delivered agent run that saved its version, where Ultra isn't known to be closed
+    const keepOK = v => !!(v.agent && v.delivered && !v.outcome?.blocked && v.settled && v.project && cloud?.user && big.ok !== false);
+    // another agent run on the same project, through the change path (POST /api/agent-runs { project }: it starts from the
+    // account's newest version, which is the one just delivered) and the same price-and-hold dialog as any Ultra run
+    async function bigKeep() {
+      const v = big.view, s = bigSaved();
+      if (!v || !s || s.id !== v.id || !keepOK(v) || big.busy || big.asking || big.sending) return;
+      if (st.busy) { host.toast('Wait for the current generation to finish, or stop it first.'); return; }
+      await bigStart({ text: KEEP_TEXT, project: v.project, title: s.title || 'Your game', keep: s.id });
     }
     async function bigBack() {
       const v = big.view, s = bigSaved(); if (!v?.project) return;
@@ -2350,6 +2386,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         else if (bg === 'open') bigOpen();
         else if (bg === 'new' || bg === 'again') bigLeave(bg === 'again');
         else if (bg === 'back') bigBack();
+        else if (bg === 'keep') bigKeep();
         return;
       }
       const bm = e.target.closest('[data-bmode]'); if (bm) { big.mode = bm.dataset.bmode === 'ultra' ? 'ultra' : 'standard'; big.err = ''; drawBigEntry(); return; }

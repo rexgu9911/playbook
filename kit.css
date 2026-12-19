@@ -2131,3 +2131,11 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
 .s3a-draft img:not([src]) { visibility: hidden; }
 .s3a-draft button:focus-visible { outline: 0; box-shadow: 0 0 0 2px var(--g1), 0 0 0 4px rgba(255,255,255,.7); }
 .s3a-big { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--rad-card); background: var(--k-s1); margin-top: 12px; }
+
+/* Ultra time plan (2026-12-19): the usual time under the run line, Playground's "play something meanwhile" hint, and the
+   optional "Keep improving" pass on a delivered game (Astrocade's next step) as a grey button under the summary */
+.s3a-est { margin: -6px 0 0; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }
+.s3a-meanwhile a { color: var(--g12); text-decoration: underline; text-underline-offset: 3px; }
+.s3a-meanwhile a:hover { color: #fff; }
+.s3a-keep { display: grid; justify-items: center; gap: 6px; max-width: 46ch; margin-top: 6px; }
+.s3a-keep small { font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }

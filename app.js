@@ -710,7 +710,7 @@
                 ${CREATE_API ? `<button type="button" class="hb-tool hb-add" data-attach aria-label="Add a reference image" title="Add a reference image: a sketch, a screenshot, a character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="hbFile" accept="image/png,image/jpeg,image/webp,image/gif,image/*" hidden>` : ''}
                 <button type="button" class="hb-tool hb-3d" data-3d aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>3D</span></button>
                 <button type="button" class="hb-tool" data-type aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><circle cx="16.75" cy="16.75" r="3.25"/></svg><span class="hb-lbl" id="hbType"></span></button>
-                ${CREATE_API ? `<span class="s3b-mode hb-mode" id="hbMode" role="group" aria-label="Build mode" hidden><button type="button" data-hmode="standard" class="on" aria-pressed="true">Standard</button><button type="button" data-hmode="ultra" aria-pressed="false">Ultra<span class="s3b-beta">Beta</span></button></span>` : ''}
+                ${CREATE_API ? `<span class="s3b-mode hb-mode" id="hbMode" role="group" aria-label="Build mode" hidden><button type="button" data-hmode="standard" class="on" aria-pressed="true">Standard</button><button type="button" data-hmode="ultra" aria-pressed="false" title="An AI agent builds the game and test-plays it. Usually 15–25 minutes.">Ultra<span class="s3b-beta">Beta</span></button></span>` : ''}
                 <span class="hb-sp"></span>
                 <div class="hb-seg" role="radiogroup" aria-label="Plays on">
                   <button type="button" role="radio" aria-checked="false" data-plat="computer" title="Made for a computer: keyboard and mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span>Desktop</span></button>
@@ -1689,7 +1689,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 71, CLOUD_V = 15;
+  const CREATE_V = 72, CLOUD_V = 15;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
