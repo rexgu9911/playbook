@@ -2051,7 +2051,7 @@
           <div class="crumbs"><a href="#/play">Play</a><span>/</span><span>Made on Gamie</span></div>
           <div class="mp-grid">
             <div class="mp-stage">
-              <div class="made-frame"><iframe src="${esc(g.playUrl)}" title="${esc(g.title)}" sandbox="allow-scripts allow-pointer-lock" allow="autoplay; gamepad; fullscreen; accelerometer" loading="eager"></iframe></div>
+              <div class="made-frame"><iframe src="${esc(g.playUrl)}" title="${esc(g.title)}" sandbox="allow-scripts allow-pointer-lock allow-orientation-lock" allow="autoplay; gamepad; fullscreen; accelerometer" loading="eager"></iframe></div>
             </div>
             <aside class="mp-side">
               <span class="tag"><span class="dot"></span>Made on Gamie</span>
