@@ -1689,7 +1689,7 @@
   // locally another session's Worker may hold 8787: localStorage 'pb-local-api' = 'http://127.0.0.1:<port>' points the studio elsewhere
   const localApi = () => { try { const v = localStorage.getItem('pb-local-api') || ''; return /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(v) ? v : ''; } catch { return ''; } };
   const CREATE_API = LOCAL ? (localApi() || 'http://127.0.0.1:8787') : (PROD_CREATE_API || previewApi());
-  const CREATE_V = 74, CLOUD_V = 15;
+  const CREATE_V = 75, CLOUD_V = 15;
   // the studio's projects get their own place in the side nav once the studio is reachable
   if (CREATE_API) {
     const nm = document.getElementById('navMine'); if (nm) nm.hidden = false;
@@ -2136,42 +2136,97 @@
         if (ms >= 30000) { FUN.ev('play30', gid); clearInterval(tick); io.disconnect(); }
       }, 1000); }
 
-    // Leaderboard: the game reports scores with window.playbook.gameOver(score) (the SDK is added when it is served).
-    // Signed-in players' scores are saved (best per player); others are asked to sign in. Shown once there is a score.
-    let board = { scores: [], you: null }, pending = null, lastAt = 0;
+    // Leaderboard (play SDK v2: worker playsdk.ts, games.ts). A game says when a run starts (window.playbook.start) and
+    // sends its score when it ends (gameOver / submitScore). Each run gets a one-use token from the server (POST /runs,
+    // signed in or not; an unused one is kept for the next run), and a signed-in player's score goes up with it (the
+    // server checks: this game, used once, the run lasted long enough). Games made before start() existed get a token
+    // when the page opens and after each score. What happened goes back to the game (its result card shows the board)
+    // and to the board beside it. Signed out: the board is shown and the score waits until the player signs in, here or
+    // from the game's "Sign in to save your score".
+    let board = { scores: [], you: null, total: 0 }, boardAt = 0, pending = null, lastAt = 0, sawStart = false, run = null, flushing = null, signingIn = false;
+    const newRun = () => (run = cloud.getJSON(`/api/games/${gid}/runs`, { method: 'POST' }).then(j => j.run || null).catch(() => null));
+    const tell = msg => { try { if (frame?.isConnected) frame.contentWindow.postMessage(msg, '*'); } catch {} };
+    const reply = (id, data) => { if (typeof id === 'string' && id.length <= 24) tell({ __pbReply: id, data }); };
+    const view = extra => ({ signedIn: !!cloud.user, scores: board.scores || [], you: board.you || null, total: board.total || 0, ...(pending && !cloud.user ? { pendingScore: pending.score } : {}), ...extra });
     const drawBoard = note => {
       const el = boardEl; if (!el?.isConnected) return;
       if (!board.scores.length && !note) { el.hidden = true; return; }
       el.hidden = false;
-      el.innerHTML = `<div class="mb-head"><h2>Leaderboard</h2>${board.you ? `<span class="muted small">${`Your best <b>${board.you.best}</b> · #${board.you.rank}`}</span>` : ''}</div>
+      el.innerHTML = `<div class="mb-head"><h2>Leaderboard</h2>${board.you ? `<span class="muted small">Your best <b>${esc(board.you.best)}</b> · #${esc(board.you.rank)}${board.total > 1 ? ` of ${esc(board.total)}` : ''}</span>` : ''}</div>
         ${note || ''}
-        ${board.scores.length ? `<ol class="mb-list">${board.scores.map(r => `<li class="${r.you ? 'you' : ''}"><span class="mb-rank">${r.rank}</span><span class="mb-name">${r.you ? ('You') : esc(r.name)}</span><span class="mb-score">${r.score}</span></li>`).join('')}</ol>` : ''}`;
-      $('#mbSave', el)?.addEventListener('click', async () => { if (await cloud.signIn('Sign in to put your score on the leaderboard.')) send(pending); });
+        ${board.scores.length ? `<ol class="mb-list">${board.scores.map(r => `<li class="${r.you ? 'you' : ''}"><span class="mb-rank">${esc(r.rank)}</span><span class="mb-name">${r.you ? ('You') : esc(r.name)}</span><span class="mb-score">${esc(r.score)}</span></li>`).join('')}</ol>` : ''}`;
+      $('#mbSave', el)?.addEventListener('click', () => cloud.signIn('Sign in to put your score on the leaderboard.'));   // signing in sends it (cloud.on below)
     };
-    const loadBoard = async () => { try { board = await cloud.getJSON(`/api/games/${gid}/scores`); drawBoard(); } catch {} };
-    const send = async score => {
-      if (score == null) return;
-      if (!cloud.user) { pending = score; return drawBoard(`<div class="mb-note"><span>${`You scored <b>${score}</b>.`}</span><button class="btn btn-accent" id="mbSave">Sign in to save it</button></div>`); }
-      pending = null;
+    const loadBoard = async () => { try { board = await cloud.getJSON(`/api/games/${gid}/scores`); boardAt = Date.now(); drawBoard(); } catch {} return view(); };
+    // one finished run's score (p: { score, run: the run token's promise }); resolves to what the game is told
+    const send = async p => {
+      if (!(p.score > 0)) return view();   // nothing to rank
+      if (!cloud.user) { pending = p; drawBoard(`<div class="mb-note"><span>You scored <b>${esc(p.score)}</b>.</span><button class="btn btn-accent" id="mbSave">Sign in to save it</button></div>`); return view(); }
+      if (pending === p) pending = null;
+      // without a token (the run couldn't be started) the score still goes: the server explains why it can't count it
+      const token = await p.run;
       try {
-        const j = await cloud.getJSON(`/api/games/${gid}/scores`, { method: 'POST', body: { score } });
-        board = { scores: j.scores, you: { best: j.best, rank: j.rank } };
-        drawBoard(j.improved ? `<div class="mb-note good"><span>${`New best: <b>${j.best}</b>, #${j.rank}`}</span></div>` : '');
-      } catch (e) { toast(e.message); }
+        const j = await cloud.getJSON(`/api/games/${gid}/scores`, { method: 'POST', body: { score: p.score, ...(token ? { run: token } : {}) } });
+        board = { scores: j.scores, you: { best: j.best, rank: j.rank }, total: j.total }; boardAt = Date.now();
+        drawBoard(j.improved ? `<div class="mb-note good"><span>New best: <b>${esc(j.best)}</b>, #${esc(j.rank)}</span></div>` : '');
+        return view({ submitted: true, improved: j.improved, best: j.best, rank: j.rank });
+      } catch (e) { await loadBoard(); return view({ error: e.message }); }
+    };
+    const runScore = score => {
+      const p = { score, run: run || newRun() };
+      run = null; if (!sawStart) newRun();   // the next run's token: older games never say when a run starts
+      return send(p);
+    };
+    // signed in (here, in the game, or in another part of the site): a waiting score goes up, and the game hears about
+    // it (the 2D runtime reads the account's save again); signed out: the board without "you"
+    let who = undefined;   // cloud.on also fires on balance changes: act only when the account changes
+    cloud.ready.then(() => { if (who === undefined) who = cloud.user?.id || null; });
+    const offAuth = cloud.on(u => {
+      if (!boardEl?.isConnected) return offAuth?.();
+      const id = u?.id || null; if (id === who) return; who = id;
+      tell({ __pbEvent: 'account', data: { signedIn: !!u } });
+      if (u && pending) flushing = send(pending); else loadBoard();
+    });
+    // the game's "Sign in to save your score": only right after a click or key in the game, one dialog at a time
+    const signInFromGame = async id => {
+      if (signingIn || (navigator.userActivation && !navigator.userActivation.isActive)) return reply(id, null);
+      signingIn = true;
+      try {
+        if (!cloud.user && !(await cloud.signIn('Sign in to put your score on the leaderboard.'))) return reply(id, null);
+        const f = flushing; flushing = null;
+        reply(id, f ? await f : pending ? await send(pending) : await loadBoard());
+      } finally { signingIn = false; }
+    };
+    const onBoard = async d => {
+      if (d.__pbGame === 'start') { sawStart = true; if (!run) newRun(); return; }
+      if (d.__pbGame === 'scores') return reply(d.id, Date.now() - boardAt < 3000 ? view() : await loadBoard());
+      if (d.__pbGame === 'signIn') return signInFromGame(d.id);
+      // gameOver / score: a game that reports every frame doesn't flood the server
+      if (typeof d.score !== 'number' || Date.now() - lastAt < 1500) return reply(d.id, view());
+      lastAt = Date.now();
+      reply(d.id, await runScore(d.score));
     };
     // Cloud saves: window.playbook.save(data) / load(). Signed in: kept in the account; signed out: in this browser
     // (a browser save is moved to the account the first time a signed-in player loads with no cloud save yet).
     const LKEY = `pb-save-${gid}`;
     const local = { get: () => { try { return localStorage.getItem(LKEY); } catch { return null; } }, set: v => { try { localStorage.setItem(LKEY, v); } catch {} } };
+    // The account's copy is written only after it was read for this account: a failed read must never let this
+    // browser's copy (or the game's merged one) replace progress made on another device.
+    let cloudRead = null;   // the account id whose cloud save was read successfully
     const onSave = async (d, f) => {
       if (d.__pbGame === 'save' && typeof d.data === 'string' && d.data.length <= 16384) {
         local.set(d.data);
-        if (cloud.user) cloud.req(`/api/games/${gid}/save`, { method: 'PUT', body: { data: d.data } }).catch(() => {});
+        if (cloud.user && cloudRead === cloud.user.id) cloud.req(`/api/games/${gid}/save`, { method: 'PUT', body: { data: d.data } }).catch(() => {});
       } else if (d.__pbGame === 'load' && typeof d.id === 'string') {
+        await cloud.ready;   // a signed-in player's first load must not miss the account's save
         let data = null;
         if (cloud.user) {
-          try { data = (await cloud.getJSON(`/api/games/${gid}/save`)).data; } catch {}
-          if (data == null && local.get()) { data = local.get(); cloud.req(`/api/games/${gid}/save`, { method: 'PUT', body: { data } }).catch(() => {}); }
+          const uid = cloud.user.id;
+          let ok = false;
+          try { data = (await cloud.getJSON(`/api/games/${gid}/save`)).data; ok = true; } catch {}
+          if (ok && cloud.user?.id === uid) cloudRead = uid;
+          if (ok && data == null && local.get()) { data = local.get(); cloud.req(`/api/games/${gid}/save`, { method: 'PUT', body: { data } }).catch(() => {}); }
+          else if (!ok) data = local.get();   // offline: play on with this browser's copy, cloud untouched
         } else data = local.get();
         try { f.contentWindow.postMessage({ __pbReply: d.id, data }, '*'); } catch {}
       }
@@ -2197,12 +2252,10 @@
       const d = e.data;
       if (f && e.source === f.contentWindow && d && (d.__pbGame === 'achievement' || d.__pbGame === 'share')) return onPlatform(d);
       if (f && e.source === f.contentWindow && d && (d.__pbGame === 'save' || d.__pbGame === 'load')) return onSave(d, f);
-      if (!f || e.source !== f.contentWindow || !d || (d.__pbGame !== 'gameOver' && d.__pbGame !== 'score') || typeof d.score !== 'number') return;
-      if (Date.now() - lastAt < 1500) return;   // a game that reports every frame doesn't flood the server
-      lastAt = Date.now(); send(d.score);
+      if (f && e.source === f.contentWindow && d && ['start', 'gameOver', 'score', 'scores', 'signIn'].includes(d.__pbGame)) return onBoard(d);
     };
     addEventListener('message', onScore);
-    cloud.ready.then(loadBoard);
+    cloud.ready.then(() => { loadBoard(); newRun(); });
   }
 
   // ---------- studio: free asset makers that run in the browser (studio.js, loaded on demand) ----------

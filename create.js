@@ -32,10 +32,13 @@
   // an optional screenshot of the biggest canvas; {__pbCmd:'input'} presses keys and clicks like a first-time player.
   const PROBE = `<script data-pb-probe>(function(){
 var errs=0,frames=0,types={},P=parent;
-window.playbook=window.playbook||(function(){var n=0,w={};function g(t,v){try{P.postMessage({__pbGame:t,score:typeof v==='number'&&isFinite(v)?Math.floor(v):null},'*')}catch(e){}}
-addEventListener('message',function(e){var d=e.data;if(e.source===P&&d&&d.__pbReply&&w[d.__pbReply]){w[d.__pbReply](d.data==null?null:d.data);delete w[d.__pbReply]}});
-return{ready:function(){g('ready')},gameOver:function(v){g('gameOver',v)},submitScore:function(v){g('score',v)},save:function(v){try{var j=JSON.stringify(v);if(j&&j.length<=16384)P.postMessage({__pbGame:'save',data:j},'*')}catch(e){}},
-load:function(){return new Promise(function(r){var id='l'+(++n);var t=setTimeout(function(){delete w[id];r(null)},1500);w[id]=function(j){clearTimeout(t);try{r(j==null?null:JSON.parse(j))}catch(e){r(null)}};try{P.postMessage({__pbGame:'load',id:id},'*')}catch(e){}})}}})();
+window.playbook=window.playbook||(function(){var n=0,w={},L={};function num(v){return typeof v==='number'&&isFinite(v)?Math.floor(v):null}function g(t,v){try{P.postMessage({__pbGame:t,score:num(v)},'*')}catch(e){}}
+function ask(m,ms,f){return new Promise(function(r){var id='l'+(++n);var t=setTimeout(function(){delete w[id];r(null)},ms);w[id]=function(d){clearTimeout(t);try{r(f?f(d):d)}catch(e){r(null)}};m.id=id;try{P.postMessage(m,'*')}catch(e){}})}
+addEventListener('message',function(e){var d=e.data;if(e.source!==P||!d)return;if(d.__pbReply&&w[d.__pbReply]){var f=w[d.__pbReply];delete w[d.__pbReply];f(d.data==null?null:d.data)}else if(typeof d.__pbEvent==='string'&&L[d.__pbEvent])L[d.__pbEvent].slice().forEach(function(f){try{f(d.data)}catch(x){}})});
+return{v:2,ready:function(){g('ready')},start:function(){g('start')},gameOver:function(v){return ask({__pbGame:'gameOver',score:num(v)},10000)},submitScore:function(v){return ask({__pbGame:'score',score:num(v)},10000)},
+scores:function(){return ask({__pbGame:'scores'},6000)},signIn:function(){return ask({__pbGame:'signIn'},6000)},on:function(t,f){if(typeof f==='function')(L[t]=L[t]||[]).push(f)},
+save:function(v){try{var j=JSON.stringify(v);if(j&&j.length<=16384)P.postMessage({__pbGame:'save',data:j},'*')}catch(e){}},
+load:function(){return ask({__pbGame:'load'},1500,function(j){return j==null?null:JSON.parse(j)})}}})();
 var s=function(m){errs++;try{P.postMessage({__pbErr:String(m).slice(0,1500)},'*')}catch(e){}};
 addEventListener('error',function(e){s((e.message||'Script error')+(e.lineno?' (line '+e.lineno+')':''))});
 addEventListener('unhandledrejection',function(e){var r=e.reason;s('Unhandled promise rejection: '+(r&&r.message||r))});
@@ -2491,6 +2494,8 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (f && e.source === f.contentWindow && e.data && e.data.__pbGame === 'save' && typeof e.data.data === 'string') st.save = e.data.data;
       if (f && e.source === f.contentWindow && e.data && e.data.__pbGame === 'load' && typeof e.data.id === 'string') { try { f.contentWindow.postMessage({ __pbReply: e.data.id, data: st.save ?? null }, '*'); } catch {} }
       // the game reported a score through the Gamie SDK: once published, it goes on the game's leaderboard
+      // (play SDK v2: the game's own leaderboard card asks too; the preview answers "opens once published")
+      if (f && e.source === f.contentWindow && e.data && ['gameOver', 'score', 'scores', 'signIn'].includes(e.data.__pbGame) && typeof e.data.id === 'string') { try { f.contentWindow.postMessage({ __pbReply: e.data.id, data: e.data.__pbGame === 'signIn' ? null : { preview: true } }, '*'); } catch {} }
       if (f && e.source === f.contentWindow && e.data && (e.data.__pbGame === 'gameOver' || e.data.__pbGame === 'score') && typeof e.data.score === 'number' && Date.now() - (st.scoreAt || 0) > 4000) {
         st.scoreAt = Date.now();
         host.toast(`Leaderboard works: the game reported a score of ${e.data.score}. Once published, scores go on its leaderboard.`);
