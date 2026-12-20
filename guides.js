@@ -21,7 +21,7 @@ window.PB_GUIDES = [
    "https://wavedash.com/games/pando-garden",
    "https://longsilence.anshu.dev/"
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-20"
  },
  {
   "slug": "vibe-jam-2026-winners",
@@ -49,7 +49,7 @@ window.PB_GUIDES = [
    "https://playnapless.com",
    "https://kottbullar-metal.vercel.app"
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-20"
  },
  {
   "slug": "best-vibe-coded-racing-games",
@@ -69,7 +69,7 @@ window.PB_GUIDES = [
    "https://ridgedrift.netlify.app/",
    "https://js-drift.fly.dev/"
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-20"
  },
  {
   "slug": "made-with-claude-fable-5-2",
@@ -77,6 +77,7 @@ window.PB_GUIDES = [
   "intro": "What people built in the first weeks after Fable 5.2 came out, from one-afternoon experiments to full open worlds.",
   "urls": [
    "https://helixngc7293.itch.io/gandg",
+   "https://lexisworld.org/",
    "https://patch.gg/blendi/oil-paint",
    "https://tennis.sixfingerpunch.com/",
    "https://starrynightrider.com/",
@@ -93,11 +94,10 @@ window.PB_GUIDES = [
    "https://what-the-water-keeps.vercel.app/",
    "https://catcopter.com/",
    "https://wavedash.com/games/robo-tennis",
-   "https://lexisworld.org/",
    "https://robinduckett.github.io/boo-mas/",
    "https://op7418.github.io/guizang-game-skill/"
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-20"
  },
  {
   "slug": "vibe-coded-games-for-your-phone",
@@ -125,6 +125,6 @@ window.PB_GUIDES = [
    "https://tailgrab.io/",
    "https://seiryu.miraicode.one/"
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-20"
  }
 ];
