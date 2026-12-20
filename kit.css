@@ -2132,6 +2132,37 @@ html[lang^="zh"] .br .pl-head h1 { font-size: clamp(30px, 4.2vw, 52px); line-hei
 .s3a-draft button:focus-visible { outline: 0; box-shadow: 0 0 0 2px var(--g1), 0 0 0 4px rgba(255,255,255,.7); }
 .s3a-big { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--rad-card); background: var(--k-s1); margin-top: 12px; }
 
+/* Ultra: the design doc the agent writes first (Playground's structured design document; create.js agentDocHTML), folded
+   into one line ("Design doc · title · 4/9 checks passed"); open, the overview and the 11 sections with each check's status */
+.s3a-doc { width: 100%; border-radius: var(--rad-card); background: var(--k-s1); box-shadow: inset 0 0 0 1px var(--k-line-2); text-align: left; }
+.s3a-doc summary { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 10px 14px; cursor: pointer; list-style: none; font-size: var(--fs-small); line-height: 1.4; color: var(--g10); }
+.s3a-doc summary::-webkit-details-marker { display: none; }
+.s3a-doc summary::before { content: '›'; flex: none; width: 10px; color: var(--g9); transition: transform .12s; }
+.s3a-doc[open] summary::before { transform: rotate(90deg); }
+.s3a-doc summary:focus-visible { outline: 0; border-radius: var(--rad-card); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+.s3a-doc-k { flex: none; font: 500 var(--fs-small)/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--g11); }
+.s3a-doc summary b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--g12); }
+.s3a-doc-n { flex: none; margin-left: auto; font: 500 var(--fs-small)/1.3 var(--mono); color: var(--g9); }
+.s3a-doc-b { display: grid; gap: 12px; max-height: min(52vh, 480px); overflow-y: auto; overscroll-behavior: contain; padding: 2px 14px 14px; }
+.s3a-doc-hook { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--g12); }
+.s3a-doc-ov { display: grid; gap: 4px; margin: 0; font-size: var(--fs-small); line-height: 1.45; }
+.s3a-doc-ov div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
+.s3a-doc-ov dt { font: 500 var(--fs-small)/1.45 var(--mono); color: var(--g9); }
+.s3a-doc-ov dd { margin: 0; color: var(--g11); }
+.s3a-doc-pil { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.s3a-doc-pil li { padding: 3px 9px; border-radius: 999px; font-size: var(--fs-small); line-height: 1.3; color: var(--g11); box-shadow: inset 0 0 0 1px var(--k-line-2); }
+.s3a-doc section { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--k-line-2); }
+.s3a-doc h4 { margin: 0; font: 500 var(--fs-small)/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--g11); }
+.s3a-doc section p { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }
+.s3a-doc section ul { display: grid; gap: 3px; margin: 2px 0 0; padding: 0; list-style: none; font-size: var(--fs-small); line-height: 1.45; color: var(--g12); }
+.s3a-doc section li { position: relative; padding-left: 20px; }
+.s3a-doc section li::before { content: '–'; position: absolute; left: 2px; color: var(--g9); }
+.s3a-doc section li.none::before { content: '·'; }
+.s3a-doc section li.pass::before { content: '✓'; color: #45d36f; }
+.s3a-doc section li.fail::before { content: '✗'; color: #ff8a8a; }
+.s3a-doc-hook, .s3a-doc dd, .s3a-doc section p, .s3a-doc section li, .s3a-doc-pil li { overflow-wrap: anywhere; }
+.s3a-doc .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* Ultra time plan (2026-12-19): the usual time under the run line, Playground's "play something meanwhile" hint, and the
    optional "Keep improving" pass on a delivered game (Astrocade's next step) as a grey button under the summary */
 .s3a-est { margin: -6px 0 0; font-size: var(--fs-small); line-height: 1.5; color: var(--g10); }

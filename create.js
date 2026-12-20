@@ -1121,10 +1121,10 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
       if (modeOf() !== 'big') { drawBigEntry(); return; }
       const v = big.view, sig = JSON.stringify([v, big.busy, big.err, big.ans, big.style, big.net]);
       if (!force && sig === big.sig && $('.s3b-root', view)) return;
-      const open = new Set($$('.s3a-grp[open]', view).map(d => d.dataset.k));   // a folded group the person opened stays open
+      const open = new Set($$('.s3a-grp[open], .s3a-doc[open]', view).map(d => d.dataset.k));   // a folded group (or the design doc) the person opened stays open
       const was = $('.s3a-log', view), top = was ? was.scrollTop : 0, atEnd = !was || was.scrollHeight - was.scrollTop - was.clientHeight < 40;
       big.sig = sig; view.innerHTML = bigHTML(); if (v && bigEnded(v) && v.settled) big.seen = true;
-      $$('.s3a-grp', view).forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
+      $$('.s3a-grp, .s3a-doc', view).forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
       const log = $('.s3a-log', view); if (log) log.scrollTop = atEnd ? log.scrollHeight : top;   // reading back up: stay there
       $$('img[data-shot]', view).forEach(agentShot);
       $$('img[data-draftimg]', view).forEach(img => fillDraft(img, 3));
@@ -1256,6 +1256,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
           : got ? `<button type="button" class="s3-go big" data-big="open">${icon('play')}<span>Play v${n}</span></button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`
           : `<button type="button" class="s3-go" data-big="again">Try again</button><button type="button" class="s3-btn ghost" data-big="new">Start a new game</button>`}</div>
         ${keepOK(v) ? `<div class="s3a-keep"><button type="button" class="s3-btn" data-big="keep">Keep improving</button><small>Optional. The agent takes another pass: finishes what wasn’t tested, fixes what looks wrong, then polishes. ${CHANGE_TIME}; you see the credits before it starts.</small></div>` : ''}
+        ${v.agent ? agentDocHTML(v.design, true) : ''}
       </div>`;
     };
     // ---------- Ultra on the agent (2026-12-14): the run as HolyMolly shows it (reports/competitor-teardown-2026-12-13,
@@ -1265,13 +1266,38 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
     const agentClean = v => {
       const n = (x, d = 0) => Number.isFinite(+x) ? +x : d, list = a => (Array.isArray(a) ? a : []).map(String).slice(0, 30);
       const o = v.outcome && typeof v.outcome === 'object' ? v.outcome : null, c = v.credits;
-      return { agent: true, concept: !!v.concept, uiConcept: !!v.uiConcept, change: Number.isInteger(v.change?.from) && v.change.from >= 0 ? { from: v.change.from } : null, id: String(v.id || ''), project: String(v.project || ''), model: v.model, status: String(v.status || ''), stopping: !!v.stopping, settled: !!v.settled,
+      return { agent: true, concept: !!v.concept, uiConcept: !!v.uiConcept, design: agentDoc(v.design), change: Number.isInteger(v.change?.from) && v.change.from >= 0 ? { from: v.change.from } : null, id: String(v.id || ''), project: String(v.project || ''), model: v.model, status: String(v.status || ''), stopping: !!v.stopping, settled: !!v.settled,
         used: { steps: n(v.used?.steps), runs: n(v.used?.runs) },
         events: (Array.isArray(v.events) ? v.events : []).map(e => ({ n: n(e.n), kind: String(e.kind || ''), say: String(e.say || ''), ok: e.ok !== false,
           shots: (Array.isArray(e.shots) ? e.shots : []).filter(x => SHOT_RE.test(x)) })),
         outcome: { reason: String(o?.reason || ''), summary: String(o?.summary || ''), tested: list(o?.tested), untested: list(o?.untested), warnings: list(o?.warnings), testedVersion: !!o?.testedVersion, blocked: !!o?.blocked, name: typeof o?.name === 'string' ? o.name.slice(0, 60) : '' },
         delivered: o && Number.isInteger(o.version) && o.version >= 0 ? { projectVersion: o.version } : null,
         credits: c ? { held: n(c.held), charged: c.charged == null ? null : n(c.charged), refunded: c.refunded == null ? null : n(c.refunded) } : null };
+    };
+    // the design doc the agent writes first (worker src/agent/design.ts; Playground's structured design document): the
+    // overview and the 11 sections, each check with its status from the requirements table. Strings only, clipped.
+    const DOC_ST = ['pass', 'fail', 'todo', 'untested'];
+    const agentDoc = d => {
+      if (!d || typeof d !== 'object' || !Array.isArray(d.sections)) return null;
+      const s = (x, n) => (typeof x === 'string' ? x : '').slice(0, n);
+      return { title: s(d.title, 60), genre: s(d.genre, 50), hook: s(d.hook, 200), win: s(d.win, 220), lose: s(d.lose, 220),
+        orientation: ['landscape', 'portrait', 'any'].includes(d.orientation) ? d.orientation : '',
+        pillars: (Array.isArray(d.pillars) ? d.pillars : []).slice(0, 3).map(p => s(p, 70)).filter(Boolean),
+        sections: d.sections.slice(0, 11).map(x => ({ title: s(x?.title, 40), plan: s(x?.plan, 400),
+          checks: (Array.isArray(x?.checks) ? x.checks : []).slice(0, 3).map(c => ({ text: s(c?.text, 180), status: DOC_ST.includes(c?.status) ? c.status : '' })) })) };
+    };
+    const agentDocHTML = (d, end) => {
+      if (!d) return '';
+      const checks = d.sections.flatMap(x => x.checks), pass = checks.filter(c => c.status === 'pass').length, marked = checks.some(c => c.status);
+      const word = { pass: 'Passed', fail: 'Failed', untested: 'Not tested', todo: end ? 'Not tested' : 'Not checked yet' };
+      const ov = [['Genre', d.genre], ['Win', d.win], ['Lose', d.lose], ['Screen', { landscape: 'Landscape', portrait: 'Portrait', any: 'Any shape' }[d.orientation]]].filter(x => x[1]);
+      return `<details class="s3a-doc" data-k="doc"><summary><span class="s3a-doc-k">Design doc</span><b>${esc(d.title)}</b><span class="s3a-doc-n">${marked ? `${pass}/${checks.length} checks passed` : `${checks.length} ${checks.length === 1 ? 'check' : 'checks'}`}</span></summary>
+        <div class="s3a-doc-b">
+          ${d.hook ? `<p class="s3a-doc-hook">${esc(d.hook)}</p>` : ''}
+          ${ov.length ? `<dl class="s3a-doc-ov">${ov.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>` : ''}
+          ${d.pillars.length ? `<ul class="s3a-doc-pil" aria-label="Pillars">${d.pillars.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+          ${d.sections.map(x => `<section><h4>${esc(x.title)}</h4>${x.plan ? `<p>${esc(x.plan)}</p>` : ''}${x.checks.length ? `<ul>${x.checks.map(c => `<li class="${c.status || 'none'}">${c.status ? `<span class="vh">${word[c.status]}: </span>` : ''}${esc(c.text)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+        </div></details>`;
     };
     const agentLog = v => {
       const out = []; let grp = [];
@@ -1293,6 +1319,7 @@ if(d.shot&&o){try{out.shot=o.toDataURL('image/jpeg',0.82)}catch(x){}}P.postMessa
         <p class="s3a-est">${v.change ? CHANGE_TIME : AGENT_TIME}. You can leave this page: it keeps going on our server and waits for you here.</p>
         ${big.net ? `<p class="s3-err-line s3b-l">Can’t reach Gamie right now. The build keeps going; this page tries again.</p>` : ''}
         ${v.concept || v.uiConcept ? `<div class="s3a-draft"><span>Visual draft</span><div>${[['concept', v.concept, 'How the game will look'], ['concept_ui', v.uiConcept, 'Its menus and on-screen display']].filter(x => x[1]).map(([n, , t]) => `<button type="button" data-draft="${n}" aria-label="${t}: show it larger"><img data-draftimg="${n}" alt=""></button>`).join('')}</div></div>` : ''}
+        ${agentDocHTML(v.design, false)}
         <div class="s3a-log">${agentLog(v) || `<p class="s3a-say">Reading your idea…</p>`}</div>
         ${shot ? `<figure class="s3a-shot"><img data-shot="${shot}" alt="The newest test play"><figcaption>Newest test play</figcaption></figure>` : ''}
         <p class="s3b-try">${bigNum(v.used.steps)} ${v.used.steps === 1 ? 'step' : 'steps'} · ${bigNum(v.used.runs)} test ${v.used.runs === 1 ? 'play' : 'plays'}</p>
