@@ -1,6 +1,6 @@
 // The offline download of a published game (E2, 2026-12-10), loaded on demand by app.js on its author's game page.
 // One zip that plays without Gamie: the game's own files (GET /api/games/:id/export, worker/src/games.ts), the engine files
-// it really imports (followed from engine.gamie.io), the kit models and textures it uses (from its pre-publish check and its
+// it really imports (followed from engine.gamie.io; 2D runtime games: Gamie's pinned Phaser copy there), the kit models and textures it uses (from its pre-publish check and its
 // code, fetched from assets.gamie.io), licences and credits, a README, and a small "Made with Gamie" link to its page.
 // Built in the browser so the Worker never carries megabytes; both hosts allow it (Access-Control-Allow-Origin: *).
 //   const r = await PB_EXPORT.build(data, { onStep })   ->  { name, bytes (Uint8Array, a zip), missing: [urls] }
@@ -148,6 +148,7 @@ https://gamie.io
     const L = [`${d.title}`, `Game by ${d.author || 'its creator'} (${d.pageUrl}). The game belongs to its creator.`, ''];
     if (o.engines.length) L.push('ENGINE', ...o.engines.map(v => `  Gamie engine ${v}: engine/${v}/LICENSE.txt (free to distribute with this game, commercial use included)`),
       '  three.js (MIT) and Rapier (Apache-2.0), inside the engine: engine/<version>/LICENSES.txt', '');
+    if (o.phasers.length) L.push('GAME FRAMEWORK', ...o.phasers.map(v => `  Phaser ${v} (MIT, Richard Davey and Phaser Studio Inc.): engine/phaser/${v}/LICENSE.md`), '');
     if (o.packs.length) {
       L.push('MODELS, TEXTURES AND SOUNDS FROM THE GAMIE KIT (CC0: free for any use, no credit required; credited with thanks)');
       for (const p of o.packs) L.push(`  ${p.pack} by ${p.author} (${p.url}), ${p.license}`, ...p.files.map(f => `    kit/${f}`));
@@ -168,8 +169,9 @@ https://gamie.io
     const map = importMap(html), texts = Object.values(files);
     const engineFiles = new Map(), missing = [], online = new Set(), queue = [];
     // only the game's own code says what else it loads from the internet (engine files quote example URLs in comments)
-    // an engine address becomes one plain file path (no query, no "." or ".." parts) or is left online
-    const ENGINE_PATH = /^v\d+\.\d+\/[A-Za-z0-9._\/-]+$/;
+    // an engine address becomes one plain file path (no query, no "." or ".." parts) or is left online: a version folder
+    // (v1.2/...), or a pinned library on engine.gamie.io (phaser/3.90.0/..., which the 2D runtime imports since 2026-12-20)
+    const ENGINE_PATH = /^(?:v\d+\.\d+|phaser\/\d+\.\d+\.\d+)\/[A-Za-z0-9._\/-]+$/;
     const want = (u, own) => {
       try { u = new URL(u).href.replace(/[?#].*$/, ''); } catch { return; }
       if (u.startsWith(ENGINE) && !(ENGINE_PATH.test(u.slice(ENGINE.length)) && !u.slice(ENGINE.length).split('/').some(x => x === '.' || x === '..'))) { if (own) online.add(u); return; }
@@ -194,6 +196,12 @@ https://gamie.io
     for (const v of engines) {
       const u = `${ENGINE}${v}/LICENSES.txt`;
       if (!engineFiles.has(u)) { try { const r = await get(u); if (r.ok) engineFiles.set(u, new Uint8Array(await r.arrayBuffer())); } catch {} }
+    }
+    // Phaser's own licence (MIT) next to each Phaser copy it carries
+    const phasers = [...new Set([...engineFiles.keys()].map(u => /^phaser\/(\d+\.\d+\.\d+)\//.exec(u.slice(ENGINE.length))?.[1]).filter(Boolean))].sort();
+    for (const v of phasers) {
+      const u = `${ENGINE}phaser/${v}/LICENSE.md`;
+      if (!engineFiles.has(u)) { try { const r = await get(u); if (r.ok) engineFiles.set(u, new Uint8Array(await r.arrayBuffer())); else missing.push(u); } catch { missing.push(u); } }
     }
     // kit files
     const kitBase = !engines.length || engines.every(v => v === 'v1.0') ? KIT_OLD : KIT_NEW;   // plain three.js games load the uncompressed kit
@@ -220,7 +228,7 @@ https://gamie.io
       packs.get(pack).files.push(path);
     }
     step('Zipping…');
-    const o = { engines, packs: [...packs.values()].sort((a, b) => a.pack.localeCompare(b.pack)), uploads: /window\.PB_ASSETS\s*=/.test(html),
+    const o = { engines, phasers, packs: [...packs.values()].sort((a, b) => a.pack.localeCompare(b.pack)), uploads: /window\.PB_ASSETS\s*=/.test(html),
       modules: /type\s*=\s*["']?module/i.test(html) || engineFiles.size > 0, online: [...online].sort(), missing };
     const entries = [];
     for (const [p, t] of Object.entries(files)) entries.push([p, p === 'index.html' ? decorate(localize(p, t), d.pageUrl, d.title) : /\.(m?js|html?|css|json)$/i.test(p) ? localize(p, t) : t]);

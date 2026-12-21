@@ -1964,7 +1964,7 @@
     } catch {}
   }
   // ---------- E2: embed a game on another site, download it to host it anywhere (#/host explains both) ----------
-  const EXPORT_V = 2;
+  const EXPORT_V = 3;
   function embedDialog(cloud, g) {
     const code = `<iframe src="${esc(g.embedUrl)}" title="${esc(g.title)}" width="960" height="600" style="border:0;max-width:100%" allow="autoplay; fullscreen; gamepad; accelerometer" allowfullscreen loading="lazy"></iframe>\n<p><a href="${LIVE}#/m/${esc(g.id)}">${esc(g.title)}</a>${g.author ? ` by ${esc(g.author)}` : ''}, made with <a href="${LIVE}">Gamie</a></p>`;
     cloud.dialog(`<span class="pbd-k">EMBED</span><h2>Put this game on your site</h2>
